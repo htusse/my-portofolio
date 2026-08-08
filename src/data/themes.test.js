@@ -1,0 +1,61 @@
+import {
+  THEMES,
+  THEME_IDS,
+  DEFAULT_THEME,
+  isThemeId,
+  themeById,
+  nextThemeId,
+} from './themes';
+
+describe('theme descriptors', () => {
+  test('there are six, in cycle order, starting with the default', () => {
+    expect(THEME_IDS).toEqual([
+      'paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar',
+    ]);
+    expect(DEFAULT_THEME).toBe('paper');
+    expect(THEMES).toHaveLength(6);
+  });
+
+  test('every theme is fully described', () => {
+    THEMES.forEach((theme) => {
+      expect(typeof theme.label).toBe('string');
+      expect(theme.label.length).toBeGreaterThan(0);
+      expect(typeof theme.hint).toBe('string');
+      expect(theme.hint.length).toBeGreaterThan(0);
+      expect(['light', 'dark']).toContain(theme.scheme);
+      // ground, accent, ink — the three chips the switcher renders
+      expect(theme.swatch).toHaveLength(3);
+      theme.swatch.forEach((c) => expect(c).toMatch(/^#[0-9a-f]{6}$/));
+    });
+  });
+
+  test('labels and swatches are unique, so two rows never look alike', () => {
+    expect(new Set(THEMES.map((t) => t.label)).size).toBe(6);
+    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(6);
+  });
+
+  test('isThemeId rejects anything that is not one of the six', () => {
+    expect(isThemeId('terminal')).toBe(true);
+    expect(isThemeId('Terminal')).toBe(false);
+    expect(isThemeId('dracula')).toBe(false);
+    expect(isThemeId(null)).toBe(false);
+    expect(isThemeId(undefined)).toBe(false);
+    expect(isThemeId('')).toBe(false);
+  });
+
+  test('themeById falls back to the default rather than returning undefined', () => {
+    expect(themeById('solar').id).toBe('solar');
+    expect(themeById('nonsense').id).toBe(DEFAULT_THEME);
+  });
+
+  test('nextThemeId cycles and wraps', () => {
+    expect(nextThemeId('paper')).toBe('ink');
+    expect(nextThemeId('solar')).toBe('paper');
+  });
+
+  test('nextThemeId lands on the default when the current id is unknown', () => {
+    // A stale ?theme= value must not wedge the shortcut.
+    expect(nextThemeId('nonsense')).toBe(DEFAULT_THEME);
+    expect(nextThemeId(undefined)).toBe(DEFAULT_THEME);
+  });
+});
