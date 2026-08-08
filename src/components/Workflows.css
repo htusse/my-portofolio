@@ -15,41 +15,45 @@
    light → dark footer, and the seams above and below become visible edges
    instead of more empty page. */
 .workflows {
-  /* Literal, not var(--paper): --paper is itself redefined below, and a custom
-     property resolves against the element's own value, so --ink would have
-     picked up the near-transparent override and rendered headings invisible. */
-  --ink: #fbfaf7;
-  --ink-2: rgba(251, 250, 247, 0.74);
-  --ink-3: rgba(251, 250, 247, 0.56);
-  --ink-4: rgba(251, 250, 247, 0.4);
-  --rule: rgba(251, 250, 247, 0.14);
-  --rule-strong: rgba(251, 250, 247, 0.28);
-  --paper: rgba(251, 250, 247, 0.04);
-  --card: rgba(251, 250, 247, 0.06);
+  /* The band redefines the site's semantic tokens in terms of the theme's
+     inverted surface, so every rule below — and every component inside — keeps
+     using --ink / --paper / --c-* and lands in the right register.
 
-  /* The category hues are tuned for paper and go muddy on ink, so the whole
-     palette is restated brighter here. Workflows set --tone inline via
-     var(--c-<tone>), and that resolves against these values rather than the
-     root ones — so every tone the data uses lands in the right register. */
-  --c-green: #5fd39b;
-  --c-blue: #7fb3f5;
-  --c-amber: #e6b566;
-  --c-plum: #c9a2e0;
-  --c-teal: #58cfc4;
-  --c-rose: #f0929f;
+     Safe because --inv-* is *not* redefined in this block. Never point one of
+     these at a token the same block also redefines: a custom property resolves
+     against the element's own value, so `--ink: var(--paper)` would pick up the
+     near-transparent --paper below and render every heading invisible. */
+  --ink: var(--inv-ink);
+  --ink-2: var(--inv-ink-2);
+  --ink-3: var(--inv-ink-3);
+  --ink-4: var(--inv-ink-4);
+  --rule: var(--inv-rule);
+  --rule-strong: var(--inv-rule-strong);
+  --paper: var(--inv-paper);
+  --card: var(--inv-card);
 
-  --c-green-tint: rgba(95, 211, 155, 0.14);
-  --c-blue-tint: rgba(127, 179, 245, 0.14);
-  --c-amber-tint: rgba(230, 181, 102, 0.14);
-  --c-plum-tint: rgba(201, 162, 224, 0.14);
-  --c-teal-tint: rgba(88, 207, 196, 0.14);
-  --c-rose-tint: rgba(240, 146, 159, 0.14);
+  /* Workflows set --tone inline via var(--c-<tone>), and that resolves against
+     these values rather than the root ones — so every tone the data uses lands
+     in the inverted register instead of going muddy. */
+  --c-green: var(--inv-c-green);
+  --c-blue: var(--inv-c-blue);
+  --c-amber: var(--inv-c-amber);
+  --c-plum: var(--inv-c-plum);
+  --c-teal: var(--inv-c-teal);
+  --c-rose: var(--inv-c-rose);
+
+  --c-green-tint: var(--inv-c-green-tint);
+  --c-blue-tint: var(--inv-c-blue-tint);
+  --c-amber-tint: var(--inv-c-amber-tint);
+  --c-plum-tint: var(--inv-c-plum-tint);
+  --c-teal-tint: var(--inv-c-teal-tint);
+  --c-rose-tint: var(--inv-c-rose-tint);
 
   --tone: var(--c-teal);
   --tone-tint: var(--c-teal-tint);
 
   padding: var(--section-y) 0;
-  background: #12140f;
+  background: var(--inv-ground);
   color: var(--ink-2);
 }
 

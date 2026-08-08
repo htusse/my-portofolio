@@ -95,6 +95,52 @@
   --glass: rgba(251, 250, 247, 0.9);        /* floating control over media */
   --on-accent: #ffffff;                     /* text on an accent-filled ground */
 
+  /* --- Inverted surface --------------------------------------------------
+     The Automation band and the footer are a different sheet, not the same
+     paper. They used to hardcode "dark ground, light type", which is
+     meaningless once the page itself is dark — so each theme now says what its
+     inverted surface is. On light themes it goes dark, as it always has; on
+     dark themes it goes *lighter* than the page, so the band still reads as a
+     separate chapter.
+
+     Written as literal colours on purpose. `--inv-ink: var(--paper)` would
+     resolve against whatever --paper is in the consuming block, which is how
+     headings go invisible. */
+  --inv-ground: #12140f;
+  --inv-paper: rgba(251, 250, 247, 0.04);
+  --inv-card: rgba(251, 250, 247, 0.06);
+  /* The opaque equivalents of the alpha scale the Automation band already used
+     (1.0 / 0.74 / 0.56 / 0.40 over the ground). Opaque because the contrast
+     test cannot composite. The footer previously ran a slightly dimmer scale of
+     its own; folding both onto this one lightens its faintest labels a little,
+     which also lifts them off 4.41:1. */
+  --inv-ink: #fbfaf7;
+  --inv-ink-2: #bebebb;
+  --inv-ink-3: #949591;
+  --inv-ink-4: #6f706c;
+  --inv-rule: rgba(251, 250, 247, 0.14);
+  --inv-rule-strong: rgba(251, 250, 247, 0.28);
+
+  /* Components set --tone inline as var(--c-teal); inside an inverted band that
+     has to resolve to the inverted palette, not the page-tuned one. */
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #7fb3f5;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+
+  /* Controls that sit on the inverted surface. */
+  --inv-hairline: rgba(251, 250, 247, 0.22);
+  --inv-wash: rgba(251, 250, 247, 0.1);
+
   --header-h: 68px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -657,19 +703,18 @@ p {
   gap: 0.5rem;
 }
 
-/* On the inverted footer the same control has to flip. Converted to --inv-* in
-   Task 3; until then these literals are the known exception. */
+/* On the inverted footer the same control has to flip. */
 .copy-email.on-ink {
-  border-color: rgba(251, 250, 247, 0.22);
+  border-color: var(--inv-hairline);
   background: transparent;
-  color: rgba(251, 250, 247, 0.66);
+  color: var(--inv-ink-2);
 }
 
 .copy-email.on-ink:hover,
 .copy-email.on-ink.is-copied {
-  color: var(--paper);
-  border-color: var(--paper);
-  background: rgba(251, 250, 247, 0.1);
+  color: var(--inv-ink);
+  border-color: var(--inv-ink);
+  background: var(--inv-wash);
 }
 
 /* Touch devices have no hover to reveal with, so the control just stays out. */

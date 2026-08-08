@@ -5,8 +5,8 @@
 
 .site-footer {
   padding: clamp(4rem, 8vw, 7rem) 0 2rem;
-  background: var(--ink);
-  color: rgba(251, 250, 247, 0.72);
+  background: var(--inv-ground);
+  color: var(--inv-ink-2);
 }
 
 .footer-top {
@@ -28,7 +28,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(251, 250, 247, 0.45);
+  color: var(--inv-ink-3);
 }
 
 .footer-cta-title {
@@ -36,7 +36,7 @@
   font-weight: 620;
   letter-spacing: -0.035em;
   line-height: 1.05;
-  color: var(--paper);
+  color: var(--inv-ink);
 }
 
 .footer-cta-text {
@@ -44,7 +44,7 @@
   margin-top: 1.1rem;
   font-size: var(--t-base);
   line-height: 1.6;
-  color: rgba(251, 250, 247, 0.66);
+  color: var(--inv-ink-2);
 }
 
 .footer-actions {
@@ -76,23 +76,23 @@
 }
 
 .footer-btn-primary {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--inv-ink);
+  color: var(--inv-ground);
 }
 
 .footer-btn-primary:hover {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--inv-ink);
 }
 
 .footer-btn-secondary {
-  border-color: rgba(251, 250, 247, 0.28);
-  color: var(--paper);
+  border-color: var(--inv-rule-strong);
+  color: var(--inv-ink);
 }
 
 .footer-btn-secondary:hover {
-  border-color: var(--paper);
-  background: rgba(251, 250, 247, 0.08);
+  border-color: var(--inv-ink);
+  background: var(--inv-wash);
 }
 
 /* --- Direct details --- */
@@ -104,13 +104,13 @@
 .footer-reach-label {
   display: block;
   padding-bottom: 0.75rem;
-  border-bottom: var(--rule-w) solid rgba(251, 250, 247, 0.2);
+  border-bottom: var(--rule-w) solid var(--inv-rule-strong);
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(251, 250, 247, 0.45);
+  color: var(--inv-ink-3);
 }
 
 .footer-contact-list {
@@ -127,19 +127,19 @@
   gap: 0.55rem;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
-  color: rgba(251, 250, 247, 0.66);
+  color: var(--inv-ink-2);
   transition: color 0.2s var(--ease);
 }
 
 .footer-contact-item svg {
   font-size: 0.9em;
-  color: rgba(251, 250, 247, 0.4);
+  color: var(--inv-ink-4);
   transition: color 0.2s var(--ease);
 }
 
 a.footer-contact-item:hover,
 a.footer-contact-item:hover svg {
-  color: var(--paper);
+  color: var(--inv-ink);
 }
 
 .footer-social {
@@ -153,18 +153,18 @@ a.footer-contact-item:hover svg {
   place-items: center;
   width: 36px;
   height: 36px;
-  border: var(--rule-w) solid rgba(251, 250, 247, 0.18);
+  border: var(--rule-w) solid var(--inv-rule);
   border-radius: 3px;
-  color: rgba(251, 250, 247, 0.7);
+  color: var(--inv-ink-2);
   font-size: 0.95rem;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
     background-color 0.2s var(--ease);
 }
 
 .footer-social-link:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+  background: var(--inv-ink);
+  border-color: var(--inv-ink);
+  color: var(--inv-ground);
 }
 
 /* --- Bottom line --- */
@@ -177,7 +177,7 @@ a.footer-contact-item:hover svg {
   gap: 1rem;
   margin-top: clamp(3rem, 7vw, 5rem);
   padding-top: 1.5rem;
-  border-top: var(--rule-w) solid rgba(251, 250, 247, 0.14);
+  border-top: var(--rule-w) solid var(--inv-rule);
 }
 
 .footer-copyright,
@@ -185,7 +185,7 @@ a.footer-contact-item:hover svg {
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   letter-spacing: 0.08em;
-  color: rgba(251, 250, 247, 0.45);
+  color: var(--inv-ink-3);
 }
 
 .footer-top-btn {
@@ -201,7 +201,7 @@ a.footer-contact-item:hover svg {
 }
 
 .footer-top-btn:hover {
-  color: var(--paper);
+  color: var(--inv-ink);
 }
 
 .footer-top-btn:hover svg {
@@ -209,7 +209,7 @@ a.footer-contact-item:hover svg {
 }
 
 .site-footer :focus-visible {
-  outline-color: var(--paper);
+  outline-color: var(--inv-ink);
 }
 
 @media (max-width: 820px) {
