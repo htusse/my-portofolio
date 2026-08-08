@@ -1,185 +1,184 @@
 import React, { useEffect, useState } from 'react';
-import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaDownload, FaExternalLinkAlt, FaCode, FaMobile, FaCloud, FaArrowDown, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaEnvelope, FaArrowDown, FaArrowRight, FaExpand } from 'react-icons/fa';
+import { projects, toneStyle } from '../data/projects';
+import { useSite, scrollToSection } from '../SiteContext';
+import CopyEmail from './CopyEmail';
 import './Hero.css';
 
-const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [currentRole, setCurrentRole] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+// Projects carry a human-readable period ("August 2025 - September 2025",
+// "2024"). The index only needs the year the work wrapped up.
+const endYear = (period = '') => {
+  const years = period.match(/\d{4}/g);
+  return years ? years[years.length - 1] : '';
+};
 
-  const roles = [
-    "Full Stack Developer",
-    "Mobile App Developer", 
-    "Cloud Solutions Architect",
-    "UI/UX Enthusiast"
-  ];
+const indexEntries = [...projects]
+  .sort((a, b) => Number(endYear(b.period)) - Number(endYear(a.period)))
+  // Five rows plus the preview: enough to show range without the panel
+  // towering over the nameplate column beside it.
+  .slice(0, 5);
+
+const getInitials = (title = '') => {
+  const words = title.split(' ').map((w) => w.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean);
+  if (words.length === 0) return 'HT';
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+};
+
+/** Local time where I am — useful context for anyone hiring across timezones. */
+const useLocalTime = () => {
+  const format = () =>
+    new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Africa/Johannesburg',
+    }).format(new Date());
+
+  const [time, setTime] = useState(format);
 
   useEffect(() => {
-    setIsVisible(true);
-    
-    const roleInterval = setInterval(() => {
-      setCurrentRole((prev) => (prev + 1) % roles.length);
-    }, 3000);
+    const id = setInterval(() => setTime(format()), 30000);
+    return () => clearInterval(id);
+  }, []);
 
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
+  return time;
+};
 
-    window.addEventListener('mousemove', handleMouseMove);
+const Hero = () => {
+  const { openProject } = useSite();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [failed, setFailed] = useState({});
+  const time = useLocalTime();
 
-    return () => {
-      clearInterval(roleInterval);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, [roles.length]);
-
-  const scrollToProjects = () => {
-    const projectsElement = document.getElementById('projects');
-    if (projectsElement) {
-      projectsElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const active = indexEntries[activeIndex];
+  const image = active?.images?.[0];
+  const showImage = image && !failed[image];
 
   return (
     <section className="hero">
-      <div className="hero-background">
-        <div className="hero-shapes">
-          <div className="shape shape-1" 
-               style={{
-                 transform: `translate(${mousePosition.x * 0.01}px, ${mousePosition.y * 0.01}px)`
-               }}></div>
-          <div className="shape shape-2"
-               style={{
-                 transform: `translate(${mousePosition.x * 0.015}px, ${mousePosition.y * 0.015}px)`
-               }}></div>
-          <div className="shape shape-3"
-               style={{
-                 transform: `translate(${mousePosition.x * 0.008}px, ${mousePosition.y * 0.008}px)`
-               }}></div>
-        </div>
-      </div>
-
       <div className="container">
-        <div className="hero-content">
-          <div className={`hero-text ${isVisible ? 'visible' : ''}`}>
-            <div className="hero-greeting">
-              <span className="greeting-text">Hello, I'm</span>
-              <h1 className="hero-name">Herve Tusse</h1>
-              <div className="hero-location">
-                <FaMapMarkerAlt />
-                <span>Pretoria, South Africa</span>
-              </div>
-            </div>
-            
-            <div className="hero-role">
-              <span className="role-prefix">A passionate</span>
-              <div className="role-container">
-                <span className="role-text" key={currentRole}>
-                  {roles[currentRole]}
-                </span>
-              </div>
-            </div>
+        <div className="hero-grid">
+          <div className="hero-lead">
+            <p className="eyebrow hero-eyebrow">
+              Full Stack Engineer <span aria-hidden="true">—</span> Pretoria, South Africa
+              <span className="hero-clock" aria-label={`Local time ${time}`}>
+                <span className="hero-clock-dot" aria-hidden="true" />
+                {time}
+              </span>
+            </p>
 
-            <p className="hero-description">
-              I craft exceptional digital experiences through innovative web and mobile applications. 
-              With expertise spanning frontend development, backend architecture, and cloud solutions, 
-              I transform ideas into powerful, user-centric applications that make a difference.
+            <h1 className="hero-name">Herve Tusse</h1>
+
+            <p className="hero-lede">
+              I build web and mobile applications end to end — React and React Native
+              front ends, the Node.js services and APIs behind them, and the Linux
+              deployments that keep them running.
             </p>
 
             <div className="hero-actions">
-              <button className="btn btn-primary pulse-effect" onClick={scrollToProjects}>
-                View My Work
+              <button className="btn btn-primary" onClick={() => scrollToSection('projects')}>
+                View the work
                 <FaArrowDown />
               </button>
-              <a href="#skills" className="btn btn-secondary glow-effect">
-                Explore Skills
+              <a href="/Herve_Tusse_Resume.pdf" className="btn btn-ghost" download>
+                Download CV
               </a>
             </div>
 
-            <div className="hero-social">
-              <a href="mailto:hervetusse@gmail.com" className="social-link email-link" title="Email">
-                <FaEnvelope />
+            <div className="hero-contact">
+              <span className="hero-contact-pair">
+                <a href="mailto:hervetusse@gmail.com" className="hero-contact-item">
+                  <FaEnvelope aria-hidden="true" />
+                  hervetusse@gmail.com
+                </a>
+                <CopyEmail />
+              </span>
+              <a
+                href="https://www.linkedin.com/in/herve-tusse-8a2479177/"
+                className="hero-contact-item"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaLinkedin aria-hidden="true" />
+                LinkedIn
               </a>
-              <a href="https://www.linkedin.com/in/herve-tusse-8a2479177/" className="social-link linkedin-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">
-                <FaLinkedin />
+              <a
+                href="https://github.com/htusse"
+                className="hero-contact-item"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaGithub aria-hidden="true" />
+                GitHub
               </a>
-              <a href="https://github.com/htusse" className="social-link github-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-                <FaGithub />
-              </a>
-              <a href="tel:+27641704892" className="social-link phone-link" title="Phone">
-                <FaPhone />
-              </a>
-            </div>
-          </div>
-
-          <div className={`hero-visual ${isVisible ? 'visible' : ''}`}>
-            <div className="visual-container">
-              <div className="code-window">
-                <div className="window-header">
-                  <div className="window-controls">
-                    <span className="control red"></span>
-                    <span className="control yellow"></span>
-                    <span className="control green"></span>
-                  </div>
-                  <div className="window-title">portfolio.js</div>
-                </div>
-                <div className="window-content">
-                  <div className="code-line">
-                    <span className="code-keyword">const</span>
-                    <span className="code-variable"> developer</span>
-                    <span className="code-operator"> = </span>
-                    <span className="code-punctuation">{'{'}</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="code-property">  name</span>
-                    <span className="code-punctuation">: </span>
-                    <span className="code-string">'Herve Tusse'</span>
-                    <span className="code-punctuation">,</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="code-property">  passion</span>
-                    <span className="code-punctuation">: </span>
-                    <span className="code-string">'Building Amazing Apps'</span>
-                    <span className="code-punctuation">,</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="code-property">  skills</span>
-                    <span className="code-punctuation">: [</span>
-                    <span className="code-string">'React'</span>
-                    <span className="code-punctuation">, </span>
-                    <span className="code-string">'Node.js'</span>
-                    <span className="code-punctuation">],</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="code-property">  availability</span>
-                    <span className="code-punctuation">: </span>
-                    <span className="code-boolean">true</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="code-punctuation">{'}'}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="floating-elements">
-                <div className="floating-element tech-badge react">React</div>
-                <div className="floating-element tech-badge node">Node.js</div>
-                <div className="floating-element tech-badge aws">AWS</div>
-                <div className="floating-element tech-badge mobile">React Native</div>
-              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="scroll-indicator" onClick={scrollToProjects}>
-        <div className="scroll-text">Scroll to explore</div>
-        <div className="scroll-arrow">
-          <FaArrowDown />
+          {/* The index doubles as a browser: pointing at a row previews that
+              project, and choosing one opens it. */}
+          <aside className="hero-index" aria-label="Recent work">
+            <button
+              type="button"
+              className="index-preview"
+              style={toneStyle(active?.category)}
+              onClick={() => active && openProject(active)}
+              aria-label={`Open ${active?.title}`}
+            >
+              <span className="index-preview-frame">
+                {showImage ? (
+                  <img
+                    key={image}
+                    src={image}
+                    alt=""
+                    className="index-preview-img"
+                    onError={() => setFailed((f) => ({ ...f, [image]: true }))}
+                  />
+                ) : (
+                  <span className="index-preview-fallback">{getInitials(active?.title)}</span>
+                )}
+              </span>
+
+              <span className="index-preview-bar">
+                <span className="index-preview-title">{active?.title}</span>
+                <span className="index-preview-open">
+                  <FaExpand aria-hidden="true" />
+                </span>
+              </span>
+            </button>
+
+            <div className="index-head">
+              <span className="index-head-label">Recent work</span>
+              <span className="index-head-note">{projects.length} total</span>
+            </div>
+
+            <ol className="index-list">
+              {indexEntries.map((project, index) => (
+                <li key={project.title} style={{ '--i': index }}>
+                  <button
+                    type="button"
+                    className={`index-row ${index === activeIndex ? 'is-active' : ''}`}
+                    style={toneStyle(project.category)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                    onClick={() => openProject(project)}
+                  >
+                    <span className="index-year">{endYear(project.period)}</span>
+                    <span className="index-title">{project.title}</span>
+                    <span className="index-stack">{project.technologies[0]}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            <button className="index-more" onClick={() => scrollToSection('projects')}>
+              See every project
+              <FaArrowRight aria-hidden="true" />
+            </button>
+          </aside>
         </div>
       </div>
     </section>
   );
 };
 
-export default Hero; 
+export default Hero;

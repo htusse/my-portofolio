@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Herve Tusse",
+  "name": "Herve Tusse - Full Stack Software Engineer",
+  "description": "Portfolio of Herve Tusse, a Full Stack Software Engineer specialising in React, React Native, Angular and cloud services.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#6b97af",
   "background_color": "#ffffff"
 }

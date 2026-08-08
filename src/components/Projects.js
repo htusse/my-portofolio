@@ -1,773 +1,306 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   FaGithub,
-  FaExternalLinkAlt,
-  FaCalendarAlt,
-  FaCode,
   FaChevronLeft,
   FaChevronRight,
   FaApple,
   FaGooglePlay,
   FaGlobe,
   FaTimes,
+  FaArrowRight,
+  FaSearch,
+  FaPlus,
+  FaCheck,
 } from "react-icons/fa";
+import {
+  projects,
+  categories,
+  toneStyle,
+  selectProjects,
+  techIndex,
+} from "../data/projects";
+import { useSite, SORTS, scrollToSection } from "../SiteContext";
 import "./Projects.css";
+
+const ALL_TECHS = techIndex();
 
 // Helper function to get initials from project title
 const getInitials = (title) => {
   if (!title) return "HT";
-  const words = title.split(" ").filter(word => word.length > 0);
+  // Ignore separators like "-" and "&" so "Jaride - Multi-Service" gives "JM"
+  const words = title
+    .split(" ")
+    .map((word) => word.replace(/[^a-zA-Z0-9]/g, ""))
+    .filter((word) => word.length > 0);
+  if (words.length === 0) return "HT";
   if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
 };
 
 // Placeholder component for projects without images
-const ProjectPlaceholder = ({ title, className = "", onClick }) => {
-  const initials = getInitials(title);
+const ProjectPlaceholder = ({ title, className = "" }) => (
+  <div className={`project-placeholder ${className}`}>
+    <span className="placeholder-initials">{getInitials(title)}</span>
+  </div>
+);
+
+// Project image that falls back to the initials placeholder when the file
+// is missing or fails to load
+const ProjectImage = ({ src, alt, title }) => {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (!src || failed) {
+    return <ProjectPlaceholder title={title} />;
+  }
+
   return (
-    <div className={`project-placeholder ${className}`} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }}>
-      <span className="placeholder-initials">{initials}</span>
-    </div>
+    <img
+      className="project-img"
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
   );
 };
 
+// Full-size image inside the detail modal, with the same placeholder fallback
+const ModalImage = ({ src, alt, title }) => {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (failed) {
+    return <ProjectPlaceholder title={title} className="modal-placeholder" />;
+  }
+
+  return (
+    <img src={src} alt={alt} className="modal-main-image" onError={() => setFailed(true)} />
+  );
+};
+
+// Grid layout class for the featured collage, keyed on how many images exist
+const getGridClass = (count) => {
+  switch (count) {
+    case 1:
+      return "grid-single";
+    case 2:
+      return "grid-double";
+    case 3:
+      return "grid-triple";
+    case 4:
+      return "grid-quad";
+    default:
+      return "grid-multiple";
+  }
+};
+
+const pad = (n) => String(n).padStart(2, "0");
+
+// Stack names are the site's cross-reference: click one anywhere and the grid
+// narrows to the work it was used on. Selected chips read as selected.
+const TechChip = ({ tech, onSelect, active }) => (
+  <button
+    type="button"
+    className={`chip chip-btn ${active ? "is-active" : ""}`}
+    onClick={() => onSelect(tech)}
+    aria-pressed={active}
+    title={active ? `Stop filtering by ${tech}` : `Filter by ${tech}`}
+  >
+    {tech}
+  </button>
+);
+
 const Projects = () => {
+  const {
+    selectedProject,
+    openProject,
+    closeProject,
+    query,
+    setQuery,
+    categoryFilter,
+    setCategoryFilter,
+    techFilters,
+    toggleTech,
+    sort,
+    setSort,
+    hasFilters,
+    clearFilters,
+  } = useSite();
+
   const [currentProject, setCurrentProject] = useState(0);
-  const [filter, setFilter] = useState("all");
-  const [selectedProject, setSelectedProject] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [stackOpen, setStackOpen] = useState(false);
 
-  const projects = [
-    {
-      title: "Secret Sale - E-commerce Platform",
-      period: "August 2025 - September 2025",
-      category: "web",
-      type: "Full-Stack E-commerce Solution",
-      status: "Completed",
-      description:
-        "Enterprise-grade multi-service e-commerce platform built on MedusaJS v2, featuring a customer storefront, point-of-sale system, campaign management, and comprehensive order fulfillment with multiple payment integrations.",
-      benefits: [
-        "Complete e-commerce solution with MedusaJS v2 backend and Next.js 15 storefront",
-        "Point-of-Sale admin interface with order management and label printing",
-        "Multiple payment gateway integrations (Stripe, PayFast, Manual payments)",
-        "Advanced product search with Meilisearch integration",
-        "Bulk product management with CSV import/export",
-        "Partial fulfillment support with item-level tracking",
-      ],
-      technologies: [
-        "Next.js 15",
-        "MedusaJS v2",
-        "TypeScript",
-        "PostgreSQL",
-        "Redis",
-        "Meilisearch",
-        "Docker",
-        "TailwindCSS",
-        "Shadcn UI",
-      ],
-      links: {
-        website: "https://secretsale.co.za/",
-      },
-      images: ["/secret-sale.png"],
-      featured: true,
-    },
-    {
-      title: "Jaride - Multi-Service Platform",
-      period: "January 2024 - March 2024",
-      category: "web",
-      type: "WordPress Multi-Service Platform",
-      status: "Completed",
-      description:
-        "Comprehensive multi-service platform offering taxi booking, food delivery, accommodation booking, and cargo services with integrated payment systems and mobile app availability.",
-      benefits: [
-        "Unified platform for multiple transportation and lifestyle services",
-        "Integrated payment system with credit purchasing functionality",
-        "Mobile app availability on both iOS and Android platforms",
-        "Real-time booking and tracking across all services",
-        "Multi-language support and localized payment methods",
-      ],
-      technologies: [
-        "WordPress",
-        "PHP",
-        "JavaScript",
-        "Mobile Apps",
-        "Payment Integration",
-        "Multi-service API",
-      ],
-      images: ["/85.png"],
-      featured: false,
-      links: {
-        website: "https://jaride.org",
-        appStore: "https://apps.apple.com/us/app/ja-ride/id6478985246",
-        playStore:
-          "https://play.google.com/store/apps/details?id=com.xcellencetech.jaride",
-      },
-    },
-    {
-      title: "JaCASA - Accommodation Platform",
-      period: "June 2024 - November 2024",
-      category: "web",
-      type: "WordPress Real Estate Platform",
-      status: "Completed",
-      description:
-        "Comprehensive accommodation and real estate platform offering property listings, agent management, and booking functionality with advanced search and filtering capabilities.",
-      benefits: [
-        "Advanced property search with multiple filters and amenities",
-        "Integrated booking system for rentals and sales",
-        "Agent and agency management with listing promotion",
-        "Multi-property type support including apartments, condos, offices, and shops",
-        "Location-based search across multiple cities",
-      ],
-      technologies: [
-        "WordPress",
-        "PHP",
-        "JavaScript",
-        "Real Estate API",
-        "Booking System",
-        "Geolocation",
-      ],
-      images: ["/82.png"],
-      featured: false,
-      links: {
-        website: "https://accommodation.jaride.org",
-      },
-    },
-    {
-      title: "Jaride Eat - Food Delivery Platform",
-      period: "April 2024 - October 2024",
-      category: "web",
-      type: "WordPress Food Delivery Platform",
-      status: "Completed",
-      description:
-        "Food delivery and restaurant platform offering online ordering, takeaway services, and grocery delivery with categorized menu browsing and promotional pricing.",
-      benefits: [
-        "Comprehensive food ordering system with pickup and delivery options",
-        "Restaurant and grocery integration with real-time inventory",
-        "Category-based food browsing (BBQ, Burger, Pizza, Vegetarian, etc.)",
-        "Promotional pricing system with discounted menu items",
-        "Shopping cart functionality with user account management",
-      ],
-      technologies: [
-        "WordPress",
-        "PHP",
-        "JavaScript",
-        "Food Delivery API",
-        "Payment Integration",
-        "Inventory Management",
-      ],
-      images: ["/84.png"],
-      featured: false,
-      links: {
-        website: "https://eat.jaride.org",
-      },
-    },
-    {
-      title: "Esorpa Inc Corporate Website",
-      period: "March 2024 - April 2024",
-      category: "web",
-      type: "React Corporate Website",
-      status: "Completed",
-      description:
-        "Modern corporate website built with React, featuring responsive design and professional presentation for business services and company information.",
-      benefits: [
-        "Modern, responsive design optimized for all devices",
-        "Fast loading performance with React optimization",
-        "Professional corporate presentation and branding",
-        "SEO-optimized structure for better search visibility",
-      ],
-      technologies: [
-        "React",
-        "JavaScript",
-        "CSS3",
-        "Responsive Design",
-        "SEO Optimization",
-      ],
-      images: ["/83.png"],
-      featured: false,
-      links: {
-        website: "https://esorpainc.com",
-      },
-    },
-    {
-      title: "Rectron Summit App",
-      period: "August 2024 - September 2024",
-      category: "mobile",
-      type: "Event Management App",
-      status: "Completed",
-      description:
-        "Comprehensive Summit app developed within a three-week deadline, providing attendee engagement, networking, and event navigation features.",
-      benefits: [
-        "Enhanced attendee experience through objective-based engagement and rewards",
-        "Facilitated networking with e-business card sharing functionality",
-        "Improved event navigation with interactive floorplan",
-        "Streamlined communication through notifications and program updates",
-      ],
-      technologies: [
-        "React Native",
-        "Firebase",
-        "Node.js",
-        "React Admin Panel",
-      ],
-      images: [
-        "/11.png", // Cover image
-        "/12.png", // Additional images
-        "/13.png",
-        "/14.png",
-        "/15.png",
-        "/16.png",
-        "/17.png",
-      ],
-      featured: true,
-      links: {
-        appStore: "https://apps.apple.com/us/app/rectron-summit/id6503193353",
-        playStore:
-          "https://play.google.com/store/apps/details?id=com.nexus.rrsummit",
-        website: "https://rectronapp.co.za",
-      },
-    },
-    {
-      title: "Comic Con Africa",
-      period: "April 2023 - September 2023",
-      category: "mobile",
-      type: "Event & Gamification App",
-      status: "Completed",
-      description:
-        "Feature-rich event management app for Africa's largest pop culture convention, featuring gamification with quests and treasure hunts, real-time programme schedules, exhibitor discovery, QR code scanning, leaderboards, and integrated ticketing.",
-      benefits: [
-        "Gamification system with quests, treasure hunts, and competitive leaderboards",
-        "Real-time programme scheduling with detailed event information and notifications",
-        "Interactive exhibitor directory with detailed profiles and floorplan navigation",
-        "QR code scanning for check-ins, treasure hunts, and exclusive content unlocks",
-        "Integrated ticketing via Howler API with secure scan-to-enter functionality",
-        "Special zones support including KidsCon, StreamerCon, and Otaku content",
-      ],
-      technologies: [
-        "Expo",
-        "React Native",
-        "Firebase",
-        "Strapi CMS",
-        "AWS Cognito",
-        "Howler API",
-        "QR Scanning",
-      ],
-      images: [
-        "/40.png",
-        "/41.png",
-        "/42.png",
-        "/43.png",
-        "/44.png",
-        "/45.png",
-        "/46.png",
-        "/47.png",
-        "/48.png",
-        "/49.png",
-        "/50.png",
-      ],
-      featured: true,
-      links: {
-        appStore: "https://apps.apple.com/us/app/comic-con-africa/id6447425714",
-        playStore:
-          "https://play.google.com/store/apps/details?id=com.nexus.comicconafrica",
-      },
-    },
-    {
-      title: "Equity Bank Data Portal",
-      period: "January 2021 - January 2022",
-      category: "web",
-      type: "Financial Application",
-      status: "Completed",
-      description:
-        "Web application for remote credit card application processing in Congo, enabling global access for Congolese citizens.",
-      benefits: [
-        "Enables global access for Congolese credit card applications",
-        "Removes geographical limits and boosts financial inclusion",
-        "Improved user satisfaction with multi-language support",
-      ],
-      technologies: [
-        "Angular 7",
-        "Java",
-        "Spring Boot",
-        "MongoDB",
-        "MySQL",
-        "JWT",
-        "Firebase",
-      ],
-      images: ["/81.png"],
-      featured: false,
-      links: {
-        website:
-          "https://www.equitybcdc-diasporabanking.com/equity-bank-ui/home",
-      },
-    },
-    {
-      title: "Cricut Ambassador App",
-      period: "October 2024 - March 2025",
-      category: "mobile",
-      type: "Ambassador Management Platform",
-      status: "Completed",
-      description:
-        "Comprehensive multi-country ambassador management platform for Cricut, featuring gamification, training modules, demo scheduling, digital wallet with banking integration, and real-time leaderboards across South Africa, Middle East, Israel, and Turkey.",
-      benefits: [
-        "Multi-country support with region-specific wallet and payout systems for 4 markets",
-        "Comprehensive gamification system with challenges, leaderboards, and tiered rewards",
-        "Integrated training platform with video modules, quizzes, and certification tracking",
-        "Demo scheduling with GPS verification and buddy system for event coordination",
-        "Digital wallet with banking integration for commission payouts and product purchases",
-        "Real-time push notifications and OTA updates via Expo for seamless user experience",
-      ],
-      technologies: [
-        "React Native",
-        "Expo",
-        "Strapi CMS",
-        "Firebase",
-        "Sentry",
-        "Multi-region APIs",
-        "Push Notifications",
-        "Geolocation",
-      ],
-      images: [
-        "/70.png", // Cover image
-        "/71.png", // Additional images
-        "/72.png",
-        "/73.png",
-        "/74.png",
-        "/75.png",
-        "/76.png",
-        "/77.png",
-        "/78.png",
-      ],
-      featured: false,
-    },
-    {
-      title: "Cricut Wishlist Plugin",
-      period: "February 2025 - March 2025",
-      category: "wordpress",
-      type: "WordPress Plugin",
-      status: "Completed",
-      description:
-        "Feature-rich WordPress plugin for creating and sharing personalized Cricut product wishlists with live preview, QR code generation, social media integration, and comprehensive admin analytics dashboard.",
-      benefits: [
-        "Interactive wishlist creator with real-time live preview using HTML5 Canvas",
-        "Social media sharing with optimized Open Graph meta tags for Facebook and Twitter",
-        "QR code generation for easy mobile sharing and product discovery",
-        "Comprehensive admin dashboard with share tracking and wishlist analytics",
-        "Multiple customizable messages and background images per campaign",
-        "Responsive mobile-first design with custom branded typography",
-      ],
-      technologies: [
-        "WordPress",
-        "PHP",
-        "jQuery",
-        "HTML5 Canvas",
-        "AJAX",
-        "QRCode.js",
-        "Open Graph API",
-        "MySQL",
-      ],
-      images: ["/80.png"],
-      featured: false,
-    },
-    {
-      title: "JOJ Mobile App",
-      period: "October 2022 - December 2023",
-      category: "mobile",
-      type: "Festival App",
-      status: "Completed",
-      description:
-        "Mobile app for festival-goers providing up-to-date lineup and schedule information, available on both Play Store and Apple Store.",
-      benefits: [
-        "Detailed lineup and schedule information with real-time updates",
-        "Engaging features like personalized schedules and interactive maps",
-        "Enhanced user experience and satisfaction for festival attendees",
-      ],
-      technologies: ["React Native", "Firebase", "Node.js", "Howler API"],
-      images: [
-        "/51.png", // Cover image
-        "/52.png", // Additional images
-        "/53.png",
-        "/54.png",
-        "55.png",
-        "/56.png",
-        "/57.png",
-        "/58.png",
-        "/59.png",
-        "/60.png",
-      ],
-      featured: false,
-      links: {
-        appStore:
-          "https://apps.apple.com/us/app/standard-bank-joy-of-jazz/id6467728574",
-        playStore:
-          "https://play.google.com/store/apps/details?id=com.ganizani.joj",
-      },
-    },
-    {
-      title: "Vaya X",
-      period: "January 2025 - Present",
-      category: "mobile",
-      type: "Multi-Service Transportation Platform",
-      status: "Completed",
-      description:
-        "Enterprise-grade multi-service transportation platform built with Yarn workspaces monorepo architecture, supporting taxi booking, food delivery, accommodation, and cargo services across 20+ African countries with integrated payment systems and real-time tracking.",
-      benefits: [
-        "Multi-country and multi-currency support for 20+ African regions including Tanzania e-ticketing compliance",
-        "Comprehensive payment integration with 15+ gateways including Stripe, PayPal, PayStack, and Flutterwave",
-        "Monorepo architecture with shared business logic across mobile app, web dashboard, and cloud functions",
-        "Real-time booking system with driver matching, trip tracking, and automated notifications",
-        "Fleet management dashboard for admin and fleet operators with detailed analytics",
-        "Wallet system with locked balance support for referral bonuses and promotional credits",
-      ],
-      technologies: [
-        "Expo",
-        "React Native",
-        "React",
-        "Firebase",
-        "Cloud Functions",
-        "Redux Toolkit",
-        "Multi-payment APIs",
-        "Google Maps",
-      ],
-      images: [
-        "/20.png", // Cover image
-        "/21.png", // Additional images
-        "/22.png",
-        "/23.png",
-        "/24.png",
-        "/25.png",
-        "/26.png",
-        "/27.png",
-        "/28.png",
-        "/29.png",
-        "/30.png",
-        "/31.png",
-        "/19.png",
-      ],
-      featured: false,
-      links: {
-        website: "https://vayax-78d77.web.app/",
-      },
-    },
-    {
-      title: "AmissihArt - Poster Builder",
-      period: "August 2025 - December 2025",
-      category: "web",
-      type: "SaaS Design Platform",
-      status: "Completed",
-      description:
-        "Professional-grade poster and design creation platform with AI-powered template generation, advanced design tools, and seamless collaboration features for creating stunning posters, flyers, and social media graphics.",
-      benefits: [
-        "AI-powered smart template generation from text prompts using OpenAI",
-        "Professional drag-and-drop editor with Fabric.js canvas",
-        "Advanced data visualization with 5 chart types (Bar, Line, Pie, Donut, Area)",
-        "500+ professional templates across business, marketing, education, and events",
-        "Multi-format export (PNG, JPG, PDF, SVG) with quality options up to 2x resolution",
-        "Tiered subscription system with Free, Pro, and Business plans",
-      ],
-      technologies: [
-        "React",
-        "Firebase",
-        "Material-UI",
-        "Fabric.js",
-        "OpenAI API",
-        "Google Fonts API",
-        "Cloud Functions",
-      ],
-      images: ["/amissih-art.png"],
-      featured: false,
-      links: {
-        github: "https://github.com/htusse/poster-builder-ui",
-      },
-    },
-    // {
-    //   title: "EventApp - Event Management Platform",
-    //   period: "December 2025 - Present",
-    //   category: "web",
-    //   type: "React Event Management PWA",
-    //   status: "In Progress",
-    //   description:
-    //     "Comprehensive event management platform enabling users to create, manage, and sell tickets for events with integrated PayFast payment processing, QR-coded tickets, and real-time order management.",
-    //   benefits: [
-    //     "Complete event creation and management with draft saving at every step",
-    //     "PayFast payment integration with secure webhook handling and signature verification",
-    //     "Automated QR-coded ticket generation upon successful payment",
-    //     "4-day free trial system for new users",
-    //     "Order management with automatic cleanup of abandoned orders",
-    //     "Mobile-first responsive design with PWA capabilities",
-    //   ],
-    //   technologies: [
-    //     "React 19",
-    //     "TypeScript",
-    //     "Vite",
-    //     "Tailwind CSS 4",
-    //     "Firebase",
-    //     "PayFast API",
-    //     "Cloud Functions",
-    //   ],
-    //   images: ["/eventapp.png"],
-    //   featured: false,
-    // },
-    // {
-    //   title: "TruFit Lifestyle - Health & Wellness PWA",
-    //   period: "2025 - Present",
-    //   category: "web",
-    //   type: "Progressive Web Application",
-    //   status: "In Progress",
-    //   description:
-    //     "Mobile-first Progressive Web Application for health and wellness management featuring client onboarding, referral tracking, subscription management, e-commerce health shop, and community features.",
-    //   benefits: [
-    //     "Client database supporting 5,000+ users with unique WhatsApp referral links",
-    //     "Three-tier subscription system (Free, Monthly/Quarterly, One-Time Programs)",
-    //     "Integrated e-commerce health shop with member discounts",
-    //     "Live webinar platform with Zoom/Google Meet integration",
-    //     "Real-time community chat with group rooms and private messaging",
-    //     "PayFast payment integration for South African market",
-    //   ],
-    //   technologies: [
-    //     "React 19",
-    //     "TypeScript",
-    //     "Vite",
-    //     "Tailwind CSS 4",
-    //     "Firebase",
-    //     "Zustand",
-    //     "TanStack Query",
-    //     "PayFast",
-    //   ],
-    //   images: ["/trufit.png"],
-    //   featured: false,
-    // },
-    {
-      title: "WhatsApp Business Bot",
-      period: "December 2025 - January 2026",
-      category: "web",
-      type: "Node.js Bot Application",
-      status: "Completed",
-      description:
-        "Automated WhatsApp bot using Meta's WhatsApp Business Platform API for business communication, featuring webhook integration, automated responses, and interactive messaging capabilities.",
-      benefits: [
-        "Automated customer response system with customizable commands",
-        "Webhook integration for real-time message processing",
-        "Interactive button and media message support",
-        "Easy deployment with ngrok for local development",
-        "Scalable architecture for business communication needs",
-        "Comprehensive command system (greeting, help, info, contact)",
-      ],
-      technologies: [
-        "Node.js",
-        "Express",
-        "Meta WhatsApp API",
-        "Webhooks",
-        "ngrok",
-      ],
-      images: ["/whatsappbot.png"],
-      featured: false,
-      links: {
-        github: "https://github.com/htusse/whatsappbot",
-      },
-    },
-    {
-      title: "Strapi Excel Exporter Plugin",
-      period: "2024",
-      category: "strapi",
-      type: "Strapi CMS Plugin",
-      status: "Completed",
-      description:
-        "Custom Strapi plugin enabling administrators to export collection data to Excel spreadsheets with configurable columns, filters, and formatting options for streamlined data analysis and reporting.",
-      benefits: [
-        "One-click Excel export from any Strapi collection with custom column selection",
-        "Support for filtered data exports based on current view settings",
-        "Configurable column formatting and data transformation",
-        "Seamless integration with Strapi admin panel UI",
-        "Bulk data export for reporting and analytics workflows",
-      ],
-      technologies: [
-        "Strapi",
-        "Node.js",
-        "xlsx",
-        "React",
-        "Strapi Plugin API",
-      ],
-      images: [],
-      featured: false,
-    },
-    {
-      title: "Ambassador Overview Dashboard Plugin",
-      period: "2024",
-      category: "strapi",
-      type: "Strapi CMS Plugin",
-      status: "Completed",
-      description:
-        "Custom Strapi admin plugin providing a comprehensive dashboard for ambassador program management with real-time analytics, performance metrics, and activity tracking across multiple regions.",
-      benefits: [
-        "Real-time ambassador performance metrics and KPI visualization",
-        "Multi-region overview with country-specific filtering",
-        "Activity tracking for demos, training completions, and engagements",
-        "Leaderboard integration with point-based ranking system",
-        "Quick access to ambassador profiles and management actions",
-      ],
-      technologies: [
-        "Strapi",
-        "Node.js",
-        "React",
-        "Chart.js",
-        "Strapi Plugin API",
-      ],
-      images: [],
-      featured: false,
-    },
-    {
-      title: "Custom Email Plugin",
-      period: "2024",
-      category: "strapi",
-      type: "Strapi CMS Plugin",
-      status: "Completed",
-      description:
-        "Custom Strapi plugin extending email functionality with template management, bulk email capabilities, and SendGrid integration for ambassador communications and automated notifications.",
-      benefits: [
-        "Custom email template management with dynamic variable support",
-        "Bulk email sending to filtered user groups (ambassadors, trainees, trainers)",
-        "SendGrid integration with delivery tracking and analytics",
-        "Scheduled email campaigns with cron-based automation",
-        "Role-based email targeting for targeted communications",
-      ],
-      technologies: [
-        "Strapi",
-        "Node.js",
-        "SendGrid API",
-        "React",
-        "Strapi Plugin API",
-      ],
-      images: [],
-      featured: false,
-    },
-  ];
+  const filteredProjects = selectProjects({
+    query,
+    category: categoryFilter,
+    techs: techFilters,
+    sort,
+  });
 
-  const categories = [
-    { key: "all", label: "All Projects" },
-    { key: "mobile", label: "Mobile Apps" },
-    { key: "web", label: "Web Applications" },
-    { key: "wordpress", label: "WordPress Plugins" },
-    { key: "strapi", label: "Strapi Plugins" }
-  ];
-
-  const filteredProjects =
-    filter === "all"
-      ? projects.filter((project) => !project.featured)
-      : projects.filter(
-          (project) => project.category === filter && !project.featured
-        );
+  // Counts shown against each category reflect the filters already applied, so
+  // a reader can see which options still lead somewhere before clicking.
+  const categoryCounts = categories.reduce((acc, category) => {
+    acc[category.key] = selectProjects({
+      query,
+      category: category.key,
+      techs: techFilters,
+      sort,
+    }).length;
+    return acc;
+  }, {});
 
   const featuredProjects = projects.filter((project) => project.featured);
+  const featured = featuredProjects[currentProject];
 
-  // Navigation functions for featured projects carousel
-  const navigateToProject = (direction) => {
-    if (direction === "next") {
-      setCurrentProject((prev) => 
-        prev === featuredProjects.length - 1 ? 0 : prev + 1
-      );
-    } else {
-      setCurrentProject((prev) => 
-        prev === 0 ? featuredProjects.length - 1 : prev - 1
-      );
-    }
-  };
+  const navigateToProject = useCallback(
+    (direction) => {
+      setCurrentProject((prev) => {
+        if (direction === "next") return prev === featuredProjects.length - 1 ? 0 : prev + 1;
+        return prev === 0 ? featuredProjects.length - 1 : prev - 1;
+      });
+    },
+    [featuredProjects.length]
+  );
 
-  // Project detail modal functions
   const openProjectModal = (project) => {
-    setSelectedProject(project);
     setCurrentImageIndex(0);
-    document.body.style.overflow = 'hidden';
+    openProject(project);
   };
 
-  const closeProjectModal = () => {
-    setSelectedProject(null);
+  const closeProjectModal = useCallback(() => {
     setCurrentImageIndex(0);
-    document.body.style.overflow = 'auto';
-  };
+    closeProject();
+  }, [closeProject]);
 
-  const navigateImage = (direction) => {
-    if (!selectedProject?.images?.length) return;
-    const totalImages = selectedProject.images.length;
-    if (direction === "next") {
-      setCurrentImageIndex((prev) => (prev + 1) % totalImages);
-    } else {
-      setCurrentImageIndex((prev) => (prev - 1 + totalImages) % totalImages);
-    }
-  };
+  const navigateImage = useCallback(
+    (direction) => {
+      const total = selectedProject?.images?.length;
+      if (!total) return;
+      setCurrentImageIndex((prev) =>
+        direction === "next" ? (prev + 1) % total : (prev - 1 + total) % total
+      );
+    },
+    [selectedProject]
+  );
 
   // Keyboard navigation for modal
   useEffect(() => {
+    if (!selectedProject) return undefined;
+
     const handleKeyPress = (e) => {
-      if (!selectedProject) return;
-      switch (e.key) {
-        case 'Escape':
-          closeProjectModal();
-          break;
-        case 'ArrowLeft':
-          navigateImage('prev');
-          break;
-        case 'ArrowRight':
-          navigateImage('next');
-          break;
-        default:
-          break;
-      }
+      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "ArrowLeft") navigateImage("prev");
+      if (e.key === "ArrowRight") navigateImage("next");
     };
 
-    if (selectedProject) {
-      document.addEventListener('keydown', handleKeyPress);
-      return () => document.removeEventListener('keydown', handleKeyPress);
+    document.addEventListener("keydown", handleKeyPress);
+    return () => document.removeEventListener("keydown", handleKeyPress);
+  }, [selectedProject, closeProjectModal, navigateImage]);
+
+  // The modal covers the grid, so filtering from inside it has to dismiss the
+  // modal — otherwise the reader changes a filter and sees nothing happen.
+  const toggleTechFromModal = (tech) => {
+    toggleTech(tech);
+    closeProjectModal();
+    requestAnimationFrame(() => scrollToSection("projects-filter"));
+  };
+
+  // Swipe on the featured spread. Pointer events cover touch and trackpad drag
+  // without a library; a 48px threshold keeps a tap from registering as a flick.
+  const swipeStart = useRef(null);
+
+  const onPointerDown = (e) => {
+    swipeStart.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const onPointerUp = (e) => {
+    if (!swipeStart.current) return;
+    const dx = e.clientX - swipeStart.current.x;
+    const dy = e.clientY - swipeStart.current.y;
+    swipeStart.current = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    navigateToProject(dx < 0 ? "next" : "prev");
+  };
+
+  const onCarouselKeyDown = (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      navigateToProject("prev");
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      navigateToProject("next");
     }
-  }, [selectedProject]);
+  };
 
   const renderProjectLinks = (links) => {
     if (!links) return null;
 
+    const items = [
+      { key: "website", href: links.website, icon: <FaGlobe />, label: "Live site" },
+      { key: "appStore", href: links.appStore, icon: <FaApple />, label: "App Store" },
+      { key: "playStore", href: links.playStore, icon: <FaGooglePlay />, label: "Play Store" },
+      { key: "github", href: links.github, icon: <FaGithub />, label: "Source" },
+    ].filter((item) => item.href);
+
+    if (items.length === 0) return null;
+
     return (
       <div className="project-links">
-        {links.appStore && (
+        {items.map((item) => (
           <a
-            href={links.appStore}
+            key={item.key}
+            href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="project-link app-store"
+            className="project-link"
           >
-            <FaApple />
-            <span>App Store</span>
+            {item.icon}
+            <span>{item.label}</span>
           </a>
-        )}
-        {links.playStore && (
-          <a
-            href={links.playStore}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link play-store"
-          >
-            <FaGooglePlay />
-            <span>Play Store</span>
-          </a>
-        )}
-        {links.website && (
-          <a
-            href={links.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link website"
-          >
-            <FaGlobe />
-            <span>Website</span>
-          </a>
-        )}
-        {links.github && (
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link github"
-          >
-            <FaGithub />
-            <span>GitHub</span>
-          </a>
-        )}
+        ))}
+      </div>
+    );
+  };
+
+  const renderCollage = (project) => {
+    const images = project?.images || [];
+    const visible = images.slice(0, 4);
+    const hidden = images.length - visible.length;
+
+    if (visible.length === 0) {
+      return (
+        <div className="images-grid grid-single">
+          <div className="image-item">
+            <ProjectPlaceholder title={project?.title} />
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className={`images-grid ${getGridClass(visible.length)}`}>
+        {visible.map((image, index) => (
+          <div key={image} className={`image-item item-${index + 1}`}>
+            <ProjectImage
+              src={image}
+              alt={`${project?.title} screenshot ${index + 1}`}
+              title={project?.title}
+            />
+            {hidden > 0 && index === visible.length - 1 && (
+              <span className="overlay-count">+{hidden}</span>
+            )}
+          </div>
+        ))}
       </div>
     );
   };
@@ -775,306 +308,448 @@ const Projects = () => {
   return (
     <section id="projects" className="projects">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Featured Projects</h2>
-          <p className="section-subtitle">
-            A showcase of my most impactful work across various technologies and
-            industries
+        <header className="masthead reveal">
+          <div className="masthead-rule">
+            <span className="masthead-label">Selected work</span>
+            <span className="masthead-note">{projects.length} projects</span>
+          </div>
+          <h2 className="masthead-title">Things I have shipped</h2>
+          <p className="masthead-lede">
+            Client platforms, mobile apps and internal tools — designed, built,
+            deployed and maintained.
           </p>
-        </div>
+        </header>
 
-        {/* Featured Project Carousel */}
-        <div className="featured-carousel">
-          {/* Carousel Navigation Arrows */}
-          <button 
-            className="carousel-nav-btn prev" 
-            onClick={() => navigateToProject("prev")}
-            aria-label="Previous project"
+        {/* Featured spread */}
+        {featured && (
+          <div
+            className="featured reveal"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Featured projects — use the left and right arrow keys"
+            tabIndex={0}
+            onKeyDown={onCarouselKeyDown}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
           >
-            <FaChevronLeft />
-          </button>
-
-          <div className="carousel-container">
-            <div className="featured-project">
-              <div className="project-images-collage" onClick={() => openProjectModal(featuredProjects[currentProject])}>
-                <div className="project-overlay">
-                  <div className="project-status">
-                    <span
-                      className={`status-badge ${featuredProjects[
-                        currentProject
-                      ]?.status
-                        .toLowerCase()
-                        .replace(" ", "-")}`}
-                    >
-                      {featuredProjects[currentProject]?.status}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="images-grid grid-single">
-                  <div className="image-item item-1">
-                    <ProjectPlaceholder 
-                      title={featuredProjects[currentProject]?.title} 
-                      className="show" 
-                    />
-                  </div>
-                </div>
+            <div className="featured-bar">
+              <span className="featured-label">Featured</span>
+              <div className="featured-nav">
+                <button
+                  className="step-btn"
+                  onClick={() => navigateToProject("prev")}
+                  aria-label="Previous featured project"
+                >
+                  <FaChevronLeft />
+                </button>
+                <span className="featured-count">
+                  {pad(currentProject + 1)} <span aria-hidden="true">/</span>{" "}
+                  {pad(featuredProjects.length)}
+                </span>
+                <button
+                  className="step-btn"
+                  onClick={() => navigateToProject("next")}
+                  aria-label="Next featured project"
+                >
+                  <FaChevronRight />
+                </button>
               </div>
+            </div>
 
-              <div className="project-content">
-                <div className="project-header">
-                  <h3 className="project-title">
-                    {featuredProjects[currentProject]?.title}
-                  </h3>
-                  <p className="project-type">
-                    {featuredProjects[currentProject]?.type}
-                  </p>
-                  <p className="project-period">
-                    <FaCalendarAlt />
-                    {featuredProjects[currentProject]?.period}
-                  </p>
-                </div>
+            <article className="featured-spread" style={toneStyle(featured.category)}>
+              <button
+                className="featured-media"
+                onClick={() => openProjectModal(featured)}
+                aria-label={`View details for ${featured.title}`}
+              >
+                {renderCollage(featured)}
+              </button>
 
-                <p className="project-description">
-                  {featuredProjects[currentProject]?.description}
-                </p>
+              <div className="featured-body">
+                <p className="featured-type">{featured.type}</p>
+                <h3 className="featured-title">{featured.title}</h3>
+                <p className="featured-period">{featured.period}</p>
 
-                <div className="project-benefits">
-                  <h4>Key Benefits:</h4>
-                  <ul>
-                    {featuredProjects[currentProject]?.benefits
-                      .slice(0, 3)
-                      .map((benefit, index) => (
-                        <li key={index}>{benefit}</li>
-                      ))}
-                  </ul>
-                </div>
+                <p className="featured-description">{featured.description}</p>
 
-                <div className="project-technologies">
-                  {featuredProjects[currentProject]?.technologies.map(
-                    (tech, index) => (
-                      <span key={index} className="tech-badge">
-                        {tech}
-                      </span>
-                    )
+                {/* Two highlights and six chips, not everything: the row is as
+                    tall as this column, and an exhaustive list here forced the
+                    screenshot to sit in a frame half full of white. The rest is
+                    a click away under "Full details". */}
+                <ul className="featured-benefits">
+                  {featured.benefits.slice(0, 2).map((benefit, index) => (
+                    <li key={index}>{benefit}</li>
+                  ))}
+                </ul>
+
+                <div className="chip-row">
+                  {featured.technologies.slice(0, 6).map((tech) => (
+                    <TechChip
+                      key={tech}
+                      tech={tech}
+                      onSelect={toggleTech}
+                      active={techFilters.includes(tech)}
+                    />
+                  ))}
+                  {featured.technologies.length > 6 && (
+                    <span className="chip chip-more">
+                      +{featured.technologies.length - 6}
+                    </span>
                   )}
                 </div>
 
-                {renderProjectLinks(featuredProjects[currentProject]?.links)}
+                <div className="featured-footer">
+                  {renderProjectLinks(featured.links)}
+                  <button
+                    className="link-quiet"
+                    onClick={() => openProjectModal(featured)}
+                  >
+                    Full details
+                    <FaArrowRight />
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {/* Filter panel */}
+        <div className="filters reveal" id="projects-filter">
+          <div className="filters-top">
+            <div className="search-field">
+              <FaSearch aria-hidden="true" />
+              <input
+                type="search"
+                className="search-input"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search projects, clients, stack…"
+                aria-label="Search projects"
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="search-clear"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                >
+                  <FaTimes />
+                </button>
+              )}
+            </div>
+
+            <div className="sort-control">
+              <span className="filters-label" id="sort-label">Sort</span>
+              <div className="sort-options" role="group" aria-labelledby="sort-label">
+                {SORTS.map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    className={`sort-btn ${sort === option.key ? "active" : ""}`}
+                    onClick={() => setSort(option.key)}
+                    aria-pressed={sort === option.key}
+                  >
+                    {option.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
 
-          <button 
-            className="carousel-nav-btn next" 
-            onClick={() => navigateToProject("next")}
-            aria-label="Next project"
-          >
-            <FaChevronRight />
-          </button>
+          <div className="filters-row">
+            <span className="filters-label">Type</span>
+            <div className="filter-list">
+              {categories.map((category) => {
+                const count = categoryCounts[category.key];
+                return (
+                  <button
+                    key={category.key}
+                    className={`filter-btn ${categoryFilter === category.key ? "active" : ""}`}
+                    style={toneStyle(category.key)}
+                    onClick={() => setCategoryFilter(category.key)}
+                    disabled={count === 0 && categoryFilter !== category.key}
+                  >
+                    {category.label}
+                    <span className="filter-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          <div className="carousel-indicators">
-            {featuredProjects.map((_, index) => (
-              <button
-                key={index}
-                className={`indicator ${
-                  currentProject === index ? "active" : ""
-                }`}
-                onClick={() => setCurrentProject(index)}
-              />
-            ))}
+          <div className="filters-row">
+            <span className="filters-label">Stack</span>
+            <div className="stack-area">
+              <div className="stack-selected">
+                {techFilters.map((tech) => (
+                  <span className="tech-pill" key={tech}>
+                    <span className="tech-pill-label">{tech}</span>
+                    <button
+                      type="button"
+                      className="tech-pill-clear"
+                      onClick={() => toggleTech(tech)}
+                      aria-label={`Stop filtering by ${tech}`}
+                    >
+                      <FaTimes />
+                    </button>
+                  </span>
+                ))}
+
+                <button
+                  type="button"
+                  className={`stack-toggle ${stackOpen ? "is-open" : ""}`}
+                  onClick={() => setStackOpen((open) => !open)}
+                  aria-expanded={stackOpen}
+                >
+                  {stackOpen ? <FaTimes /> : <FaPlus />}
+                  {stackOpen
+                    ? "Close list"
+                    : techFilters.length > 0
+                    ? "Add another"
+                    : "Choose technologies"}
+                </button>
+              </div>
+
+              {stackOpen && (
+                <div className="stack-picker">
+                  {ALL_TECHS.map(({ name, count }) => {
+                    const active = techFilters.includes(name);
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        className={`stack-option ${active ? "is-active" : ""}`}
+                        onClick={() => toggleTech(name)}
+                        aria-pressed={active}
+                      >
+                        <span className="stack-option-check" aria-hidden="true">
+                          {active && <FaCheck />}
+                        </span>
+                        <span className="stack-option-name">{name}</span>
+                        <span className="stack-option-count">{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="filters-foot">
+            <span className="filters-count" aria-live="polite">
+              {pad(filteredProjects.length)}{" "}
+              {filteredProjects.length === 1 ? "project" : "projects"}
+            </span>
+            {hasFilters && (
+              <button type="button" className="filters-clear" onClick={clearFilters}>
+                <FaTimes aria-hidden="true" />
+                Clear all
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Project Filter */}
-        <div className="project-filters">
-          {categories.map((category) => (
-            <button
-              key={category.key}
-              className={`filter-btn ${
-                filter === category.key ? "active" : ""
-              }`}
-              onClick={() => setFilter(category.key)}
-            >
-              {category.label}
+        {/* All projects */}
+        {filteredProjects.length === 0 && (
+          <div className="projects-empty">
+            <p className="projects-empty-title">Nothing matches all of that.</p>
+            <p className="projects-empty-hint">
+              {techFilters.length > 1
+                ? "Projects have to carry every technology you pick — try removing one."
+                : "Try a broader search, or a different type."}
+            </p>
+            <button type="button" className="btn btn-ghost" onClick={clearFilters}>
+              Clear all filters
             </button>
+          </div>
+        )}
+
+        <div className="projects-grid">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.title}
+              className="project-card reveal"
+              style={{ ...toneStyle(project.category), '--i': index % 6 }}
+            >
+              <button
+                className="card-media"
+                onClick={() => openProjectModal(project)}
+                aria-label={`View details for ${project.title}`}
+              >
+                <ProjectImage
+                  src={project.images?.[0]}
+                  alt={`${project.title} screenshot`}
+                  title={project.title}
+                />
+              </button>
+
+              <div className="card-body">
+                <p className="card-type">{project.type}</p>
+                <h3 className="card-title">{project.title}</h3>
+                <p className="card-period">{project.period}</p>
+
+                <p className="card-description">{project.description}</p>
+
+                <div className="chip-row card-chips">
+                  {project.technologies.slice(0, 3).map((tech) => (
+                    <TechChip
+                      key={tech}
+                      tech={tech}
+                      onSelect={toggleTech}
+                      active={techFilters.includes(tech)}
+                    />
+                  ))}
+                  {project.technologies.length > 3 && (
+                    <span className="chip chip-more">
+                      +{project.technologies.length - 3}
+                    </span>
+                  )}
+                </div>
+
+                <div className="card-footer">
+                  {renderProjectLinks(project.links)}
+                  <button
+                    className="card-details"
+                    onClick={() => openProjectModal(project)}
+                  >
+                    Details
+                    <FaArrowRight />
+                  </button>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
-        {/* All Projects Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project, index) => {
-            return (
-              <div key={index} className="project-card">
-                <div className="card-image" onClick={() => openProjectModal(project)} style={{ cursor: 'pointer' }}>
-                  <ProjectPlaceholder title={project.title} className="show" />
-                  <div className="card-overlay">
-                    <span
-                      className={`status-badge ${project.status
-                        .toLowerCase()
-                        .replace(" ", "-")}`}
-                    >
-                      {project.status}
-                    </span>
-                  </div>
-                </div>
+        {/* Project detail modal.
+            Rendered through a portal: the enclosing .container establishes a
+            stacking context, which would otherwise trap the overlay beneath
+            the fixed site header */}
+        {selectedProject &&
+          createPortal(
+            <div className="project-modal-overlay" onClick={closeProjectModal}>
+              <div
+                className="project-modal"
+                style={toneStyle(selectedProject.category)}
+                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedProject.title}
+              >
+                <button
+                  className="modal-close-btn"
+                  onClick={closeProjectModal}
+                  aria-label="Close"
+                >
+                  <FaTimes />
+                </button>
 
-                <div className="card-content">
-                  <div className="card-header">
-                    <h3 className="card-title">{project.title}</h3>
-                    <p className="card-type">{project.type}</p>
-                    <p className="card-period">
-                      <FaCalendarAlt />
-                      {project.period}
-                    </p>
-                  </div>
+                <div className="modal-content">
+                  <div className="modal-image-section">
+                    {selectedProject.images && selectedProject.images.length > 0 ? (
+                      <>
+                        <div className="modal-stage">
+                          <ModalImage
+                            src={selectedProject.images[currentImageIndex]}
+                            alt={`${selectedProject.title} — ${currentImageIndex + 1} of ${selectedProject.images.length}`}
+                            title={selectedProject.title}
+                          />
 
-                  <p className="card-description">{project.description}</p>
-
-                  <div className="card-technologies">
-                    <FaCode />
-                    <div className="tech-list">
-                      {project.technologies
-                        .slice(0, 3)
-                        .map((tech, techIndex) => (
-                          <span key={techIndex} className="tech-tag">
-                            {tech}
-                          </span>
-                        ))}
-                      {project.technologies.length > 3 && (
-                        <span className="tech-more">
-                          +{project.technologies.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {renderProjectLinks(project.links)}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Project Detail Modal */}
-        {selectedProject && (
-          <div className="project-modal-overlay" onClick={closeProjectModal}>
-            <div className="project-modal" onClick={(e) => e.stopPropagation()}>
-              <button className="modal-close-btn" onClick={closeProjectModal} aria-label="Close modal">
-                <FaTimes />
-              </button>
-
-              <div className="modal-content">
-                {/* Image/Placeholder Section */}
-                <div className="modal-image-section">
-                  {selectedProject.images && selectedProject.images.length > 0 ? (
-                    <>
-                      <img
-                        src={selectedProject.images[currentImageIndex]}
-                        alt={`${selectedProject.title} - Image ${currentImageIndex + 1}`}
-                        className="modal-main-image"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          e.target.nextElementSibling.style.display = 'flex';
-                        }}
-                      />
-                      <ProjectPlaceholder title={selectedProject.title} className="modal-fallback-placeholder" />
-                      
-                      {selectedProject.images.length > 1 && (
-                        <>
-                          <button 
-                            className="modal-nav-btn prev" 
-                            onClick={() => navigateImage('prev')}
-                            aria-label="Previous image"
-                          >
-                            <FaChevronLeft />
-                          </button>
-                          <button 
-                            className="modal-nav-btn next" 
-                            onClick={() => navigateImage('next')}
-                            aria-label="Next image"
-                          >
-                            <FaChevronRight />
-                          </button>
-                          <div className="modal-image-counter">
-                            {currentImageIndex + 1} / {selectedProject.images.length}
-                          </div>
-                        </>
-                      )}
-
-                      {/* Thumbnail Strip */}
-                      {selectedProject.images.length > 1 && (
-                        <div className="modal-thumbnails">
-                          {selectedProject.images.map((img, idx) => (
-                            <div 
-                              key={idx}
-                              className={`modal-thumbnail ${currentImageIndex === idx ? 'active' : ''}`}
-                              onClick={() => setCurrentImageIndex(idx)}
-                            >
-                              <img 
-                                src={img} 
-                                alt={`Thumbnail ${idx + 1}`}
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                }}
-                              />
-                            </div>
-                          ))}
+                          {selectedProject.images.length > 1 && (
+                            <>
+                              <button
+                                className="modal-nav-btn prev"
+                                onClick={() => navigateImage("prev")}
+                                aria-label="Previous image"
+                              >
+                                <FaChevronLeft />
+                              </button>
+                              <button
+                                className="modal-nav-btn next"
+                                onClick={() => navigateImage("next")}
+                                aria-label="Next image"
+                              >
+                                <FaChevronRight />
+                              </button>
+                              <span className="modal-image-counter">
+                                {pad(currentImageIndex + 1)} / {pad(selectedProject.images.length)}
+                              </span>
+                            </>
+                          )}
                         </div>
-                      )}
-                    </>
-                  ) : (
-                    <ProjectPlaceholder title={selectedProject.title} className="show modal-placeholder" />
-                  )}
-                </div>
 
-                {/* Details Section */}
-                <div className="modal-details-section">
-                  <div className="modal-header">
-                    <span className={`status-badge ${selectedProject.status.toLowerCase().replace(" ", "-")}`}>
-                      {selectedProject.status}
-                    </span>
-                    <h2 className="modal-title">{selectedProject.title}</h2>
-                    <p className="modal-type">{selectedProject.type}</p>
-                    <p className="modal-period">
-                      <FaCalendarAlt /> {selectedProject.period}
-                    </p>
+                        {selectedProject.images.length > 1 && (
+                          <div className="modal-thumbnails">
+                            {selectedProject.images.map((img, idx) => (
+                              <button
+                                key={img}
+                                className={`modal-thumbnail ${currentImageIndex === idx ? "active" : ""}`}
+                                onClick={() => setCurrentImageIndex(idx)}
+                                aria-label={`Show image ${idx + 1}`}
+                              >
+                                <img
+                                  src={img}
+                                  alt=""
+                                  onError={(e) => {
+                                    e.target.style.display = "none";
+                                  }}
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <div className="modal-stage">
+                        <ProjectPlaceholder
+                          title={selectedProject.title}
+                          className="modal-placeholder"
+                        />
+                      </div>
+                    )}
                   </div>
 
-                  <div className="modal-description">
-                    <p>{selectedProject.description}</p>
-                  </div>
+                  <div className="modal-details-section">
+                    <div className="modal-header">
+                      <p className="modal-type">{selectedProject.type}</p>
+                      <h2 className="modal-title">{selectedProject.title}</h2>
+                      <p className="modal-period">{selectedProject.period}</p>
+                    </div>
 
-                  {selectedProject.benefits && selectedProject.benefits.length > 0 && (
-                    <div className="modal-benefits">
-                      <h4>Key Benefits</h4>
-                      <ul>
-                        {selectedProject.benefits.map((benefit, idx) => (
-                          <li key={idx}>{benefit}</li>
+                    <p className="modal-description">{selectedProject.description}</p>
+
+                    {selectedProject.benefits?.length > 0 && (
+                      <div className="modal-block">
+                        <h4 className="modal-block-title">Highlights</h4>
+                        <ul className="modal-benefits">
+                          {selectedProject.benefits.map((benefit, idx) => (
+                            <li key={idx}>{benefit}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <div className="modal-block">
+                      <h4 className="modal-block-title">Built with</h4>
+                      <div className="chip-row">
+                        {selectedProject.technologies.map((tech) => (
+                          <TechChip
+                            key={tech}
+                            tech={tech}
+                            onSelect={toggleTechFromModal}
+                            active={techFilters.includes(tech)}
+                          />
                         ))}
-                      </ul>
+                      </div>
                     </div>
-                  )}
 
-                  <div className="modal-technologies">
-                    <h4>Technologies</h4>
-                    <div className="tech-tags">
-                      {selectedProject.technologies.map((tech, idx) => (
-                        <span key={idx} className="tech-tag">{tech}</span>
-                      ))}
-                    </div>
+                    {renderProjectLinks(selectedProject.links)}
                   </div>
-
-                  {selectedProject.links && (
-                    <div className="modal-links">
-                      {renderProjectLinks(selectedProject.links)}
-                    </div>
-                  )}
                 </div>
               </div>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body
+          )}
       </div>
     </section>
   );

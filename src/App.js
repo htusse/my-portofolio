@@ -1,55 +1,131 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
+import Workflows from './components/Workflows';
 import Skills from './components/Skills';
-import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaBars, FaTimes } from 'react-icons/fa';
+import Footer from './components/Footer';
+import CommandPalette from './components/CommandPalette';
+import { SiteProvider, scrollToSection } from './SiteContext';
+import { setScrollLock } from './scrollLock';
+import {
+  FaLinkedin,
+  FaGithub,
+  FaEnvelope,
+  FaPhone,
+  FaBars,
+  FaTimes,
+  FaArrowDown,
+  FaSearch,
+} from 'react-icons/fa';
 
-function App() {
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Work' },
+  { id: 'workflows', label: 'Automation' },
+  { id: 'skills', label: 'Skills' },
+];
+
+function SiteShell() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const progressRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-      
-      // Update header background based on scroll
-      setIsScrolled(scrollPosition > 50);
-      
-      // Update active section based on scroll position
-      const sections = ['home', 'projects', 'skills'];
-      const offset = 100;
 
-      for (let section of sections) {
-        const element = document.getElementById(section);
+      setIsScrolled(scrollPosition > 24);
+
+      // Written straight to the element: this runs on every scroll frame and
+      // does not need to go through React.
+      if (progressRef.current) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(scrollPosition / scrollable, 1) : 0;
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const offset = 140;
+      for (const { id } of NAV_ITEMS) {
+        const element = document.getElementById(id);
         if (element) {
           const { offsetTop, offsetHeight } = element;
           if (scrollPosition >= offsetTop - offset && scrollPosition < offsetTop + offsetHeight - offset) {
-            setActiveSection(section);
+            setActiveSection(id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Call once to set initial state
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const headerHeight = 80;
-      const elementPosition = element.offsetTop - headerHeight;
-      
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth'
-      });
-    }
-    setMobileMenuOpen(false); // Close menu after navigation
+  // One observer drives every scroll reveal on the site. Components opt in by
+  // adding the `reveal` class; nothing else needs its own observer.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    const observeAll = () => {
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => observer.observe(el));
+    };
+
+    observeAll();
+    // Filtered project grids swap their children in without a remount, so pick
+    // up anything that appears after the first pass.
+    const mutation = new MutationObserver(observeAll);
+    mutation.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutation.disconnect();
+    };
+  }, []);
+
+  // ⌘K / Ctrl+K from anywhere on the page.
+  useEffect(() => {
+    const handleKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
+
+  useEffect(() => {
+    setScrollLock('menu', mobileMenuOpen);
+    return () => setScrollLock('menu', false);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    setScrollLock('palette', paletteOpen);
+    return () => setScrollLock('palette', false);
+  }, [paletteOpen]);
+
+  const goToSection = (sectionId) => {
+    scrollToSection(sectionId);
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -57,34 +133,58 @@ function App() {
       <header className={`main-header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <div className="header-content">
-            <button 
+            <button
               className="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle mobile menu"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <FaTimes /> : <FaBars />}
             </button>
+
+            <a
+              className="wordmark"
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                goToSection('home');
+              }}
+            >
+              <span className="wordmark-mark" aria-hidden="true">HT</span>
+              <span className="wordmark-name">Herve Tusse</span>
+            </a>
+
             <nav className={`navigation ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-              <button 
-                className={`nav-btn ${activeSection === 'home' ? 'active' : ''}`}
-                onClick={() => scrollToSection('home')}
-              >
-                Home
-              </button>
-              <button 
-                className={`nav-btn ${activeSection === 'projects' ? 'active' : ''}`}
-                onClick={() => scrollToSection('projects')}
-              >
-                Projects
-              </button>
-              <button 
-                className={`nav-btn ${activeSection === 'skills' ? 'active' : ''}`}
-                onClick={() => scrollToSection('skills')}
-              >
-                Skills
-              </button>
+              {NAV_ITEMS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  className={`nav-btn ${activeSection === id ? 'active' : ''}`}
+                  onClick={() => goToSection(id)}
+                >
+                  {label}
+                </button>
+              ))}
             </nav>
+
             <div className="contact-info">
+              <button
+                className="header-search"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Search projects and commands"
+              >
+                <FaSearch />
+                <span className="header-search-text">Search</span>
+                <kbd className="header-search-kbd">⌘K</kbd>
+              </button>
+
+              <a
+                href="/Herve_Tusse_Resume.pdf"
+                className="btn btn-ghost header-cv"
+                download
+              >
+                <FaArrowDown />
+                CV
+              </a>
               <div className="contact-links">
                 <a href="mailto:hervetusse@gmail.com" className="contact-link" title="Email" aria-label="Send email">
                   <FaEnvelope />
@@ -102,16 +202,37 @@ function App() {
             </div>
           </div>
         </div>
+
+        <span className="scroll-progress" ref={progressRef} aria-hidden="true" />
       </header>
+
+      <div
+        className={`nav-scrim ${mobileMenuOpen ? 'is-open' : ''}`}
+        onClick={() => setMobileMenuOpen(false)}
+        aria-hidden="true"
+      />
 
       <main className="main-content">
         <section id="home">
           <Hero />
         </section>
         <Projects />
+        <Workflows />
         <Skills />
       </main>
+
+      <Footer />
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <SiteProvider>
+      <SiteShell />
+    </SiteProvider>
   );
 }
 

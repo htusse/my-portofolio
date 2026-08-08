@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Automation — workflows as spec sheets.
+
+   These have no screenshots worth showing; what a reader wants is the shape of
+   the pipeline. So each one is set as a document: a numbered spine of stages in
+   the wide column, and a small facts table beside it. Every fact — cadence,
+   source count, state store — is mono, same rule as the rest of the site.
+   ========================================================================== */
+
+/* An inverted band, not another sheet of the same paper.
+
+   Everything below is written against the site's semantic tokens, so the whole
+   section flips by redefining those tokens here rather than by restating a
+   dark variant of every rule. The page then reads light → light → DARK →
+   light → dark footer, and the seams above and below become visible edges
+   instead of more empty page. */
+.workflows {
+  /* Literal, not var(--paper): --paper is itself redefined below, and a custom
+     property resolves against the element's own value, so --ink would have
+     picked up the near-transparent override and rendered headings invisible. */
+  --ink: #fbfaf7;
+  --ink-2: rgba(251, 250, 247, 0.74);
+  --ink-3: rgba(251, 250, 247, 0.56);
+  --ink-4: rgba(251, 250, 247, 0.4);
+  --rule: rgba(251, 250, 247, 0.14);
+  --rule-strong: rgba(251, 250, 247, 0.28);
+  --paper: rgba(251, 250, 247, 0.04);
+  --card: rgba(251, 250, 247, 0.06);
+
+  /* The category hues are tuned for paper and go muddy on ink, so the whole
+     palette is restated brighter here. Workflows set --tone inline via
+     var(--c-<tone>), and that resolves against these values rather than the
+     root ones — so every tone the data uses lands in the right register. */
+  --c-green: #5fd39b;
+  --c-blue: #7fb3f5;
+  --c-amber: #e6b566;
+  --c-plum: #c9a2e0;
+  --c-teal: #58cfc4;
+  --c-rose: #f0929f;
+
+  --c-green-tint: rgba(95, 211, 155, 0.14);
+  --c-blue-tint: rgba(127, 179, 245, 0.14);
+  --c-amber-tint: rgba(230, 181, 102, 0.14);
+  --c-plum-tint: rgba(201, 162, 224, 0.14);
+  --c-teal-tint: rgba(88, 207, 196, 0.14);
+  --c-rose-tint: rgba(240, 146, 159, 0.14);
+
+  --tone: var(--c-teal);
+  --tone-tint: var(--c-teal-tint);
+
+  padding: var(--section-y) 0;
+  background: #12140f;
+  color: var(--ink-2);
+}
+
+.workflows :focus-visible {
+  outline-color: var(--tone);
+}
+
+.workflow-list {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.workflow {
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--rule-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Head
+   -------------------------------------------------------------------------- */
+
+.workflow-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.workflow-index {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-type {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.workflow-name {
+  margin-top: 0.4rem;
+  font-size: var(--t-xl);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+/* The cadence is the single most useful fact about a scheduled job, so it is
+   pulled out of the table and pinned to the title. */
+.workflow-cadence {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--tone);
+  border-radius: 3px;
+  background: var(--tone-tint);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  color: var(--tone);
+  white-space: nowrap;
+}
+
+.workflow-problem {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  font-size: var(--t-md);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   Body
+   -------------------------------------------------------------------------- */
+
+.workflow-body {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 0.34fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.workflow-block-title {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.workflow-main .workflow-block-title + * {
+  margin-top: 1.25rem;
+}
+
+.workflow-main .workflow-notes + .workflow-block-title,
+.workflow-main .pipeline + .workflow-block-title {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Pipeline — a numbered spine. The connecting rule is drawn on each stage
+   rather than the list, so the last stage can stop it cleanly.
+   -------------------------------------------------------------------------- */
+
+.pipeline {
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+}
+
+.stage:last-child {
+  padding-bottom: 0;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 1.55rem;
+  bottom: 0.15rem;
+  left: 0.7rem;
+  width: 1px;
+  background: var(--rule);
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.stage-num {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--tone);
+  border-radius: 50%;
+  background: var(--tone-tint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-body {
+  min-width: 0;
+}
+
+.stage-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.stage-detail {
+  max-width: var(--measure);
+  margin-top: 0.3rem;
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   Notes
+   -------------------------------------------------------------------------- */
+
+.workflow-notes {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+}
+
+.workflow-notes li {
+  position: relative;
+  max-width: var(--measure);
+  padding-left: 1.1rem;
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.workflow-notes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 1px;
+  background: var(--tone);
+}
+
+/* --------------------------------------------------------------------------
+   Side — facts table and stack
+   -------------------------------------------------------------------------- */
+
+.workflow-side {
+  align-self: start;
+}
+
+.workflow-facts {
+  margin-top: 1rem;
+}
+
+.workflow-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.workflow-fact dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.workflow-fact dd {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.workflow-side .workflow-block-title {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.workflow-side > .workflow-block-title:first-child {
+  margin-top: 0;
+}
+
+.workflow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Narrow
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .workflow-body {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-side .workflow-block-title:first-child {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .workflow-head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .workflow-cadence {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
+}

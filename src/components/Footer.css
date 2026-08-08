@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Footer — the closing plate. Ink ground, paper type: the negative of the
+   page above it, so the page ends on a deliberate note rather than trailing off.
+   ========================================================================== */
+
+.site-footer {
+  padding: clamp(4rem, 8vw, 7rem) 0 2rem;
+  background: var(--ink);
+  color: rgba(251, 250, 247, 0.72);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.footer-cta {
+  max-width: 46ch;
+}
+
+.footer-cta-label {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 250, 247, 0.45);
+}
+
+.footer-cta-title {
+  font-size: var(--t-2xl);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.footer-cta-text {
+  max-width: 48ch;
+  margin-top: 1.1rem;
+  font-size: var(--t-base);
+  line-height: 1.6;
+  color: rgba(251, 250, 247, 0.66);
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.footer-btn svg {
+  font-size: 0.9em;
+}
+
+.footer-btn-primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.footer-btn-primary:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.footer-btn-secondary {
+  border-color: rgba(251, 250, 247, 0.28);
+  color: var(--paper);
+}
+
+.footer-btn-secondary:hover {
+  border-color: var(--paper);
+  background: rgba(251, 250, 247, 0.08);
+}
+
+/* --- Direct details --- */
+
+.footer-reach {
+  padding-top: 0.4rem;
+}
+
+.footer-reach-label {
+  display: block;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(251, 250, 247, 0.2);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 250, 247, 0.45);
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: rgba(251, 250, 247, 0.66);
+  transition: color 0.2s var(--ease);
+}
+
+.footer-contact-item svg {
+  font-size: 0.9em;
+  color: rgba(251, 250, 247, 0.4);
+  transition: color 0.2s var(--ease);
+}
+
+a.footer-contact-item:hover,
+a.footer-contact-item:hover svg {
+  color: var(--paper);
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+}
+
+.footer-social-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(251, 250, 247, 0.18);
+  border-radius: 3px;
+  color: rgba(251, 250, 247, 0.7);
+  font-size: 0.95rem;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.footer-social-link:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+/* --- Bottom line --- */
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(251, 250, 247, 0.14);
+}
+
+.footer-copyright,
+.footer-top-btn {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  color: rgba(251, 250, 247, 0.45);
+}
+
+.footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+
+.footer-top-btn svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.footer-top-btn:hover {
+  color: var(--paper);
+}
+
+.footer-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 820px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-reach {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-actions .footer-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
