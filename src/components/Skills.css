@@ -14,7 +14,7 @@
 }
 
 .skills-matrix {
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
 }
 
 .skill-row {
@@ -22,7 +22,7 @@
   grid-template-columns: minmax(160px, 0.24fr) 1fr;
   gap: clamp(1rem, 3vw, 2.5rem);
   padding: clamp(1.5rem, 3vw, 2rem) 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .skill-row-head {
@@ -75,7 +75,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.7rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--card);
   text-align: left;

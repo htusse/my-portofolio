@@ -13,7 +13,7 @@
   display: flex;
   justify-content: center;
   padding: clamp(3rem, 12vh, 9rem) 1rem 2rem;
-  background: rgba(18, 20, 15, 0.5);
+  background: var(--scrim-strong);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   animation: palette-fade 0.16s var(--ease);
@@ -30,9 +30,9 @@
   width: min(620px, 100%);
   max-height: min(560px, 76vh);
   background: var(--card);
-  border: 1px solid var(--rule-strong);
+  border: var(--rule-w) solid var(--rule-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+  box-shadow: var(--shadow-modal);
   overflow: hidden;
   animation: palette-rise 0.2s var(--ease);
 }
@@ -49,7 +49,7 @@
   align-items: center;
   gap: 0.7rem;
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--rule-w) solid var(--ink);
 }
 
 .palette-input-icon {
@@ -76,7 +76,7 @@
 .palette-esc,
 .palette-legend kbd {
   padding: 0.1rem 0.35rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--paper);
   font-family: var(--font-mono);
@@ -94,7 +94,7 @@
 }
 
 .palette-group + .palette-group {
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
   margin-top: 0.4rem;
   padding-top: 0.4rem;
 }
@@ -182,7 +182,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.6rem 1rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
   background: var(--paper);
 }
 

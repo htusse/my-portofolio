@@ -64,7 +64,7 @@
 
 .workflow {
   padding-top: clamp(1.5rem, 3vw, 2rem);
-  border-top: 1px solid var(--rule-strong);
+  border-top: var(--rule-w) solid var(--rule-strong);
 }
 
 /* --------------------------------------------------------------------------
@@ -106,7 +106,7 @@
    pulled out of the table and pinned to the title. */
 .workflow-cadence {
   padding: 0.25rem 0.55rem;
-  border: 1px solid var(--tone);
+  border: var(--rule-w) solid var(--tone);
   border-radius: 3px;
   background: var(--tone-tint);
   font-family: var(--font-mono);
@@ -137,7 +137,7 @@
 
 .workflow-block-title {
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   font-weight: 600;
@@ -195,7 +195,7 @@
   place-items: center;
   width: 1.4rem;
   height: 1.4rem;
-  border: 1px solid var(--tone);
+  border: var(--rule-w) solid var(--tone);
   border-radius: 50%;
   background: var(--tone-tint);
   font-family: var(--font-mono);
@@ -274,7 +274,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .workflow-fact dt {

@@ -80,6 +80,21 @@
   --radius: 4px;
   --radius-lg: 6px;
 
+  /* --- Texture ----------------------------------------------------------
+     The knobs a theme turns to stop being merely a recolour. Border weight is
+     a token because Terminal and Solar want a heavier hairline; the three
+     shadows are the site's entire elevation vocabulary. */
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
+  --shadow-modal: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+
+  /* --- Overlays ---------------------------------------------------------- */
+  --scrim: rgba(18, 20, 15, 0.34);          /* behind the mobile drawer */
+  --scrim-strong: rgba(18, 20, 15, 0.55);   /* behind modals and the palette */
+  --media-badge: rgba(18, 20, 15, 0.82);    /* label chip over a screenshot */
+  --glass: rgba(251, 250, 247, 0.9);        /* floating control over media */
+  --on-accent: #ffffff;                     /* text on an accent-filled ground */
+
   --header-h: 68px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -142,7 +157,7 @@ a {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -216,7 +231,7 @@ p {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--rule-w) solid var(--ink);
 }
 
 .masthead-label {
@@ -263,7 +278,7 @@ p {
   gap: 0.6rem;
   min-height: 46px;
   padding: 0 1.4rem;
-  border: 1px solid transparent;
+  border: var(--rule-w) solid transparent;
   border-radius: var(--radius);
   font-family: var(--font-mono);
   font-size: var(--t-sm);
@@ -308,7 +323,7 @@ p {
   align-items: center;
   gap: 0.45rem;
   padding-bottom: 2px;
-  border-bottom: 1px solid var(--rule-strong);
+  border-bottom: var(--rule-w) solid var(--rule-strong);
   font-family: var(--font-mono);
   font-size: var(--t-xs);
   letter-spacing: 0.04em;
@@ -330,7 +345,7 @@ p {
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.55rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--paper);
   font-family: var(--font-mono);
@@ -383,14 +398,14 @@ p {
   display: flex;
   align-items: center;
   background: var(--paper);
-  border-bottom: 1px solid transparent;
+  border-bottom: var(--rule-w) solid transparent;
   z-index: var(--z-header);
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .main-header.scrolled {
   border-bottom-color: var(--rule);
-  box-shadow: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
+  box-shadow: var(--shadow-card);
 }
 
 .header-content {
@@ -488,7 +503,7 @@ p {
   gap: 1rem;
   padding-left: 1rem;
   margin-left: 0.5rem;
-  border-left: 1px solid var(--rule);
+  border-left: var(--rule-w) solid var(--rule);
 }
 
 .contact-links {
@@ -527,7 +542,7 @@ p {
   gap: 0.5rem;
   min-height: 36px;
   padding: 0 0.6rem 0 0.7rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius);
   background: var(--paper-2);
   color: var(--ink-3);
@@ -551,7 +566,7 @@ p {
 
 .header-search-kbd {
   padding: 0.1rem 0.3rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--card);
   font-family: var(--font-mono);
@@ -599,7 +614,7 @@ p {
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.4rem;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--card);
   font-family: var(--font-mono);
@@ -642,7 +657,8 @@ p {
   gap: 0.5rem;
 }
 
-/* On the ink-coloured footer the same control has to invert. */
+/* On the inverted footer the same control has to flip. Converted to --inv-* in
+   Task 3; until then these literals are the known exception. */
 .copy-email.on-ink {
   border-color: rgba(251, 250, 247, 0.22);
   background: transparent;
@@ -762,7 +778,7 @@ p {
     gap: 0;
     padding: calc(var(--header-h) + 1.5rem) 1.25rem 2rem;
     background: var(--paper);
-    border-right: 1px solid var(--rule);
+    border-right: var(--rule-w) solid var(--rule);
     transform: translateX(-101%);
     transition: transform 0.32s var(--ease);
     z-index: var(--z-drawer);
@@ -774,7 +790,7 @@ p {
 
   .nav-btn {
     padding: 1rem 0;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-w) solid var(--rule);
     text-align: left;
     font-size: var(--t-sm);
   }
@@ -807,7 +823,7 @@ p {
 .nav-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(18, 20, 15, 0.34);
+  background: var(--scrim);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ease);

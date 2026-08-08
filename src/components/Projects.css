@@ -4,7 +4,7 @@
 
 .projects {
   padding: var(--section-y) 0;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
 }
 
 /* --------------------------------------------------------------------------
@@ -58,7 +58,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .featured-label {
@@ -93,7 +93,7 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   font-size: 0.7rem;
   color: var(--ink-3);
@@ -124,7 +124,7 @@
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--card);
   overflow: hidden;
@@ -189,7 +189,7 @@
   bottom: 0.5rem;
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
-  background: rgba(18, 20, 15, 0.82);
+  background: var(--media-badge);
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
@@ -283,7 +283,7 @@
   gap: 1.25rem;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
 }
 
 /* --------------------------------------------------------------------------
@@ -303,7 +303,7 @@
   gap: 0.45rem;
   min-height: 34px;
   padding: 0 0.75rem;
-  border: 1px solid var(--rule-strong);
+  border: var(--rule-w) solid var(--rule-strong);
   border-radius: 3px;
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
@@ -336,8 +336,8 @@
 
 .filters {
   margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  border-top: var(--rule-w) solid var(--ink);
+  border-bottom: var(--rule-w) solid var(--ink);
   scroll-margin-top: 6rem;
 }
 
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 1.5rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .filters-row {
@@ -354,7 +354,7 @@
   align-items: flex-start;
   gap: 1.25rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .filters-foot {
@@ -452,7 +452,7 @@
 
 .sort-options {
   display: flex;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -468,7 +468,7 @@
 }
 
 .sort-btn + .sort-btn {
-  border-left: 1px solid var(--rule);
+  border-left: var(--rule-w) solid var(--rule);
 }
 
 .sort-btn:hover {
@@ -495,7 +495,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.3rem 0.35rem 0.3rem 0.6rem;
-  border: 1px solid var(--accent);
+  border: var(--rule-w) solid var(--accent);
   border-radius: 3px;
   background: var(--accent-tint);
   color: var(--accent);
@@ -584,7 +584,7 @@
   max-height: 268px;
   margin-top: 0.75rem;
   padding: 1px;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius);
   background: var(--rule);
   overflow-y: auto;
@@ -612,7 +612,7 @@
   flex: 0 0 auto;
   width: 13px;
   height: 13px;
-  border: 1px solid var(--rule-strong);
+  border: var(--rule-w) solid var(--rule-strong);
   border-radius: 2px;
   font-size: 0.5rem;
   color: var(--paper);
@@ -768,7 +768,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--card);
   overflow: hidden;
@@ -814,7 +814,7 @@
   min-height: 0;
   padding: 1rem;
   background: var(--card);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
 }
 
 .card-body {
@@ -895,7 +895,7 @@
   display: grid;
   place-items: center;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: rgba(18, 20, 15, 0.55);
+  background: var(--scrim-strong);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: modal-fade 0.24s var(--ease);
@@ -931,8 +931,8 @@
   width: 34px;
   height: 34px;
   border-radius: 3px;
-  background: rgba(251, 250, 247, 0.9);
-  border: 1px solid var(--rule);
+  background: var(--glass);
+  border: var(--rule-w) solid var(--rule);
   color: var(--ink);
   font-size: 0.85rem;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -955,7 +955,7 @@
   flex-direction: column;
   min-width: 0;
   background: var(--card);
-  border-right: 1px solid var(--rule);
+  border-right: var(--rule-w) solid var(--rule);
 }
 
 .modal-stage {
@@ -985,9 +985,9 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
-  background: rgba(251, 250, 247, 0.92);
+  background: var(--glass);
   color: var(--ink);
   font-size: 0.75rem;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -1018,7 +1018,7 @@
   display: flex;
   gap: 0.5rem;
   padding: 0.75rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
   overflow-x: auto;
 }
 
@@ -1027,7 +1027,7 @@
   width: 62px;
   height: 44px;
   padding: 2px;
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: 3px;
   background: var(--card);
   transition: border-color 0.2s var(--ease);
@@ -1069,7 +1069,7 @@
 
 .modal-block-title {
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   font-weight: 600;
@@ -1128,7 +1128,7 @@
 
   .modal-image-section {
     border-right: none;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-w) solid var(--rule);
   }
 
   .modal-stage {

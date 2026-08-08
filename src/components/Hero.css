@@ -45,7 +45,7 @@
   gap: 0.4rem;
   margin-left: 0.85rem;
   padding-left: 0.85rem;
-  border-left: 1px solid var(--rule);
+  border-left: var(--rule-w) solid var(--rule);
   color: var(--ink-4);
 }
 
@@ -99,7 +99,7 @@
   gap: 0.5rem 1.75rem;
   margin-top: clamp(2rem, 4.5vw, 3rem);
   padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
 }
 
 .hero-contact-item {
@@ -129,7 +129,7 @@
    -------------------------------------------------------------------------- */
 
 .hero-index {
-  border: 1px solid var(--rule);
+  border: var(--rule-w) solid var(--rule);
   border-radius: var(--radius-lg);
   background: var(--card);
   overflow: hidden;
@@ -145,7 +145,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
   background: var(--paper-2);
 }
 
@@ -191,7 +191,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 1rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
   background: var(--card);
 }
 
@@ -229,7 +229,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--rule-w) solid var(--ink);
 }
 
 .index-head-label,
@@ -261,7 +261,7 @@
   align-items: baseline;
   gap: 0.75rem;
   padding: 0.72rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--rule-w) solid var(--rule);
   text-align: left;
   transition: background-color 0.2s var(--ease);
 }
@@ -333,7 +333,7 @@
   justify-content: space-between;
   width: 100%;
   padding: 0.95rem 1.25rem;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-w) solid var(--rule);
   background: var(--paper-2);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   font-family: var(--font-mono);

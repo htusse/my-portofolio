@@ -1,0 +1,89 @@
+// Test-only helpers for asserting on CSS files as text.
+//
+// jsdom does not resolve CSS custom properties, so getComputedStyle cannot tell
+// us what --ink is under [data-theme="terminal"]. Reading the stylesheet as text
+// and parsing it ourselves is the only way to test the token layer.
+const fs = require('fs');
+const path = require('path');
+
+const SRC = path.resolve(__dirname, '..');
+
+function readCss(relPath) {
+  return fs.readFileSync(path.join(SRC, relPath), 'utf8');
+}
+
+// Strips comments, then pulls every `selector { --token: value; }` block.
+// Keyed by the selector text with whitespace collapsed.
+function parseBlocks(css) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const blocks = {};
+  const blockRe = /([^{}]+)\{([^{}]*)\}/g;
+  let match;
+  while ((match = blockRe.exec(clean)) !== null) {
+    const selector = match[1].trim().replace(/\s+/g, ' ');
+    const tokens = {};
+    const tokenRe = /(--[\w-]+)\s*:\s*([^;]+);/g;
+    let decl;
+    while ((decl = tokenRe.exec(match[2])) !== null) {
+      tokens[decl[1]] = decl[2].trim();
+    }
+    if (Object.keys(tokens).length) {
+      blocks[selector] = { ...(blocks[selector] || {}), ...tokens };
+    }
+  }
+  return blocks;
+}
+
+function toRgb(colour) {
+  const value = String(colour).trim();
+  const hexMatch = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
+  if (!hexMatch) throw new Error(`Not an opaque hex colour: "${colour}"`);
+  let hex = hexMatch[1];
+  if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+}
+
+function relativeLuminance(colour) {
+  const [r, g, b] = toRgb(colour).map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(a, b) {
+  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function hueAngle(colour) {
+  const [r, g, b] = toRgb(colour).map((v) => v / 255);
+  const max = Math.max(r, g, b);
+  const delta = max - Math.min(r, g, b);
+  if (delta === 0) return 0;
+  let sector;
+  if (max === r) sector = ((g - b) / delta) % 6;
+  else if (max === g) sector = (b - r) / delta + 2;
+  else sector = (r - g) / delta + 4;
+  return (sector * 60 + 360) % 360;
+}
+
+function hueSeparation(a, b) {
+  const d = Math.abs(hueAngle(a) - hueAngle(b)) % 360;
+  return d > 180 ? 360 - d : d;
+}
+
+// Every hex or rgb()/rgba() literal in the file, ignoring comments.
+function colourLiterals(css) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return clean.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [];
+}
+
+module.exports = {
+  readCss,
+  parseBlocks,
+  contrastRatio,
+  hueAngle,
+  hueSeparation,
+  colourLiterals,
+};

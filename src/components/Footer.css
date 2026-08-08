@@ -60,7 +60,7 @@
   gap: 0.6rem;
   min-height: 46px;
   padding: 0 1.4rem;
-  border: 1px solid transparent;
+  border: var(--rule-w) solid transparent;
   border-radius: var(--radius);
   font-family: var(--font-mono);
   font-size: var(--t-sm);
@@ -104,7 +104,7 @@
 .footer-reach-label {
   display: block;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(251, 250, 247, 0.2);
+  border-bottom: var(--rule-w) solid rgba(251, 250, 247, 0.2);
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   font-weight: 600;
@@ -153,7 +153,7 @@ a.footer-contact-item:hover svg {
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(251, 250, 247, 0.18);
+  border: var(--rule-w) solid rgba(251, 250, 247, 0.18);
   border-radius: 3px;
   color: rgba(251, 250, 247, 0.7);
   font-size: 0.95rem;
@@ -177,7 +177,7 @@ a.footer-contact-item:hover svg {
   gap: 1rem;
   margin-top: clamp(3rem, 7vw, 5rem);
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(251, 250, 247, 0.14);
+  border-top: var(--rule-w) solid rgba(251, 250, 247, 0.14);
 }
 
 .footer-copyright,
