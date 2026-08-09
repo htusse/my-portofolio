@@ -15,13 +15,22 @@ const getInitials = (title = '') => {
   return (words[0][0] + words[1][0]).toUpperCase();
 };
 
-/** Local time where I am — useful context for anyone hiring across timezones. */
+/**
+ * Local time where I am — useful context for anyone hiring across timezones.
+ *
+ * The hour cycle is pinned to 24-hour rather than inferred from the reader's
+ * locale: this is a readout of how South Africa writes time, not a value that
+ * should flip to 12-hour AM/PM just because the page is being read in a
+ * language that would otherwise default to it. Locale still governs digit
+ * shaping and separators.
+ */
 const useLocalTime = (locale) => {
   const format = useCallback(
     () =>
       new Intl.DateTimeFormat(locale, {
         hour: '2-digit',
         minute: '2-digit',
+        hourCycle: 'h23',
         timeZone: 'Africa/Johannesburg',
       }).format(new Date()),
     [locale]
