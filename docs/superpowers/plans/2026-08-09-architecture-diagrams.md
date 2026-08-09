@@ -1891,3 +1891,748 @@ After Task 7, confirm all of the following:
 - [ ] `grep -c 'monospace\|--mono' src/components/Architecture.css` prints `0`.
 - [ ] Opening a project with no architecture (Esorpa, any Strapi plugin) shows no tab and looks exactly as it did before.
 - [ ] Clicking a diagram node closes the modal, filters the grid, and scrolls to the filter bar.
+
+---
+
+# Addendum — 2026-08-09
+
+Two changes requested by the author after Tasks 1-7 landed.
+
+1. **No service or software names in the diagrams.** Node labels become role
+   descriptions, and the `tech` field is dropped entirely — including from
+   tooltips and the accessibility tree, not merely made less prominent.
+2. **Better and more interactive.** Dropping `tech` removes the click-to-filter
+   interaction, so the interactivity has to come from somewhere that names no
+   products.
+
+The structure of all twelve records — layers, edges, adjacency, node ids — is
+unchanged. Only labels change, and `tech` goes away.
+
+**Note on the disclosure inconsistency:** each project's `technologies` array is
+still published on the same page, in the card chips and the modal's "Built with"
+block. The diagrams no longer name products; the rest of the site still does.
+That is the author's call and is recorded here so it is not mistaken for an
+oversight.
+
+---
+
+## Task 8: Generic labels, no tech
+
+Pure content plus the guards that keep it that way.
+
+**Files:**
+- Modify: `src/data/architectures.js`, `src/data/architectures.test.js`
+- Modify: `src/components/Architecture.js`, `src/components/Architecture.test.js`
+- Modify: `src/components/Projects.js`, `src/components/Projects.test.js`
+
+**Interfaces:**
+- Produces: `<Architecture architecture={record} />` — the `activeTechs` and
+  `onSelectTech` props are removed. Task 9 builds on this signature.
+- Every node loses `tech`. Nodes render as non-interactive `<div>`s until Task 9.
+
+- [ ] **Step 1: Write the failing guards**
+
+In `src/data/architectures.test.js`, replace the test named
+`every node tech appears verbatim in that project stack` with these two. The old
+one guarded a field that no longer exists; these guard the decision that removed
+it.
+
+```js
+  // The disclosure decision: diagrams describe roles, never products. `tech`
+  // also surfaced the product name in a tooltip and in the accessibility tree,
+  // so it goes entirely rather than being hidden.
+  test('no node declares a tech', () => {
+    entries.forEach(([id, record]) => {
+      record.layers.forEach((layer) => {
+        layer.nodes.forEach((node) => {
+          expect(`${id}/${node.id}: ${'tech' in node ? 'HAS TECH' : 'clean'}`)
+            .toBe(`${id}/${node.id}: clean`);
+        });
+      });
+    });
+  });
+
+  // Curated rather than derived from `technologies`: that array holds generic
+  // entries too ("Booking System", "Payment Integration"), and matching against
+  // it would reject legitimate role labels.
+  const PRODUCT_NAMES = [
+    'Next.js', 'MedusaJS', 'Medusa', 'PostgreSQL', 'Postgres', 'Redis',
+    'Meilisearch', 'Stripe', 'PayFast', 'SendGrid', 'Firebase', 'Firestore',
+    'Strapi', 'Cognito', 'AWS', 'Howler', 'Expo', 'React', 'Angular',
+    'Spring', 'MongoDB', 'MySQL', 'WordPress', 'PHP', 'Node.js', 'Express',
+    'ngrok', 'Meta', 'WhatsApp', 'OpenAI', 'Google', 'Fabric', 'Material-UI',
+    'jQuery', 'Docker', 'TypeScript', 'Tailwind', 'Shadcn', 'Sentry',
+    'Payload', 'Cricut', 'Zoom',
+  ];
+
+  test('no label or layer caption names a product', () => {
+    entries.forEach(([id, record]) => {
+      record.layers.forEach((layer) => {
+        const texts = [layer.label, ...layer.nodes.map((n) => n.label)];
+        texts.forEach((text) => {
+          const hit = PRODUCT_NAMES.find((name) =>
+            text.toLowerCase().includes(name.toLowerCase())
+          );
+          expect(`${id}: "${text}" ${hit ? `NAMES ${hit}` : 'is generic'}`)
+            .toBe(`${id}: "${text}" is generic`);
+        });
+      });
+    });
+  });
+```
+
+- [ ] **Step 2: Run them to verify they fail**
+
+Run: `CI=true npx react-scripts test --watchAll=false --testPathPattern=architectures`
+
+Expected: FAIL — both new tests, naming `secret-sale/store` (has tech) and
+`"Storefront"`/`"PostgreSQL"` (names products) among many others.
+
+- [ ] **Step 3: Rewrite the twelve records**
+
+Replace the whole `architectures` object in `src/data/architectures.js`. Node
+ids, edges and layer order are unchanged — only `label`, layer `label`, and the
+removal of `tech`.
+
+```js
+export const architectures = {
+  "secret-sale": {
+    layers: [
+      { label: "Client", nodes: [
+          { id: "store", label: "Storefront" },
+          { id: "pos", label: "Admin & POS" },
+          { id: "camp", label: "Campaign CMS" } ] },
+      { label: "Service", nodes: [{ id: "api", label: "Commerce API" }] },
+      { label: "Data & integrations", nodes: [
+          { id: "pg", label: "Relational store" },
+          { id: "redis", label: "Cache" },
+          { id: "meili", label: "Search index" },
+          { id: "pay", label: "Payment gateways", kind: "external" } ] },
+    ],
+    edges: [
+      ["store", "api"], ["pos", "api"], ["camp", "api"],
+      ["api", "pg"], ["api", "redis"], ["api", "meili", "index"],
+      ["api", "pay", "checkout"],
+    ],
+  },
+
+  "rectron-summit": {
+    layers: [
+      { label: "Client", nodes: [
+          { id: "app", label: "Event app" },
+          { id: "admin", label: "Admin panel" } ] },
+      { label: "Service", nodes: [{ id: "api", label: "API server" }] },
+      { label: "Backend services", nodes: [
+          { id: "fs", label: "Document store" },
+          { id: "storage", label: "File storage" },
+          { id: "fcm", label: "Push delivery" } ] },
+    ],
+    edges: [
+      ["app", "api"], ["admin", "api"],
+      ["api", "fs"], ["api", "storage"], ["api", "fcm", "push"],
+    ],
+  },
+
+  "comic-con-africa": {
+    layers: [
+      { label: "Client", nodes: [{ id: "app", label: "Event app" }] },
+      { label: "Services", nodes: [
+          { id: "strapi", label: "Headless CMS" },
+          { id: "cognito", label: "Identity provider" },
+          { id: "fs", label: "Document store" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "sdb", label: "Content store" },
+          { id: "howler", label: "Ticketing partner", kind: "external" },
+          { id: "quests", label: "Quest state" } ] },
+    ],
+    edges: [
+      ["app", "strapi"], ["app", "cognito"], ["app", "fs"],
+      ["strapi", "sdb"], ["strapi", "howler", "tickets"], ["fs", "quests"],
+    ],
+  },
+
+  "cricut-ambassador": {
+    layers: [
+      { label: "Client", nodes: [{ id: "app", label: "Ambassador app" }] },
+      { label: "Services", nodes: [
+          { id: "strapi", label: "Headless CMS" },
+          { id: "regional", label: "Regional APIs" },
+          { id: "fb", label: "Realtime backend" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "sdb", label: "Content store" },
+          { id: "push", label: "Push delivery" },
+          { id: "wallet", label: "Bank payouts", kind: "external" } ] },
+    ],
+    edges: [
+      ["app", "strapi"], ["app", "regional"], ["app", "fb"],
+      ["strapi", "sdb"], ["fb", "push"], ["regional", "wallet", "payouts"],
+    ],
+  },
+
+  "vaya-x": {
+    layers: [
+      { label: "Client", nodes: [
+          { id: "app", label: "Rider & driver" },
+          { id: "dash", label: "Fleet dashboard" } ] },
+      { label: "Services", nodes: [
+          { id: "fns", label: "Serverless functions" },
+          { id: "fs", label: "Document store" },
+          { id: "maps", label: "Maps provider", kind: "external" } ] },
+      { label: "Integrations", nodes: [
+          { id: "pay", label: "Payment gateways", kind: "external" },
+          { id: "push", label: "Notifications" } ] },
+    ],
+    edges: [
+      ["app", "fns"], ["app", "fs"], ["app", "maps"],
+      ["dash", "fns"], ["dash", "fs"],
+      ["fns", "pay", "checkout"], ["fns", "push"],
+    ],
+  },
+
+  joj: {
+    layers: [
+      { label: "Client", nodes: [{ id: "app", label: "Festival app" }] },
+      { label: "Services", nodes: [
+          { id: "api", label: "API server" },
+          { id: "fs", label: "Document store" } ] },
+      { label: "Integrations", nodes: [
+          { id: "howler", label: "Ticketing partner", kind: "external" },
+          { id: "push", label: "Notifications" } ] },
+    ],
+    edges: [
+      ["app", "api"], ["app", "fs"],
+      ["api", "howler", "tickets"], ["fs", "push"],
+    ],
+  },
+
+  "equity-bank-portal": {
+    layers: [
+      { label: "Client", nodes: [{ id: "web", label: "Web portal" }] },
+      { label: "Service", nodes: [
+          { id: "api", label: "Application API" },
+          { id: "jwt", label: "Token auth" } ] },
+      { label: "Data", nodes: [
+          { id: "mysql", label: "Relational store" },
+          { id: "mongo", label: "Document store" },
+          { id: "notify", label: "Notification service" } ] },
+    ],
+    edges: [
+      ["web", "api"], ["web", "jwt"],
+      ["api", "mysql"], ["api", "mongo"], ["api", "notify"],
+    ],
+  },
+
+  "poster-builder": {
+    layers: [
+      { label: "Client", nodes: [
+          { id: "app", label: "Editor app" },
+          { id: "canvas", label: "Canvas engine" } ] },
+      { label: "Services", nodes: [
+          { id: "fns", label: "Serverless functions" },
+          { id: "fb", label: "Auth & datastore" } ] },
+      { label: "Integrations", nodes: [
+          { id: "openai", label: "AI text service", kind: "external" },
+          { id: "fonts", label: "Font service", kind: "external" },
+          { id: "storage", label: "File storage" } ] },
+    ],
+    edges: [
+      ["app", "fb"], ["app", "fns"], ["canvas", "fns", "export"],
+      ["fns", "openai", "templates"], ["fns", "fonts"], ["fb", "storage"],
+    ],
+  },
+
+  "whatsapp-bot": {
+    layers: [
+      { label: "User", nodes: [{ id: "wa", label: "Messaging user" }] },
+      { label: "Platform", nodes: [
+          { id: "meta", label: "Messaging platform", kind: "external" } ] },
+      { label: "Ingress", nodes: [
+          { id: "ngrok", label: "Tunnel" },
+          { id: "hook", label: "Webhook endpoint" } ] },
+      { label: "Bot", nodes: [
+          { id: "srv", label: "HTTP server" },
+          { id: "cmds", label: "Command handlers" } ] },
+    ],
+    edges: [
+      ["wa", "meta", "message"], ["meta", "ngrok"], ["meta", "hook"],
+      ["ngrok", "srv"], ["hook", "cmds"],
+    ],
+  },
+
+  jaride: {
+    layers: [
+      { label: "Client", nodes: [
+          { id: "web", label: "Web platform" },
+          { id: "apps", label: "Mobile apps" } ] },
+      { label: "Services", nodes: [
+          { id: "api", label: "Service API" },
+          { id: "php", label: "Application backend" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "db", label: "Relational store" },
+          { id: "pay", label: "Payments & credits", kind: "external" } ] },
+    ],
+    edges: [
+      ["web", "api"], ["web", "php"], ["apps", "api"],
+      ["api", "db"], ["api", "pay"], ["php", "db"],
+    ],
+  },
+
+  jacasa: {
+    layers: [
+      { label: "Client", nodes: [{ id: "web", label: "Web platform" }] },
+      { label: "Services", nodes: [
+          { id: "listings", label: "Listings API" },
+          { id: "booking", label: "Booking service" },
+          { id: "geo", label: "Location search" } ] },
+      { label: "Data", nodes: [{ id: "db", label: "Relational store" }] },
+    ],
+    edges: [
+      ["web", "listings"], ["web", "booking"], ["web", "geo"],
+      ["listings", "db"], ["booking", "db"], ["geo", "db"],
+    ],
+  },
+
+  "jaride-eat": {
+    layers: [
+      { label: "Client", nodes: [{ id: "web", label: "Web storefront" }] },
+      { label: "Services", nodes: [
+          { id: "orders", label: "Ordering API" },
+          { id: "inv", label: "Inventory service" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "db", label: "Relational store" },
+          { id: "pay", label: "Payments", kind: "external" } ] },
+    ],
+    edges: [
+      ["web", "orders"], ["web", "inv"],
+      ["orders", "db"], ["orders", "pay", "checkout"], ["inv", "db"],
+    ],
+  },
+};
+```
+
+Also update the module's header comment: the third rule is no longer "a node's
+`tech` must appear verbatim" but "no node declares a `tech`, and no label names a
+product". Say why in one line — these are client systems and the diagrams
+describe roles.
+
+One structural change rides along: `equity-bank-portal`'s edge `["jwt", "fb"]`
+became `["api", "notify"]`, and the node id `fb` became `notify`. A review flagged
+the original as reading oddly — an auth node feeding a data store. `jwt` stays
+connected through `["web", "jwt"]`, so the no-orphan rule still holds.
+
+- [ ] **Step 4: Drop the props from the component**
+
+In `src/components/Architecture.js`:
+
+- Change the signature to `const Architecture = ({ architecture }) => {`.
+- Delete the `activeTechs` and `onSelectTech` parameters and every use of them.
+- Delete the `<button>` branch of the node map entirely. Every node now renders
+  as the `<div>` branch:
+
+```jsx
+      {nodes.map((node) => (
+        <div
+          key={node.id}
+          className={`arch-node ${node.kind === 'external' ? 'is-external' : ''}`}
+          style={{ left: node.x, top: node.y, width: node.w, height: node.h }}
+        >
+          {node.label}
+        </div>
+      ))}
+```
+
+- Remove the now-unused `.is-active` rule and the `button.arch-node` rules from
+  `src/components/Architecture.css`. Leave `.is-external` alone.
+
+- [ ] **Step 5: Update the component's tests**
+
+In `src/components/Architecture.test.js`:
+
+- Remove `tech` from the `RECORD` fixture's nodes and remove the `onSelectTech`
+  prop from every `render` call.
+- Delete the three tests that covered tech-driven behaviour: the one asserting a
+  node with a tech is a button that reports the tech, the one asserting a node
+  with no tech is not interactive, and the one asserting a filtered node reads as
+  pressed. They test a feature that no longer exists.
+- Keep the layer-caption/edge-label test, the aria-hidden test, the marker-id
+  uniqueness test, the duplicate-key regression test, and the
+  `describeArchitecture` test. Update the `describeArchitecture` expectation only
+  if the fixture's labels changed.
+- Add one test in their place:
+
+```js
+test('no node is interactive now that tech is gone', () => {
+  render(<Architecture architecture={RECORD} />);
+  expect(screen.queryAllByRole('button')).toHaveLength(0);
+});
+```
+
+- [ ] **Step 6: Update the modal's call site and test**
+
+In `src/components/Projects.js`, the `<Architecture>` element loses both props:
+
+```jsx
+                        <Architecture architecture={selectedArchitecture} />
+```
+
+`toggleTechFromModal` stays — the modal's "Built with" chips still use it. Verify
+that before deleting anything.
+
+In `src/components/Projects.test.js`, delete the test that clicks a diagram node
+and asserts the grid filters. That behaviour is gone. Do not replace it with a
+weaker assertion; Task 9 adds tests for the interaction that replaces it.
+
+- [ ] **Step 7: Run everything**
+
+Run: `CI=true npx react-scripts test --watchAll=false`
+
+Expected: PASS, all files, pristine output.
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add -A
+git commit -m "feat: describe architectures by role, not by product"
+```
+
+---
+
+## Task 9: Connection highlighting
+
+The interaction that replaces click-to-filter, and the visual polish that goes
+with it. Hovering or focusing a node lights its direct connections and dims the
+rest; clicking pins that state so it survives moving the pointer away.
+
+**Files:**
+- Modify: `src/components/Architecture.js`, `src/components/Architecture.css`,
+  `src/components/Architecture.test.js`
+
+**Interfaces:**
+- Consumes: `<Architecture architecture={record} />` from Task 8.
+- Produces: no prop changes. The interaction is entirely internal.
+
+- [ ] **Step 1: Write the failing tests**
+
+Append to `src/components/Architecture.test.js`:
+
+```js
+const NET = {
+  layers: [
+    { label: 'Client', nodes: [
+        { id: 'a', label: 'App' }, { id: 'b', label: 'Admin' } ] },
+    { label: 'Service', nodes: [{ id: 'api', label: 'API' }] },
+    { label: 'Data', nodes: [
+        { id: 'db', label: 'Store' },
+        { id: 'ext', label: 'Partner', kind: 'external' } ] },
+  ],
+  edges: [['a', 'api'], ['b', 'api'], ['api', 'db'], ['api', 'ext']],
+};
+
+const cls = (container, id) =>
+  container.querySelector(`[data-node="${id}"]`).className;
+
+test('nothing is dimmed until a node is engaged', () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('hovering a node lights its neighbours and dims the rest', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'API' }));
+
+  // api touches a, b, db and ext — everything here, so nothing dims
+  expect(cls(container, 'api')).toContain('is-engaged');
+  expect(cls(container, 'a')).toContain('is-lit');
+  expect(cls(container, 'db')).toContain('is-lit');
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('a leaf node dims everything it does not touch', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'App' }));
+
+  expect(cls(container, 'a')).toContain('is-engaged');
+  expect(cls(container, 'api')).toContain('is-lit');
+  // b, db and ext are not adjacent to a
+  expect(cls(container, 'b')).toContain('is-dimmed');
+  expect(cls(container, 'db')).toContain('is-dimmed');
+  expect(cls(container, 'ext')).toContain('is-dimmed');
+});
+
+test('unhovering clears the highlight', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.hover(node);
+  await userEvent.unhover(node);
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('clicking pins the highlight so it survives unhover', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.click(node);
+  await userEvent.unhover(node);
+
+  expect(cls(container, 'b')).toContain('is-dimmed');
+  expect(node).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('clicking the pinned node again releases it', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.click(node);
+  await userEvent.click(node);
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+  expect(node).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('Escape releases a pinned node', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.click(screen.getByRole('button', { name: 'App' }));
+  await userEvent.keyboard('{Escape}');
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('edges dim with the nodes they connect', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'App' }));
+
+  const lit = container.querySelectorAll('path.arch-wire.is-lit');
+  const dimmed = container.querySelectorAll('path.arch-wire.is-dimmed');
+  expect(lit).toHaveLength(1);   // a -> api
+  expect(dimmed).toHaveLength(3);
+});
+
+test('keyboard focus engages a node the same way hover does', () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  screen.getByRole('button', { name: 'App' }).focus();
+
+  expect(cls(container, 'a')).toContain('is-engaged');
+  expect(cls(container, 'b')).toContain('is-dimmed');
+});
+
+test('a legend appears only when the record has an external node', () => {
+  render(<Architecture architecture={NET} />);
+  expect(screen.getByText(/third-party/i)).toBeInTheDocument();
+
+  const noExternal = {
+    layers: [
+      { label: 'One', nodes: [{ id: 'x', label: 'X' }] },
+      { label: 'Two', nodes: [{ id: 'y', label: 'Y' }] },
+    ],
+    edges: [['x', 'y']],
+  };
+  render(<Architecture architecture={noExternal} />);
+  expect(screen.queryAllByText(/third-party/i)).toHaveLength(1);
+});
+```
+
+Note the earlier test `no node is interactive now that tech is gone` from Task 8
+must be **deleted** in this task — nodes become buttons again, this time to
+control highlighting rather than filtering. Replace it with:
+
+```js
+test('every node is a button, and none of them filters anything', () => {
+  render(<Architecture architecture={NET} />);
+  expect(screen.getAllByRole('button')).toHaveLength(5);
+});
+```
+
+- [ ] **Step 2: Run them to verify they fail**
+
+Run: `CI=true npx react-scripts test --watchAll=false --testPathPattern=Architecture`
+
+Expected: FAIL — no `data-node` attributes, no buttons, no legend.
+
+- [ ] **Step 3: Add the interaction**
+
+In `src/components/Architecture.js`:
+
+Add state and the adjacency derivation, after the `architectureLayout` call:
+
+```js
+  const [hovered, setHovered] = useState(null);
+  const [pinned, setPinned] = useState(null);
+
+  // A pin outranks the pointer, so the highlight survives moving away from the
+  // node that set it.
+  const engaged = pinned ?? hovered;
+
+  // Direct neighbours in both directions. One hop only: two hops lights most of
+  // a small graph and stops meaning anything.
+  const neighbours = useMemo(() => {
+    if (!engaged) return null;
+    const set = new Set([engaged]);
+    edges.forEach((edge) => {
+      if (edge.from === engaged) set.add(edge.to);
+      if (edge.to === engaged) set.add(edge.from);
+    });
+    return set;
+  }, [engaged, edges]);
+```
+
+Import `useMemo`, `useState` and `useCallback` from React alongside `useId`.
+
+Release on Escape:
+
+```js
+  useEffect(() => {
+    if (!pinned) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPinned(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [pinned]);
+```
+
+Import `useEffect` too. Note this listener is added only while something is
+pinned, so it cannot swallow the Escape that closes the project modal at any
+other time. That ordering matters — the modal's own Escape handler is on
+`document` as well.
+
+A helper for the three-way class:
+
+```js
+  // null neighbours means nothing is engaged and everything renders plain.
+  const state = (id) => {
+    if (!neighbours) return '';
+    if (id === engaged) return 'is-engaged';
+    return neighbours.has(id) ? 'is-lit' : 'is-dimmed';
+  };
+
+  const edgeState = (edge) => {
+    if (!neighbours) return '';
+    return edge.from === engaged || edge.to === engaged ? 'is-lit' : 'is-dimmed';
+  };
+```
+
+Apply `edgeState(edge)` to each `path.arch-wire`'s className and to each edge
+label's className.
+
+Replace the node map with buttons that drive the highlight:
+
+```jsx
+      {nodes.map((node) => (
+        <button
+          key={node.id}
+          type="button"
+          data-node={node.id}
+          className={[
+            'arch-node',
+            node.kind === 'external' ? 'is-external' : '',
+            state(node.id),
+          ].filter(Boolean).join(' ')}
+          style={{ left: node.x, top: node.y, width: node.w, height: node.h }}
+          onMouseEnter={() => setHovered(node.id)}
+          onMouseLeave={() => setHovered(null)}
+          onFocus={() => setHovered(node.id)}
+          onBlur={() => setHovered(null)}
+          onClick={() => setPinned((current) => (current === node.id ? null : node.id))}
+          aria-pressed={pinned === node.id}
+          title={`Highlight what ${node.label} connects to`}
+        >
+          {node.label}
+        </button>
+      ))}
+```
+
+Add the legend after the nodes, before the figcaption:
+
+```jsx
+      {nodes.some((node) => node.kind === 'external') && (
+        <p className="arch-legend">Dashed — third-party service</p>
+      )}
+```
+
+The legend sits below the diagram, so extend the figure's height by its line box
+rather than letting it overlap: give the wrapper `style={{ width }}` only and let
+the inner positioned area carry the fixed `height`. Restructure minimally — a
+`<div className="arch-stage" style={{ width, height }}>` holding the SVG, labels,
+edge labels and nodes, with the legend and figcaption as siblings inside the
+`<figure>`.
+
+- [ ] **Step 4: Style it**
+
+Append to `src/components/Architecture.css`. Still no colour literals.
+
+```css
+.arch-stage {
+  position: relative;
+}
+
+/* Nodes are buttons again — this time they control the highlight, not a
+   filter. Cursor stays default: there is nowhere to go. */
+button.arch-node {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.arch-node.is-engaged {
+  border-color: var(--tone, var(--ink));
+  background: var(--tone-tint, var(--paper-2));
+  color: var(--ink);
+}
+
+.arch-node.is-lit {
+  border-color: var(--tone, var(--ink));
+}
+
+.arch-node.is-dimmed,
+.arch-wire.is-dimmed,
+.arch-wire-label.is-dimmed {
+  opacity: 0.24;
+}
+
+.arch-wire.is-lit {
+  stroke: var(--tone, var(--ink));
+  stroke-width: 1.5;
+}
+
+.arch-node,
+.arch-wire,
+.arch-wire-label {
+  transition: opacity 0.15s var(--ease), border-color 0.15s var(--ease),
+    background 0.15s var(--ease), stroke 0.15s var(--ease);
+}
+
+.arch-legend {
+  margin: 0.75rem 0 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-node,
+  .arch-wire,
+  .arch-wire-label {
+    transition: none;
+  }
+}
+```
+
+- [ ] **Step 5: Run and commit**
+
+Run: `CI=true npx react-scripts test --watchAll=false`
+
+Then: `grep -nE '#[0-9a-fA-F]{3,8}|rgba?\(' src/components/Architecture.css`
+— expect no output.
+
+```bash
+git add -A
+git commit -m "feat: highlight a node's connections on hover, focus and click"
+```
