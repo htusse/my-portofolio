@@ -135,9 +135,38 @@ describe('selectProjects', () => {
     expect(selectProjects({ query: 'medusa' }, translated).length).toBeGreaterThan(0);
   });
 
+  test('finds a translated project through the English-fallback text specifically', () => {
+    // "point-of-sale" appears only in secret-sale's English `description` —
+    // never in its `title`, `type`, or `technologies` (those are "MedusaJS
+    // v2" et al.). Replacing the description with French text means this
+    // query can only resolve through the English-fallback branch of
+    // searchCorpus, not through the translated text or an untranslated field
+    // that happens to carry the same word.
+    const translated = projects.map((p) =>
+      p.id === 'secret-sale'
+        ? { ...p, description: 'Plateforme e-commerce avec point de vente' }
+        : p
+    );
+    const hits = selectProjects({ query: 'point-of-sale' }, translated);
+    expect(hits.map((p) => p.id)).toEqual(['secret-sale']);
+  });
+
   test('sorts alphabetically using the given locale', () => {
-    const az = selectProjects({ sort: 'az' }, projects, 'fr').map((p) => p.title);
-    expect(az).toEqual([...az].sort((a, b) => a.localeCompare(b, 'fr')));
+    // Neither dropping the locale argument nor hardcoding 'en' or 'fr' would
+    // be caught by an ASCII title set, or even by most accented French
+    // titles: this Node/ICU build collates them identically to the no-locale
+    // default (verified by hand — 'fr' and undefined agree on e.g.
+    // Éclair/Ecole/Zebra). Swedish collation is the discriminator: 'sv'
+    // treats "Ö" as a letter after "Z", not as a variant of "O", so it sorts
+    // last where every other locale sorts it second. Only a real, threaded
+    // `locale` argument reproduces that order.
+    const synthetic = [
+      { id: 'a', title: 'Zebra', end: '2024' },
+      { id: 'b', title: 'Öland', end: '2024' },
+      { id: 'c', title: 'Alpha', end: '2024' },
+    ];
+    const az = selectProjects({ sort: 'az' }, synthetic, 'sv').map((p) => p.title);
+    expect(az).toEqual(['Alpha', 'Zebra', 'Öland']);
   });
 
   test('defaults to the English list when none is given', () => {
