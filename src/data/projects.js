@@ -694,26 +694,46 @@ export const projectMatchesTech = (project, tech) => {
   return project.technologies.some((t) => normalizeTech(t) === needle);
 };
 
-const searchCorpus = (project) =>
-  [project.title, project.type, project.description, ...project.technologies]
-    .join(" ")
-    .toLowerCase();
+// The English original is searched alongside the translation. Someone typing
+// "medusa" or "e-commerce" is reaching for a word that was never translated,
+// and it would be a poor experience for that to stop working in French.
+const ENGLISH_BY_ID = new Map(projects.map((project) => [project.id, project]));
+
+const searchCorpus = (project) => {
+  const english = ENGLISH_BY_ID.get(project.id);
+  const parts = [project.title, project.type, project.description, ...project.technologies];
+
+  // `english !== project` is an identity check, not a value comparison: when
+  // the caller passes the untranslated English array itself, `english` *is*
+  // that same object, so the English fields are skipped rather than doubled
+  // up in the corpus. When the caller passes merged translated objects, the
+  // spread in the caller always produces a new object, so the identity check
+  // is false and the English text is appended for fallback search.
+  if (english && english !== project) {
+    parts.push(english.title, english.type, english.description);
+  }
+
+  return parts.join(" ").toLowerCase();
+};
 
 /**
  * The one place filtering happens. Category, stack and text narrow the list
  * together — each is an AND — and selecting several technologies requires all
  * of them, which is what "React *and* Firebase" is normally taken to mean.
+ *
+ * `list` is the projects as the reader sees them, which in a translated
+ * language is not the English array this module exports. It defaults to that
+ * array so English callers and tests need not pass anything.
  */
-export const selectProjects = ({
-  query = "",
-  category = "all",
-  techs = [],
-  sort = "recent",
-} = {}) => {
+export const selectProjects = (
+  { query = "", category = "all", techs = [], sort = "recent" } = {},
+  list = projects,
+  locale = "en"
+) => {
   const hasFilters = query.trim() !== "" || category !== "all" || techs.length > 0;
   const needle = query.trim().toLowerCase();
 
-  const result = projects.filter((project) => {
+  const result = list.filter((project) => {
     // With nothing selected the grid is the catalogue of everything that isn't
     // already on display in the featured spread above it.
     if (!hasFilters && project.featured) return false;
@@ -725,7 +745,7 @@ export const selectProjects = ({
 
   const sorted = [...result];
   if (sort === "az") {
-    sorted.sort((a, b) => a.title.localeCompare(b.title));
+    sorted.sort((a, b) => a.title.localeCompare(b.title, locale));
   } else if (sort === "oldest") {
     sorted.sort((a, b) => periodEnd(a) - periodEnd(b));
   } else {

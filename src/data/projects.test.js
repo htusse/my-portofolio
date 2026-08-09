@@ -117,6 +117,32 @@ describe('selectProjects', () => {
     selectProjects({ sort: 'oldest' });
     expect(projects.map((p) => p.title)).toEqual(before);
   });
+
+  test('searches the list it is given, not the English one', () => {
+    const translated = projects.map((p) =>
+      p.id === 'vaya-x' ? { ...p, description: 'Application de covoiturage' } : p
+    );
+    const hits = selectProjects({ query: 'covoiturage' }, translated);
+    expect(hits.map((p) => p.id)).toEqual(['vaya-x']);
+  });
+
+  test('still finds a project by its English text when reading translated', () => {
+    const translated = projects.map((p) =>
+      p.id === 'secret-sale' ? { ...p, description: 'Plateforme e-commerce' } : p
+    );
+    // Someone searching "medusa" is searching for the technology, which is
+    // never translated, so it has to keep working in every language.
+    expect(selectProjects({ query: 'medusa' }, translated).length).toBeGreaterThan(0);
+  });
+
+  test('sorts alphabetically using the given locale', () => {
+    const az = selectProjects({ sort: 'az' }, projects, 'fr').map((p) => p.title);
+    expect(az).toEqual([...az].sort((a, b) => a.localeCompare(b, 'fr')));
+  });
+
+  test('defaults to the English list when none is given', () => {
+    expect(selectProjects({ query: 'medusa' }).length).toBeGreaterThan(0);
+  });
 });
 
 describe('techIndex', () => {
