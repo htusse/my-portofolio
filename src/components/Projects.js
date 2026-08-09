@@ -245,9 +245,11 @@ const Projects = () => {
     const dx = e.clientX - swipeStart.current.x;
     const dy = e.clientY - swipeStart.current.y;
     swipeStart.current = null;
-    // A plain tap can report non-finite coordinates in some environments; that
-    // must never be mistaken for a big-enough swipe (the `< 48` guard fails
-    // open on NaN, since every comparison with NaN is false).
+    // A pointer event without real coordinates (some environments never fill
+    // in clientX/clientY) turns dx into NaN. Every comparison with NaN is
+    // false, so both the distance and the vertical-swipe checks below would
+    // fall through instead of guarding, and a plain tap would register as a
+    // swipe to the previous project.
     if (!Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
     navigateToProject(dx < 0 ? "next" : "prev");
   };

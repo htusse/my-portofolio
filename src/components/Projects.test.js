@@ -75,7 +75,9 @@ test('clicking a diagram node filters the grid by that technology', async () => 
   await userEvent.click(within(diagram).getByRole('button', { name: /meilisearch/i }));
 
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(
-    screen.getAllByRole('button', { name: /meilisearch/i, pressed: true }).length
-  ).toBeGreaterThan(0);
+  // The active-filter pill's clear button is the one unambiguous, purpose-built
+  // affordance for "this is now filtering" — its name comes from aria-label,
+  // not shared content, so unlike the diagram node or the "Built with" chip it
+  // cannot be confused with anything else on the page.
+  expect(screen.getByRole('button', { name: /stop filtering by meilisearch/i })).toBeInTheDocument();
 });
