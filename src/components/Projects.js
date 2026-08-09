@@ -567,7 +567,7 @@ const Projects = () => {
         <div className="projects-grid">
           {filteredProjects.map((project, index) => (
             <article
-              key={project.title}
+              key={project.id}
               className="project-card reveal"
               style={{ ...toneStyle(project.category), '--i': index % 6 }}
             >

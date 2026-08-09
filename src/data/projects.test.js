@@ -147,3 +147,17 @@ describe('canonicalTech', () => {
     expect(canonicalTech('Nothing At All')).toBe('Nothing At All');
   });
 });
+
+describe('project ids', () => {
+  test('every project has a kebab-case id', () => {
+    projects.forEach((project) => {
+      expect(typeof project.id).toBe('string');
+      expect(project.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    });
+  });
+
+  test('ids are unique', () => {
+    const ids = projects.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});

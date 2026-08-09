@@ -3,6 +3,7 @@
 
 export const projects = [
     {
+      id: "secret-sale",
       title: "Secret Sale - E-commerce Platform",
       period: "August 2025 - September 2025",
       category: "web",
@@ -35,6 +36,7 @@ export const projects = [
       featured: true,
     },
     {
+      id: "jaride",
       title: "Jaride - Multi-Service Platform",
       period: "January 2024 - March 2024",
       category: "web",
@@ -66,6 +68,7 @@ export const projects = [
       },
     },
     {
+      id: "jacasa",
       title: "JaCASA - Accommodation Platform",
       period: "June 2024 - November 2024",
       category: "web",
@@ -94,6 +97,7 @@ export const projects = [
       },
     },
     {
+      id: "jaride-eat",
       title: "Jaride Eat - Food Delivery Platform",
       period: "April 2024 - October 2024",
       category: "web",
@@ -122,6 +126,7 @@ export const projects = [
       },
     },
     {
+      id: "esorpa",
       title: "Esorpa Inc Corporate Website",
       period: "March 2024 - April 2024",
       category: "web",
@@ -148,6 +153,7 @@ export const projects = [
       },
     },
     {
+      id: "rectron-summit",
       title: "Rectron Summit App",
       period: "August 2024 - September 2024",
       category: "mobile",
@@ -184,6 +190,7 @@ export const projects = [
       },
     },
     {
+      id: "comic-con-africa",
       title: "Comic Con Africa",
       period: "April 2023 - September 2023",
       category: "mobile",
@@ -228,6 +235,7 @@ export const projects = [
       },
     },
     {
+      id: "equity-bank-portal",
       title: "Equity Bank Data Portal",
       period: "January 2021 - January 2022",
       category: "web",
@@ -256,6 +264,7 @@ export const projects = [
       },
     },
     {
+      id: "cricut-ambassador",
       title: "Cricut Ambassador App",
       period: "October 2024 - March 2025",
       category: "mobile",
@@ -294,6 +303,7 @@ export const projects = [
       featured: false,
     },
     {
+      id: "cricut-wishlist",
       title: "Cricut Wishlist Plugin",
       period: "February 2025 - March 2025",
       category: "wordpress",
@@ -322,6 +332,7 @@ export const projects = [
       featured: false,
     },
     {
+      id: "joj",
       title: "JOJ Mobile App",
       period: "October 2022 - December 2023",
       category: "mobile",
@@ -355,6 +366,7 @@ export const projects = [
       },
     },
     {
+      id: "vaya-x",
       title: "Vaya X",
       period: "January 2025 - Present",
       category: "mobile",
@@ -400,6 +412,7 @@ export const projects = [
       },
     },
     {
+      id: "poster-builder",
       title: "AmissihArt - Poster Builder",
       period: "August 2025 - December 2025",
       category: "web",
@@ -487,6 +500,7 @@ export const projects = [
     //   featured: false,
     // },
     {
+      id: "whatsapp-bot",
       title: "WhatsApp Business Bot",
       period: "December 2025 - January 2026",
       category: "web",
@@ -515,6 +529,7 @@ export const projects = [
       },
     },
     {
+      id: "strapi-excel-exporter",
       title: "Strapi Excel Exporter Plugin",
       period: "2024",
       category: "strapi",
@@ -539,6 +554,7 @@ export const projects = [
       featured: false,
     },
     {
+      id: "strapi-ambassador-dashboard",
       title: "Ambassador Overview Dashboard Plugin",
       period: "2024",
       category: "strapi",
@@ -563,6 +579,7 @@ export const projects = [
       featured: false,
     },
     {
+      id: "strapi-email-plugin",
       title: "Custom Email Plugin",
       period: "2024",
       category: "strapi",
