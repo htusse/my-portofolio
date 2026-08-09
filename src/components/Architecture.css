@@ -1,0 +1,97 @@
+/* Architecture diagram.
+   Geometry arrives as inline styles from architectureLayout; this file only
+   handles appearance. Colours are tokens exclusively, so every theme — including
+   the four layout modes — gets this for free. */
+
+.arch {
+  position: relative;
+  margin: 0;
+}
+
+.arch-wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.arch-wire {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.arch-head {
+  fill: var(--rule-strong);
+}
+
+.arch-layer {
+  position: absolute;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.arch-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0 0.5rem;
+  margin: 0;
+  text-align: center;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.arch-node.is-external {
+  border-style: dashed;
+  color: var(--ink-3);
+}
+
+button.arch-node {
+  cursor: pointer;
+}
+
+button.arch-node:hover,
+button.arch-node:focus-visible {
+  border-color: var(--tone, var(--ink));
+}
+
+.arch-node.is-active {
+  border-color: var(--tone, var(--ink));
+  background: var(--tone-tint, var(--paper-2));
+}
+
+/* Sits on the wire, so it needs the panel's own ground behind it. */
+.arch-wire-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 0.3rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  background: var(--card);
+  white-space: nowrap;
+}
+
+/* The figure's text alternative: the SVG is aria-hidden and the nodes alone do
+   not convey the connections. */
+.arch-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
