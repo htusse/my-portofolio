@@ -44,9 +44,12 @@ function mergeWorkflow(base, overlay) {
   const merged = overlayFields(base, overlay, WORKFLOW_FIELDS);
   const next = merged === base ? { ...base } : merged;
 
-  // Stages and facts are ordered lists of pairs. A locale is required to keep
-  // them the same length — locales.test.js enforces it — so index alignment is
-  // safe, and each half still falls back on its own.
+  // Stages and facts are ordered lists of pairs. Index alignment between base
+  // and overlay needs no length guarantee to be safe: each half of a pair
+  // falls back to English independently (via overlayFields), so a shorter or
+  // absent overlay array just leaves the remaining pairs in English rather
+  // than misaligning or throwing. A later task adds a length-parity test so a
+  // truncated locale doesn't ship silently — it isn't required here.
   if (Array.isArray(overlay.stages)) {
     next.stages = base.stages.map((stage, i) => overlayFields(stage, overlay.stages[i], ['label', 'detail']));
   }
