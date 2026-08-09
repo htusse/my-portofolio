@@ -18,6 +18,19 @@ import './Architecture.css';
 // a DOM.
 export const clampScale = (value) => Math.min(1.4, Math.max(0.85, value));
 
+// The six hues the design system allows, in the fixed order layers cycle
+// through — colour here encodes a layer's role in the system, never
+// decoration, so the list is deliberately closed. Records currently top out
+// at four layers, but the modulo wraps rather than breaking on a fifth.
+const LAYER_HUES = ['blue', 'green', 'amber', 'plum', 'teal', 'rose'];
+
+// Exported so a test can pin the wrap-around behaviour without rendering.
+export const layerHueVars = (layer) => {
+  const index = ((layer % LAYER_HUES.length) + LAYER_HUES.length) % LAYER_HUES.length;
+  const token = LAYER_HUES[index];
+  return { '--layer-tone': `var(--c-${token})`, '--layer-tint': `var(--c-${token}-tint)` };
+};
+
 // The presentation-only scale factor that makes the diagram fill its frame:
 // the larger of the two ratios would overflow one axis, so the smaller wins,
 // then gets clamped to the legible/non-cartoonish range. Any zero dimension
@@ -175,7 +188,7 @@ const Architecture = ({ architecture }) => {
                 key={`${index}-${edge.from}-${edge.to}`}
                 className={['arch-wire', edgeState(edge)].filter(Boolean).join(' ')}
                 d={edge.d}
-                style={{ '--i': index }}
+                style={{ '--i': index, ...layerHueVars(edge.sourceLayer) }}
                 markerEnd={`url(#${markerId})`}
               />
             ))}
@@ -192,6 +205,7 @@ const Architecture = ({ architecture }) => {
                 key={`${index}-${edge.from}-${edge.to}-flow`}
                 className={['arch-flow', edgeState(edge)].filter(Boolean).join(' ')}
                 d={edge.d}
+                style={layerHueVars(edge.sourceLayer)}
               />
             ))}
           </svg>
@@ -205,7 +219,7 @@ const Architecture = ({ architecture }) => {
               // gutter; text-align + the CSS translateY do the rest (see
               // Architecture.css) — right-aligned toward the row it labels,
               // vertically centred on that row's midpoint.
-              style={{ left: 0, top: label.y, width: label.x }}
+              style={{ left: 0, top: label.y, width: label.x, ...layerHueVars(index) }}
             >
               {label.text}
             </span>
@@ -234,7 +248,14 @@ const Architecture = ({ architecture }) => {
                 node.kind === 'external' ? 'is-external' : '',
                 state(node.id),
               ].filter(Boolean).join(' ')}
-              style={{ left: node.x, top: node.y, width: node.w, height: node.h, '--i': node.layer }}
+              style={{
+                left: node.x,
+                top: node.y,
+                width: node.w,
+                height: node.h,
+                '--i': node.layer,
+                ...layerHueVars(node.layer),
+              }}
               onMouseEnter={() => setHovered(node.id)}
               onMouseLeave={() => setHovered(null)}
               onFocus={() => setHovered(node.id)}

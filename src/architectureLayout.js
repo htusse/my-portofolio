@@ -111,6 +111,10 @@ export function architectureLayout(architecture) {
       d: elbow(sx, sy, tx, ty),
       labelX: n((sx + tx) / 2),
       labelY: n((sy + ty) / 2),
+      // The layer a connection originates from — a wire is coloured by where
+      // its data comes from, not where it's going. Geometry data, not
+      // presentation: the component maps this index to an actual hue.
+      sourceLayer: source.layer,
     };
   });
 

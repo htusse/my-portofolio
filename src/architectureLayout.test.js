@@ -74,6 +74,25 @@ describe('architectureLayout', () => {
     expect(edges[0].label).toBeUndefined();
   });
 
+  test('carries the index of its source layer, for colouring a wire by where its data comes from', () => {
+    const { edges } = architectureLayout(SAMPLE);
+    // both a and b live in layer 0, regardless of which node they connect to
+    expect(edges[0]).toMatchObject({ from: 'a', to: 'c', sourceLayer: 0 });
+    expect(edges[1]).toMatchObject({ from: 'b', to: 'c', sourceLayer: 0 });
+
+    // a three-layer chain proves the index tracks the source, not a constant
+    const chain = architectureLayout({
+      layers: [
+        { label: 'One', nodes: [{ id: 'a', label: 'A' }] },
+        { label: 'Two', nodes: [{ id: 'b', label: 'B' }] },
+        { label: 'Three', nodes: [{ id: 'c', label: 'C' }] },
+      ],
+      edges: [['a', 'b'], ['b', 'c']],
+    });
+    expect(chain.edges[0].sourceLayer).toBe(0);
+    expect(chain.edges[1].sourceLayer).toBe(1);
+  });
+
   test('survives an empty or missing record without throwing', () => {
     expect(architectureLayout(null)).toMatchObject({ nodes: [], edges: [], labels: [] });
     // an empty diagram still reserves the padding and the gutter

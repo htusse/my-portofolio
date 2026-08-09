@@ -14,9 +14,15 @@
   overflow: visible;
 }
 
+/* Each wire is coloured by the layer it flows out of (--layer-tone, set
+   inline per edge from architectureLayout's sourceLayer — see Architecture.js
+   layerHueVars). Idle strokes mix that hue down into the neutral rule token
+   rather than showing it at full strength: a wire is still a hairline on a
+   technical drawing at rest, just one that now says which layer it started
+   in. Lit wires drop the mix and show the hue at full strength instead. */
 .arch-wire {
   fill: none;
-  stroke: var(--rule-strong);
+  stroke: color-mix(in srgb, var(--layer-tone) 50%, var(--rule-strong));
   stroke-width: 1;
   /* Drawn in on mount: 600 comfortably covers the longest path these layouts
      can produce, so the offset alone controls how much of the line shows. */
@@ -30,25 +36,44 @@
   fill: var(--rule-strong);
 }
 
-/* Flow: dashes travelling from source toward target along a lit wire, in the
-   same direction as the arrowhead. Only ever visible while .is-lit — idle
-   wires stay static hairlines, and permanent motion in a modal is
-   distracting. A negative stroke-dashoffset shifts the dash pattern forward
-   along the path's own start-to-end direction, which is how these paths are
-   routed (source-bottom to target-top) — verified by screenshot, not assumed. */
+/* Flow: dashes travelling from source toward target, in the same direction
+   as the arrowhead. Always present now, not only while lit — the author
+   asked for visible movement at rest — but kept quiet at idle: thin,
+   sparse, low-contrast dashes on a slow cycle, so it reads as "alive"
+   rather than as noise on top of the layer hue the wire already carries.
+   Lit wires speed up and go to full strength; a wire dimmed by someone
+   else's engagement stops moving entirely, so attention stays on the
+   engaged path. A negative stroke-dashoffset shifts the dash pattern
+   forward along the path's own start-to-end direction, which is how these
+   paths are routed (source-bottom to target-top) — verified by screenshot,
+   not assumed (see Task 12's direction-check harness). */
 .arch-flow {
   fill: none;
-  stroke: var(--tone, var(--ink));
-  stroke-width: 1.5;
-  stroke-dasharray: 2 6;
+  stroke: var(--layer-tone);
+  stroke-width: 1;
+  stroke-dasharray: 1 11;
   stroke-dashoffset: 0;
-  opacity: 0;
+  opacity: 0.32;
+  animation: arch-flow-idle 7s linear infinite;
   transition: opacity 0.15s var(--ease);
 }
 
 .arch-flow.is-lit {
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
   opacity: 1;
   animation: arch-flow 1.3s linear infinite;
+}
+
+.arch-flow.is-dimmed {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes arch-flow-idle {
+  to {
+    stroke-dashoffset: -12; /* one full 1+11 dash cycle, forward along the path */
+  }
 }
 
 @keyframes arch-flow {
@@ -62,18 +87,25 @@
   /* Lives in the left-hand gutter, a column no wire ever crosses, so it
      needs no ground of its own the way a caption sitting on a wire would.
      Right-aligned so it reads toward the row it labels, and centred on that
-     row's vertical midpoint rather than pinned to its top. */
+     row's vertical midpoint rather than pinned to its top. Coloured by the
+     same --layer-tone the row's own nodes and outgoing wires carry, mixed
+     down for restraint the same way the idle wire stroke is. */
   text-align: right;
   transform: translateY(-50%);
   padding-right: 0.5rem;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: color-mix(in srgb, var(--layer-tone) 55%, var(--ink-3));
   line-height: 1.4;
   white-space: nowrap;
 }
 
+/* Border colour mixes the node's own layer hue into the neutral rule token —
+   restrained at rest, so the diagram still reads as a technical drawing on
+   paper rather than a toy, with the full hue reserved for .is-lit and
+   .is-engaged below. The fill stays plain --card at idle; colour lives in
+   the line work only until something is engaged. */
 .arch-node {
   position: absolute;
   display: grid;
@@ -86,7 +118,7 @@
   line-height: 1.25;
   color: var(--ink);
   background: var(--card);
-  border: var(--rule-w) solid var(--rule-strong);
+  border: var(--rule-w) solid color-mix(in srgb, var(--layer-tone) 45%, var(--rule-strong));
   border-radius: var(--radius);
   animation: arch-node-in 0.4s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 90ms);
@@ -150,7 +182,7 @@ button.arch-node {
 }
 
 button.arch-node:focus-visible {
-  outline: calc(var(--rule-w) * 2) solid var(--tone, var(--ink));
+  outline: calc(var(--rule-w) * 2) solid var(--layer-tone);
   outline-offset: 2px;
 }
 
@@ -168,19 +200,19 @@ button.arch-node:focus-visible {
    close inspection of the background. */
 .arch-node.is-engaged {
   border-width: calc(var(--rule-w) * 2);
-  border-color: var(--tone, var(--ink));
-  background: var(--tone-tint, var(--paper-2));
+  border-color: var(--layer-tone);
+  background: var(--layer-tint);
   color: var(--ink);
 }
 
 .arch-node.is-lit {
-  border-color: var(--tone, var(--ink));
+  border-color: var(--layer-tone);
 }
 
-/* Traced border on the engaged node: a bright arc in --tone travels around
-   the perimeter, so the node under inspection is unmistakable even before
-   you register the thicker solid border above (which is what every other
-   browser still shows — see the @supports guard below).
+/* Traced border on the engaged node: a bright arc in --layer-tone travels
+   around the perimeter, so the node under inspection is unmistakable even
+   before you register the thicker solid border above (which is what every
+   other browser still shows — see the @supports guard below).
 
    Painted with two background layers clipped to different boxes rather than
    a masked pseudo-element: the fill layer is clipped to padding-box (stays
@@ -197,8 +229,8 @@ button.arch-node:focus-visible {
    discretely between keyframe stops. @supports with an unrecognised
    condition — a browser too old to know the `at-rule()` syntax itself —
    evaluates to false, so the whole block simply does not apply and the
-   solid --tone border set above is the only thing an unsupporting browser
-   ever shows. */
+   solid --layer-tone border set above is the only thing an unsupporting
+   browser ever shows. */
 @supports at-rule(@property) {
   @property --arch-angle {
     syntax: '<angle>';
@@ -208,15 +240,11 @@ button.arch-node:focus-visible {
 
   .arch-node.is-engaged {
     border-color: transparent;
-    background: linear-gradient(
-          var(--tone-tint, var(--paper-2)),
-          var(--tone-tint, var(--paper-2))
-        )
-        padding-box,
+    background: linear-gradient(var(--layer-tint), var(--layer-tint)) padding-box,
       conic-gradient(
           from var(--arch-angle),
           transparent 0deg,
-          var(--tone, var(--ink)) 70deg,
+          var(--layer-tone) 70deg,
           transparent 170deg,
           transparent 360deg
         )
@@ -232,8 +260,8 @@ button.arch-node:focus-visible {
 
   @media (prefers-reduced-motion: reduce) {
     .arch-node.is-engaged {
-      border-color: var(--tone, var(--ink));
-      background: var(--tone-tint, var(--paper-2));
+      border-color: var(--layer-tone);
+      background: var(--layer-tint);
       animation: none;
     }
   }
@@ -252,7 +280,7 @@ button.arch-node:focus-visible {
 }
 
 .arch-wire.is-lit {
-  stroke: var(--tone, var(--ink));
+  stroke: var(--layer-tone);
   stroke-width: 1.5;
 }
 
