@@ -28,14 +28,13 @@ const Footer = () => {
             <span className="footer-cta-label">{t('footer.contactLabel')}</span>
             <h2 className="footer-cta-title">{t('footer.contactTitle')}</h2>
             <p className="footer-cta-text">
-              I'm open to new opportunities and interesting projects. Whether you have a
-              role in mind or just want to talk shop, my inbox is always open.
+              {t('footer.contactText')}
             </p>
 
             <div className="footer-actions">
               <a href="mailto:hervetusse@gmail.com" className="footer-btn footer-btn-primary">
                 <FaEnvelope />
-                Get in touch
+                {t('footer.getInTouch')}
               </a>
               <a
                 href="/Herve_Tusse_Resume.pdf"
@@ -43,7 +42,7 @@ const Footer = () => {
                 download
               >
                 <FaDownload />
-                Download CV
+                {t('hero.downloadCv')}
               </a>
             </div>
           </div>
@@ -100,10 +99,10 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {currentYear} Herve Tusse. Built with React.
+            {t('footer.copyright', { year: currentYear })}
           </p>
           <button className="footer-top-btn" onClick={scrollToTop}>
-            Back to top
+            {t('footer.backToTop')}
             <FaArrowUp />
           </button>
         </div>
