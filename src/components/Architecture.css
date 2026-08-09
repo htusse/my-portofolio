@@ -56,20 +56,6 @@
   color: var(--ink-3);
 }
 
-button.arch-node {
-  cursor: pointer;
-}
-
-button.arch-node:hover,
-button.arch-node:focus-visible {
-  border-color: var(--tone, var(--ink));
-}
-
-.arch-node.is-active {
-  border-color: var(--tone, var(--ink));
-  background: var(--tone-tint, var(--paper-2));
-}
-
 /* Sits on the wire, so it needs the panel's own ground behind it. */
 .arch-wire-label {
   position: absolute;

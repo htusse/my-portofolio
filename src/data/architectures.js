@@ -8,377 +8,222 @@
 // Three rules, all enforced by architectures.test.js:
 //   - an edge may only join adjacent layers
 //   - no layer may hold more than four nodes, and no label more than 22 chars
-//   - a node's `tech` must appear verbatim in that project's `technologies`
+//   - no node declares a `tech`, and no label names a product
 //
-// The last one is what keeps these records honest as project stacks are edited.
+// The last one is the disclosure decision: these are client systems, and the
+// diagrams describe roles, not the products behind them.
 // `kind: "external"` marks a third-party service and draws dashed.
 
 export const architectures = {
-  // Read from the real docker-compose and package manifests in the
-  // secret-sale-build workspace: three Next.js clients over one Medusa v2 API,
-  // with Postgres, Redis and Meilisearch behind it.
   "secret-sale": {
     layers: [
-      {
-        label: "Client",
-        nodes: [
-          { id: "store", label: "Storefront", tech: "Next.js 15" },
-          { id: "pos", label: "POS Admin" },
-          { id: "camp", label: "Campaign CMS" },
-        ],
-      },
-      {
-        label: "Service",
-        nodes: [{ id: "api", label: "MedusaJS v2 API", tech: "MedusaJS v2" }],
-      },
-      {
-        label: "Data & integrations",
-        nodes: [
-          { id: "pg", label: "PostgreSQL", tech: "PostgreSQL" },
-          { id: "redis", label: "Redis", tech: "Redis" },
-          { id: "meili", label: "Meilisearch", tech: "Meilisearch" },
-          { id: "pay", label: "Stripe · PayFast", kind: "external" },
-        ],
-      },
+      { label: "Client", nodes: [
+          { id: "store", label: "Storefront" },
+          { id: "pos", label: "Admin & POS" },
+          { id: "camp", label: "Campaign CMS" } ] },
+      { label: "Service", nodes: [{ id: "api", label: "Commerce API" }] },
+      { label: "Data & integrations", nodes: [
+          { id: "pg", label: "Relational store" },
+          { id: "redis", label: "Cache" },
+          { id: "meili", label: "Search index" },
+          { id: "pay", label: "Payment gateways", kind: "external" } ] },
     ],
     edges: [
-      ["store", "api"],
-      ["pos", "api"],
-      ["camp", "api"],
-      ["api", "pg"],
-      ["api", "redis"],
-      ["api", "meili", "index"],
+      ["store", "api"], ["pos", "api"], ["camp", "api"],
+      ["api", "pg"], ["api", "redis"], ["api", "meili", "index"],
       ["api", "pay", "checkout"],
     ],
   },
 
   "rectron-summit": {
     layers: [
-      {
-        label: "Client",
-        nodes: [
-          { id: "app", label: "Summit App", tech: "React Native" },
-          { id: "admin", label: "Admin Panel", tech: "React Admin Panel" },
-        ],
-      },
-      { label: "Service", nodes: [{ id: "api", label: "Node.js API", tech: "Node.js" }] },
-      {
-        label: "Firebase",
-        nodes: [
-          { id: "fs", label: "Firestore", tech: "Firebase" },
-          { id: "storage", label: "Cloud Storage", tech: "Firebase" },
-          { id: "fcm", label: "Cloud Messaging", tech: "Firebase" },
-        ],
-      },
+      { label: "Client", nodes: [
+          { id: "app", label: "Event app" },
+          { id: "admin", label: "Admin panel" } ] },
+      { label: "Service", nodes: [{ id: "api", label: "API server" }] },
+      { label: "Backend services", nodes: [
+          { id: "fs", label: "Document store" },
+          { id: "storage", label: "File storage" },
+          { id: "fcm", label: "Push delivery" } ] },
     ],
     edges: [
-      ["app", "api"],
-      ["admin", "api"],
-      ["api", "fs"],
-      ["api", "storage"],
-      ["api", "fcm", "push"],
+      ["app", "api"], ["admin", "api"],
+      ["api", "fs"], ["api", "storage"], ["api", "fcm", "push"],
     ],
   },
 
   "comic-con-africa": {
     layers: [
-      { label: "Client", nodes: [{ id: "app", label: "Event App", tech: "Expo" }] },
-      {
-        label: "Services",
-        nodes: [
-          { id: "strapi", label: "Strapi CMS", tech: "Strapi CMS" },
-          { id: "cognito", label: "AWS Cognito", tech: "AWS Cognito" },
-          { id: "fs", label: "Firestore", tech: "Firebase" },
-        ],
-      },
-      {
-        label: "Data & integrations",
-        nodes: [
+      { label: "Client", nodes: [{ id: "app", label: "Event app" }] },
+      { label: "Services", nodes: [
+          { id: "strapi", label: "Headless CMS" },
+          { id: "cognito", label: "Identity provider" },
+          { id: "fs", label: "Document store" } ] },
+      { label: "Data & integrations", nodes: [
           { id: "sdb", label: "Content store" },
-          { id: "howler", label: "Howler tickets", tech: "Howler API", kind: "external" },
-          { id: "quests", label: "Quest state" },
-        ],
-      },
+          { id: "howler", label: "Ticketing partner", kind: "external" },
+          { id: "quests", label: "Quest state" } ] },
     ],
     edges: [
-      ["app", "strapi"],
-      ["app", "cognito"],
-      ["app", "fs"],
-      ["strapi", "sdb"],
-      ["strapi", "howler", "tickets"],
-      ["fs", "quests"],
+      ["app", "strapi"], ["app", "cognito"], ["app", "fs"],
+      ["strapi", "sdb"], ["strapi", "howler", "tickets"], ["fs", "quests"],
     ],
   },
 
   "cricut-ambassador": {
     layers: [
-      { label: "Client", nodes: [{ id: "app", label: "Ambassador App", tech: "Expo" }] },
-      {
-        label: "Services",
-        nodes: [
-          { id: "strapi", label: "Strapi CMS", tech: "Strapi CMS" },
-          { id: "regional", label: "Regional APIs", tech: "Multi-region APIs" },
-          { id: "fb", label: "Firebase", tech: "Firebase" },
-        ],
-      },
-      {
-        label: "Data & integrations",
-        nodes: [
+      { label: "Client", nodes: [{ id: "app", label: "Ambassador app" }] },
+      { label: "Services", nodes: [
+          { id: "strapi", label: "Headless CMS" },
+          { id: "regional", label: "Regional APIs" },
+          { id: "fb", label: "Realtime backend" } ] },
+      { label: "Data & integrations", nodes: [
           { id: "sdb", label: "Content store" },
-          { id: "push", label: "Push delivery", tech: "Push Notifications" },
-          { id: "wallet", label: "Bank payouts", kind: "external" },
-        ],
-      },
+          { id: "push", label: "Push delivery" },
+          { id: "wallet", label: "Bank payouts", kind: "external" } ] },
     ],
     edges: [
-      ["app", "strapi"],
-      ["app", "regional"],
-      ["app", "fb"],
-      ["strapi", "sdb"],
-      ["fb", "push"],
-      ["regional", "wallet", "payouts"],
+      ["app", "strapi"], ["app", "regional"], ["app", "fb"],
+      ["strapi", "sdb"], ["fb", "push"], ["regional", "wallet", "payouts"],
     ],
   },
 
   "vaya-x": {
     layers: [
-      {
-        label: "Client",
-        nodes: [
-          { id: "app", label: "Rider & Driver", tech: "Expo" },
-          { id: "dash", label: "Fleet Dashboard", tech: "React" },
-        ],
-      },
-      {
-        label: "Services",
-        nodes: [
-          { id: "fns", label: "Cloud Functions", tech: "Cloud Functions" },
-          { id: "fs", label: "Firestore", tech: "Firebase" },
-          { id: "maps", label: "Google Maps", tech: "Google Maps", kind: "external" },
-        ],
-      },
-      {
-        label: "Integrations",
-        nodes: [
-          { id: "pay", label: "Payment gateways", tech: "Multi-payment APIs", kind: "external" },
-          { id: "push", label: "Notifications" },
-        ],
-      },
+      { label: "Client", nodes: [
+          { id: "app", label: "Rider & driver" },
+          { id: "dash", label: "Fleet dashboard" } ] },
+      { label: "Services", nodes: [
+          { id: "fns", label: "Serverless functions" },
+          { id: "fs", label: "Document store" },
+          { id: "maps", label: "Maps provider", kind: "external" } ] },
+      { label: "Integrations", nodes: [
+          { id: "pay", label: "Payment gateways", kind: "external" },
+          { id: "push", label: "Notifications" } ] },
     ],
     edges: [
-      ["app", "fns"],
-      ["app", "fs"],
-      ["app", "maps"],
-      ["dash", "fns"],
-      ["dash", "fs"],
-      ["fns", "pay", "checkout"],
-      ["fns", "push"],
+      ["app", "fns"], ["app", "fs"], ["app", "maps"],
+      ["dash", "fns"], ["dash", "fs"],
+      ["fns", "pay", "checkout"], ["fns", "push"],
     ],
   },
 
   joj: {
     layers: [
-      { label: "Client", nodes: [{ id: "app", label: "Festival App", tech: "React Native" }] },
-      {
-        label: "Services",
-        nodes: [
-          { id: "api", label: "Node.js API", tech: "Node.js" },
-          { id: "fs", label: "Firestore", tech: "Firebase" },
-        ],
-      },
-      {
-        label: "Integrations",
-        nodes: [
-          { id: "howler", label: "Howler tickets", tech: "Howler API", kind: "external" },
-          { id: "push", label: "Notifications" },
-        ],
-      },
+      { label: "Client", nodes: [{ id: "app", label: "Festival app" }] },
+      { label: "Services", nodes: [
+          { id: "api", label: "API server" },
+          { id: "fs", label: "Document store" } ] },
+      { label: "Integrations", nodes: [
+          { id: "howler", label: "Ticketing partner", kind: "external" },
+          { id: "push", label: "Notifications" } ] },
     ],
     edges: [
-      ["app", "api"],
-      ["app", "fs"],
-      ["api", "howler", "tickets"],
-      ["fs", "push"],
+      ["app", "api"], ["app", "fs"],
+      ["api", "howler", "tickets"], ["fs", "push"],
     ],
   },
 
   "equity-bank-portal": {
     layers: [
-      { label: "Client", nodes: [{ id: "web", label: "Angular Portal", tech: "Angular 7" }] },
-      {
-        label: "Service",
-        nodes: [
-          { id: "api", label: "Spring Boot API", tech: "Spring Boot" },
-          { id: "jwt", label: "JWT auth", tech: "JWT" },
-        ],
-      },
-      {
-        label: "Data",
-        nodes: [
-          { id: "mysql", label: "MySQL", tech: "MySQL" },
-          { id: "mongo", label: "MongoDB", tech: "MongoDB" },
-          { id: "fb", label: "Firebase", tech: "Firebase" },
-        ],
-      },
+      { label: "Client", nodes: [{ id: "web", label: "Web portal" }] },
+      { label: "Service", nodes: [
+          { id: "api", label: "Application API" },
+          { id: "jwt", label: "Token auth" } ] },
+      { label: "Data", nodes: [
+          { id: "mysql", label: "Relational store" },
+          { id: "mongo", label: "Document store" },
+          { id: "notify", label: "Notification service" } ] },
     ],
     edges: [
-      ["web", "api"],
-      ["web", "jwt"],
-      ["api", "mysql"],
-      ["api", "mongo"],
-      ["jwt", "fb"],
+      ["web", "api"], ["web", "jwt"],
+      ["api", "mysql"], ["api", "mongo"], ["api", "notify"],
     ],
   },
 
   "poster-builder": {
     layers: [
-      {
-        label: "Client",
-        nodes: [
-          { id: "app", label: "Poster Editor", tech: "React" },
-          { id: "canvas", label: "Fabric.js canvas", tech: "Fabric.js" },
-        ],
-      },
-      {
-        label: "Services",
-        nodes: [
-          { id: "fns", label: "Cloud Functions", tech: "Cloud Functions" },
-          { id: "fb", label: "Firestore & Auth", tech: "Firebase" },
-        ],
-      },
-      {
-        label: "Integrations",
-        nodes: [
-          { id: "openai", label: "OpenAI", tech: "OpenAI API", kind: "external" },
-          { id: "fonts", label: "Google Fonts", tech: "Google Fonts API", kind: "external" },
-          { id: "storage", label: "Cloud Storage", tech: "Firebase" },
-        ],
-      },
+      { label: "Client", nodes: [
+          { id: "app", label: "Editor app" },
+          { id: "canvas", label: "Canvas engine" } ] },
+      { label: "Services", nodes: [
+          { id: "fns", label: "Serverless functions" },
+          { id: "fb", label: "Auth & datastore" } ] },
+      { label: "Integrations", nodes: [
+          { id: "openai", label: "AI text service", kind: "external" },
+          { id: "fonts", label: "Font service", kind: "external" },
+          { id: "storage", label: "File storage" } ] },
     ],
     edges: [
-      ["app", "fb"],
-      ["app", "fns"],
-      ["canvas", "fns", "export"],
-      ["fns", "openai", "templates"],
-      ["fns", "fonts"],
-      ["fb", "storage"],
+      ["app", "fb"], ["app", "fns"], ["canvas", "fns", "export"],
+      ["fns", "openai", "templates"], ["fns", "fonts"], ["fb", "storage"],
     ],
   },
 
   "whatsapp-bot": {
     layers: [
-      { label: "User", nodes: [{ id: "wa", label: "WhatsApp user" }] },
-      {
-        label: "Platform",
-        nodes: [
-          { id: "meta", label: "WhatsApp Cloud", tech: "Meta WhatsApp API", kind: "external" },
-        ],
-      },
-      {
-        label: "Ingress",
-        nodes: [
-          { id: "ngrok", label: "ngrok tunnel", tech: "ngrok" },
-          { id: "hook", label: "Webhook endpoint", tech: "Webhooks" },
-        ],
-      },
-      {
-        label: "Bot",
-        nodes: [
-          { id: "srv", label: "Express server", tech: "Express" },
-          { id: "cmds", label: "Command handlers", tech: "Node.js" },
-        ],
-      },
+      { label: "User", nodes: [{ id: "wa", label: "Messaging user" }] },
+      { label: "Platform", nodes: [
+          { id: "meta", label: "Messaging platform", kind: "external" } ] },
+      { label: "Ingress", nodes: [
+          { id: "ngrok", label: "Tunnel" },
+          { id: "hook", label: "Webhook endpoint" } ] },
+      { label: "Bot", nodes: [
+          { id: "srv", label: "HTTP server" },
+          { id: "cmds", label: "Command handlers" } ] },
     ],
     edges: [
-      ["wa", "meta", "message"],
-      ["meta", "ngrok"],
-      ["meta", "hook"],
-      ["ngrok", "srv"],
-      ["hook", "cmds"],
+      ["wa", "meta", "message"], ["meta", "ngrok"], ["meta", "hook"],
+      ["ngrok", "srv"], ["hook", "cmds"],
     ],
   },
 
   jaride: {
     layers: [
-      {
-        label: "Client",
-        nodes: [
-          { id: "web", label: "WordPress site", tech: "WordPress" },
-          { id: "apps", label: "iOS & Android", tech: "Mobile Apps" },
-        ],
-      },
-      {
-        label: "Services",
-        nodes: [
-          { id: "api", label: "Multi-service API", tech: "Multi-service API" },
-          { id: "php", label: "PHP backend", tech: "PHP" },
-        ],
-      },
-      {
-        label: "Data & integrations",
-        nodes: [
-          { id: "db", label: "MySQL" },
-          { id: "pay", label: "Credits & payments", tech: "Payment Integration", kind: "external" },
-        ],
-      },
+      { label: "Client", nodes: [
+          { id: "web", label: "Web platform" },
+          { id: "apps", label: "Mobile apps" } ] },
+      { label: "Services", nodes: [
+          { id: "api", label: "Service API" },
+          { id: "php", label: "Application backend" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "db", label: "Relational store" },
+          { id: "pay", label: "Payments & credits", kind: "external" } ] },
     ],
     edges: [
-      ["web", "api"],
-      ["web", "php"],
-      ["apps", "api"],
-      ["api", "db"],
-      ["api", "pay"],
-      ["php", "db"],
+      ["web", "api"], ["web", "php"], ["apps", "api"],
+      ["api", "db"], ["api", "pay"], ["php", "db"],
     ],
   },
 
   jacasa: {
     layers: [
-      { label: "Client", nodes: [{ id: "web", label: "WordPress site", tech: "WordPress" }] },
-      {
-        label: "Services",
-        nodes: [
-          { id: "listings", label: "Real Estate API", tech: "Real Estate API" },
-          { id: "booking", label: "Booking System", tech: "Booking System" },
-          { id: "geo", label: "Location search", tech: "Geolocation" },
-        ],
-      },
-      { label: "Data", nodes: [{ id: "db", label: "MySQL" }] },
+      { label: "Client", nodes: [{ id: "web", label: "Web platform" }] },
+      { label: "Services", nodes: [
+          { id: "listings", label: "Listings API" },
+          { id: "booking", label: "Booking service" },
+          { id: "geo", label: "Location search" } ] },
+      { label: "Data", nodes: [{ id: "db", label: "Relational store" }] },
     ],
     edges: [
-      ["web", "listings"],
-      ["web", "booking"],
-      ["web", "geo"],
-      ["listings", "db"],
-      ["booking", "db"],
-      ["geo", "db"],
+      ["web", "listings"], ["web", "booking"], ["web", "geo"],
+      ["listings", "db"], ["booking", "db"], ["geo", "db"],
     ],
   },
 
   "jaride-eat": {
     layers: [
-      { label: "Client", nodes: [{ id: "web", label: "WordPress store", tech: "WordPress" }] },
-      {
-        label: "Services",
-        nodes: [
-          { id: "orders", label: "Food Delivery API", tech: "Food Delivery API" },
-          { id: "inv", label: "Inventory", tech: "Inventory Management" },
-        ],
-      },
-      {
-        label: "Data & integrations",
-        nodes: [
-          { id: "db", label: "MySQL" },
-          { id: "pay", label: "Payments", tech: "Payment Integration", kind: "external" },
-        ],
-      },
+      { label: "Client", nodes: [{ id: "web", label: "Web storefront" }] },
+      { label: "Services", nodes: [
+          { id: "orders", label: "Ordering API" },
+          { id: "inv", label: "Inventory service" } ] },
+      { label: "Data & integrations", nodes: [
+          { id: "db", label: "Relational store" },
+          { id: "pay", label: "Payments", kind: "external" } ] },
     ],
     edges: [
-      ["web", "orders"],
-      ["web", "inv"],
-      ["orders", "db"],
-      ["orders", "pay", "checkout"],
-      ["inv", "db"],
+      ["web", "orders"], ["web", "inv"],
+      ["orders", "db"], ["orders", "pay", "checkout"], ["inv", "db"],
     ],
   },
 };

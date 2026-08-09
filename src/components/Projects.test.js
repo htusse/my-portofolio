@@ -32,7 +32,10 @@ test('the toggle swaps the stage for the diagram', async () => {
 
   await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
 
-  expect(within(modal).getByRole('button', { name: /medusajs v2 api/i })).toBeInTheDocument();
+  // Exact match: "Commerce API" also appears inside the figure's longer
+  // accessible-description sentence, which a substring/regex match would
+  // ambiguously match too.
+  expect(within(modal).getByText('Commerce API')).toBeInTheDocument();
   expect(within(modal).queryByRole('button', { name: /next image/i })).not.toBeInTheDocument();
 });
 
@@ -50,7 +53,10 @@ test('arrow keys do not change the image while the diagram is showing', async ()
   await userEvent.keyboard('{ArrowRight}');
 
   // still on the diagram, and nothing threw trying to advance a hidden carousel
-  expect(within(modal).getByRole('button', { name: /medusajs v2 api/i })).toBeInTheDocument();
+  // Exact match: "Commerce API" also appears inside the figure's longer
+  // accessible-description sentence, which a substring/regex match would
+  // ambiguously match too.
+  expect(within(modal).getByText('Commerce API')).toBeInTheDocument();
 });
 
 test('reopening a project starts on screenshots again', async () => {
@@ -64,24 +70,6 @@ test('reopening a project starts on screenshots again', async () => {
     'aria-selected',
     'true'
   );
-});
-
-test('clicking a diagram node filters the grid by that technology', async () => {
-  render(<App />);
-  const modal = await openModalFor('Secret Sale');
-  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
-
-  // "Meilisearch" is also the name of a "Built with" chip elsewhere in the
-  // modal, so the click has to be scoped to the diagram itself.
-  const diagram = within(modal).getByRole('figure');
-  await userEvent.click(within(diagram).getByRole('button', { name: /meilisearch/i }));
-
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  // The active-filter pill's clear button is the one unambiguous, purpose-built
-  // affordance for "this is now filtering" — its name comes from aria-label,
-  // not shared content, so unlike the diagram node or the "Built with" chip it
-  // cannot be confused with anything else on the page.
-  expect(screen.getByRole('button', { name: /stop filtering by meilisearch/i })).toBeInTheDocument();
 });
 
 test('every card whose project has a diagram carries the marker', () => {

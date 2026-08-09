@@ -1,14 +1,13 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import Architecture, { describeArchitecture } from './Architecture';
 
 const RECORD = {
   layers: [
-    { label: 'Client', nodes: [{ id: 'app', label: 'Web App', tech: 'React' }] },
+    { label: 'Client', nodes: [{ id: 'app', label: 'Web App' }] },
     {
       label: 'Data',
       nodes: [
-        { id: 'db', label: 'PostgreSQL', tech: 'PostgreSQL' },
+        { id: 'db', label: 'PostgreSQL' },
         { id: 'pay', label: 'Stripe', kind: 'external' },
       ],
     },
@@ -16,45 +15,20 @@ const RECORD = {
   edges: [['app', 'db'], ['app', 'pay', 'checkout']],
 };
 
-test('a node carrying a tech is a button that reports the tech', async () => {
-  const onSelectTech = jest.fn();
-  render(<Architecture architecture={RECORD} onSelectTech={onSelectTech} />);
-
-  await userEvent.click(screen.getByRole('button', { name: /web app/i }));
-  expect(onSelectTech).toHaveBeenCalledWith('React');
-});
-
-test('a node with no tech is not interactive', () => {
-  render(<Architecture architecture={RECORD} onSelectTech={jest.fn()} />);
-  expect(screen.queryByRole('button', { name: /stripe/i })).not.toBeInTheDocument();
-  expect(screen.getByText('Stripe')).toBeInTheDocument();
-});
-
-test('a node whose tech is filtered reads as pressed', () => {
-  render(
-    <Architecture architecture={RECORD} activeTechs={['React']} onSelectTech={jest.fn()} />
-  );
-  expect(screen.getByRole('button', { name: /web app/i })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  );
-  expect(screen.getByRole('button', { name: /postgresql/i })).toHaveAttribute(
-    'aria-pressed',
-    'false'
-  );
+test('no node is interactive now that tech is gone', () => {
+  render(<Architecture architecture={RECORD} />);
+  expect(screen.queryAllByRole('button')).toHaveLength(0);
 });
 
 test('layer captions and edge labels render', () => {
-  render(<Architecture architecture={RECORD} onSelectTech={jest.fn()} />);
+  render(<Architecture architecture={RECORD} />);
   expect(screen.getByText('Client')).toBeInTheDocument();
   expect(screen.getByText('Data')).toBeInTheDocument();
   expect(screen.getByText('checkout')).toBeInTheDocument();
 });
 
 test('the wires are hidden from assistive technology', () => {
-  const { container } = render(
-    <Architecture architecture={RECORD} onSelectTech={jest.fn()} />
-  );
+  const { container } = render(<Architecture architecture={RECORD} />);
   const svg = container.querySelector('svg');
   expect(svg).toHaveAttribute('aria-hidden', 'true');
   // one path per edge, plus the arrowhead marker's own path
@@ -74,9 +48,7 @@ test('two edges between the same pair render as two distinct wires', () => {
       ],
       edges: [['app', 'db'], ['app', 'db', 'async']],
     };
-    const { container } = render(
-      <Architecture architecture={record} onSelectTech={jest.fn()} />
-    );
+    const { container } = render(<Architecture architecture={record} />);
 
     expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
     expect(consoleError).not.toHaveBeenCalledWith(
@@ -91,8 +63,8 @@ test('two edges between the same pair render as two distinct wires', () => {
 test('the marker id is unique per instance so two diagrams cannot collide', () => {
   const { container } = render(
     <>
-      <Architecture architecture={RECORD} onSelectTech={jest.fn()} />
-      <Architecture architecture={RECORD} onSelectTech={jest.fn()} />
+      <Architecture architecture={RECORD} />
+      <Architecture architecture={RECORD} />
     </>
   );
   const ids = [...container.querySelectorAll('marker')].map((m) => m.id);

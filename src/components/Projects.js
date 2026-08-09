@@ -698,11 +698,7 @@ const Projects = () => {
 
                     {activeTab === "arch" ? (
                       <div className="arch-frame">
-                        <Architecture
-                          architecture={selectedArchitecture}
-                          activeTechs={techFilters}
-                          onSelectTech={toggleTechFromModal}
-                        />
+                        <Architecture architecture={selectedArchitecture} />
                       </div>
                     ) : selectedProject.images && selectedProject.images.length > 0 ? (
                       <>

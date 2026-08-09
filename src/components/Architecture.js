@@ -6,10 +6,10 @@ import './Architecture.css';
  * An architecture diagram.
  *
  * The SVG draws the connectors and nothing else — every piece of text is HTML
- * sitting on top of it. That is deliberate: nodes with a technology need to be
- * real buttons, and text needs the page's own type rather than a font stack
- * declared inside an SVG. It also means the SVG can be hidden from assistive
- * technology outright, with the nodes themselves carrying the content.
+ * sitting on top of it. That is deliberate: text needs the page's own type
+ * rather than a font stack declared inside an SVG. It also means the SVG can
+ * be hidden from assistive technology outright, with the nodes themselves
+ * carrying the content.
  */
 
 // The accessible text for the whole figure. Generated rather than authored so
@@ -33,7 +33,7 @@ export const describeArchitecture = (architecture) => {
   return `Architecture diagram. ${layers}. Connections: ${edges}.`;
 };
 
-const Architecture = ({ architecture, activeTechs = [], onSelectTech }) => {
+const Architecture = ({ architecture }) => {
   // useId produces ":r1:", which is a legal id but breaks url(#…) parsing.
   const markerId = `arch-arrow-${useId().replace(/:/g, '')}`;
   const { width, height, nodes, labels, edges } = architectureLayout(architecture);
@@ -92,39 +92,15 @@ const Architecture = ({ architecture, activeTechs = [], onSelectTech }) => {
           </span>
         ))}
 
-      {nodes.map((node) => {
-        const style = { left: node.x, top: node.y, width: node.w, height: node.h };
-        const active = Boolean(node.tech) && activeTechs.includes(node.tech);
-        const className = [
-          'arch-node',
-          node.kind === 'external' ? 'is-external' : '',
-          active ? 'is-active' : '',
-        ]
-          .filter(Boolean)
-          .join(' ');
-
-        if (!node.tech) {
-          return (
-            <div key={node.id} className={className} style={style}>
-              {node.label}
-            </div>
-          );
-        }
-
-        return (
-          <button
-            key={node.id}
-            type="button"
-            className={className}
-            style={style}
-            onClick={() => onSelectTech(node.tech)}
-            aria-pressed={active}
-            title={active ? `Stop filtering by ${node.tech}` : `Filter by ${node.tech}`}
-          >
-            {node.label}
-          </button>
-        );
-      })}
+      {nodes.map((node) => (
+        <div
+          key={node.id}
+          className={`arch-node ${node.kind === 'external' ? 'is-external' : ''}`}
+          style={{ left: node.x, top: node.y, width: node.w, height: node.h }}
+        >
+          {node.label}
+        </div>
+      ))}
 
       <figcaption className="arch-caption">{describeArchitecture(architecture)}</figcaption>
     </figure>

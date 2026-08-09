@@ -80,15 +80,43 @@ describe('architecture records', () => {
     });
   });
 
-  // The assertion that stops hand-authored records rotting as stacks are edited.
-  test('every node tech appears verbatim in that project stack', () => {
+  // The disclosure decision: diagrams describe roles, never products. `tech`
+  // also surfaced the product name in a tooltip and in the accessibility tree,
+  // so it goes entirely rather than being hidden.
+  test('no node declares a tech', () => {
     entries.forEach(([id, record]) => {
-      const stack = projectsById.get(id).technologies;
       record.layers.forEach((layer) => {
         layer.nodes.forEach((node) => {
-          if (!node.tech) return;
-          expect(`${id}/${node.id}: ${node.tech}`)
-            .toBe(`${id}/${node.id}: ${stack.includes(node.tech) ? node.tech : `NOT IN STACK (${stack.join(', ')})`}`);
+          expect(`${id}/${node.id}: ${'tech' in node ? 'HAS TECH' : 'clean'}`)
+            .toBe(`${id}/${node.id}: clean`);
+        });
+      });
+    });
+  });
+
+  // Curated rather than derived from `technologies`: that array holds generic
+  // entries too ("Booking System", "Payment Integration"), and matching against
+  // it would reject legitimate role labels.
+  const PRODUCT_NAMES = [
+    'Next.js', 'MedusaJS', 'Medusa', 'PostgreSQL', 'Postgres', 'Redis',
+    'Meilisearch', 'Stripe', 'PayFast', 'SendGrid', 'Firebase', 'Firestore',
+    'Strapi', 'Cognito', 'AWS', 'Howler', 'Expo', 'React', 'Angular',
+    'Spring', 'MongoDB', 'MySQL', 'WordPress', 'PHP', 'Node.js', 'Express',
+    'ngrok', 'Meta', 'WhatsApp', 'OpenAI', 'Google', 'Fabric', 'Material-UI',
+    'jQuery', 'Docker', 'TypeScript', 'Tailwind', 'Shadcn', 'Sentry',
+    'Payload', 'Cricut', 'Zoom',
+  ];
+
+  test('no label or layer caption names a product', () => {
+    entries.forEach(([id, record]) => {
+      record.layers.forEach((layer) => {
+        const texts = [layer.label, ...layer.nodes.map((n) => n.label)];
+        texts.forEach((text) => {
+          const hit = PRODUCT_NAMES.find((name) =>
+            text.toLowerCase().includes(name.toLowerCase())
+          );
+          expect(`${id}: "${text}" ${hit ? `NAMES ${hit}` : 'is generic'}`)
+            .toBe(`${id}: "${text}" is generic`);
         });
       });
     });
