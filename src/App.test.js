@@ -32,6 +32,19 @@ test('offers the resume for download', () => {
   });
 });
 
+// The href test above only proves the link points somewhere. This proves the
+// somewhere exists — a renamed or missing CV would otherwise ship a dead
+// download with a green suite.
+test('the CV the links point at actually exists and is a PDF', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const cv = path.resolve(__dirname, '../public/Herve_Tusse_Resume.pdf');
+
+  expect(fs.existsSync(cv)).toBe(true);
+  const head = fs.readFileSync(cv).subarray(0, 5).toString('latin1');
+  expect(head).toBe('%PDF-');
+});
+
 test('does not label any project with a status badge', () => {
   render(<App />);
   expect(screen.queryByText(/^completed$/i)).not.toBeInTheDocument();
