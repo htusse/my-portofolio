@@ -623,11 +623,11 @@ export const projects = [
 ];
 
 export const categories = [
-    { key: "all", label: "All Projects" },
-    { key: "mobile", label: "Mobile Apps" },
-    { key: "web", label: "Web Applications" },
-    { key: "wordpress", label: "WordPress Plugins" },
-    { key: "strapi", label: "Strapi Plugins" }
+    { key: "all", labelKey: "category.all" },
+    { key: "mobile", labelKey: "category.mobile" },
+    { key: "web", labelKey: "category.web" },
+    { key: "wordpress", labelKey: "category.wordpress" },
+    { key: "strapi", labelKey: "category.strapi" }
 ];
 
 // Each kind of work gets its own hue, so the site can be scanned by colour.

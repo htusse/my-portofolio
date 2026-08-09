@@ -14,7 +14,6 @@ import {
   FaCheck,
 } from "react-icons/fa";
 import {
-  projects,
   categories,
   toneStyle,
   selectProjects,
@@ -22,8 +21,8 @@ import {
 } from "../data/projects";
 import { useSite, SORTS, scrollToSection } from "../SiteContext";
 import { useI18n } from "../i18n";
+import { useContent } from "../i18n/useContent";
 import { formatPeriod } from "../i18n/format";
-import { architectureFor } from "../data/architectures";
 import Architecture from "./Architecture";
 import "./Projects.css";
 
@@ -142,6 +141,7 @@ const Projects = () => {
     clearFilters,
   } = useSite();
   const { lang, t } = useI18n();
+  const { projects, architectures } = useContent();
 
   const [currentProject, setCurrentProject] = useState(0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -152,26 +152,24 @@ const Projects = () => {
   // itself lives only in SiteContext — a local mirror here used to drift out
   // of sync with it (see Projects.test.js for the bug that produced).
   const selectedArchitecture = selectedProject
-    ? architectureFor(selectedProject.id)
+    ? architectures[selectedProject.id]
     : undefined;
   const activeTab = selectedArchitecture ? projectTab : "shots";
 
-  const filteredProjects = selectProjects({
-    query,
-    category: categoryFilter,
-    techs: techFilters,
-    sort,
-  });
+  const filteredProjects = selectProjects(
+    { query, category: categoryFilter, techs: techFilters, sort },
+    projects,
+    lang
+  );
 
   // Counts shown against each category reflect the filters already applied, so
   // a reader can see which options still lead somewhere before clicking.
   const categoryCounts = categories.reduce((acc, category) => {
-    acc[category.key] = selectProjects({
-      query,
-      category: category.key,
-      techs: techFilters,
-      sort,
-    }).length;
+    acc[category.key] = selectProjects(
+      { query, category: category.key, techs: techFilters, sort },
+      projects,
+      lang
+    ).length;
     return acc;
   }, {});
 
@@ -333,14 +331,11 @@ const Projects = () => {
       <div className="container">
         <header className="masthead reveal">
           <div className="masthead-rule">
-            <span className="masthead-label">Selected work</span>
-            <span className="masthead-note">{projects.length} projects</span>
+            <span className="masthead-label">{t('projects.label')}</span>
+            <span className="masthead-note">{t('projects.count', { count: projects.length })}</span>
           </div>
-          <h2 className="masthead-title">Things I have shipped</h2>
-          <p className="masthead-lede">
-            Client platforms, mobile apps and internal tools — designed, built,
-            deployed and maintained.
-          </p>
+          <h2 className="masthead-title">{t('projects.title')}</h2>
+          <p className="masthead-lede">{t('projects.lede')}</p>
         </header>
 
         {/* Featured spread */}
@@ -349,19 +344,19 @@ const Projects = () => {
             className="featured reveal"
             role="group"
             aria-roledescription="carousel"
-            aria-label="Featured projects — use the left and right arrow keys"
+            aria-label={t('a11y.featuredCarousel')}
             tabIndex={0}
             onKeyDown={onCarouselKeyDown}
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
           >
             <div className="featured-bar">
-              <span className="featured-label">Featured</span>
+              <span className="featured-label">{t('projects.featured')}</span>
               <div className="featured-nav">
                 <button
                   className="step-btn"
                   onClick={() => navigateToProject("prev")}
-                  aria-label="Previous featured project"
+                  aria-label={t('a11y.prevFeatured')}
                 >
                   <FaChevronLeft />
                 </button>
@@ -372,7 +367,7 @@ const Projects = () => {
                 <button
                   className="step-btn"
                   onClick={() => navigateToProject("next")}
-                  aria-label="Next featured project"
+                  aria-label={t('a11y.nextFeatured')}
                 >
                   <FaChevronRight />
                 </button>
@@ -391,8 +386,8 @@ const Projects = () => {
               <div className="featured-body">
                 <p className="featured-type">
                   {featured.type}
-                  {architectureFor(featured.id) && (
-                    <span className="card-arch-flag">Architecture</span>
+                  {architectures[featured.id] && (
+                    <span className="card-arch-flag">{t('projects.architecture')}</span>
                   )}
                 </p>
                 <h3 className="featured-title">{featured.title}</h3>
@@ -432,7 +427,7 @@ const Projects = () => {
                     className="link-quiet"
                     onClick={() => openProjectModal(featured)}
                   >
-                    Full details
+                    {t('projects.fullDetails')}
                     <FaArrowRight />
                   </button>
                 </div>
@@ -451,15 +446,15 @@ const Projects = () => {
                 className="search-input"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, clients, stack…"
-                aria-label="Search projects"
+                placeholder={t('projects.searchPlaceholder')}
+                aria-label={t('a11y.searchProjects')}
               />
               {query && (
                 <button
                   type="button"
                   className="search-clear"
                   onClick={() => setQuery("")}
-                  aria-label="Clear search"
+                  aria-label={t('a11y.clearSearch')}
                 >
                   <FaTimes />
                 </button>
@@ -467,7 +462,7 @@ const Projects = () => {
             </div>
 
             <div className="sort-control">
-              <span className="filters-label" id="sort-label">Sort</span>
+              <span className="filters-label" id="sort-label">{t('projects.sort')}</span>
               <div className="sort-options" role="group" aria-labelledby="sort-label">
                 {SORTS.map((option) => (
                   <button
@@ -477,7 +472,7 @@ const Projects = () => {
                     onClick={() => setSort(option.key)}
                     aria-pressed={sort === option.key}
                   >
-                    {option.label}
+                    {t(option.labelKey)}
                   </button>
                 ))}
               </div>
@@ -485,7 +480,7 @@ const Projects = () => {
           </div>
 
           <div className="filters-row">
-            <span className="filters-label">Type</span>
+            <span className="filters-label">{t('projects.type')}</span>
             <div className="filter-list">
               {categories.map((category) => {
                 const count = categoryCounts[category.key];
@@ -497,7 +492,7 @@ const Projects = () => {
                     onClick={() => setCategoryFilter(category.key)}
                     disabled={count === 0 && categoryFilter !== category.key}
                   >
-                    {category.label}
+                    {t(category.labelKey)}
                     <span className="filter-count">{count}</span>
                   </button>
                 );
@@ -506,7 +501,7 @@ const Projects = () => {
           </div>
 
           <div className="filters-row">
-            <span className="filters-label">Stack</span>
+            <span className="filters-label">{t('projects.stack')}</span>
             <div className="stack-area">
               <div className="stack-selected">
                 {techFilters.map((tech) => (
@@ -571,7 +566,7 @@ const Projects = () => {
             {hasFilters && (
               <button type="button" className="filters-clear" onClick={clearFilters}>
                 <FaTimes aria-hidden="true" />
-                Clear all
+                {t('projects.clearAll')}
               </button>
             )}
           </div>
@@ -580,14 +575,14 @@ const Projects = () => {
         {/* All projects */}
         {filteredProjects.length === 0 && (
           <div className="projects-empty">
-            <p className="projects-empty-title">Nothing matches all of that.</p>
+            <p className="projects-empty-title">{t('projects.empty')}</p>
             <p className="projects-empty-hint">
               {techFilters.length > 1
                 ? "Projects have to carry every technology you pick — try removing one."
                 : "Try a broader search, or a different type."}
             </p>
             <button type="button" className="btn btn-ghost" onClick={clearFilters}>
-              Clear all filters
+              {t('projects.clearAllFilters')}
             </button>
           </div>
         )}
@@ -614,8 +609,8 @@ const Projects = () => {
               <div className="card-body">
                 <p className="card-type">
                   {project.type}
-                  {architectureFor(project.id) && (
-                    <span className="card-arch-flag">Architecture</span>
+                  {architectures[project.id] && (
+                    <span className="card-arch-flag">{t('projects.architecture')}</span>
                   )}
                 </p>
                 <h3 className="card-title">{project.title}</h3>
@@ -645,7 +640,7 @@ const Projects = () => {
                     className="card-details"
                     onClick={() => openProjectModal(project)}
                   >
-                    Details
+                    {t('projects.details')}
                     <FaArrowRight />
                   </button>
                 </div>
@@ -672,7 +667,7 @@ const Projects = () => {
                 <button
                   className="modal-close-btn"
                   onClick={closeProjectModal}
-                  aria-label="Close"
+                  aria-label={t('a11y.close')}
                 >
                   <FaTimes />
                 </button>
@@ -680,14 +675,14 @@ const Projects = () => {
                 <div className={`modal-content ${activeTab === "arch" ? "is-arch" : ""}`}>
                   <div className="modal-image-section">
                     {selectedArchitecture && (
-                      <div className="media-tabs" aria-label="Project media">
+                      <div className="media-tabs" aria-label={t('a11y.projectMedia')}>
                         <button
                           type="button"
                           className={`media-tab ${activeTab === "shots" ? "is-active" : ""}`}
                           aria-pressed={activeTab === "shots"}
                           onClick={() => setProjectTab("shots")}
                         >
-                          Screenshots
+                          {t('projects.screenshots')}
                         </button>
                         <button
                           type="button"
@@ -695,7 +690,7 @@ const Projects = () => {
                           aria-pressed={activeTab === "arch"}
                           onClick={() => setProjectTab("arch")}
                         >
-                          Architecture
+                          {t('projects.architecture')}
                         </button>
                       </div>
                     )}
@@ -718,14 +713,14 @@ const Projects = () => {
                               <button
                                 className="modal-nav-btn prev"
                                 onClick={() => navigateImage("prev")}
-                                aria-label="Previous image"
+                                aria-label={t('a11y.prevImage')}
                               >
                                 <FaChevronLeft />
                               </button>
                               <button
                                 className="modal-nav-btn next"
                                 onClick={() => navigateImage("next")}
-                                aria-label="Next image"
+                                aria-label={t('a11y.nextImage')}
                               >
                                 <FaChevronRight />
                               </button>
@@ -778,7 +773,7 @@ const Projects = () => {
 
                     {selectedProject.benefits?.length > 0 && (
                       <div className="modal-block">
-                        <h4 className="modal-block-title">Highlights</h4>
+                        <h4 className="modal-block-title">{t('projects.highlights')}</h4>
                         <ul className="modal-benefits">
                           {selectedProject.benefits.map((benefit, idx) => (
                             <li key={idx}>{benefit}</li>
@@ -788,7 +783,7 @@ const Projects = () => {
                     )}
 
                     <div className="modal-block">
-                      <h4 className="modal-block-title">Built with</h4>
+                      <h4 className="modal-block-title">{t('projects.builtWith')}</h4>
                       <div className="chip-row">
                         {selectedProject.technologies.map((tech) => (
                           <TechChip

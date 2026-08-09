@@ -24,9 +24,9 @@ import { canonicalTech } from './data/projects';
 const SiteContext = createContext(null);
 
 export const SORTS = [
-  { key: 'recent', label: 'Newest' },
-  { key: 'oldest', label: 'Oldest' },
-  { key: 'az', label: 'A–Z' },
+  { key: 'recent', labelKey: 'sort.recent' },
+  { key: 'oldest', labelKey: 'sort.oldest' },
+  { key: 'az', labelKey: 'sort.az' },
 ];
 
 const DEFAULTS = { query: '', category: 'all', techs: [], sort: 'recent' };

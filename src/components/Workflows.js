@@ -1,23 +1,25 @@
 import React from "react";
-import { workflows, workflowToneStyle } from "../data/workflows";
+import { workflowToneStyle } from "../data/workflows";
+import { useT } from "../i18n";
+import { useContent } from "../i18n/useContent";
 import "./Workflows.css";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-const Workflows = () => (
+const Workflows = () => {
+  const t = useT();
+  const { workflows } = useContent();
+
+  return (
   <section id="workflows" className="workflows">
     <div className="container">
       <header className="masthead reveal">
         <div className="masthead-rule">
-          <span className="masthead-label">Automation</span>
-          <span className="masthead-note">{workflows.length} workflows</span>
+          <span className="masthead-label">{t('workflows.label')}</span>
+          <span className="masthead-note">{t('workflows.count', { count: workflows.length })}</span>
         </div>
-        <h2 className="masthead-title">Work that runs without me</h2>
-        <p className="masthead-lede">
-          Scheduled n8n pipelines built on free tooling — each one takes a
-          repetitive job I kept skipping and turns it into something that
-          arrives on its own.
-        </p>
+        <h2 className="masthead-title">{t('workflows.title')}</h2>
+        <p className="masthead-lede">{t('workflows.lede')}</p>
       </header>
 
       <div className="workflow-list">
@@ -42,7 +44,7 @@ const Workflows = () => (
 
             <div className="workflow-body">
               <div className="workflow-main">
-                <h4 className="workflow-block-title">Pipeline</h4>
+                <h4 className="workflow-block-title">{t('workflows.pipeline')}</h4>
                 {/* The stages are the substance of a workflow, so they get the
                     wide column: a numbered spine you can read top to bottom. */}
                 <ol className="pipeline">
@@ -63,7 +65,7 @@ const Workflows = () => (
                   ))}
                 </ol>
 
-                <h4 className="workflow-block-title">Notes</h4>
+                <h4 className="workflow-block-title">{t('workflows.notes')}</h4>
                 <ul className="workflow-notes">
                   {workflow.notes.map((note) => (
                     <li key={note}>{note}</li>
@@ -72,7 +74,7 @@ const Workflows = () => (
               </div>
 
               <aside className="workflow-side">
-                <h4 className="workflow-block-title">At a glance</h4>
+                <h4 className="workflow-block-title">{t('workflows.atAGlance')}</h4>
                 <dl className="workflow-facts">
                   {workflow.facts.map((fact) => (
                     <div className="workflow-fact" key={fact.key}>
@@ -82,7 +84,7 @@ const Workflows = () => (
                   ))}
                 </dl>
 
-                <h4 className="workflow-block-title">Built with</h4>
+                <h4 className="workflow-block-title">{t('workflows.builtWith')}</h4>
                 <div className="workflow-chips">
                   {workflow.stack.map((tech) => (
                     <span key={tech} className="chip">
@@ -97,6 +99,7 @@ const Workflows = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Workflows;

@@ -1,13 +1,16 @@
 import React from "react";
-import { skillCategories, totalSkills } from "../data/skills";
-import { useSite } from "../SiteContext";
 import { projects, normalizeTech } from "../data/projects";
+import { useSite } from "../SiteContext";
+import { useT } from "../i18n";
+import { useContent } from "../i18n/useContent";
 import "./Skills.css";
 
 // A chip is only worth making clickable if it leads somewhere, so match each
 // skill against the project stacks once and let the rest render as plain text.
 // Same normalisation the grid filters with, so the two never disagree about
-// whether a technology has work behind it.
+// whether a technology has work behind it. Technology names never translate
+// (see PROJECT_FIELDS in useContent.js), so this is safe to build once from
+// the English data rather than re-derive per language.
 const techWithWork = new Set(
   projects.flatMap((project) => project.technologies.map(normalizeTech))
 );
@@ -16,21 +19,20 @@ const hasWork = (name) => techWithWork.has(normalizeTech(name));
 
 const Skills = () => {
   const { filterByTech } = useSite();
+  const t = useT();
+  const { skillCategories } = useContent();
+  const totalSkills = skillCategories.reduce((sum, cat) => sum + cat.skills.length, 0);
 
   return (
     <section id="skills" className="skills">
       <div className="container">
         <header className="masthead reveal">
           <div className="masthead-rule">
-            <span className="masthead-label">Skills</span>
-            <span className="masthead-note">{totalSkills} technologies</span>
+            <span className="masthead-label">{t('skills.label')}</span>
+            <span className="masthead-note">{t('skills.count', { count: totalSkills })}</span>
           </div>
-          <h2 className="masthead-title">What I work with</h2>
-          <p className="masthead-lede">
-            The tools I reach for day to day, grouped by where they sit in the
-            stack. Years are time spent building with them in production — pick
-            any one to see the projects it was used on.
-          </p>
+          <h2 className="masthead-title">{t('skills.title')}</h2>
+          <p className="masthead-lede">{t('skills.lede')}</p>
         </header>
 
         <div className="skills-matrix">
@@ -60,7 +62,7 @@ const Skills = () => {
                       <span className="skill-chip-name">{skill.name}</span>
                       <span className="skill-chip-years">{skill.years}y</span>
                       {skill.certified && (
-                        <span className="skill-chip-cert">Certified</span>
+                        <span className="skill-chip-cert">{t('skills.certified')}</span>
                       )}
                     </>
                   );
