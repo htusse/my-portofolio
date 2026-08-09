@@ -160,3 +160,41 @@ describe('theme.css', () => {
     expect(new Set(grounds).size).toBe(THEME_IDS.length);
   });
 });
+
+// The screenshots are themselves on white. A tinted or dark bed frames them
+// instead of letting them sit in the card, so the bed is white in every theme —
+// it is the one surface that deliberately does not follow the palette.
+const MEDIA_BEDS = [
+  ['components/Projects.css', '.card-media'],
+  ['components/Projects.css', '.featured-media'],
+  ['components/Projects.css', '.image-item'],
+  ['components/Projects.css', '.modal-image-section'],
+  ['components/Projects.css', '.modal-thumbnail'],
+  ['components/Hero.css', '.index-preview-frame'],
+];
+
+describe('image beds', () => {
+  test(':root defines the bed as opaque white', () => {
+    const root = parseBlocks(readCss('App.css'))[':root'];
+    expect(root['--media-bed']).toBe('#ffffff');
+  });
+
+  test.each(MEDIA_BEDS)('%s %s sits on --media-bed', (file, selector) => {
+    const css = readCss(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    // Anchored to line start: unanchored, `.image-item` also matches the tail of
+    // `.images-grid.grid-single .image-item {`, a different rule with no background.
+    const rule = new RegExp(`^\\${selector}\\s*\\{([^}]*)\\}`, 'm').exec(css);
+    expect(rule).not.toBeNull();
+    const background = /(?:^|[\s;])background\s*:\s*([^;]+);/.exec(rule[1]);
+    expect(background).not.toBeNull();
+    expect(background[1].trim()).toBe('var(--media-bed)');
+  });
+
+  test('no theme overrides it — a dark bed under a white screenshot is the bug', () => {
+    const offenders = THEME_IDS.filter((id) => {
+      const tokens = themeBlocks[`:root[data-theme="${id}"]`] || {};
+      return '--media-bed' in tokens;
+    });
+    expect(offenders).toEqual([]);
+  });
+});

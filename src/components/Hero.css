@@ -155,7 +155,7 @@
   aspect-ratio: 2 / 1;
   padding: 0.6rem;
   overflow: hidden;
-  background: var(--card);
+  background: var(--media-bed);
 }
 
 /* Contained, like every other image on the site. Cover filled the frame more

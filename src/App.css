@@ -100,6 +100,12 @@
   --glass: rgba(251, 250, 247, 0.9);        /* floating control over media */
   --on-accent: #ffffff;                     /* text on an accent-filled ground */
 
+  /* The bed a screenshot sits on. White in every theme, on purpose: the
+     screenshots are themselves on white, so a tinted or dark bed frames them
+     instead of letting them sit in the card. This is the one surface that does
+     not follow the palette — no theme block may override it. */
+  --media-bed: #ffffff;
+
   /* --- Inverted surface --------------------------------------------------
      The Automation band and the footer are a different sheet, not the same
      paper. They used to hardcode "dark ground, light type", which is
