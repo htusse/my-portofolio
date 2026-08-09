@@ -1,0 +1,98 @@
+{
+  "ui": {
+    "nav.home": "Home",
+    "nav.work": "Work",
+    "nav.automation": "Automation",
+    "nav.skills": "Skills",
+
+    "header.search": "Search",
+    "header.cv": "CV",
+    "a11y.searchCommands": "Search projects and commands",
+    "a11y.openMenu": "Open menu",
+    "a11y.closeMenu": "Close menu",
+    "a11y.email": "Send email",
+    "a11y.phone": "Call phone",
+    "a11y.linkedin": "Visit LinkedIn profile",
+    "a11y.github": "Visit GitHub profile",
+
+    "hero.role": "Full Stack Engineer",
+    "hero.location": "Pretoria, South Africa",
+    "hero.lede": "I build web and mobile applications end to end — React and React Native front ends, the Node.js services and APIs behind them, and the Linux deployments that keep them running.",
+    "hero.viewWork": "View the work",
+    "hero.downloadCv": "Download CV",
+    "hero.recentWork": "Recent work",
+    "hero.totalCount": "{count} total",
+    "hero.seeEvery": "See every project",
+    "a11y.localTime": "Local time {time}",
+    "a11y.openProject": "Open {title}",
+
+    "projects.label": "Selected work",
+    "projects.title": "Things I have shipped",
+    "projects.featured": "Featured",
+    "projects.architecture": "Architecture",
+    "projects.searchPlaceholder": "Search projects, clients, stack…",
+    "projects.sort": "Sort",
+    "projects.type": "Type",
+    "projects.stack": "Stack",
+    "projects.empty": "Nothing matches all of that.",
+    "projects.highlights": "Highlights",
+    "projects.builtWith": "Built with",
+    "projects.present": "Present",
+    "a11y.featuredCarousel": "Featured projects — use the left and right arrow keys",
+    "a11y.prevFeatured": "Previous featured project",
+    "a11y.nextFeatured": "Next featured project",
+    "a11y.searchProjects": "Search projects",
+    "a11y.clearSearch": "Clear search",
+    "a11y.close": "Close",
+    "a11y.projectMedia": "Project media",
+    "a11y.prevImage": "Previous image",
+    "a11y.nextImage": "Next image",
+
+    "category.all": "All Projects",
+    "category.mobile": "Mobile Apps",
+    "category.web": "Web Applications",
+    "category.wordpress": "WordPress Plugins",
+    "category.strapi": "Strapi Plugins",
+
+    "sort.recent": "Newest",
+    "sort.oldest": "Oldest",
+    "sort.az": "A–Z",
+
+    "workflows.label": "Automation",
+    "workflows.title": "Work that runs without me",
+    "workflows.pipeline": "Pipeline",
+    "workflows.notes": "Notes",
+    "workflows.atAGlance": "At a glance",
+    "workflows.builtWith": "Built with",
+
+    "skills.label": "Skills",
+    "skills.title": "What I work with",
+    "skills.certified": "Certified",
+
+    "footer.contactLabel": "Contact",
+    "footer.contactTitle": "Let’s build something together",
+    "footer.direct": "Direct",
+    "footer.location": "Pretoria, South Africa",
+
+    "copyEmail.copy": "Copy",
+    "copyEmail.copied": "Copied",
+    "a11y.copyEmail": "Copy email address",
+    "a11y.emailCopied": "Email address copied",
+
+    "palette.copied": "Email copied",
+    "a11y.palette": "Search and commands",
+    "palette.placeholder": "Search projects, workflows, technologies…",
+    "a11y.paletteInput": "Search projects, workflows, technologies",
+
+    "theme.appearance": "Appearance",
+    "theme.colour": "Colour",
+    "theme.layout": "Layout",
+    "a11y.theme": "Theme: {label}",
+
+    "language.label": "Language",
+    "a11y.language": "Language: {label}",
+
+    "meta.title": "Herve Tusse - Full Stack Software Engineer",
+    "meta.description": "Full Stack Software Engineer building web and mobile applications end to end."
+  }
+}
