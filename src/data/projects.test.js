@@ -8,23 +8,36 @@ import {
 
 describe('periodEnd', () => {
   test('orders by the end of the period, not the start', () => {
-    expect(periodEnd('January 2021 - January 2022')).toBeGreaterThan(
-      periodEnd('August 2020 - September 2020')
+    expect(periodEnd({ start: '2021-01', end: '2022-01' })).toBeGreaterThan(
+      periodEnd({ start: '2020-08', end: '2020-09' })
     );
   });
 
   test('treats a bare year as late in that year', () => {
-    expect(periodEnd('2024')).toBeGreaterThan(periodEnd('January 2024 - March 2024'));
-    expect(periodEnd('2024')).toBeLessThan(periodEnd('2025'));
+    expect(periodEnd({ start: '2024', end: '2024' })).toBeGreaterThan(
+      periodEnd({ start: '2024-01', end: '2024-03' })
+    );
+    expect(periodEnd({ start: '2024', end: '2024' })).toBeLessThan(
+      periodEnd({ start: '2025', end: '2025' })
+    );
   });
 
   test('sorts ongoing work above everything finished', () => {
-    expect(periodEnd('January 2025 - Present')).toBeGreaterThan(periodEnd('December 2025'));
+    expect(periodEnd({ start: '2025-01', end: 'present' })).toBeGreaterThan(
+      periodEnd({ start: '2025-12', end: '2025-12' })
+    );
   });
 
-  test('does not throw on an unparseable period', () => {
-    expect(periodEnd('')).toBe(0);
-    expect(periodEnd('sometime')).toBe(0);
+  test('does not throw on a record with no dates', () => {
+    expect(periodEnd({})).toBe(0);
+    expect(periodEnd()).toBe(0);
+    expect(periodEnd({ end: 'sometime' })).toBe(0);
+  });
+
+  test('every project carries dates it can be sorted by', () => {
+    projects.forEach((project) => {
+      expect(`${project.id}: ${periodEnd(project) > 0}`).toBe(`${project.id}: true`);
+    });
   });
 });
 
@@ -79,9 +92,9 @@ describe('selectProjects', () => {
     // Ordering is asserted as monotonic rather than as an exact mirror: several
     // projects share an end period, and a stable sort keeps tied items in the
     // same relative order in both directions.
-    const newest = selectProjects({ category: 'all', query: 'a' }).map((p) => periodEnd(p.period));
+    const newest = selectProjects({ category: 'all', query: 'a' }).map((p) => periodEnd(p));
     const oldest = selectProjects({ category: 'all', query: 'a', sort: 'oldest' }).map((p) =>
-      periodEnd(p.period)
+      periodEnd(p)
     );
 
     expect(newest.length).toBeGreaterThan(1);

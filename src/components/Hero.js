@@ -2,18 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { FaLinkedin, FaGithub, FaEnvelope, FaArrowDown, FaArrowRight, FaExpand } from 'react-icons/fa';
 import { projects, toneStyle } from '../data/projects';
 import { useSite, scrollToSection } from '../SiteContext';
+import { endYear } from '../i18n/format';
 import CopyEmail from './CopyEmail';
 import './Hero.css';
 
-// Projects carry a human-readable period ("August 2025 - September 2025",
-// "2024"). The index only needs the year the work wrapped up.
-const endYear = (period = '') => {
-  const years = period.match(/\d{4}/g);
-  return years ? years[years.length - 1] : '';
-};
-
 const indexEntries = [...projects]
-  .sort((a, b) => Number(endYear(b.period)) - Number(endYear(a.period)))
+  .sort((a, b) => Number(endYear(b)) - Number(endYear(a)))
   // Five rows plus the preview: enough to show range without the panel
   // towering over the nameplate column beside it.
   .slice(0, 5);
@@ -162,7 +156,7 @@ const Hero = () => {
                     onFocus={() => setActiveIndex(index)}
                     onClick={() => openProject(project)}
                   >
-                    <span className="index-year">{endYear(project.period)}</span>
+                    <span className="index-year">{endYear(project)}</span>
                     <span className="index-title">{project.title}</span>
                     <span className="index-stack">{project.technologies[0]}</span>
                   </button>

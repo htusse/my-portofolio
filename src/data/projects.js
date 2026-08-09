@@ -5,7 +5,8 @@ export const projects = [
     {
       id: "secret-sale",
       title: "Secret Sale - E-commerce Platform",
-      period: "August 2025 - September 2025",
+      start: "2025-08",
+      end: "2025-09",
       category: "web",
       type: "Full-Stack E-commerce Solution",
       description:
@@ -38,7 +39,8 @@ export const projects = [
     {
       id: "jaride",
       title: "Jaride - Multi-Service Platform",
-      period: "January 2024 - March 2024",
+      start: "2024-01",
+      end: "2024-03",
       category: "web",
       type: "WordPress Multi-Service Platform",
       description:
@@ -70,7 +72,8 @@ export const projects = [
     {
       id: "jacasa",
       title: "JaCASA - Accommodation Platform",
-      period: "June 2024 - November 2024",
+      start: "2024-06",
+      end: "2024-11",
       category: "web",
       type: "WordPress Real Estate Platform",
       description:
@@ -99,7 +102,8 @@ export const projects = [
     {
       id: "jaride-eat",
       title: "Jaride Eat - Food Delivery Platform",
-      period: "April 2024 - October 2024",
+      start: "2024-04",
+      end: "2024-10",
       category: "web",
       type: "WordPress Food Delivery Platform",
       description:
@@ -128,7 +132,8 @@ export const projects = [
     {
       id: "esorpa",
       title: "Esorpa Inc Corporate Website",
-      period: "March 2024 - April 2024",
+      start: "2024-03",
+      end: "2024-04",
       category: "web",
       type: "React Corporate Website",
       description:
@@ -155,7 +160,8 @@ export const projects = [
     {
       id: "rectron-summit",
       title: "Rectron Summit App",
-      period: "August 2024 - September 2024",
+      start: "2024-08",
+      end: "2024-09",
       category: "mobile",
       type: "Event Management App",
       description:
@@ -192,7 +198,8 @@ export const projects = [
     {
       id: "comic-con-africa",
       title: "Comic Con Africa",
-      period: "April 2023 - September 2023",
+      start: "2023-04",
+      end: "2023-09",
       category: "mobile",
       type: "Event & Gamification App",
       description:
@@ -237,7 +244,8 @@ export const projects = [
     {
       id: "equity-bank-portal",
       title: "Equity Bank Data Portal",
-      period: "January 2021 - January 2022",
+      start: "2021-01",
+      end: "2022-01",
       category: "web",
       type: "Financial Application",
       description:
@@ -266,7 +274,8 @@ export const projects = [
     {
       id: "cricut-ambassador",
       title: "Cricut Ambassador App",
-      period: "October 2024 - March 2025",
+      start: "2024-10",
+      end: "2025-03",
       category: "mobile",
       type: "Ambassador Management Platform",
       description:
@@ -305,7 +314,8 @@ export const projects = [
     {
       id: "cricut-wishlist",
       title: "Cricut Wishlist Plugin",
-      period: "February 2025 - March 2025",
+      start: "2025-02",
+      end: "2025-03",
       category: "wordpress",
       type: "WordPress Plugin",
       description:
@@ -334,7 +344,8 @@ export const projects = [
     {
       id: "joj",
       title: "JOJ Mobile App",
-      period: "October 2022 - December 2023",
+      start: "2022-10",
+      end: "2023-12",
       category: "mobile",
       type: "Festival App",
       description:
@@ -368,7 +379,8 @@ export const projects = [
     {
       id: "vaya-x",
       title: "Vaya X",
-      period: "January 2025 - Present",
+      start: "2025-01",
+      end: "present",
       category: "mobile",
       type: "Multi-Service Transportation Platform",
       description:
@@ -414,7 +426,8 @@ export const projects = [
     {
       id: "poster-builder",
       title: "AmissihArt - Poster Builder",
-      period: "August 2025 - December 2025",
+      start: "2025-08",
+      end: "2025-12",
       category: "web",
       type: "SaaS Design Platform",
       description:
@@ -502,7 +515,8 @@ export const projects = [
     {
       id: "whatsapp-bot",
       title: "WhatsApp Business Bot",
-      period: "December 2025 - January 2026",
+      start: "2025-12",
+      end: "2026-01",
       category: "web",
       type: "Node.js Bot Application",
       description:
@@ -531,7 +545,8 @@ export const projects = [
     {
       id: "strapi-excel-exporter",
       title: "Strapi Excel Exporter Plugin",
-      period: "2024",
+      start: "2024",
+      end: "2024",
       category: "strapi",
       type: "Strapi CMS Plugin",
       description:
@@ -556,7 +571,8 @@ export const projects = [
     {
       id: "strapi-ambassador-dashboard",
       title: "Ambassador Overview Dashboard Plugin",
-      period: "2024",
+      start: "2024",
+      end: "2024",
       category: "strapi",
       type: "Strapi CMS Plugin",
       description:
@@ -581,7 +597,8 @@ export const projects = [
     {
       id: "strapi-email-plugin",
       title: "Custom Email Plugin",
-      period: "2024",
+      start: "2024",
+      end: "2024",
       category: "strapi",
       type: "Strapi CMS Plugin",
       description:
@@ -632,29 +649,24 @@ export const toneStyle = (category) => {
 };
 
 // --- Sorting -------------------------------------------------------------
-// Periods are written for people ("August 2025 - September 2025", "2024",
-// "January 2025 - Present"), so they need parsing before they can be ordered.
-
-const MONTHS = {
-  january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
-  july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
-};
+// Projects carry structured dates — "YYYY-MM", "YYYY", or "present" — so that
+// ordering never depends on parsing prose, and so the same records can be read
+// in any language. Display formatting lives in src/i18n/format.js.
 
 // Months since year 0, so periods compare as plain numbers. Ongoing work sorts
 // above everything finished.
-export const periodEnd = (period = "") => {
-  if (/present|ongoing/i.test(period)) return Number.MAX_SAFE_INTEGER;
+export const periodEnd = (project = {}) => {
+  const value = project.end;
+  if (value === "present") return Number.MAX_SAFE_INTEGER;
+  if (typeof value !== "string") return 0;
 
-  const segments = period.split(/[-–—]/);
-  const last = segments[segments.length - 1].trim();
-  const match = last.match(/([A-Za-z]+)?\s*(\d{4})/);
+  const match = /^(\d{4})(?:-(\d{2}))?$/.exec(value);
   if (!match) return 0;
 
-  const year = Number(match[2]);
   // A bare year means "some time that year" — treat it as December so it does
   // not sort below January of the same year.
-  const month = match[1] ? MONTHS[match[1].toLowerCase()] ?? 11 : 11;
-  return year * 12 + month;
+  const month = match[2] ? Number(match[2]) - 1 : 11;
+  return Number(match[1]) * 12 + month;
 };
 
 // --- Filtering -----------------------------------------------------------
@@ -715,9 +727,9 @@ export const selectProjects = ({
   if (sort === "az") {
     sorted.sort((a, b) => a.title.localeCompare(b.title));
   } else if (sort === "oldest") {
-    sorted.sort((a, b) => periodEnd(a.period) - periodEnd(b.period));
+    sorted.sort((a, b) => periodEnd(a) - periodEnd(b));
   } else {
-    sorted.sort((a, b) => periodEnd(b.period) - periodEnd(a.period));
+    sorted.sort((a, b) => periodEnd(b) - periodEnd(a));
   }
 
   return sorted;

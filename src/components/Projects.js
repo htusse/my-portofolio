@@ -21,6 +21,8 @@ import {
   techIndex,
 } from "../data/projects";
 import { useSite, SORTS, scrollToSection } from "../SiteContext";
+import { useI18n } from "../i18n";
+import { formatPeriod } from "../i18n/format";
 import { architectureFor } from "../data/architectures";
 import Architecture from "./Architecture";
 import "./Projects.css";
@@ -139,6 +141,7 @@ const Projects = () => {
     hasFilters,
     clearFilters,
   } = useSite();
+  const { lang, t } = useI18n();
 
   const [currentProject, setCurrentProject] = useState(0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -393,7 +396,7 @@ const Projects = () => {
                   )}
                 </p>
                 <h3 className="featured-title">{featured.title}</h3>
-                <p className="featured-period">{featured.period}</p>
+                <p className="featured-period">{formatPeriod(featured, lang, t)}</p>
 
                 <p className="featured-description">{featured.description}</p>
 
@@ -616,7 +619,7 @@ const Projects = () => {
                   )}
                 </p>
                 <h3 className="card-title">{project.title}</h3>
-                <p className="card-period">{project.period}</p>
+                <p className="card-period">{formatPeriod(project, lang, t)}</p>
 
                 <p className="card-description">{project.description}</p>
 
@@ -768,7 +771,7 @@ const Projects = () => {
                     <div className="modal-header">
                       <p className="modal-type">{selectedProject.type}</p>
                       <h2 className="modal-title">{selectedProject.title}</h2>
-                      <p className="modal-period">{selectedProject.period}</p>
+                      <p className="modal-period">{formatPeriod(selectedProject, lang, t)}</p>
                     </div>
 
                     <p className="modal-description">{selectedProject.description}</p>
