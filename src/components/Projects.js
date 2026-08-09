@@ -674,7 +674,7 @@ const Projects = () => {
                   <FaTimes />
                 </button>
 
-                <div className="modal-content">
+                <div className={`modal-content ${activeTab === "arch" ? "is-arch" : ""}`}>
                   <div className="modal-image-section">
                     {selectedArchitecture && (
                       <div className="media-tabs" aria-label="Project media">

@@ -950,6 +950,14 @@
   max-height: min(780px, 90vh);
 }
 
+/* The Architecture tab holds a diagram, not a photo — it doesn't need half
+   the modal split evenly with the text column. Widening the media column
+   here gives scale-to-fit more room to grow on the vertical axis instead of
+   sitting width-bound at its floor (see Architecture.js's clampScale). */
+.modal-content.is-arch {
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
 .modal-image-section {
   display: flex;
   flex-direction: column;
@@ -1121,7 +1129,8 @@
     grid-template-columns: 1fr;
   }
 
-  .modal-content {
+  .modal-content,
+  .modal-content.is-arch {
     grid-template-columns: 1fr;
     max-height: none;
   }
