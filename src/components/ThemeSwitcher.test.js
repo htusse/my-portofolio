@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '../ThemeContext';
+import { readCss } from '../testUtils/css';
 import ThemeSwitcher from './ThemeSwitcher';
 
 // user-event is v13 here: calls are synchronous and there is no .setup().
@@ -63,12 +64,24 @@ describe('ThemeSwitcher', () => {
     expect(items[6]).toHaveFocus();
   });
 
-  test('a long list stays scrollable rather than overflowing', () => {
+  test('renders the class name and grouping the scroll-cap CSS depends on', () => {
     setup();
     userEvent.click(trigger());
     expect(menu()).toHaveClass('theme-menu');
-    // The cap itself is CSS; assert the hook the CSS targets exists.
+    // The cap itself is CSS; this proves the DOM hook it targets exists.
     expect(menu().querySelectorAll('.theme-group')).toHaveLength(2);
+  });
+
+  test('the CSS actually caps .theme-menu and lets it scroll', () => {
+    // jsdom does not apply stylesheets, so the assertion above cannot see
+    // whether the cap survives — it would still pass with max-height and
+    // overflow-y deleted from the CSS entirely. Read the stylesheet the way
+    // src/layout.test.js does and check the declarations directly.
+    const css = readCss('components/ThemeSwitcher.css');
+    const block = /\.theme-menu\s*\{([^}]*)\}/.exec(css);
+    expect(block).not.toBeNull();
+    expect(block[1]).toMatch(/max-height\s*:/);
+    expect(block[1]).toMatch(/overflow-y\s*:\s*auto/);
   });
 
   test('every row shows its name and its hint', () => {

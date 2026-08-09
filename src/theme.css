@@ -864,9 +864,11 @@
   margin-inline: auto;
 }
 
+/* .hero-eyebrow is deliberately not listed here: .eyebrow (App.css) is
+   display: inline-block, so justify-content has no effect on it — it is
+   already centred by .hero-lead's text-align: center above. */
 :root[data-theme="zine"] .hero-actions,
-:root[data-theme="zine"] .hero-contact,
-:root[data-theme="zine"] .hero-eyebrow {
+:root[data-theme="zine"] .hero-contact {
   justify-content: center;
 }
 
@@ -906,7 +908,11 @@
    would break the drawer, so the mobile header stays identical in every mode.
    -------------------------------------------------------------------------- */
 
-@media (min-width: 721px) {
+/* 720.02px, not 721px: App.css's mobile overrides stop at max-width: 720px, so
+   a bare 721px leaves a fractional dead zone between them — reachable via
+   browser zoom — where Console gets --header-h: 0px and --rail-w: 216px with
+   neither the rail rules nor the mobile !important overrides applied. */
+@media (min-width: 720.02px) {
   /* --- Zine — a centred masthead: name, then nav, then actions. ---------
      --header-h is raised in Zine's token block rather than here, because it
      also drives .main-content's top padding and html's scroll-padding-top. */

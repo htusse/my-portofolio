@@ -1,4 +1,4 @@
-/* The six theme palettes. Must be first — @import has to precede every rule.
+/* The ten theme palettes. Must be first — @import has to precede every rule.
    Its blocks are :root[data-theme=...] (0,2,0) precisely so they still beat the
    :root below despite coming earlier in the cascade. */
 @import './theme.css';

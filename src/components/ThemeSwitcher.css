@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Theme switcher — the header control for the six visual modes.
+   Theme switcher — the header control for the ten visual modes.
 
    Written entirely against the semantic tokens, so it themes itself along with
    everything else.
@@ -136,6 +136,25 @@
 @media (max-width: 900px) {
   .theme-trigger-text {
     display: none;
+  }
+}
+
+/* Console's trigger lives in .contact-info, which theme.css pins to the foot
+   of a fixed, full-height 216px-wide left rail (min-width: 721px only — below
+   that Console has no rail and the header is a normal top bar). The default
+   popover anchors under the trigger, which on a bottom-anchored rail control
+   sends it off the left edge and past the bottom of the viewport, with
+   overflow-x: hidden on body leaving no way to scroll it back into view. Fly
+   it out to the right of the rail instead, bottom-aligned with the trigger,
+   and cap its height so it never runs past the top of the viewport. */
+@media (min-width: 721px) {
+  :root[data-theme="console"] .theme-menu {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 100%;
+    margin-left: 0.5rem;
+    max-height: min(calc(100vh - 1.5rem), 40rem);
   }
 }
 

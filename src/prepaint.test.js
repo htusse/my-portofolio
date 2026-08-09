@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { THEME_IDS, DEFAULT_THEME } = require('./data/themes');
+const { THEMES, THEME_IDS, DEFAULT_THEME } = require('./data/themes');
 const { STORAGE_KEY } = require('./ThemeContext');
 
 const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
@@ -29,5 +29,24 @@ describe('pre-paint theme script', () => {
     const stored = head.indexOf(STORAGE_KEY);
     expect(url).toBeGreaterThan(-1);
     expect(url).toBeLessThan(stored);
+  });
+
+  test("its dark map agrees with every theme's scheme field", () => {
+    // A theme whose `scheme` says dark but that this map omits (or the
+    // reverse) flashes the wrong color-scheme on first paint, before React
+    // has a chance to correct it.
+    const match = /var dark = \{([^}]*)\}/.exec(head);
+    expect(match).not.toBeNull();
+    const darkIds = new Set(
+      match[1]
+        .split(',')
+        .map((entry) => entry.split(':')[0].trim())
+        .filter(Boolean)
+    );
+
+    const mismatched = THEMES.filter(
+      (theme) => darkIds.has(theme.id) !== (theme.scheme === 'dark')
+    ).map((theme) => `${theme.id} (scheme: ${theme.scheme}, in dark map: ${darkIds.has(theme.id)})`);
+    expect(mismatched).toEqual([]);
   });
 });

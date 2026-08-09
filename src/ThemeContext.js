@@ -9,7 +9,7 @@ import React, {
 import { THEMES, DEFAULT_THEME, isThemeId, themeById, nextThemeId } from './data/themes';
 
 /**
- * Which of the six visual modes is showing.
+ * Which of the ten visual modes is showing.
  *
  * Kept apart from SiteContext on purpose: that one owns filtering, this one owns
  * appearance, and they never talk to each other. The choice round-trips through

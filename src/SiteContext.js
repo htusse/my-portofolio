@@ -41,8 +41,14 @@ export function scrollToSection(sectionId) {
   const element = document.getElementById(sectionId);
   if (!element) return;
 
-  const headerHeight =
-    parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 68;
+  // Number.isFinite, not `|| 68`: Console legitimately sets --header-h: 0px,
+  // and 0 is falsy — `0 || 68` would silently fall back to 68 and land every
+  // scroll-to-section 76px too low in that mode.
+  const parsedHeaderHeight = parseInt(
+    getComputedStyle(document.documentElement).getPropertyValue('--header-h'),
+    10
+  );
+  const headerHeight = Number.isFinite(parsedHeaderHeight) ? parsedHeaderHeight : 68;
 
   // Measured against the viewport rather than offsetTop: the latter is relative
   // to the nearest positioned ancestor, which is wrong for nested targets.

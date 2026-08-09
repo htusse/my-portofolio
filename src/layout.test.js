@@ -6,6 +6,7 @@ const LAYOUT_TOKENS = [
   '--grid-gap',
   '--hero-cols',
   '--card-media',
+  '--rail-w',
 ];
 
 describe('layout tokens', () => {
@@ -27,6 +28,15 @@ describe('layout tokens', () => {
 
   test('the card media button is display-token driven', () => {
     expect(readCss('components/Projects.css')).toContain('display: var(--card-media)');
+  });
+
+  test('--rail-w is consumed by both elements it needs to push past a rail', () => {
+    // Console's rail (theme.css) shifts the page right purely by setting
+    // --rail-w: 216px — nothing re-states the padding there. If either
+    // consumer below were ever deleted, Console's page would silently slide
+    // under its own rail with an otherwise-green suite.
+    expect(readCss('App.css')).toContain('padding-left: var(--rail-w)');
+    expect(readCss('components/Footer.css')).toContain('padding-left: var(--rail-w)');
   });
 });
 

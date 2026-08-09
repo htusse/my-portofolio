@@ -81,10 +81,71 @@ function hueSeparation(a, b) {
   return d > 180 ? 360 - d : d;
 }
 
-// Every hex or rgb()/rgba() literal in the file, ignoring comments.
+// The CSS Level 4 named-colour keywords, minus `transparent` and
+// `currentcolor`. Those two are deliberately excluded: they carry no hue or
+// chroma of their own (transparent) or defer entirely to another property
+// (currentcolor), so they are not a competing colour choice the way `crimson`
+// or `#ff0000` would be — and this codebase legitimately uses `transparent`
+// (e.g. `border: var(--rule-w) solid transparent`, to reserve the border's
+// layout space without a colour) in files this guard runs against.
+const NAMED_COLOURS = [
+  'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige',
+  'bisque', 'black', 'blanchedalmond', 'blue', 'blueviolet', 'brown',
+  'burlywood', 'cadetblue', 'chartreuse', 'chocolate', 'coral',
+  'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue', 'darkcyan',
+  'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki',
+  'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred',
+  'darksalmon', 'darkseagreen', 'darkslateblue', 'darkslategray',
+  'darkslategrey', 'darkturquoise', 'darkviolet', 'deeppink', 'deepskyblue',
+  'dimgray', 'dimgrey', 'dodgerblue', 'firebrick', 'floralwhite',
+  'forestgreen', 'fuchsia', 'gainsboro', 'ghostwhite', 'gold', 'goldenrod',
+  'gray', 'green', 'greenyellow', 'grey', 'honeydew', 'hotpink', 'indianred',
+  'indigo', 'ivory', 'khaki', 'lavender', 'lavenderblush', 'lawngreen',
+  'lemonchiffon', 'lightblue', 'lightcoral', 'lightcyan',
+  'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey',
+  'lightpink', 'lightsalmon', 'lightseagreen', 'lightskyblue',
+  'lightslategray', 'lightslategrey', 'lightsteelblue', 'lightyellow',
+  'lime', 'limegreen', 'linen', 'magenta', 'maroon', 'mediumaquamarine',
+  'mediumblue', 'mediumorchid', 'mediumpurple', 'mediumseagreen',
+  'mediumslateblue', 'mediumspringgreen', 'mediumturquoise',
+  'mediumvioletred', 'midnightblue', 'mintcream', 'mistyrose', 'moccasin',
+  'navajowhite', 'navy', 'oldlace', 'olive', 'olivedrab', 'orange',
+  'orangered', 'orchid', 'palegoldenrod', 'palegreen', 'paleturquoise',
+  'palevioletred', 'papayawhip', 'peachpuff', 'peru', 'pink', 'plum',
+  'powderblue', 'purple', 'rebeccapurple', 'red', 'rosybrown', 'royalblue',
+  'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna',
+  'silver', 'skyblue', 'slateblue', 'slategray', 'slategrey', 'snow',
+  'springgreen', 'steelblue', 'tan', 'teal', 'thistle', 'tomato',
+  'turquoise', 'violet', 'wheat', 'white', 'whitesmoke', 'yellow',
+  'yellowgreen',
+];
+
+// Matched only as a whole word in a value position, not as a substring of a
+// hyphenated identifier — the `(?<!-)`/`(?!-)` guards are what keep this from
+// firing on `--c-green`, `--c-plum-tint`, `.card-media` and the like, which
+// are custom-property and class names built from real colour words but are
+// not themselves colour literals.
+const namedColourPattern = new RegExp(
+  `(?<!-)\\b(?:${NAMED_COLOURS.join('|')})\\b(?!-)`,
+  'gi'
+);
+
+// Functional colour syntaxes. `color-mix()` is deliberately not among them —
+// it mixes existing tokens (e.g. `color-mix(in srgb, var(--accent) 5%,
+// transparent)`) rather than introducing a new literal, and the `\(`
+// immediately after each name keeps this from matching inside it anyway
+// (`color-mix(` never has `color` directly followed by `(`).
+const colourFunctionPattern = /\b(?:hsla?|oklch|lch|lab|color)\(/gi;
+
+// Every hex, rgb()/rgba(), named-colour, or hsl()/hsla()/oklch()/lch()/lab()/
+// color() literal in the file, ignoring comments.
 function colourLiterals(css) {
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  return clean.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [];
+  return [
+    ...(clean.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || []),
+    ...(clean.match(namedColourPattern) || []),
+    ...(clean.match(colourFunctionPattern) || []),
+  ];
 }
 
 module.exports = {

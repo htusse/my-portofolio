@@ -63,7 +63,7 @@ const themeBlocks = parseBlocks(readCss('theme.css'));
 const tokensFor = (id) => themeBlocks[`:root[data-theme="${id}"]`];
 
 describe('theme.css', () => {
-  test('declares a block for each of the six themes', () => {
+  test('declares a block for each of the ten themes', () => {
     const missing = THEME_IDS.filter((id) => !tokensFor(id));
     expect(missing).toEqual([]);
   });
