@@ -72,18 +72,56 @@ const isTokenBlock = (r) =>
   THEME_IDS.some((id) => r.selector === `:root[data-theme="${id}"]`);
 const layoutRules = rules.filter((r) => !isTokenBlock(r));
 
+// A rule's selector can be a comma-separated list, and every comma group
+// gets the same declarations — so each one has to clear the scoping checks
+// on its own; checking only the first would let `:root[data-theme="x"] .a,
+// .bogus` or `:root[data-theme="x"] .a, :root[data-theme="fake"] .b` slip
+// through untouched. Split on top-level commas only (depth-tracked), so a
+// comma inside a functional pseudo-class like :is(a, b) or :not(.x, .y)
+// stays part of one selector instead of being cut in half. Nothing in
+// theme.css uses those today, but a naive `split(',')` would silently
+// mis-parse the day something does.
+const splitSelectorParts = (selector) => {
+  const parts = [];
+  let depth = 0;
+  let current = '';
+  for (const char of selector) {
+    if (char === '(') depth += 1;
+    if (char === ')') depth -= 1;
+    if (char === ',' && depth === 0) {
+      parts.push(current.trim());
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  parts.push(current.trim());
+  return parts;
+};
+
+// Every comma-separated selector part in every layout rule, paired with the
+// full rule it came from so a failure can report both.
+const layoutRuleParts = layoutRules.flatMap((r) =>
+  splitSelectorParts(r.selector).map((part) => ({ rule: r.selector, part }))
+);
+
 describe('layout rules in theme.css', () => {
   test('every one is scoped to a single theme', () => {
-    const unscoped = layoutRules
-      .filter((r) => !/^:root\[data-theme="[a-z]+"\]\s+\S/.test(r.selector))
-      .map((r) => r.selector);
+    const unscoped = layoutRuleParts
+      .filter(({ part }) => !/^:root\[data-theme="[a-z]+"\]\s+\S/.test(part))
+      .map(({ rule, part }) => `${part}  (in "${rule}")`);
     expect(unscoped).toEqual([]);
   });
 
   test('every one names a real theme', () => {
-    const unknown = layoutRules
-      .map((r) => /^:root\[data-theme="([a-z]+)"\]/.exec(r.selector)?.[1])
-      .filter((id) => id && !THEME_IDS.includes(id));
+    const unknown = layoutRuleParts
+      .map(({ rule, part }) => ({
+        rule,
+        part,
+        id: /^:root\[data-theme="([a-z]+)"\]/.exec(part)?.[1],
+      }))
+      .filter(({ id }) => id && !THEME_IDS.includes(id))
+      .map(({ rule, part }) => `${part}  (in "${rule}")`);
     expect(unknown).toEqual([]);
   });
 
