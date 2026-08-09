@@ -179,6 +179,21 @@ const Architecture = ({ architecture }) => {
                 markerEnd={`url(#${markerId})`}
               />
             ))}
+
+            {/* A second, purely decorative path per edge that carries the flow
+                animation. Kept entirely separate from .arch-wire above rather
+                than layered onto it: the entrance draw-in animates the same
+                stroke-dashoffset property the flow would need, and a wire that
+                becomes lit mid-entrance must not fight its own reveal. Static
+                and invisible (opacity 0) until .is-lit; the wire it shadows is
+                still the one thing screen readers and hit-testing ever see. */}
+            {edges.map((edge, index) => (
+              <path
+                key={`${index}-${edge.from}-${edge.to}-flow`}
+                className={['arch-flow', edgeState(edge)].filter(Boolean).join(' ')}
+                d={edge.d}
+              />
+            ))}
           </svg>
 
           {labels.map((label, index) => (

@@ -30,6 +30,33 @@
   fill: var(--rule-strong);
 }
 
+/* Flow: dashes travelling from source toward target along a lit wire, in the
+   same direction as the arrowhead. Only ever visible while .is-lit — idle
+   wires stay static hairlines, and permanent motion in a modal is
+   distracting. A negative stroke-dashoffset shifts the dash pattern forward
+   along the path's own start-to-end direction, which is how these paths are
+   routed (source-bottom to target-top) — verified by screenshot, not assumed. */
+.arch-flow {
+  fill: none;
+  stroke: var(--tone, var(--ink));
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.arch-flow.is-lit {
+  opacity: 1;
+  animation: arch-flow 1.3s linear infinite;
+}
+
+@keyframes arch-flow {
+  to {
+    stroke-dashoffset: -8; /* one full 2+6 dash cycle, forward along the path */
+  }
+}
+
 .arch-layer {
   position: absolute;
   /* Lives in the left-hand gutter, a column no wire ever crosses, so it
@@ -127,6 +154,15 @@ button.arch-node:focus-visible {
   outline-offset: 2px;
 }
 
+/* A modest lift on hover/focus — translateY only, never scale. Scaling this
+   text would blur it mid-transition, which this flat design deliberately
+   avoids everywhere else. */
+button.arch-node:hover,
+button.arch-node:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
 /* Engaged gets a thicker border on top of the tinted fill, so it reads as
    distinct from a merely-lit neighbour at a glance rather than only on
    close inspection of the background. */
@@ -139,6 +175,68 @@ button.arch-node:focus-visible {
 
 .arch-node.is-lit {
   border-color: var(--tone, var(--ink));
+}
+
+/* Traced border on the engaged node: a bright arc in --tone travels around
+   the perimeter, so the node under inspection is unmistakable even before
+   you register the thicker solid border above (which is what every other
+   browser still shows — see the @supports guard below).
+
+   Painted with two background layers clipped to different boxes rather than
+   a masked pseudo-element: the fill layer is clipped to padding-box (stays
+   inside the border), the conic-gradient layer is clipped to border-box and
+   only shows through where .is-engaged has already made the real border
+   transparent. That gap is exactly the border's own ring, so the arc is
+   confined to it with no separate masking step to get wrong. Driven by an
+   @property-registered angle so the browser can animate the gradient's
+   rotation directly — an ordinary custom property cannot be animated.
+
+   Gated on @property support specifically (not gradients or background-clip,
+   which are older and near-universally supported): without it, --arch-angle
+   cannot be animated at all and the ring would either not move or jump
+   discretely between keyframe stops. @supports with an unrecognised
+   condition — a browser too old to know the `at-rule()` syntax itself —
+   evaluates to false, so the whole block simply does not apply and the
+   solid --tone border set above is the only thing an unsupporting browser
+   ever shows. */
+@supports at-rule(@property) {
+  @property --arch-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .arch-node.is-engaged {
+    border-color: transparent;
+    background: linear-gradient(
+          var(--tone-tint, var(--paper-2)),
+          var(--tone-tint, var(--paper-2))
+        )
+        padding-box,
+      conic-gradient(
+          from var(--arch-angle),
+          transparent 0deg,
+          var(--tone, var(--ink)) 70deg,
+          transparent 170deg,
+          transparent 360deg
+        )
+        border-box;
+    animation: arch-trace 2.4s linear infinite;
+  }
+
+  @keyframes arch-trace {
+    to {
+      --arch-angle: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-node.is-engaged {
+      border-color: var(--tone, var(--ink));
+      background: var(--tone-tint, var(--paper-2));
+      animation: none;
+    }
+  }
 }
 
 .arch-node.is-dimmed,
@@ -161,7 +259,8 @@ button.arch-node:focus-visible {
 .arch-node,
 .arch-wire-label {
   transition: opacity 0.15s var(--ease), border-color 0.15s var(--ease),
-    border-width 0.15s var(--ease), background 0.15s var(--ease);
+    border-width 0.15s var(--ease), background 0.15s var(--ease),
+    transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 
 .arch-wire {
@@ -199,5 +298,22 @@ button.arch-node:focus-visible {
   .arch-wire-label {
     animation: none;
     transition: none;
+  }
+
+  /* Pre-existing gap, found while verifying this task: disabling arch-draw
+     via animation: none leaves stroke-dashoffset at its un-animated base
+     value of 600 — the wire's fully-undrawn state — rather than the 0 the
+     animation would have settled on. Every wire, lit or not, is invisible
+     under reduced motion without this. The entrance motion is still off;
+     only the end state it would have reached is restored. */
+  .arch-wire {
+    stroke-dashoffset: 0;
+  }
+
+  /* Flow is motion by definition — no reduced form of it, just off. The
+     underlying .arch-wire.is-lit colour/width change (unaffected by this
+     rule) still marks which wires are lit with no motion involved. */
+  .arch-flow {
+    display: none;
   }
 }
