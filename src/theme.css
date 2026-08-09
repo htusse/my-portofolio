@@ -916,6 +916,16 @@
     row-gap: 0.5rem;
   }
 
+  /* .wordmark's margin-right: auto (App.css) is a main-axis margin in the
+     default row header, but .header-content is column here, which makes it
+     a cross-axis margin instead — auto absorbs the free space on the right
+     and pins the wordmark to the left edge, the one thing left uncentred in
+     the masthead. Zero it so .header-content's own base align-items: center
+     (App.css) centres the wordmark like everything else in the stack. */
+  :root[data-theme="zine"] .wordmark {
+    margin-inline: 0;
+  }
+
   :root[data-theme="zine"] .contact-info {
     padding-left: 0;
     margin-left: 0;
@@ -931,15 +941,18 @@
     display: none;
   }
 
-  /* --- Gallery — a quiet centred bar so the images lead. ---------------- */
-  :root[data-theme="gallery"] .wordmark {
-    margin-inline: auto 0;
+  /* Index's 900px --container-w squeezes the header enough that "Herve
+     Tusse" wraps across two lines inside the 68px bar. white-space is a
+     deliberate addition to the allowlist here — it's a typographic layout
+     property (how text occupies its box), not a colour or font choice. */
+  :root[data-theme="index"] .wordmark-name {
+    white-space: nowrap;
   }
 
-  :root[data-theme="gallery"] .navigation {
-    margin-inline: auto;
-  }
-
+  /* --- Gallery — the default header. Distinction is the two-column image
+     grid, not the header; a half-centred bar would compete with the
+     screenshots for no gain. Only .contact-links is trimmed, same as
+     Index, to keep the bar quiet. --------------------------------------- */
   :root[data-theme="gallery"] .contact-links {
     display: none;
   }

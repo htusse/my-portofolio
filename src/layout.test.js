@@ -49,6 +49,9 @@ const ALLOWED_PROPERTIES = new Set([
   'align-self', 'justify-self', 'row-gap',
   'position', 'inset', 'top', 'right', 'bottom', 'left', 'height', 'min-height',
   'border-right', 'border-left', 'flex', 'writing-mode',
+  // Deliberate: a typographic layout property, not a colour or font choice —
+  // needed to stop a name wrapping inside a mode's narrowed header.
+  'white-space',
 ]);
 
 // Every rule in theme.css, as { selector, declarations: [[prop, value]] }.
