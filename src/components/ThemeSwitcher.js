@@ -89,32 +89,43 @@ function ThemeSwitcher() {
           onKeyDown={onMenuKeyDown}
         >
           <p className="theme-menu-title">Appearance</p>
-          {themes.map((option, index) => (
-            <button
-              key={option.id}
-              ref={(node) => { itemRefs.current[index] = node; }}
-              type="button"
-              role="menuitemradio"
-              aria-checked={option.id === theme}
-              className={`theme-option ${option.id === theme ? 'is-active' : ''}`}
-              onClick={() => {
-                setTheme(option.id);
-                close();
-              }}
-            >
-              <span className="theme-chips" aria-hidden="true">
-                {option.swatch.map((colour, i) => (
-                  <span key={i} className="theme-chip" style={{ background: colour }} />
+          {[
+            { key: 'colour', label: 'Colour' },
+            { key: 'layout', label: 'Layout' },
+          ].map((group) => (
+            <div className="theme-group" key={group.key}>
+              <p className="theme-group-label" aria-hidden="true">{group.label}</p>
+              {themes
+                .map((option, flatIndex) => ({ option, flatIndex }))
+                .filter(({ option }) => option.group === group.key)
+                .map(({ option, flatIndex }) => (
+                  <button
+                    key={option.id}
+                    ref={(node) => { itemRefs.current[flatIndex] = node; }}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={option.id === theme}
+                    className={`theme-option ${option.id === theme ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setTheme(option.id);
+                      close();
+                    }}
+                  >
+                    <span className="theme-chips" aria-hidden="true">
+                      {option.swatch.map((colour, i) => (
+                        <span key={i} className="theme-chip" style={{ background: colour }} />
+                      ))}
+                    </span>
+                    <span className="theme-option-text">
+                      <span className="theme-option-label">{option.label}</span>
+                      <span className="theme-option-hint">{option.hint}</span>
+                    </span>
+                    <span className="theme-option-check" aria-hidden="true">
+                      {option.id === theme ? <FaCheck /> : null}
+                    </span>
+                  </button>
                 ))}
-              </span>
-              <span className="theme-option-text">
-                <span className="theme-option-label">{option.label}</span>
-                <span className="theme-option-hint">{option.hint}</span>
-              </span>
-              <span className="theme-option-check" aria-hidden="true">
-                {option.id === theme ? <FaCheck /> : null}
-              </span>
-            </button>
+            </div>
           ))}
         </div>
       )}

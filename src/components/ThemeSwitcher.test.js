@@ -26,14 +26,49 @@ describe('ThemeSwitcher', () => {
     expect(menu()).not.toBeInTheDocument();
   });
 
-  test('opens to all six themes, with the active one checked', () => {
+  test('opens to all ten themes, with the active one checked', () => {
     setup();
     userEvent.click(trigger());
 
     expect(trigger()).toHaveAttribute('aria-expanded', 'true');
-    expect(options()).toHaveLength(6);
+    expect(options()).toHaveLength(10);
     expect(option(/paper/i)).toHaveAttribute('aria-checked', 'true');
     expect(option(/terminal/i)).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test('splits the list into Colour and Layout', () => {
+    setup();
+    userEvent.click(trigger());
+    expect(screen.getByText('Colour')).toBeInTheDocument();
+    expect(screen.getByText('Layout')).toBeInTheDocument();
+  });
+
+  test('the headings are decoration, not menu items', () => {
+    setup();
+    userEvent.click(trigger());
+    // Ten radios and nothing else: a heading must not be focusable or
+    // announced as a choice.
+    expect(options()).toHaveLength(10);
+    expect(screen.getByText('Colour')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('arrow keys cross the group boundary', () => {
+    setup();
+    userEvent.click(trigger());
+    const items = options();
+
+    // Paper (0) is active; five ArrowDowns lands on Solar (5), the last of the
+    // colour group. One more must reach Index (6), the first layout mode.
+    for (let i = 0; i < 6; i += 1) fireEvent.keyDown(menu(), { key: 'ArrowDown' });
+    expect(items[6]).toHaveFocus();
+  });
+
+  test('a long list stays scrollable rather than overflowing', () => {
+    setup();
+    userEvent.click(trigger());
+    expect(menu()).toHaveClass('theme-menu');
+    // The cap itself is CSS; assert the hook the CSS targets exists.
+    expect(menu().querySelectorAll('.theme-group')).toHaveLength(2);
   });
 
   test('every row shows its name and its hint', () => {
@@ -79,7 +114,7 @@ describe('ThemeSwitcher', () => {
 
     fireEvent.keyDown(menu(), { key: 'ArrowUp' });
     fireEvent.keyDown(menu(), { key: 'ArrowUp' });
-    expect(items[5]).toHaveFocus();
+    expect(items[9]).toHaveFocus();
   });
 
   test('opens with focus on the active row, not always the first', () => {

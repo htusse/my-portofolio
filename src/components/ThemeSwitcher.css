@@ -55,6 +55,8 @@
   border-radius: var(--radius-lg);
   background: var(--card);
   box-shadow: var(--shadow-modal);
+  max-height: min(70vh, 40rem);
+  overflow-y: auto;
 }
 
 .theme-menu-title {
@@ -63,6 +65,21 @@
   font-size: var(--t-2xs);
   font-weight: 600;
   letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.theme-group + .theme-group {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.theme-group-label {
+  padding: 0.3rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-4);
 }
