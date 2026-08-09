@@ -61,6 +61,18 @@ test('the wires are hidden from assistive technology', () => {
   expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
 });
 
+test('two edges between the same pair render as two distinct wires', () => {
+  const record = {
+    layers: [
+      { label: 'Client', nodes: [{ id: 'app', label: 'App' }] },
+      { label: 'Data', nodes: [{ id: 'db', label: 'DB' }] },
+    ],
+    edges: [['app', 'db'], ['app', 'db', 'async']],
+  };
+  const { container } = render(<Architecture architecture={record} onSelectTech={jest.fn()} />);
+  expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
+});
+
 test('the marker id is unique per instance so two diagrams cannot collide', () => {
   const { container } = render(
     <>

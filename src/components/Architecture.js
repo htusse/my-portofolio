@@ -60,9 +60,9 @@ const Architecture = ({ architecture, activeTechs = [], onSelectTech }) => {
             <path className="arch-head" d="M0,0 L7,3.5 L0,7 z" />
           </marker>
         </defs>
-        {edges.map((edge) => (
+        {edges.map((edge, index) => (
           <path
-            key={`${edge.from}-${edge.to}`}
+            key={`${index}-${edge.from}-${edge.to}`}
             className="arch-wire"
             d={edge.d}
             markerEnd={`url(#${markerId})`}
@@ -70,9 +70,9 @@ const Architecture = ({ architecture, activeTechs = [], onSelectTech }) => {
         ))}
       </svg>
 
-      {labels.map((label) => (
+      {labels.map((label, index) => (
         <span
-          key={label.text}
+          key={`layer-${index}`}
           className="arch-layer"
           style={{ left: label.x, top: label.y }}
         >
@@ -82,9 +82,9 @@ const Architecture = ({ architecture, activeTechs = [], onSelectTech }) => {
 
       {edges
         .filter((edge) => edge.label)
-        .map((edge) => (
+        .map((edge, index) => (
           <span
-            key={`${edge.from}-${edge.to}-label`}
+            key={`${index}-${edge.from}-${edge.to}-label`}
             className="arch-wire-label"
             style={{ left: edge.labelX, top: edge.labelY }}
           >
