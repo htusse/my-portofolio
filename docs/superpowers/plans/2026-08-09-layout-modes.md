@@ -1197,3 +1197,276 @@ Two additions beyond the spec, both discovered while planning:
 
 - **Border properties in the allowlist, plus a no-colour-literals rule.** Index's hairline rows need `border: 0; border-bottom: …`, which the spec's allowlist omitted. Allowing borders without also forbidding literal colours would have opened the door the allowlist exists to keep shut.
 - **The modal-entry constraint.** The spec did not note that `.card-media` and `.card-details` are the only two ways into a project modal, so Index's `--card-media: none` could have stranded every card. Now a Global Constraint and a browser check.
+
+---
+
+## Task 6: Per-mode header arrangement
+
+The four layout modes currently share the site's one header arrangement — wordmark left, nav centre, actions right. This gives three of them their own. Console is handled in Task 7.
+
+**Files:**
+- Modify: `src/theme.css` (layout section), `src/layout.test.js` (allowlist)
+
+**Interfaces:**
+- Consumes: the layout section and allowlist from Task 3.
+- Produces: nothing later tasks depend on.
+
+**Hard constraint:** every rule here must be inside `@media (min-width: 721px)`. Below that the header switches to a hamburger and `.navigation` becomes a slide-in drawer (`.navigation.mobile-open`); rearranging it there would break the drawer. The mobile header must stay exactly as it is in all ten modes.
+
+- [ ] **Step 1: Extend the allowlist and its test**
+
+`src/layout.test.js`'s `ALLOWED_PROPERTIES` needs three more layout properties. Add them with the others:
+
+```js
+  'align-self', 'justify-self', 'row-gap',
+```
+
+Then add a test proving the media-query scoping rule, since the layout-rule parser must now cope with rules nested inside `@media`:
+
+```js
+  test('header rearrangement is confined to desktop widths', () => {
+    // Below 721px the header becomes a hamburger + slide-in drawer. Rearranging
+    // it there breaks the drawer, so every rule touching header internals must
+    // sit inside a min-width media query.
+    const css = readCss('theme.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    const HEADER_TARGETS = /\.header-content|\.navigation|\.wordmark|\.contact-info|\.main-header/;
+
+    // Split the file into top-level chunks and remember which are inside @media.
+    const desktopGuarded = [];
+    const bare = [];
+    let depth = 0;
+    let inMedia = false;
+    let buf = '';
+    for (const line of css.split('\n')) {
+      if (/@media[^{]*min-width/.test(line)) inMedia = true;
+      buf += line + '\n';
+      depth += (line.match(/\{/g) || []).length;
+      depth -= (line.match(/\}/g) || []).length;
+      if (depth === 0 && buf.trim()) {
+        (inMedia ? desktopGuarded : bare).push(buf.trim());
+        buf = '';
+        inMedia = false;
+      }
+    }
+
+    const offenders = bare
+      .filter((chunk) => /:root\[data-theme=/.test(chunk) && HEADER_TARGETS.test(chunk))
+      .map((chunk) => chunk.split('\n')[0]);
+    expect(offenders).toEqual([]);
+  });
+```
+
+- [ ] **Step 2: Run it to verify it passes on the current file**
+
+Run: `CI=true npx react-scripts test --watchAll=false --testPathPattern=layout`
+
+Expected: PASS — no header rules exist yet, so `offenders` is empty. Then sanity-check it can fail: temporarily add `:root[data-theme="zine"] .header-content { text-align: center; }` at the top level of `theme.css`, confirm the test goes red, and remove it. Report that you did this.
+
+- [ ] **Step 3: Write the three header arrangements**
+
+Append to the layout section of `src/theme.css`:
+
+```css
+/* --------------------------------------------------------------------------
+   Per-mode header arrangement.
+
+   All of it is confined to desktop. Below 721px the header collapses to a
+   hamburger and .navigation becomes a slide-in drawer; rearranging it there
+   would break the drawer, so the mobile header stays identical in every mode.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 721px) {
+  /* --- Zine — a centred masthead: name, then nav, then actions. ---------
+     --header-h is raised in Zine's token block rather than here, because it
+     also drives .main-content's top padding and html's scroll-padding-top. */
+  :root[data-theme="zine"] .header-content {
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  :root[data-theme="zine"] .contact-info {
+    padding-left: 0;
+    margin-left: 0;
+    border: 0;
+  }
+
+  /* --- Index — utilitarian: nav pulled hard against the wordmark. ------- */
+  :root[data-theme="index"] .navigation {
+    margin-inline: 0.5rem auto;
+  }
+
+  :root[data-theme="index"] .contact-links {
+    display: none;
+  }
+
+  /* --- Gallery — a quiet centred bar so the images lead. ---------------- */
+  :root[data-theme="gallery"] .wordmark {
+    margin-inline: auto 0;
+  }
+
+  :root[data-theme="gallery"] .navigation {
+    margin-inline: auto;
+  }
+
+  :root[data-theme="gallery"] .contact-links {
+    display: none;
+  }
+}
+```
+
+- [ ] **Step 4: Raise Zine's header height**
+
+In Zine's token block in `src/theme.css`, beside its other layout tokens, add:
+
+```css
+  --header-h: 132px;
+```
+
+Everything that positions against the header — the fixed header's own height, `.main-content`'s top padding, and `html`'s `scroll-padding-top` — already reads this token, so the stacked masthead does not need any of them restated.
+
+- [ ] **Step 5: Run the tests**
+
+Run: `CI=true npx react-scripts test --watchAll=false`
+
+Expected: PASS, 223 tests. The allowlist test must accept every new property; if it rejects one, decide whether it is genuinely layout before adding it, and say so in your report.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add src/theme.css src/layout.test.js
+git commit -m "feat: give Index, Gallery and Zine their own header arrangement"
+```
+
+---
+
+## Task 7: Console as a left rail
+
+The most dramatic arrangement available without conditional rendering: Console's header becomes a fixed vertical sidebar and the page shifts right.
+
+**Files:**
+- Modify: `src/App.css`, `src/theme.css`, `src/layout.test.js`
+
+**Interfaces:**
+- Consumes: the layout section and allowlist from Task 3, the media-query rule from Task 6.
+- Produces: a `--rail-w` token, base value `0px`.
+
+- [ ] **Step 1: Add the `--rail-w` token and wire the offsets**
+
+Keeping the content offset token-driven avoids a second scoped rule and keeps it in step with `--header-h`.
+
+In `src/App.css`'s `:root`, beside the other layout tokens:
+
+```css
+  --rail-w: 0px;   /* width of the vertical nav rail; 0 unless a mode uses one */
+```
+
+Then `.main-content` (around line 665) becomes:
+
+```css
+.main-content {
+  padding-top: var(--header-h);
+  padding-left: var(--rail-w);
+}
+```
+
+and the footer needs the same shift. In `src/components/Footer.css`, add to the `.site-footer` rule:
+
+```css
+  padding-left: var(--rail-w);
+```
+
+- [ ] **Step 2: Extend the allowlist**
+
+The rail genuinely needs positioning properties. Add to `ALLOWED_PROPERTIES` in `src/layout.test.js`:
+
+```js
+  'position', 'inset', 'top', 'right', 'bottom', 'left', 'height', 'min-height',
+  'border-right', 'flex', 'writing-mode',
+```
+
+Note in your report that this is a deliberate widening, and why: a rail cannot be expressed without positioning.
+
+- [ ] **Step 3: Write the rail**
+
+Append to the `@media (min-width: 721px)` block in `src/theme.css`'s layout section:
+
+```css
+  /* --- Console — the header becomes a fixed vertical rail. -------------
+     Console sets --header-h: 0px and --rail-w: 216px in its token block, so
+     .main-content and .site-footer shift right instead of down without either
+     of them being restated here. */
+  :root[data-theme="console"] .main-header {
+    inset: 0 auto 0 0;
+    width: var(--rail-w);
+    height: 100%;
+    align-items: stretch;
+    border-bottom: 0;
+    border-right: var(--rule-w) solid var(--rule);
+  }
+
+  :root[data-theme="console"] .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding-block: 1.25rem;
+    row-gap: 1.25rem;
+  }
+
+  :root[data-theme="console"] .navigation {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Pushed to the foot of the rail. */
+  :root[data-theme="console"] .contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: auto;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    row-gap: 0.75rem;
+  }
+
+  /* The progress bar tracks the bottom edge of a horizontal header; on a rail
+     it would be a 2px sliver down one side. Hidden rather than reoriented. */
+  :root[data-theme="console"] .scroll-progress {
+    display: none;
+  }
+```
+
+- [ ] **Step 4: Set Console's tokens**
+
+In Console's token block in `src/theme.css`, beside its other layout tokens:
+
+```css
+  --header-h: 0px;
+  --rail-w: 216px;
+```
+
+Leave `--container-w: 100%` as it is — the content area is already full-bleed and now simply starts after the rail.
+
+- [ ] **Step 5: Run the tests**
+
+Run: `CI=true npx react-scripts test --watchAll=false`
+
+Expected: PASS, 223 tests.
+
+- [ ] **Step 6: Verify in a browser — this task is not done until you have looked**
+
+Build, serve on 4173, and check Console at 1280x900 and at 700x800 (below the 721px breakpoint):
+
+- At 1280: the rail is on the left, full height, nav stacked, actions at the foot. Content and footer both start after it with no overlap and no horizontal scrollbar.
+- At 700: the rail is **gone** — the header is back to the normal top bar with a working hamburger, because every rail rule sits inside `min-width: 721px`. `--rail-w` still resolves to `216px` from Console's token block below that width, so confirm `.main-content`'s left padding does not strand the content. If it does, move `--rail-w` out of the token block into the media-scoped rule, or zero it in a `max-width: 720px` block, and say which you chose.
+- The mobile drawer still opens and closes.
+- Switching away from Console restores the top bar with no leftover offset.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add src/App.css src/theme.css src/components/Footer.css src/layout.test.js
+git commit -m "feat: render Console as a fixed left nav rail"
+```
