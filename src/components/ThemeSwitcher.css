@@ -140,21 +140,33 @@
 }
 
 /* Console's trigger lives in .contact-info, which theme.css pins to the foot
-   of a fixed, full-height 216px-wide left rail (min-width: 721px only — below
-   that Console has no rail and the header is a normal top bar). The default
-   popover anchors under the trigger, which on a bottom-anchored rail control
-   sends it off the left edge and past the bottom of the viewport, with
-   overflow-x: hidden on body leaving no way to scroll it back into view. Fly
-   it out to the right of the rail instead, bottom-aligned with the trigger,
-   and cap its height so it never runs past the top of the viewport. */
-@media (min-width: 721px) {
+   of a fixed, full-height 216px-wide left rail (min-width: 720.02px only —
+   below that Console has no rail and the header is a normal top bar). The
+   default popover anchors under the trigger, which on a bottom-anchored rail
+   control sends it off the left edge and past the bottom of the viewport,
+   with overflow-x: hidden on body leaving no way to scroll it back into view.
+   Anchoring it to the trigger at all is the problem: the trigger sits near
+   the foot of the rail, so a popover that grows upward from the trigger's
+   bottom edge runs past the top of the viewport on any short-ish window
+   (1366×700, for instance) even with a height cap, because the cap alone
+   doesn't stop the box's own bottom edge from starting too close to the
+   viewport's bottom in the first place.
+   Anchor to the viewport instead, not the trigger: position: fixed makes
+   `bottom`/`left` relative to the viewport (nothing in the ancestor chain —
+   .main-header included — has a transform/filter/perspective that would
+   give descendants a different containing block for fixed positioning), so
+   `bottom: 1rem` combined with `max-height: calc(100vh - 2rem)` guarantees
+   the box's top can never go above `1rem` from the viewport's top, at any
+   window height. `left` is pinned just past the rail's own width rather than
+   the trigger's position, for the same reason. */
+@media (min-width: 720.02px) {
   :root[data-theme="console"] .theme-menu {
+    position: fixed;
     top: auto;
     right: auto;
-    bottom: 0;
-    left: 100%;
-    margin-left: 0.5rem;
-    max-height: min(calc(100vh - 1.5rem), 40rem);
+    bottom: 1rem;
+    left: calc(var(--rail-w) + 0.5rem);
+    max-height: calc(100vh - 2rem);
   }
 }
 
