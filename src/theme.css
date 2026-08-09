@@ -668,6 +668,7 @@
   --card-media: block;
   --section-y: clamp(4.5rem, 9vw, 8rem);
   --measure: 60ch;
+  --header-h: 132px;
 
   --inv-ground: #1a1512;
   --inv-paper: rgba(250, 246, 240, 0.04);
@@ -893,4 +894,51 @@
 
 :root[data-theme="console"] .card-media {
   aspect-ratio: 4 / 3;
+}
+
+/* --------------------------------------------------------------------------
+   Per-mode header arrangement.
+
+   All of it is confined to desktop. Below 721px the header collapses to a
+   hamburger and .navigation becomes a slide-in drawer; rearranging it there
+   would break the drawer, so the mobile header stays identical in every mode.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 721px) {
+  /* --- Zine — a centred masthead: name, then nav, then actions. ---------
+     --header-h is raised in Zine's token block rather than here, because it
+     also drives .main-content's top padding and html's scroll-padding-top. */
+  :root[data-theme="zine"] .header-content {
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  :root[data-theme="zine"] .contact-info {
+    padding-left: 0;
+    margin-left: 0;
+    border: 0;
+  }
+
+  /* --- Index — utilitarian: nav pulled hard against the wordmark. ------- */
+  :root[data-theme="index"] .navigation {
+    margin-inline: 0.5rem auto;
+  }
+
+  :root[data-theme="index"] .contact-links {
+    display: none;
+  }
+
+  /* --- Gallery — a quiet centred bar so the images lead. ---------------- */
+  :root[data-theme="gallery"] .wordmark {
+    margin-inline: auto 0;
+  }
+
+  :root[data-theme="gallery"] .navigation {
+    margin-inline: auto;
+  }
+
+  :root[data-theme="gallery"] .contact-links {
+    display: none;
+  }
 }

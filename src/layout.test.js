@@ -39,13 +39,14 @@ const { THEME_IDS } = require('./data/themes');
 const ALLOWED_PROPERTIES = new Set([
   'display', 'flex-direction', 'flex-wrap', 'align-items', 'justify-content',
   'order', 'grid-template-columns', 'grid-column', 'gap',
-  'margin', 'margin-inline', 'margin-top', 'margin-bottom',
-  'padding', 'padding-block', 'padding-inline',
+  'margin', 'margin-inline', 'margin-top', 'margin-bottom', 'margin-left',
+  'padding', 'padding-block', 'padding-inline', 'padding-left',
   'max-width', 'width', 'min-width', 'aspect-ratio', 'overflow',
   'text-align', 'font-family', 'font-size', 'font-weight',
   'letter-spacing', 'line-height', 'text-transform',
   'border', 'border-top', 'border-bottom', 'border-radius',
   'background-image', 'background-size',
+  'align-self', 'justify-self', 'row-gap',
 ]);
 
 // Every rule in theme.css, as { selector, declarations: [[prop, value]] }.
@@ -140,6 +141,37 @@ describe('layout rules in theme.css', () => {
       r.declarations
         .filter(([, value]) => colourLiterals(value).length > 0)
         .map(([prop, value]) => `${r.selector} { ${prop}: ${value} }`));
+    expect(offenders).toEqual([]);
+  });
+
+  test('header rearrangement is confined to desktop widths', () => {
+    // Below 721px the header becomes a hamburger + slide-in drawer. Rearranging
+    // it there breaks the drawer, so every rule touching header internals must
+    // sit inside a min-width media query.
+    const css = readCss('theme.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    const HEADER_TARGETS = /\.header-content|\.navigation|\.wordmark|\.contact-info|\.main-header/;
+
+    // Split the file into top-level chunks and remember which are inside @media.
+    const desktopGuarded = [];
+    const bare = [];
+    let depth = 0;
+    let inMedia = false;
+    let buf = '';
+    for (const line of css.split('\n')) {
+      if (/@media[^{]*min-width/.test(line)) inMedia = true;
+      buf += line + '\n';
+      depth += (line.match(/\{/g) || []).length;
+      depth -= (line.match(/\}/g) || []).length;
+      if (depth === 0 && buf.trim()) {
+        (inMedia ? desktopGuarded : bare).push(buf.trim());
+        buf = '';
+        inMedia = false;
+      }
+    }
+
+    const offenders = bare
+      .filter((chunk) => /:root\[data-theme=/.test(chunk) && HEADER_TARGETS.test(chunk))
+      .map((chunk) => chunk.split('\n')[0]);
     expect(offenders).toEqual([]);
   });
 });

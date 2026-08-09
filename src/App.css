@@ -818,7 +818,11 @@ p {
 
 @media (max-width: 720px) {
   :root {
-    --header-h: 60px;
+    /* !important: a theme's own token block (e.g. zine's 132px masthead,
+       console's 0px rail header) is a more specific selector than this bare
+       :root and would otherwise win at every width, mobile included. The
+       mobile header height must never vary by theme. */
+    --header-h: 60px !important;
   }
 
   .mobile-menu-toggle {
