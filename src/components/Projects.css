@@ -760,8 +760,8 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
+  gap: var(--grid-gap);
 }
 
 .project-card {
@@ -807,7 +807,7 @@
    minimum size is its content, which lets a tall screenshot override
    aspect-ratio and makes rows of cards disagree about how tall an image is. */
 .card-media {
-  display: block;
+  display: var(--card-media);
   flex: none;
   width: 100%;
   aspect-ratio: 4 / 3;

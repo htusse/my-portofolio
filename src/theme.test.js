@@ -16,6 +16,8 @@ const TOKEN_ONLY = [
   'components/Skills.css',
   'components/Workflows.css',
   'components/Footer.css',
+  'components/Architecture.css',
+  'components/ThemeSwitcher.css',
 ];
 
 describe('colour literals', () => {

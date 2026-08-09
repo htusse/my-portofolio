@@ -19,7 +19,7 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: var(--hero-cols);
   align-items: center;
   gap: clamp(2.5rem, 6vw, 5.5rem);
 }

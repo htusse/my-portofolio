@@ -12,10 +12,18 @@ function readCss(relPath) {
   return fs.readFileSync(path.join(SRC, relPath), 'utf8');
 }
 
-// Strips comments, then pulls every `selector { --token: value; }` block.
-// Keyed by the selector text with whitespace collapsed.
+// Strips comments and @import statements, then pulls every
+// `selector { --token: value; }` block. Keyed by the selector text with
+// whitespace collapsed.
+//
+// @import has no braces of its own, so without stripping it the naive
+// brace-matching below would swallow a leading `@import '...';` into the
+// selector text of the very first block (e.g. "@import './x.css'; :root"
+// instead of ":root"), and callers keying off the bare selector would miss it.
 function parseBlocks(css) {
-  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const clean = css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/@import[^;]*;/g, '');
   const blocks = {};
   const blockRe = /([^{}]+)\{([^{}]*)\}/g;
   let match;

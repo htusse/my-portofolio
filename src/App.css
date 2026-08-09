@@ -148,6 +148,16 @@
 
   --header-h: 68px;
 
+  /* --- Layout -----------------------------------------------------------
+     The knobs the layout modes turn. --grid-min does most of the work on its
+     own: a large minmax() floor forces fewer, wider project columns, a small
+     one allows more, and 100% collapses the grid to a single column. */
+  --container-w: 1180px;
+  --grid-min: 300px;
+  --grid-gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  --hero-cols: 1.05fr 0.95fr;
+  --card-media: block;
+
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* The drawer lives inside the header, so it inherits the header's stacking
@@ -229,7 +239,7 @@ main {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: var(--container-w);
   margin: 0 auto;
   padding-inline: var(--gutter);
 }
