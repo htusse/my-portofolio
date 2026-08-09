@@ -1,0 +1,103 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ThemeProvider } from '../ThemeContext';
+import ThemeSwitcher from './ThemeSwitcher';
+
+// user-event is v13 here: calls are synchronous and there is no .setup().
+// Key events go through fireEvent so the assertions do not depend on which
+// brace syntax a given user-event version uses.
+
+const setup = () => {
+  window.history.replaceState(null, '', '/');
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+  return render(<ThemeProvider><ThemeSwitcher /></ThemeProvider>);
+};
+
+const trigger = () => screen.getByRole('button', { name: /theme/i });
+const menu = () => screen.queryByRole('menu');
+const options = () => screen.getAllByRole('menuitemradio');
+const option = (name) => screen.getByRole('menuitemradio', { name });
+
+describe('ThemeSwitcher', () => {
+  test('starts closed', () => {
+    setup();
+    expect(trigger()).toHaveAttribute('aria-expanded', 'false');
+    expect(menu()).not.toBeInTheDocument();
+  });
+
+  test('opens to all six themes, with the active one checked', () => {
+    setup();
+    userEvent.click(trigger());
+
+    expect(trigger()).toHaveAttribute('aria-expanded', 'true');
+    expect(options()).toHaveLength(6);
+    expect(option(/paper/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/terminal/i)).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test('every row shows its name and its hint', () => {
+    setup();
+    userEvent.click(trigger());
+    expect(option(/paper/i)).toHaveTextContent('Ink on warm paper');
+    expect(option(/terminal/i)).toHaveTextContent('Phosphor on black');
+  });
+
+  test('choosing a theme applies it and closes the popover', () => {
+    setup();
+    userEvent.click(trigger());
+    userEvent.click(option(/blueprint/i));
+
+    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(menu()).not.toBeInTheDocument();
+    expect(trigger()).toHaveFocus();
+  });
+
+  test('Escape closes it and returns focus', () => {
+    setup();
+    userEvent.click(trigger());
+    fireEvent.keyDown(menu(), { key: 'Escape' });
+
+    expect(menu()).not.toBeInTheDocument();
+    expect(trigger()).toHaveFocus();
+  });
+
+  test('clicking outside closes it', () => {
+    setup();
+    userEvent.click(trigger());
+    fireEvent.mouseDown(document.body);
+    expect(menu()).not.toBeInTheDocument();
+  });
+
+  test('arrow keys move through the list and wrap', () => {
+    setup();
+    userEvent.click(trigger());
+    const items = options();
+
+    fireEvent.keyDown(menu(), { key: 'ArrowDown' });
+    expect(items[1]).toHaveFocus();
+
+    fireEvent.keyDown(menu(), { key: 'ArrowUp' });
+    fireEvent.keyDown(menu(), { key: 'ArrowUp' });
+    expect(items[5]).toHaveFocus();
+  });
+
+  test('opens with focus on the active row, not always the first', () => {
+    setup();
+    // Paper is active and is row 0, so prove it with a theme that is not.
+    userEvent.click(trigger());
+    userEvent.click(option(/terminal/i));
+    userEvent.click(trigger());
+
+    expect(options()[4]).toHaveFocus();
+  });
+
+  test('names the current theme for screen readers', () => {
+    setup();
+    expect(trigger()).toHaveAccessibleName(/paper/i);
+
+    userEvent.click(trigger());
+    userEvent.click(option(/solar/i));
+    expect(trigger()).toHaveAccessibleName(/solar/i);
+  });
+});
