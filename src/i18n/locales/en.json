@@ -14,6 +14,8 @@
     "a11y.phone": "Call phone",
     "a11y.linkedin": "Visit LinkedIn profile",
     "a11y.github": "Visit GitHub profile",
+    "contact.email": "Email",
+    "contact.phone": "Phone",
 
     "hero.role": "Full Stack Engineer",
     "hero.location": "Pretoria, South Africa",

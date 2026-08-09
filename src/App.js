@@ -218,10 +218,10 @@ function SiteShell() {
                 {t('header.cv')}
               </a>
               <div className="contact-links">
-                <a href="mailto:hervetusse@gmail.com" className="contact-link" title="Email" aria-label={t('a11y.email')}>
+                <a href="mailto:hervetusse@gmail.com" className="contact-link" title={t('contact.email')} aria-label={t('a11y.email')}>
                   <FaEnvelope />
                 </a>
-                <a href="tel:+27641704892" className="contact-link" title="Phone" aria-label={t('a11y.phone')}>
+                <a href="tel:+27641704892" className="contact-link" title={t('contact.phone')} aria-label={t('a11y.phone')}>
                   <FaPhone />
                 </a>
                 <a href="https://www.linkedin.com/in/herve-tusse-8a2479177/" className="contact-link" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label={t('a11y.linkedin')}>
