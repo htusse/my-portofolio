@@ -1380,9 +1380,9 @@ For each record in `src/data/projects.js`, delete the `period` line and add
 | `joj` | `"2022-10"` | `"2023-12"` |
 | `vaya-x` | `"2025-01"` | `"present"` |
 | `poster-builder` | `"2025-08"` | `"2025-12"` |
-| `whatsapp-bot` | `"2025-12"` | `"present"` |
-| `strapi-excel-exporter` | `"2025"` | `"present"` |
-| `strapi-ambassador-dashboard` | `"2025-12"` | `"2026-01"` |
+| `whatsapp-bot` | `"2025-12"` | `"2026-01"` |
+| `strapi-excel-exporter` | `"2024"` | `"2024"` |
+| `strapi-ambassador-dashboard` | `"2024"` | `"2024"` |
 | `strapi-email-plugin` | `"2024"` | `"2024"` |
 
 So the first record becomes:
@@ -1397,7 +1397,14 @@ So the first record becomes:
 ```
 
 Before editing, confirm each row against the `period` string currently in the
-file — the table above was read from it, but the record order is the authority.
+file — the record order is the authority.
+
+**Corrected 2026-08-09 during execution.** Three rows were originally wrong:
+`whatsapp-bot`, `strapi-excel-exporter` and `strapi-ambassador-dashboard`. The
+author's grep had picked up `period` lines from the two commented-out project
+blocks, misaligning the tail of the table. The rows above are now the verified
+values. The instruction to check the file rather than trust the table is what
+caught it — keep it in any later plan that transcribes data this way.
 
 - [ ] **Step 7: Point Hero at the shared helper**
 
