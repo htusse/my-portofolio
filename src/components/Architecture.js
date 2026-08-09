@@ -205,7 +205,7 @@ const Architecture = ({ architecture }) => {
                 key={`${index}-${edge.from}-${edge.to}-flow`}
                 className={['arch-flow', edgeState(edge)].filter(Boolean).join(' ')}
                 d={edge.d}
-                style={layerHueVars(edge.sourceLayer)}
+                style={{ '--i': index, ...layerHueVars(edge.sourceLayer) }}
               />
             ))}
           </svg>

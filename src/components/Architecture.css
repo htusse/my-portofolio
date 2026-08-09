@@ -36,25 +36,48 @@
   fill: var(--rule-strong);
 }
 
-/* Flow: dashes travelling from source toward target, in the same direction
-   as the arrowhead. Always present now, not only while lit — the author
-   asked for visible movement at rest — but kept quiet at idle: thin,
-   sparse, low-contrast dashes on a slow cycle, so it reads as "alive"
-   rather than as noise on top of the layer hue the wire already carries.
-   Lit wires speed up and go to full strength; a wire dimmed by someone
-   else's engagement stops moving entirely, so attention stays on the
-   engaged path. A negative stroke-dashoffset shifts the dash pattern
-   forward along the path's own start-to-end direction, which is how these
-   paths are routed (source-bottom to target-top) — verified by screenshot,
-   not assumed (see Task 12's direction-check harness). */
+/* Flow: a short bright pulse travelling from source toward target, in the
+   same direction as the arrowhead, then repeating. A pulse reads as "data
+   moving through this connection" — the eye tracks a moving object — where
+   the earlier drifting-dash treatment (1px dot, 32% opacity, ~1.7px/s) did
+   not: two frames a few hundred ms apart looked identical. Always present,
+   not only while lit — the author asked for visible movement at rest.
+
+   The dash pattern is one short "on" segment followed by a gap of 600, the
+   same constant the entrance animation (below) uses as a length that
+   comfortably exceeds any real path — reusing it here means the gap is
+   guaranteed longer than the path, so at most one pulse is ever visible at
+   once, with no getTotalLength() call needed to prove it. Animating
+   stroke-dashoffset from the pulse's own length down to -600 moves the
+   pattern through exactly one full period (pulse length + 600), so the
+   pulse starts just off the path's start (hidden), sweeps once across the
+   full path, and ends just off the path's end (hidden) — one clean
+   traversal per animation cycle, not a partial or repeating sweep.
+
+   A negative stroke-dashoffset shifts the dash pattern forward along the
+   path's own start-to-end direction, which is how these paths are routed
+   (source-bottom to target-top) — verified by screenshot, not assumed (see
+   Task 12's direction-check harness, re-confirmed for this pulse shape in
+   Task 14). Each edge's animation-delay reads --i (already set on the wire;
+   also set on this path — see Architecture.js) so pulses fire in sequence
+   rather than in lockstep, which is what makes the diagram read as a
+   system rather than one mechanism copy-pasted per connector.
+
+   Lit wires drop the sparse pulse for a dense, continuous, full-strength
+   flow instead — visibly faster and busier than the ambient pulse, not
+   just brighter — and reset animation-delay to 0 so every lit wire moves
+   in the same unified rhythm the moment something is engaged. A wire
+   dimmed by someone else's engagement stops moving entirely, so attention
+   stays on the engaged path. */
 .arch-flow {
   fill: none;
   stroke: var(--layer-tone);
-  stroke-width: 1;
-  stroke-dasharray: 1 11;
-  stroke-dashoffset: 0;
-  opacity: 0.32;
-  animation: arch-flow-idle 7s linear infinite;
+  stroke-width: 1.5;
+  stroke-dasharray: 12 600;
+  stroke-dashoffset: 12;
+  opacity: 0.7;
+  animation: arch-flow-idle 3s linear infinite;
+  animation-delay: calc(var(--i, 0) * 260ms);
   transition: opacity 0.15s var(--ease);
 }
 
@@ -63,6 +86,7 @@
   stroke-dasharray: 2 6;
   opacity: 1;
   animation: arch-flow 1.3s linear infinite;
+  animation-delay: 0s;
 }
 
 .arch-flow.is-dimmed {
@@ -71,8 +95,11 @@
 }
 
 @keyframes arch-flow-idle {
+  from {
+    stroke-dashoffset: 12; /* pulse just before the path's start, hidden */
+  }
   to {
-    stroke-dashoffset: -12; /* one full 1+11 dash cycle, forward along the path */
+    stroke-dashoffset: -600; /* one full (12 + 600) period: exactly one pass */
   }
 }
 
