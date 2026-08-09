@@ -127,7 +127,16 @@
           var langFromUrl = new URLSearchParams(window.location.search).get('lang');
           if (langs.indexOf(langFromUrl) > -1) lang = langFromUrl;
           if (!lang) {
-            var storedLang = localStorage.getItem('ht-lang');
+            // Storage gets its own try/catch (mirrors readStored() in
+            // src/storage.js): a throw here must only skip storage, not the
+            // negotiation below it, or private-mode readers who asked for
+            // 'ar' get 'en'/ltr instead of the rtl they're owed.
+            var storedLang = null;
+            try {
+              storedLang = localStorage.getItem('ht-lang');
+            } catch (storageError) {
+              /* private mode; storage unavailable, negotiation still runs */
+            }
             if (langs.indexOf(storedLang) > -1) lang = storedLang;
           }
           if (!lang) {

@@ -1,12 +1,55 @@
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const { THEMES, THEME_IDS, DEFAULT_THEME } = require('./data/themes');
 const { STORAGE_KEY } = require('./ThemeContext');
-const { LANGUAGE_CODES, DEFAULT_LANGUAGE } = require('./i18n/languages');
+const { LANGUAGE_CODES, DEFAULT_LANGUAGE, dirFor } = require('./i18n/languages');
 const { STORAGE_KEY: LANG_KEY } = require('./i18n');
+const { resolveLanguage } = require('./i18n/resolve');
 
 const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
 const head = html.slice(0, html.indexOf('</head>'));
+
+// The inline script body, lifted out of its <script> tag so it can be run
+// for real (via vm) instead of only pattern-matched. This is what lets the
+// behavioural tests below catch a divergence from resolveLanguage() that no
+// amount of string matching would notice — see Finding 1/2 of the round-1
+// review: a throwing localStorage read used to skip negotiation entirely.
+const scriptStart = html.lastIndexOf('<script>', html.indexOf('var langs'));
+const scriptEnd = html.indexOf('</script>', scriptStart);
+const prepaintScriptBody = html.slice(scriptStart + '<script>'.length, scriptEnd);
+
+/**
+ * Executes the real inline script in a sandboxed global, with stand-ins for
+ * the browser APIs it touches, and returns the `lang`/`dir` attributes it
+ * ended up setting on <html>. Runs the actual theme half too (harmless,
+ * unobserved here) since both live in the same IIFE.
+ */
+function runPrepaintScript({ search = '', storedLang = null, storageThrows = false, languages = [] } = {}) {
+  const attrs = {};
+  const documentElement = {
+    style: {},
+    setAttribute(name, value) {
+      attrs[name] = value;
+    },
+  };
+  const sandbox = {
+    window: { location: { search } },
+    document: { documentElement },
+    navigator: { languages, language: languages[0] || '' },
+    localStorage: {
+      getItem(key) {
+        if (storageThrows) throw new Error('storage disabled (private mode)');
+        if (key === LANG_KEY) return storedLang;
+        return null;
+      },
+    },
+    URLSearchParams,
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(prepaintScriptBody, sandbox);
+  return attrs;
+}
 
 describe('pre-paint theme script', () => {
   test('runs in <head>, before the bundle', () => {
@@ -72,8 +115,14 @@ describe('pre-paint language script', () => {
   });
 
   test('reads the URL param before storage', () => {
-    const script = head.slice(head.indexOf('var langs'));
-    expect(script.indexOf('lang')).toBeLessThan(script.indexOf(LANG_KEY));
+    // Anchored on the actual reads (`.get('lang')` / `.getItem('ht-lang')`),
+    // not the bare word "lang" — that also matches inside "langs" at the top
+    // of the block and would pass regardless of the order below it.
+    const urlRead = head.indexOf("get('lang')");
+    const storageRead = head.indexOf(`getItem('${LANG_KEY}')`);
+    expect(urlRead).toBeGreaterThan(-1);
+    expect(storageRead).toBeGreaterThan(-1);
+    expect(urlRead).toBeLessThan(storageRead);
   });
 
   test('its rtl list agrees with the language registry', () => {
@@ -87,5 +136,45 @@ describe('pre-paint language script', () => {
       .filter((language) => rtlCodes.has(language.code) !== (language.dir === 'rtl'))
       .map((language) => `${language.code} (dir: ${language.dir}, in rtl map: ${rtlCodes.has(language.code)})`);
     expect(mismatched).toEqual([]);
+  });
+});
+
+describe('pre-paint language script behaviour', () => {
+  // Runs the real inline script (not a string match) and checks it agrees
+  // with resolveLanguage() for the same inputs. Registry drift is covered
+  // above; this is what would have caught Finding 1 — a throwing storage
+  // read that silently skipped browser-language negotiation.
+  const cases = [
+    { name: '?lang=fr', search: '?lang=fr' },
+    { name: '?lang=zh-Hans', search: '?lang=zh-Hans' },
+    { name: "no param, stored 'ja'", storedLang: 'ja' },
+    { name: "no param, no storage, navigator.languages = ['fr-CA']", languages: ['fr-CA'] },
+    { name: "navigator.languages = ['zh-TW']", languages: ['zh-TW'] },
+    { name: "navigator.languages = ['FR-fr']", languages: ['FR-fr'] },
+    { name: "navigator.languages = ['kl','it']", languages: ['kl', 'it'] },
+    { name: "navigator.languages = ['en-ZA']", languages: ['en-ZA'] },
+    { name: 'nothing at all', languages: [] },
+  ];
+
+  test.each(cases)('agrees with resolveLanguage() when $name', ({ search = '', storedLang = null, languages = [] }) => {
+    const expected = resolveLanguage({ search, stored: storedLang, languages });
+    const attrs = runPrepaintScript({ search, storedLang, languages });
+    expect(attrs.lang).toBe(expected);
+    expect(attrs.dir).toBe(dirFor(expected));
+  });
+
+  // Finding 1 regression test: a storage read that throws (private-mode
+  // Safari) must only skip the storage step, not the negotiation after it.
+  // resolveLanguage() never sees this failure — readStored() (src/storage.js)
+  // swallows it and returns null, so negotiation always runs downstream.
+  // The inline script must behave the same way, or an Arabic reader in
+  // private mode gets 'en'/ltr instead of 'ar'/rtl: exactly the flash this
+  // task exists to prevent, for the one group the try/catch was meant to
+  // protect.
+  test('falls through to browser negotiation when storage throws', () => {
+    const expected = resolveLanguage({ search: '', stored: null, languages: ['ar'] });
+    const attrs = runPrepaintScript({ storageThrows: true, languages: ['ar'] });
+    expect(attrs.lang).toBe(expected);
+    expect(attrs.dir).toBe(dirFor(expected));
   });
 });
