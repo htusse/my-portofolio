@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { THEMES, THEME_IDS, DEFAULT_THEME } = require('./data/themes');
 const { STORAGE_KEY } = require('./ThemeContext');
+const { LANGUAGE_CODES, DEFAULT_LANGUAGE } = require('./i18n/languages');
+const { STORAGE_KEY: LANG_KEY } = require('./i18n');
 
 const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
 const head = html.slice(0, html.indexOf('</head>'));
@@ -47,6 +49,43 @@ describe('pre-paint theme script', () => {
     const mismatched = THEMES.filter(
       (theme) => darkIds.has(theme.id) !== (theme.scheme === 'dark')
     ).map((theme) => `${theme.id} (scheme: ${theme.scheme}, in dark map: ${darkIds.has(theme.id)})`);
+    expect(mismatched).toEqual([]);
+  });
+});
+
+describe('pre-paint language script', () => {
+  test('sets dir in <head>, before the bundle', () => {
+    // Anywhere later and an Arabic reader watches the layout flip.
+    expect(head).toContain('dir');
+  });
+
+  test('knows every language code', () => {
+    const missing = LANGUAGE_CODES
+      .filter((code) => code !== DEFAULT_LANGUAGE)
+      .filter((code) => !head.includes(`'${code}'`));
+    expect(missing).toEqual([]);
+  });
+
+  test('uses the same storage key and default as the provider', () => {
+    expect(head).toContain(LANG_KEY);
+    expect(head).toContain(`'${DEFAULT_LANGUAGE}'`);
+  });
+
+  test('reads the URL param before storage', () => {
+    const script = head.slice(head.indexOf('var langs'));
+    expect(script.indexOf('lang')).toBeLessThan(script.indexOf(LANG_KEY));
+  });
+
+  test('its rtl list agrees with the language registry', () => {
+    const match = /var rtl = \{([^}]*)\}/.exec(head);
+    expect(match).not.toBeNull();
+    const rtlCodes = new Set(
+      match[1].split(',').map((entry) => entry.split(':')[0].trim().replace(/['"]/g, '')).filter(Boolean)
+    );
+    const { LANGUAGES } = require('./i18n/languages');
+    const mismatched = LANGUAGES
+      .filter((language) => rtlCodes.has(language.code) !== (language.dir === 'rtl'))
+      .map((language) => `${language.code} (dir: ${language.dir}, in rtl map: ${rtlCodes.has(language.code)})`);
     expect(mismatched).toEqual([]);
   });
 });

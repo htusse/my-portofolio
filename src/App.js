@@ -9,6 +9,7 @@ import CommandPalette from './components/CommandPalette';
 import ThemeSwitcher from './components/ThemeSwitcher';
 import { SiteProvider, scrollToSection } from './SiteContext';
 import { ThemeProvider, useTheme } from './ThemeContext';
+import { I18nProvider } from './i18n';
 import { setScrollLock } from './scrollLock';
 import {
   FaLinkedin,
@@ -259,14 +260,16 @@ function SiteShell() {
 }
 
 function App() {
-  // ThemeProvider outermost: appearance is independent of filter state, and
-  // SiteShell reads the theme through useTheme().
+  // I18nProvider outermost: language is upstream of appearance and filtering,
+  // and neither of those reads it.
   return (
-    <ThemeProvider>
-      <SiteProvider>
-        <SiteShell />
-      </SiteProvider>
-    </ThemeProvider>
+    <I18nProvider>
+      <ThemeProvider>
+        <SiteProvider>
+          <SiteShell />
+        </SiteProvider>
+      </ThemeProvider>
+    </I18nProvider>
   );
 }
 

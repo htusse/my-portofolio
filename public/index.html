@@ -89,11 +89,13 @@
     <title>Herve Tusse - Full Stack Software Engineer</title>
 
     <!--
-      Applies the stored theme before the bundle loads. Without this, a visitor
-      who chose Terminal sees a flash of Paper on every page load.
+      Applies the stored theme and language before the bundle loads. Without
+      this, a visitor who chose Terminal sees a flash of Paper on every page
+      load, and an Arabic reader watches the layout flip after hydration.
 
-      KEEP IN SYNC with resolveTheme() in src/ThemeContext.js. src/prepaint.test.js
-      fails if the theme list, storage key or default drift apart.
+      KEEP IN SYNC with resolveTheme() in src/ThemeContext.js and
+      resolveLanguage() in src/i18n/resolve.js. src/prepaint.test.js fails if
+      the lists, storage keys or defaults drift apart.
     -->
     <script>
       (function () {
@@ -113,6 +115,40 @@
         chosen = chosen || 'paper';
         document.documentElement.setAttribute('data-theme', chosen);
         document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';
+
+        // Language. Only lang and dir — the locale file itself is loaded by
+        // the bundle. Without this an Arabic reader sees the layout flip.
+        //
+        // KEEP IN SYNC with resolveLanguage() in src/i18n/resolve.js.
+        var langs = ['en', 'fr', 'es', 'pt', 'de', 'nl', 'it', 'zh-Hans', 'ja', 'hi', 'ar', 'af', 'zu'];
+        var rtl = { ar: 1 };
+        var lang = null;
+        try {
+          var langFromUrl = new URLSearchParams(window.location.search).get('lang');
+          if (langs.indexOf(langFromUrl) > -1) lang = langFromUrl;
+          if (!lang) {
+            var storedLang = localStorage.getItem('ht-lang');
+            if (langs.indexOf(storedLang) > -1) lang = storedLang;
+          }
+          if (!lang) {
+            var preferred = navigator.languages || [navigator.language || ''];
+            for (var i = 0; i < preferred.length && !lang; i++) {
+              var tag = String(preferred[i]).toLowerCase();
+              if (tag.indexOf('zh') === 0) { lang = 'zh-Hans'; break; }
+              for (var j = 0; j < langs.length; j++) {
+                if (langs[j].toLowerCase() === tag || langs[j].toLowerCase() === tag.split('-')[0]) {
+                  lang = langs[j];
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {
+          /* private mode; fall through to the default */
+        }
+        lang = lang || 'en';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', rtl[lang] ? 'rtl' : 'ltr');
       })();
     </script>
   </head>
