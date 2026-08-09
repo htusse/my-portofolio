@@ -1,6 +1,9 @@
 # Multi-language content — design
 
 **Date:** 2026-08-08
+**Revised:** 2026-08-09 — rebased onto `main` after theme modes, layout modes
+and architecture diagrams landed. See *Revision notes* at the end for what
+changed and why.
 **Status:** Approved, ready for planning
 
 ## Goal
@@ -85,7 +88,11 @@ webpack emits one chunk per locale and a visitor downloads exactly one
                                            "cadence": "…", "problem": "…",
                                            "stages": [{ "label": "…", "detail": "…" }],
                                            "facts":  [{ "key": "…", "value": "…" }] } },
-  "skills":    { "frontend": "Interface" }
+  "skills":    { "frontend": "Interface" },
+  "themes":    { "paper": { "label": "Papier", "hint": "Encre sur papier chaud" } },
+  "architectures": { "secret-sale": { "layers": ["Client", "Service", "Données"],
+                                      "nodes":  { "store": "Boutique" },
+                                      "edges":  { "api>meili": "indexer" } } }
 }
 ```
 
@@ -104,16 +111,40 @@ A screen-reader user in French must not hit English labels.
 
 ### Stable IDs
 
-`src/data/workflows.js` and `src/data/skills.js` already carry `id`. The
-seventeen records in `src/data/projects.js` do not, so each gains a `slug`
-(`secret-sale`, `jaride`, `jacasa`, …). Slugs are the join key between a data
-record and its translations, and they must never change once a translation
-references them.
+Every content record already carries a stable `id`: the seventeen projects
+(`secret-sale`, `jaride`, `jacasa`, …), the workflows, the skill groups, and the
+themes. `src/data/architectures.js` is already keyed by project id.
+
+Those ids are the join key between a record and its translations. They must not
+change once a locale file references them — they are now load-bearing in three
+places rather than one.
 
 ### I18nProvider
 
-Mirrors `src/SiteContext.js` in shape and style — same hand-rolled context, same
-`useMemo`'d value, same URL round-tripping.
+Mirrors `src/ThemeContext.js`, which is now the established pattern for a
+persisted user preference and solves the same problems. Specifically:
+
+- A **pure `resolveLanguage({ search, stored, languages })`** function, testable
+  without a DOM, exactly as `resolveTheme` is.
+- `STORAGE_KEY = 'ht-lang'`, alongside the existing `'ht-theme'`.
+- The same guarded `localStorage` access. Private-mode Safari throws on read and
+  write; losing the preference is acceptable, taking the page down is not.
+  `ThemeContext` keeps private `readStored`/`writeStored` helpers — these move to
+  a shared `src/storage.js` and both providers use it, rather than the second
+  copy being written.
+- The same `replaceState` URL round-trip, omitting the parameter at its default.
+
+**Prepaint.** `public/index.html` runs an inline script before React loads that
+resolves the theme and sets `data-theme`, because otherwise the first paint
+flashes the wrong theme. Language has the same problem and it is worse: an
+Arabic reader would see a left-to-right layout snap to right-to-left. The
+inline script therefore also resolves the language and sets `lang` and `dir` on
+the document element.
+
+`src/prepaint.test.js` already fails when the inline script and `resolveTheme`
+drift apart. It is extended to guard `resolveLanguage` the same way. The inline
+script does *not* load a locale file — it only sets the direction and language
+attributes, which is all that first paint needs.
 
 Resolution order on first paint:
 
@@ -170,7 +201,52 @@ as its English counterpart, so a dropped bullet fails CI rather than silently
 shortening a project.
 
 Fields that are never translated: `technologies`, `links`, `images`, `category`,
-`tone`, `featured`, `slug`, `start`, `end`.
+`tone`, `featured`, `id`, `start`, `end`.
+
+## Architecture diagrams and the label cap
+
+`src/data/architectures.test.js` enforces `GEOMETRY.MAX_LABEL` — no node label
+longer than 22 characters — because the SVG box geometry is sized against it.
+Translation breaks this immediately: *"Relational store"* fits at 16 characters,
+*"Relationaler Datenspeicher"* does not at 26.
+
+Three ways out, and the choice matters because it is the only place where
+translation collides with a layout invariant:
+
+1. Leave diagram labels in English. Cheapest, but *Client*, *Service*, *Data*,
+   *Storefront* and *Cache* are ordinary words, and an otherwise-French page
+   with an English diagram looks unfinished.
+2. Translate and make the geometry elastic — shrink or wrap long labels.
+   Removes the invariant that keeps the diagrams tidy, and the diagrams look
+   the way they do because of it.
+3. **Translate and enforce the cap per locale.** Chosen.
+
+The existing cap test is extended to run across every locale, so an over-long
+translation fails CI rather than silently overflowing a box. This pushes the
+constraint onto the translation: labels are short role words, and a 22-character
+equivalent exists in every target language if the phrasing is chosen for it —
+German *"Datenspeicher"*, not *"Relationaler Datenspeicher"*.
+
+Where no honest 22-character translation exists, that label stays English rather
+than being mistranslated into fitting. The test allows this because English is
+the per-field fallback everywhere else too.
+
+Edge labels are keyed `"from>to"` to match the `["api", "meili", "index"]` tuple
+shape without restructuring the data.
+
+## Theme names
+
+`src/data/themes.js` holds ten themes with a `label` and a `hint`
+(*Paper* / "Ink on warm paper"). Both are translated.
+
+Labels are common nouns rather than brand names, so they translate. Where the
+natural term in a language *is* the English word — *Terminal*, *Console*, *Zine*
+are widely used as loanwords — the locale repeats it. That is a normal
+translation outcome, not a missing entry, and the parity test treats it as
+present.
+
+The theme `id` values are untouched, so `?theme=terminal` keeps working in every
+language.
 
 ## Structured dates
 
@@ -221,9 +297,18 @@ URLs keep resolving.
 Three entry points, one shared `useI18n().setLanguage`.
 
 **Header** — a globe button showing the current language code, opening a menu of
-the twelve native names plus English. Current language marked. Arrow keys move
-through the list, Enter selects, Escape and click-outside close. Below the
-narrow breakpoint the label collapses to the icon alone.
+the twelve native names plus English.
+
+`src/components/ThemeSwitcher.js` already solves this exact interaction —
+trigger button, popover anchored to the viewport, arrow-key traversal, Escape to
+close, current entry marked — and carries its own test file. `LanguageSwitcher`
+follows its structure rather than reinventing it, and the shared menu behaviour
+moves into one place rather than being copied a second time.
+
+The header now carries a wordmark, nav, search, theme switcher, CV button and
+four contact links. Another control does not fit at every width, so below the
+narrow breakpoint the language trigger collapses to the globe icon alone, and
+the footer and palette entries carry the load on small screens.
 
 **⌘K palette** — a Language group in the existing `CommandPalette`. Each entry
 matches on native name, English name, and code, so `fr`, `French` and
@@ -238,7 +323,8 @@ and takes the mono face; native names in the menu take the body face.
 
 Arabic sets `dir="rtl"` on the document element.
 
-The stylesheets contain 48 physical-direction declarations. These convert to
+The stylesheets contain 67 physical-direction declarations against 8 logical
+ones — the theme and layout work added 19 more. These convert to
 logical properties — `margin-inline-start`, `padding-inline`,
 `inset-inline-start`, `text-align: start` — rather than being overridden by a
 parallel RTL stylesheet. The count is small enough that the honest conversion is
@@ -251,7 +337,13 @@ Two things need explicit handling beyond that:
 - The scroll-progress bar is driven by `transform: scaleX(progress)`, so its
   `transform-origin` flips to the right edge in RTL.
 
-Verified with Playwright screenshots in Arabic at desktop and mobile widths.
+The four layout-changing themes (`index`, `gallery`, `zine`, `console`) each
+rearrange the page, so RTL has to hold across all of them, not just the default.
+`src/layout.test.js` and `src/testUtils/css.js` already assert layout
+invariants; the RTL checks extend those rather than starting a new harness.
+
+Verified with Playwright screenshots in Arabic at desktop and mobile widths,
+across the default theme and the four layout themes.
 
 ## Fonts and numerals
 
@@ -274,9 +366,12 @@ standard on the web and keeps the data columns visually intact.
 - every locale file parses as JSON
 - each file's `ui` key set matches `en.json` exactly — no missing keys, no
   orphans
-- every `projects`, `workflows` and `skills` key maps to a real slug or id
+- every `projects`, `workflows`, `skills`, `themes` and `architectures` key maps
+  to a real id
 - translated arrays match their English counterparts in length
 - no translated string is empty or identical to its key
+- every translated architecture node label is within `GEOMETRY.MAX_LABEL`, the
+  existing cap test extended across all locales
 
 `src/data/projects.test.js`, updated:
 
@@ -285,13 +380,18 @@ standard on the web and keeps the data columns visually intact.
 - `selectProjects` finds a project by a French search term when passed the
   French list, and still finds it by an English technology name
 
-`src/i18n/index.test.js`:
+`src/i18n/index.test.js`, modelled on the existing `ThemeContext.test.js`:
 
+- `resolveLanguage` is tested as a pure function, no DOM required
 - `?lang=` takes precedence over `localStorage`
 - an unsupported code falls back to `en`
 - `navigator.languages` negotiation matches on the base subtag
 - `document.documentElement.dir` flips to `rtl` for `ar` and back
 - a failed locale import leaves the site on English rather than blank
+- `localStorage` throwing does not take the page down
+
+`src/prepaint.test.js`, extended: the inline script in `public/index.html`
+resolves language identically to `resolveLanguage`, so the two cannot drift.
 
 Manual: Playwright screenshot pass in `ar` and `ja`.
 
@@ -314,12 +414,14 @@ in a locale file.
 
 ## Phasing
 
-Roughly 54,000 words of translation. The implementation plan sequences it so
-each stage is independently verifiable:
+Roughly 66,000 words of translation — the architecture diagrams and theme
+descriptions added about a thousand words per language on top of the original
+estimate. The implementation plan sequences it so each stage is independently
+verifiable:
 
-1. **Infrastructure** — provider, `useContent`, structured dates, search/sort
-   changes, slugs, switcher UI, `en.json` extraction. English-only, everything
-   still works, tests green.
+1. **Infrastructure** — provider, prepaint, shared storage helper, `useContent`,
+   structured dates, search/sort changes, switcher UI, `en.json` extraction.
+   English-only, everything still works, tests green.
 2. **French** — the proving locale. Exercises every code path end to end.
 3. **Arabic** — brings the RTL pass and the font/numeral work.
 4. **The remaining ten** — in reviewable batches, one language per commit, so
@@ -333,3 +435,34 @@ each stage is independently verifiable:
 - Localising the résumé PDF.
 - Native-speaker review of the generated translations. The files are structured
   so a single language can be corrected in isolation when that review happens.
+
+## Revision notes — 2026-08-09
+
+The spec was written against a tree that has since gained theme modes, layout
+modes and architecture diagrams. What that changed:
+
+**Already done.** All seventeen projects now carry an `id` matching the slugs
+this spec proposed, and `src/data/architectures.js` is keyed by them. The "add
+slugs" work is gone from stage 1.
+
+**Better pattern available.** `src/ThemeContext.js` now solves persisted
+preference, guarded storage, URL round-trip and first-paint flash — with a pure
+resolver and a `prepaint.test.js` that stops the inline script drifting. The
+provider mirrors it instead of `SiteContext`, and picks up prepaint, which the
+original spec missed. Without it an Arabic reader sees the layout flip after
+hydration.
+
+**New translatable surface.** `src/data/themes.js` (ten labels and hints) and
+`src/data/architectures.js` (layer, node and edge labels), plus the strings in
+`ThemeSwitcher.js` and `Architecture.js`. Roughly +1,000 words per language.
+
+**One new conflict.** The diagram label cap is the only place translation
+collides with a layout invariant. Resolved above: translate, and extend the
+existing cap test across every locale so an over-long translation fails CI.
+
+**Bigger RTL job.** 48 physical-direction declarations became 67, and RTL now
+has to hold across four layout-changing themes rather than one arrangement.
+
+**Unchanged.** Everything else — the overlay-by-id architecture, the twelve
+languages, `?lang=` plus `localStorage`, structured dates, the search and sort
+changes, and the translation rules — survives the rebase intact.
