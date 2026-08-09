@@ -1234,3 +1234,12 @@
     place-items: start center;
   }
 }
+
+/* Signals that this card's modal has a diagram behind the second tab. Plain
+   inline text, so it survives the layout modes that drop card media. */
+.card-arch-flag {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: var(--rule-w) solid var(--rule);
+  color: var(--tone, var(--ink-3));
+}

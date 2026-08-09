@@ -606,7 +606,12 @@ const Projects = () => {
               </button>
 
               <div className="card-body">
-                <p className="card-type">{project.type}</p>
+                <p className="card-type">
+                  {project.type}
+                  {architectureFor(project.id) && (
+                    <span className="card-arch-flag">Architecture</span>
+                  )}
+                </p>
                 <h3 className="card-title">{project.title}</h3>
                 <p className="card-period">{project.period}</p>
 

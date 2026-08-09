@@ -1,6 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
+import { projects, selectProjects } from '../data/projects';
+import { architectureFor } from '../data/architectures';
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
@@ -80,4 +82,48 @@ test('clicking a diagram node filters the grid by that technology', async () => 
   // not shared content, so unlike the diagram node or the "Built with" chip it
   // cannot be confused with anything else on the page.
   expect(screen.getByRole('button', { name: /stop filtering by meilisearch/i })).toBeInTheDocument();
+});
+
+test('every card whose project has a diagram carries the marker', () => {
+  render(<App />);
+
+  // The unfiltered grid hides featured work, so the expected count is the
+  // projects in the grid that have a record — not all twelve.
+  const expected = selectProjects().filter((p) => architectureFor(p.id)).length;
+
+  expect(expected).toBeGreaterThan(0);
+  expect(screen.getAllByText(/^architecture$/i)).toHaveLength(expected);
+});
+
+test('a card whose project has no diagram carries no marker', () => {
+  render(<App />);
+
+  const esorpa = projects.find((p) => p.id === 'esorpa');
+  expect(architectureFor(esorpa.id)).toBeUndefined();
+
+  const card = screen
+    .getByRole('button', { name: `View details for ${esorpa.title}` })
+    .closest('.project-card');
+  expect(within(card).queryByText(/^architecture$/i)).not.toBeInTheDocument();
+});
+
+test('the palette can open a project straight onto its diagram', async () => {
+  render(<App />);
+
+  await userEvent.keyboard('{Meta>}k{/Meta}');
+  // The palette input is labelled, not a combobox.
+  await userEvent.type(
+    screen.getByLabelText(/search projects, workflows, technologies/i),
+    'Architecture'
+  );
+  await userEvent.keyboard('{Enter}');
+
+  // Addressed by name: the palette is also a dialog.
+  const modal = await screen.findByRole('dialog', {
+    name: 'Secret Sale - E-commerce Platform',
+  });
+  expect(within(modal).getByRole('tab', { name: /architecture/i })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
 });

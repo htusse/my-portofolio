@@ -14,6 +14,7 @@ import {
   FaCircleNotch,
 } from "react-icons/fa";
 import { projects, projectMatchesTech } from "../data/projects";
+import { architectureFor } from "../data/architectures";
 import { workflows } from "../data/workflows";
 import { skillCategories } from "../data/skills";
 import { useSite, scrollToSection } from "../SiteContext";
@@ -92,6 +93,17 @@ const CommandPalette = ({ open, onClose }) => {
       icon: <FaRegFolderOpen />,
       run: () => openProject(project),
     }));
+
+    const architectureCommands = projects
+      .filter((project) => architectureFor(project.id))
+      .map((project) => ({
+        id: `architecture-${project.id}`,
+        group: "Projects",
+        label: `Architecture — ${project.title}`,
+        hint: "System diagram",
+        icon: <FaArrowRight />,
+        run: () => openProject(project, "arch"),
+      }));
 
     const workflowItems = workflows.map((workflow) => ({
       id: `workflow-${workflow.id}`,
@@ -199,6 +211,7 @@ const CommandPalette = ({ open, onClose }) => {
     return [
       ...sections,
       ...projectItems,
+      ...architectureCommands,
       ...workflowItems,
       ...techItems,
       ...themeItems,
