@@ -57,22 +57,28 @@ const Architecture = ({ architecture }) => {
     return set;
   }, [engaged, edges]);
 
-  // Only attached while something is pinned, so it can never swallow the
-  // Escape keypress that the project modal listens for on document to close
-  // itself — that handler exists independently of this one.
+  // Only attached while something is pinned, so at every other moment Escape
+  // reaches the project modal's own document-level handler untouched and
+  // closes the modal as usual.
+  //
+  // This diagram renders inside that modal (see Projects.js), whose Escape
+  // handler is also a bubble-phase document listener with no stopPropagation
+  // of its own — so if both fired, Escape would always close the whole modal
+  // and a pinned node could never be released on its own. Registering here in
+  // the capture phase (the trailing `true`) makes this listener run before
+  // the modal's, and stopPropagation stops it from running at all. Do not
+  // drop either half of that — losing the capture flag or the stopPropagation
+  // silently regresses to "Escape always closes the modal".
   useEffect(() => {
     if (!pinned) return undefined;
     const onKey = (e) => {
-      // Escape is a deliberate dismissal, so it clears the pointer's hover
-      // too — not just the pin. Otherwise a still-resting pointer would keep
-      // the highlight alive right after the user asked for it to go away.
       if (e.key === 'Escape') {
+        e.stopPropagation();
         setPinned(null);
-        setHovered(null);
       }
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
   }, [pinned]);
 
   // null neighbours means nothing is engaged and everything renders plain.
@@ -157,15 +163,7 @@ const Architecture = ({ architecture }) => {
             onMouseLeave={() => setHovered(null)}
             onFocus={() => setHovered(node.id)}
             onBlur={() => setHovered(null)}
-            onClick={() => {
-              // Toggling the pin off is the same deliberate dismissal as
-              // Escape: also drop the hover so the highlight actually
-              // disappears rather than surviving on whatever the pointer
-              // happens to still be resting over.
-              const next = pinned === node.id ? null : node.id;
-              setPinned(next);
-              if (next === null) setHovered(null);
-            }}
+            onClick={() => setPinned((current) => (current === node.id ? null : node.id))}
             aria-pressed={pinned === node.id}
             title={`Highlight what ${node.label} connects to`}
           >

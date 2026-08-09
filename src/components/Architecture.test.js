@@ -154,6 +154,13 @@ test('clicking the pinned node again releases it', async () => {
 
   await userEvent.click(node);
   await userEvent.click(node);
+  // userEvent.click() always re-fires a synthetic hover on its way in, with
+  // no matching mouseleave — so both clicks above leave `hovered` set to
+  // this node, exactly as a real click on an already-hovered button would.
+  // Move the pointer off afterwards so the assertion checks the pin actually
+  // released, rather than the component (correctly) still falling back to a
+  // pointer that, per this simulation, never left.
+  await userEvent.unhover(node);
 
   expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
   expect(node).toHaveAttribute('aria-pressed', 'false');
@@ -161,8 +168,12 @@ test('clicking the pinned node again releases it', async () => {
 
 test('Escape releases a pinned node', async () => {
   const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
 
-  await userEvent.click(screen.getByRole('button', { name: 'App' }));
+  await userEvent.click(node);
+  // Same reasoning as above: move the pointer off before Escape so the
+  // assertion checks the pin actually released, not a leftover hover.
+  await userEvent.unhover(node);
   await userEvent.keyboard('{Escape}');
 
   expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);

@@ -95,6 +95,39 @@ test('a card whose project has no diagram carries no marker', () => {
   expect(within(card).queryByText(/^architecture$/i)).not.toBeInTheDocument();
 });
 
+test('Escape releases a pinned diagram node before it closes the modal', async () => {
+  render(<App />);
+  const modal = await openModalFor('Secret Sale');
+  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
+
+  // Pin a node — Architecture's own Escape handler only exists while
+  // something is pinned, and that handler is the thing under test here: the
+  // modal has its own document-level Escape listener that closes it, and
+  // without Architecture stopping propagation in the capture phase, this
+  // first Escape would close the modal instead of just releasing the pin.
+  await userEvent.click(within(modal).getByRole('button', { name: 'Commerce API' }));
+  expect(within(modal).getByRole('button', { name: 'Commerce API' })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+
+  await userEvent.keyboard('{Escape}');
+
+  // The pin released...
+  expect(within(modal).getByRole('button', { name: 'Commerce API' })).toHaveAttribute(
+    'aria-pressed',
+    'false'
+  );
+  // ...and the modal is still open — the modal's own handler never saw this
+  // keypress.
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+  // Nothing is pinned now, so Architecture has no listener at all: this
+  // second Escape reaches the modal's own handler unopposed, same as always.
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
 test('the palette can open a project straight onto its diagram', async () => {
   render(<App />);
 
