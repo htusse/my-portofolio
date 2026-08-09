@@ -7,6 +7,7 @@ import React, {
   useState,
 } from 'react';
 import { THEMES, DEFAULT_THEME, isThemeId, themeById, nextThemeId } from './data/themes';
+import { readStored, writeStored } from './storage';
 
 /**
  * Which of the ten visual modes is showing.
@@ -25,24 +26,6 @@ export const useTheme = () => {
   if (!value) throw new Error('useTheme must be used inside <ThemeProvider>');
   return value;
 };
-
-// Private-mode Safari throws on localStorage. Losing the preference is fine;
-// taking the whole page down with it is not.
-function readStored() {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writeStored(id) {
-  try {
-    localStorage.setItem(STORAGE_KEY, id);
-  } catch {
-    /* not fatal */
-  }
-}
 
 /**
  * Pure so it can be tested without a DOM, and so the inline script in
@@ -63,7 +46,7 @@ export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() =>
     resolveTheme({
       search: typeof window === 'undefined' ? '' : window.location.search,
-      stored: readStored(),
+      stored: readStored(STORAGE_KEY),
     })
   );
 
@@ -79,7 +62,7 @@ export function ThemeProvider({ children }) {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', descriptor.swatch[0]);
 
-    writeStored(theme);
+    writeStored(STORAGE_KEY, theme);
 
     // replaceState, not pushState: switching themes is not navigation, and
     // stacking history entries would make the back button feel broken.
