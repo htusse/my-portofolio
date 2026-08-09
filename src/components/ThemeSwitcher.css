@@ -122,8 +122,16 @@
   }
 }
 
-@media (max-width: 420px) {
+/* On a narrow screen the trigger is no longer near the right edge — the mobile
+   header puts the menu toggle and wordmark to its left — so anchoring the
+   popover to the trigger pushes it off the left of the viewport. Pin it to the
+   viewport instead, where it cannot overflow whatever the header does. */
+@media (max-width: 560px) {
   .theme-menu {
+    position: fixed;
+    top: calc(var(--header-h) + 0.5rem);
+    right: 1rem;
+    left: auto;
     width: min(16rem, calc(100vw - 2rem));
   }
 }
