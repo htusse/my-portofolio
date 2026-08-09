@@ -11,11 +11,13 @@ import {
   FaLinkedin,
   FaArrowDown,
   FaRegCopy,
+  FaCircleNotch,
 } from "react-icons/fa";
 import { projects, projectMatchesTech } from "../data/projects";
 import { workflows } from "../data/workflows";
 import { skillCategories } from "../data/skills";
 import { useSite, scrollToSection } from "../SiteContext";
+import { useTheme } from "../ThemeContext";
 import "./CommandPalette.css";
 
 const isMac = () =>
@@ -46,6 +48,7 @@ const fuzzyScore = (haystack, needle) => {
 
 const CommandPalette = ({ open, onClose }) => {
   const { openProject, filterByTech, clearFilters } = useSite();
+  const { setTheme, themes } = useTheme();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -181,8 +184,27 @@ const CommandPalette = ({ open, onClose }) => {
       },
     ];
 
-    return [...sections, ...projectItems, ...workflowItems, ...techItems, ...actions];
-  }, [openProject, filterByTech, clearFilters, copyEmail]);
+    // One command per visual mode. Grouped under "Appearance" so they only
+    // surface on a query and never crowd the resting shortlist.
+    const themeItems = themes.map((theme) => ({
+      id: `theme-${theme.id}`,
+      group: "Appearance",
+      label: `Theme: ${theme.label}`,
+      hint: theme.hint,
+      keywords: `theme appearance colour color mode ${theme.id}`,
+      icon: <FaCircleNotch />,
+      run: () => setTheme(theme.id),
+    }));
+
+    return [
+      ...sections,
+      ...projectItems,
+      ...workflowItems,
+      ...techItems,
+      ...themeItems,
+      ...actions,
+    ];
+  }, [openProject, filterByTech, clearFilters, copyEmail, setTheme, themes]);
 
   const results = useMemo(() => {
     if (!query.trim()) {

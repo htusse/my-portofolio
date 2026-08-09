@@ -16,3 +16,8 @@ global.IntersectionObserver = MockIntersectionObserver;
 
 // jsdom does not implement scrollTo either
 global.scrollTo = jest.fn();
+
+// ...nor scrollIntoView, which the command palette calls to keep the highlighted
+// result in view. It runs in a passive effect, so without this stub the throw
+// tears down the whole React tree and the palette silently disappears.
+Element.prototype.scrollIntoView = jest.fn();

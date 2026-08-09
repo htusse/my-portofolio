@@ -95,3 +95,40 @@ describe('theme switching', () => {
     expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
   });
 });
+
+describe('theme commands in the palette', () => {
+  const openPaletteAndType = (text) => {
+    userEvent.click(
+      screen.getByRole('button', { name: /search projects and commands/i })
+    );
+    const input = screen.getByRole('textbox', { name: /search projects, workflows/i });
+    userEvent.type(input, text);
+    return input;
+  };
+
+  test('offers every theme', () => {
+    render(<App />);
+    openPaletteAndType('theme');
+
+    ['Paper', 'Ink', 'Midnight', 'Blueprint', 'Terminal', 'Solar'].forEach((label) => {
+      expect(screen.getByText(`Theme: ${label}`)).toBeInTheDocument();
+    });
+  });
+
+  test('does not crowd the resting list', () => {
+    render(<App />);
+    userEvent.click(
+      screen.getByRole('button', { name: /search projects and commands/i })
+    );
+    // Empty query shows only Go to / Actions.
+    expect(screen.queryByText(/^Theme: /)).not.toBeInTheDocument();
+  });
+
+  test('running a theme command applies it', () => {
+    render(<App />);
+    openPaletteAndType('terminal');
+    userEvent.click(screen.getByText('Theme: Terminal'));
+
+    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+  });
+});

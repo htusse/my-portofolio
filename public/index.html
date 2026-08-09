@@ -87,6 +87,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
     
     <title>Herve Tusse - Full Stack Software Engineer</title>
+
+    <!--
+      Applies the stored theme before the bundle loads. Without this, a visitor
+      who chose Terminal sees a flash of Paper on every page load.
+
+      KEEP IN SYNC with resolveTheme() in src/ThemeContext.js. src/prepaint.test.js
+      fails if the theme list, storage key or default drift apart.
+    -->
+    <script>
+      (function () {
+        var ids = ['paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar'];
+        var dark = { ink: 1, midnight: 1, blueprint: 1, terminal: 1 };
+        var chosen = null;
+        try {
+          var fromUrl = new URLSearchParams(window.location.search).get('theme');
+          if (ids.indexOf(fromUrl) > -1) chosen = fromUrl;
+          if (!chosen) {
+            var stored = localStorage.getItem('ht-theme');
+            if (ids.indexOf(stored) > -1) chosen = stored;
+          }
+        } catch (e) {
+          /* private mode; fall through to the default */
+        }
+        chosen = chosen || 'paper';
+        document.documentElement.setAttribute('data-theme', chosen);
+        document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
