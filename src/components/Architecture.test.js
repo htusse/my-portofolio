@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Architecture, { describeArchitecture } from './Architecture';
 
 const RECORD = {
@@ -14,11 +15,6 @@ const RECORD = {
   ],
   edges: [['app', 'db'], ['app', 'pay', 'checkout']],
 };
-
-test('no node is interactive now that tech is gone', () => {
-  render(<Architecture architecture={RECORD} />);
-  expect(screen.queryAllByRole('button')).toHaveLength(0);
-});
 
 test('layer captions and edge labels render', () => {
   render(<Architecture architecture={RECORD} />);
@@ -79,4 +75,135 @@ describe('describeArchitecture', () => {
         'Connections: Web App to PostgreSQL; Web App to Stripe over checkout.'
     );
   });
+});
+
+const NET = {
+  layers: [
+    { label: 'Client', nodes: [
+        { id: 'a', label: 'App' }, { id: 'b', label: 'Admin' } ] },
+    { label: 'Service', nodes: [{ id: 'api', label: 'API' }] },
+    { label: 'Data', nodes: [
+        { id: 'db', label: 'Store' },
+        { id: 'ext', label: 'Partner', kind: 'external' } ] },
+  ],
+  edges: [['a', 'api'], ['b', 'api'], ['api', 'db'], ['api', 'ext']],
+};
+
+const cls = (container, id) =>
+  container.querySelector(`[data-node="${id}"]`).className;
+
+test('every node is a button, and none of them filters anything', () => {
+  render(<Architecture architecture={NET} />);
+  expect(screen.getAllByRole('button')).toHaveLength(5);
+});
+
+test('nothing is dimmed until a node is engaged', () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('hovering a node lights its neighbours and dims the rest', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'API' }));
+
+  // api touches a, b, db and ext — everything here, so nothing dims
+  expect(cls(container, 'api')).toContain('is-engaged');
+  expect(cls(container, 'a')).toContain('is-lit');
+  expect(cls(container, 'db')).toContain('is-lit');
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('a leaf node dims everything it does not touch', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'App' }));
+
+  expect(cls(container, 'a')).toContain('is-engaged');
+  expect(cls(container, 'api')).toContain('is-lit');
+  // b, db and ext are not adjacent to a
+  expect(cls(container, 'b')).toContain('is-dimmed');
+  expect(cls(container, 'db')).toContain('is-dimmed');
+  expect(cls(container, 'ext')).toContain('is-dimmed');
+});
+
+test('unhovering clears the highlight', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.hover(node);
+  await userEvent.unhover(node);
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('clicking pins the highlight so it survives unhover', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.click(node);
+  await userEvent.unhover(node);
+
+  expect(cls(container, 'b')).toContain('is-dimmed');
+  expect(node).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('clicking the pinned node again releases it', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+  const node = screen.getByRole('button', { name: 'App' });
+
+  await userEvent.click(node);
+  await userEvent.click(node);
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+  expect(node).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('Escape releases a pinned node', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.click(screen.getByRole('button', { name: 'App' }));
+  await userEvent.keyboard('{Escape}');
+
+  expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
+});
+
+test('edges dim with the nodes they connect', async () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  await userEvent.hover(screen.getByRole('button', { name: 'App' }));
+
+  const lit = container.querySelectorAll('path.arch-wire.is-lit');
+  const dimmed = container.querySelectorAll('path.arch-wire.is-dimmed');
+  expect(lit).toHaveLength(1);   // a -> api
+  expect(dimmed).toHaveLength(3);
+});
+
+test('keyboard focus engages a node the same way hover does', () => {
+  const { container } = render(<Architecture architecture={NET} />);
+
+  // A raw DOM .focus() call (unlike userEvent's helpers) isn't routed through
+  // Testing Library's act-wrapped event dispatch, so React 19 won't flush the
+  // resulting state update before the assertions below run without this.
+  act(() => {
+    screen.getByRole('button', { name: 'App' }).focus();
+  });
+
+  expect(cls(container, 'a')).toContain('is-engaged');
+  expect(cls(container, 'b')).toContain('is-dimmed');
+});
+
+test('a legend appears only when the record has an external node', () => {
+  render(<Architecture architecture={NET} />);
+  expect(screen.getByText(/third-party/i)).toBeInTheDocument();
+
+  const noExternal = {
+    layers: [
+      { label: 'One', nodes: [{ id: 'x', label: 'X' }] },
+      { label: 'Two', nodes: [{ id: 'y', label: 'Y' }] },
+    ],
+    edges: [['x', 'y']],
+  };
+  render(<Architecture architecture={noExternal} />);
+  expect(screen.queryAllByText(/third-party/i)).toHaveLength(1);
 });
