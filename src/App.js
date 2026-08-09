@@ -9,7 +9,7 @@ import CommandPalette from './components/CommandPalette';
 import ThemeSwitcher from './components/ThemeSwitcher';
 import { SiteProvider, scrollToSection } from './SiteContext';
 import { ThemeProvider, useTheme } from './ThemeContext';
-import { I18nProvider } from './i18n';
+import { I18nProvider, useT } from './i18n';
 import { setScrollLock } from './scrollLock';
 import {
   FaLinkedin,
@@ -23,10 +23,10 @@ import {
 } from 'react-icons/fa';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Work' },
-  { id: 'workflows', label: 'Automation' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'home', key: 'nav.home' },
+  { id: 'projects', key: 'nav.work' },
+  { id: 'workflows', key: 'nav.automation' },
+  { id: 'skills', key: 'nav.skills' },
 ];
 
 function SiteShell() {
@@ -36,6 +36,7 @@ function SiteShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const progressRef = useRef(null);
   const { cycleTheme } = useTheme();
+  const t = useT();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -165,7 +166,7 @@ function SiteShell() {
             <button
               className="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={t(mobileMenuOpen ? 'a11y.closeMenu' : 'a11y.openMenu')}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <FaTimes /> : <FaBars />}
@@ -184,13 +185,13 @@ function SiteShell() {
             </a>
 
             <nav className={`navigation ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-              {NAV_ITEMS.map(({ id, label }) => (
+              {NAV_ITEMS.map(({ id, key }) => (
                 <button
                   key={id}
                   className={`nav-btn ${activeSection === id ? 'active' : ''}`}
                   onClick={() => goToSection(id)}
                 >
-                  {label}
+                  {t(key)}
                 </button>
               ))}
             </nav>
@@ -199,10 +200,10 @@ function SiteShell() {
               <button
                 className="header-search"
                 onClick={() => setPaletteOpen(true)}
-                aria-label="Search projects and commands"
+                aria-label={t('a11y.searchCommands')}
               >
                 <FaSearch />
-                <span className="header-search-text">Search</span>
+                <span className="header-search-text">{t('header.search')}</span>
                 <kbd className="header-search-kbd">⌘K</kbd>
               </button>
 
@@ -214,19 +215,19 @@ function SiteShell() {
                 download
               >
                 <FaArrowDown />
-                CV
+                {t('header.cv')}
               </a>
               <div className="contact-links">
-                <a href="mailto:hervetusse@gmail.com" className="contact-link" title="Email" aria-label="Send email">
+                <a href="mailto:hervetusse@gmail.com" className="contact-link" title="Email" aria-label={t('a11y.email')}>
                   <FaEnvelope />
                 </a>
-                <a href="tel:+27641704892" className="contact-link" title="Phone" aria-label="Call phone">
+                <a href="tel:+27641704892" className="contact-link" title="Phone" aria-label={t('a11y.phone')}>
                   <FaPhone />
                 </a>
-                <a href="https://www.linkedin.com/in/herve-tusse-8a2479177/" className="contact-link" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile">
+                <a href="https://www.linkedin.com/in/herve-tusse-8a2479177/" className="contact-link" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label={t('a11y.linkedin')}>
                   <FaLinkedin />
                 </a>
-                <a href="https://github.com/htusse" className="contact-link" title="GitHub" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile">
+                <a href="https://github.com/htusse" className="contact-link" title="GitHub" target="_blank" rel="noopener noreferrer" aria-label={t('a11y.github')}>
                   <FaGithub />
                 </a>
               </div>

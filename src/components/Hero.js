@@ -1,16 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FaLinkedin, FaGithub, FaEnvelope, FaArrowDown, FaArrowRight, FaExpand } from 'react-icons/fa';
-import { projects, toneStyle } from '../data/projects';
+import { toneStyle } from '../data/projects';
 import { useSite, scrollToSection } from '../SiteContext';
+import { useI18n, useT } from '../i18n';
+import { useContent } from '../i18n/useContent';
 import { endYear } from '../i18n/format';
 import CopyEmail from './CopyEmail';
 import './Hero.css';
-
-const indexEntries = [...projects]
-  .sort((a, b) => Number(endYear(b)) - Number(endYear(a)))
-  // Five rows plus the preview: enough to show range without the panel
-  // towering over the nameplate column beside it.
-  .slice(0, 5);
 
 const getInitials = (title = '') => {
   const words = title.split(' ').map((w) => w.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean);
@@ -20,29 +16,43 @@ const getInitials = (title = '') => {
 };
 
 /** Local time where I am — useful context for anyone hiring across timezones. */
-const useLocalTime = () => {
-  const format = () =>
-    new Intl.DateTimeFormat('en-GB', {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'Africa/Johannesburg',
-    }).format(new Date());
+const useLocalTime = (locale) => {
+  const format = useCallback(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Africa/Johannesburg',
+      }).format(new Date()),
+    [locale]
+  );
 
   const [time, setTime] = useState(format);
 
   useEffect(() => {
+    setTime(format());
     const id = setInterval(() => setTime(format()), 30000);
     return () => clearInterval(id);
-  }, []);
+  }, [format]);
 
   return time;
 };
 
 const Hero = () => {
   const { openProject } = useSite();
+  const { lang } = useI18n();
+  const { projects } = useContent();
+  const t = useT();
   const [activeIndex, setActiveIndex] = useState(0);
   const [failed, setFailed] = useState({});
-  const time = useLocalTime();
+  const time = useLocalTime(lang);
+
+  // Five rows plus the preview: enough to show range without the panel
+  // towering over the nameplate column beside it.
+  const indexEntries = useMemo(
+    () => [...projects].sort((a, b) => Number(endYear(b)) - Number(endYear(a))).slice(0, 5),
+    [projects]
+  );
 
   const active = indexEntries[activeIndex];
   const image = active?.images?.[0];
@@ -54,8 +64,8 @@ const Hero = () => {
         <div className="hero-grid">
           <div className="hero-lead">
             <p className="eyebrow hero-eyebrow">
-              Full Stack Engineer <span aria-hidden="true">—</span> Pretoria, South Africa
-              <span className="hero-clock" aria-label={`Local time ${time}`}>
+              {t('hero.role')} <span aria-hidden="true">—</span> {t('hero.location')}
+              <span className="hero-clock" aria-label={t('a11y.localTime', { time })}>
                 <span className="hero-clock-dot" aria-hidden="true" />
                 {time}
               </span>
@@ -64,18 +74,16 @@ const Hero = () => {
             <h1 className="hero-name">Herve Tusse</h1>
 
             <p className="hero-lede">
-              I build web and mobile applications end to end — React and React Native
-              front ends, the Node.js services and APIs behind them, and the Linux
-              deployments that keep them running.
+              {t('hero.lede')}
             </p>
 
             <div className="hero-actions">
               <button className="btn btn-primary" onClick={() => scrollToSection('projects')}>
-                View the work
+                {t('hero.viewWork')}
                 <FaArrowDown />
               </button>
               <a href="/Herve_Tusse_Resume.pdf" className="btn btn-ghost" download>
-                Download CV
+                {t('hero.downloadCv')}
               </a>
             </div>
 
@@ -110,13 +118,13 @@ const Hero = () => {
 
           {/* The index doubles as a browser: pointing at a row previews that
               project, and choosing one opens it. */}
-          <aside className="hero-index" aria-label="Recent work">
+          <aside className="hero-index" aria-label={t('hero.recentWork')}>
             <button
               type="button"
               className="index-preview"
               style={toneStyle(active?.category)}
               onClick={() => active && openProject(active)}
-              aria-label={`Open ${active?.title}`}
+              aria-label={t('a11y.openProject', { title: active?.title || '' })}
             >
               <span className="index-preview-frame">
                 {showImage ? (
@@ -141,8 +149,8 @@ const Hero = () => {
             </button>
 
             <div className="index-head">
-              <span className="index-head-label">Recent work</span>
-              <span className="index-head-note">{projects.length} total</span>
+              <span className="index-head-label">{t('hero.recentWork')}</span>
+              <span className="index-head-note">{t('hero.totalCount', { count: projects.length })}</span>
             </div>
 
             <ol className="index-list">
@@ -165,7 +173,7 @@ const Hero = () => {
             </ol>
 
             <button className="index-more" onClick={() => scrollToSection('projects')}>
-              See every project
+              {t('hero.seeEvery')}
               <FaArrowRight aria-hidden="true" />
             </button>
           </aside>

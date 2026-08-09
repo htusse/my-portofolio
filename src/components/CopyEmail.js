@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaRegCopy, FaCheck } from 'react-icons/fa';
+import { useT } from '../i18n';
 
 const EMAIL = 'hervetusse@gmail.com';
 
@@ -8,6 +9,7 @@ const EMAIL = 'hervetusse@gmail.com';
  * firing a toast — the confirmation belongs where the action happened.
  */
 const CopyEmail = ({ className = '' }) => {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
 
@@ -36,10 +38,10 @@ const CopyEmail = ({ className = '' }) => {
       type="button"
       className={`copy-email ${copied ? 'is-copied' : ''} ${className}`}
       onClick={copy}
-      aria-label={copied ? 'Email address copied' : 'Copy email address'}
+      aria-label={copied ? t('a11y.emailCopied') : t('a11y.copyEmail')}
     >
       {copied ? <FaCheck aria-hidden="true" /> : <FaRegCopy aria-hidden="true" />}
-      <span>{copied ? 'Copied' : 'Copy'}</span>
+      <span>{copied ? t('copyEmail.copied') : t('copyEmail.copy')}</span>
     </button>
   );
 };
