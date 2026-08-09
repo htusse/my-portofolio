@@ -1224,7 +1224,7 @@
 .arch-frame {
   flex: 1;
   display: grid;
-  place-items: center;
+  place-items: safe center;
   overflow: auto;
   padding: 1rem;
 }

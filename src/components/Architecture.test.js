@@ -71,8 +71,8 @@ test('the marker id is unique per instance so two diagrams cannot collide', () =
 describe('describeArchitecture', () => {
   test('spells out the layers and the connections', () => {
     expect(describeArchitecture(RECORD)).toBe(
-      'Architecture diagram. Client: Web App. Data: PostgreSQL, Stripe. ' +
-        'Connections: Web App to PostgreSQL; Web App to Stripe over checkout.'
+      'Architecture diagram. Client: Web App. Data: PostgreSQL, Stripe (third-party). ' +
+        'Connections: Web App to PostgreSQL; Web App to Stripe (third-party) over checkout.'
     );
   });
 });
@@ -205,8 +205,12 @@ test('keyboard focus engages a node the same way hover does', () => {
 });
 
 test('a legend appears only when the record has an external node', () => {
+  // Exact text, not a /third-party/i substring match: describeArchitecture
+  // now appends "(third-party)" to external nodes' names in the figcaption
+  // too (see A7), so a loose match would ambiguously hit both that hidden
+  // caption and the legend itself.
   render(<Architecture architecture={NET} />);
-  expect(screen.getByText(/third-party/i)).toBeInTheDocument();
+  expect(screen.getByText('Dashed — third-party service')).toBeInTheDocument();
 
   const noExternal = {
     layers: [
@@ -216,5 +220,5 @@ test('a legend appears only when the record has an external node', () => {
     edges: [['x', 'y']],
   };
   render(<Architecture architecture={noExternal} />);
-  expect(screen.queryAllByText(/third-party/i)).toHaveLength(1);
+  expect(screen.queryAllByText('Dashed — third-party service')).toHaveLength(1);
 });

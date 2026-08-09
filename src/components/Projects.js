@@ -125,6 +125,7 @@ const Projects = () => {
   const {
     selectedProject,
     projectTab,
+    setProjectTab,
     openProject,
     closeProject,
     query,
@@ -142,14 +143,15 @@ const Projects = () => {
   const [currentProject, setCurrentProject] = useState(0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [stackOpen, setStackOpen] = useState(false);
-  const [mediaTab, setMediaTab] = useState("shots");
 
   // The record for whatever is open, and the tab it should be showing. A
-  // project with no architecture can never land on the diagram tab.
+  // project with no architecture can never land on the diagram tab. The tab
+  // itself lives only in SiteContext — a local mirror here used to drift out
+  // of sync with it (see Projects.test.js for the bug that produced).
   const selectedArchitecture = selectedProject
     ? architectureFor(selectedProject.id)
     : undefined;
-  const activeTab = selectedArchitecture ? mediaTab : "shots";
+  const activeTab = selectedArchitecture ? projectTab : "shots";
 
   const filteredProjects = selectProjects({
     query,
@@ -183,15 +185,10 @@ const Projects = () => {
     [featuredProjects.length]
   );
 
-  const openProjectModal = (project, tab = "shots") => {
+  const openProjectModal = (project) => {
     setCurrentImageIndex(0);
-    setMediaTab(tab);
-    openProject(project, tab);
+    openProject(project);
   };
-
-  useEffect(() => {
-    setMediaTab(projectTab);
-  }, [selectedProject, projectTab]);
 
   const closeProjectModal = useCallback(() => {
     setCurrentImageIndex(0);
@@ -250,7 +247,8 @@ const Projects = () => {
     // false, so both the distance and the vertical-swipe checks below would
     // fall through instead of guarding, and a plain tap would register as a
     // swipe to the previous project.
-    if (!Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy))
+      return;
     navigateToProject(dx < 0 ? "next" : "prev");
   };
 
@@ -388,7 +386,12 @@ const Projects = () => {
               </button>
 
               <div className="featured-body">
-                <p className="featured-type">{featured.type}</p>
+                <p className="featured-type">
+                  {featured.type}
+                  {architectureFor(featured.id) && (
+                    <span className="card-arch-flag">Architecture</span>
+                  )}
+                </p>
                 <h3 className="featured-title">{featured.title}</h3>
                 <p className="featured-period">{featured.period}</p>
 
@@ -674,22 +677,20 @@ const Projects = () => {
                 <div className="modal-content">
                   <div className="modal-image-section">
                     {selectedArchitecture && (
-                      <div className="media-tabs" role="tablist" aria-label="Project media">
+                      <div className="media-tabs" aria-label="Project media">
                         <button
                           type="button"
-                          role="tab"
                           className={`media-tab ${activeTab === "shots" ? "is-active" : ""}`}
-                          aria-selected={activeTab === "shots"}
-                          onClick={() => setMediaTab("shots")}
+                          aria-pressed={activeTab === "shots"}
+                          onClick={() => setProjectTab("shots")}
                         >
                           Screenshots
                         </button>
                         <button
                           type="button"
-                          role="tab"
                           className={`media-tab ${activeTab === "arch" ? "is-active" : ""}`}
-                          aria-selected={activeTab === "arch"}
-                          onClick={() => setMediaTab("arch")}
+                          aria-pressed={activeTab === "arch"}
+                          onClick={() => setProjectTab("arch")}
                         >
                           Architecture
                         </button>

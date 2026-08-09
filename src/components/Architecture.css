@@ -5,6 +5,7 @@
 
 .arch {
   margin: 0;
+  animation: arch-stage-in 0.18s var(--ease) backwards;
 }
 
 .arch-wires {
@@ -17,6 +18,12 @@
   fill: none;
   stroke: var(--rule-strong);
   stroke-width: 1;
+  /* Drawn in on mount: 600 comfortably covers the longest path these layouts
+     can produce, so the offset alone controls how much of the line shows. */
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: arch-draw 0.5s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 .arch-head {
@@ -25,6 +32,11 @@
 
 .arch-layer {
   position: absolute;
+  /* Every layer after the first sits directly over the incoming wires'
+     terminal segments — the caption needs its own ground so the line doesn't
+     strike through the text. */
+  background: var(--card);
+  padding-right: 0.4rem;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -47,7 +59,8 @@
   background: var(--card);
   border: var(--rule-w) solid var(--rule-strong);
   border-radius: var(--radius);
-  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  animation: arch-node-in 0.4s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
 }
 
 .arch-node.is-external {
@@ -85,15 +98,22 @@
   position: relative;
 }
 
-/* Nodes are buttons again — this time they control the highlight, not a
-   filter. Cursor stays default: there is nowhere to go. */
+/* Nodes control the connection highlight: hover, focus or click one to see
+   what it talks to. */
 button.arch-node {
   cursor: pointer;
-  font: inherit;
-  font-size: 0.72rem;
 }
 
+button.arch-node:focus-visible {
+  outline: calc(var(--rule-w) * 2) solid var(--tone, var(--ink));
+  outline-offset: 2px;
+}
+
+/* Engaged gets a thicker border on top of the tinted fill, so it reads as
+   distinct from a merely-lit neighbour at a glance rather than only on
+   close inspection of the background. */
 .arch-node.is-engaged {
+  border-width: calc(var(--rule-w) * 2);
   border-color: var(--tone, var(--ink));
   background: var(--tone-tint, var(--paper-2));
   color: var(--ink);
@@ -104,9 +124,15 @@ button.arch-node {
 }
 
 .arch-node.is-dimmed,
-.arch-wire.is-dimmed,
-.arch-wire-label.is-dimmed {
+.arch-wire.is-dimmed {
   opacity: 0.24;
+}
+
+/* Labels only matter once something is engaged. Hiding the uninvolved ones
+   outright — rather than merely dimming them, like nodes and wires — keeps
+   the lit path readable instead of merely quieter. */
+.arch-wire-label.is-dimmed {
+  opacity: 0;
 }
 
 .arch-wire.is-lit {
@@ -115,10 +141,13 @@ button.arch-node {
 }
 
 .arch-node,
-.arch-wire,
 .arch-wire-label {
   transition: opacity 0.15s var(--ease), border-color 0.15s var(--ease),
-    background 0.15s var(--ease), stroke 0.15s var(--ease);
+    border-width 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.arch-wire {
+  transition: opacity 0.15s var(--ease), stroke 0.15s var(--ease);
 }
 
 .arch-legend {
@@ -129,10 +158,27 @@ button.arch-node {
   color: var(--ink-4);
 }
 
+@keyframes arch-stage-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes arch-draw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes arch-node-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .arch,
   .arch-node,
   .arch-wire,
   .arch-wire-label {
+    animation: none;
     transition: none;
   }
 }

@@ -13,15 +13,19 @@ import './Architecture.css';
  */
 
 // The accessible text for the whole figure. Generated rather than authored so
-// it can never drift from the picture.
+// it can never drift from the picture. External nodes are marked inline —
+// the dashed border is a purely visual convention otherwise, with no way for
+// a screen-reader user to learn it applies to a given node.
+const nameOf = (node) => (node.kind === 'external' ? `${node.label} (third-party)` : node.label);
+
 export const describeArchitecture = (architecture) => {
   const labelOf = new Map();
   architecture.layers.forEach((layer) =>
-    layer.nodes.forEach((node) => labelOf.set(node.id, node.label))
+    layer.nodes.forEach((node) => labelOf.set(node.id, nameOf(node)))
   );
 
   const layers = architecture.layers
-    .map((layer) => `${layer.label}: ${layer.nodes.map((n) => n.label).join(', ')}`)
+    .map((layer) => `${layer.label}: ${layer.nodes.map(nameOf).join(', ')}`)
     .join('. ');
 
   const edges = architecture.edges
@@ -121,6 +125,7 @@ const Architecture = ({ architecture }) => {
               key={`${index}-${edge.from}-${edge.to}`}
               className={['arch-wire', edgeState(edge)].filter(Boolean).join(' ')}
               d={edge.d}
+              style={{ '--i': index }}
               markerEnd={`url(#${markerId})`}
             />
           ))}
@@ -130,6 +135,7 @@ const Architecture = ({ architecture }) => {
           <span
             key={`layer-${index}`}
             className="arch-layer"
+            aria-hidden="true"
             style={{ left: label.x, top: label.y }}
           >
             {label.text}
@@ -142,6 +148,7 @@ const Architecture = ({ architecture }) => {
             <span
               key={`${index}-${edge.from}-${edge.to}-label`}
               className={['arch-wire-label', edgeState(edge)].filter(Boolean).join(' ')}
+              aria-hidden="true"
               style={{ left: edge.labelX, top: edge.labelY }}
             >
               {edge.label}
@@ -158,7 +165,7 @@ const Architecture = ({ architecture }) => {
               node.kind === 'external' ? 'is-external' : '',
               state(node.id),
             ].filter(Boolean).join(' ')}
-            style={{ left: node.x, top: node.y, width: node.w, height: node.h }}
+            style={{ left: node.x, top: node.y, width: node.w, height: node.h, '--i': node.layer }}
             onMouseEnter={() => setHovered(node.id)}
             onMouseLeave={() => setHovered(null)}
             onFocus={() => setHovered(node.id)}

@@ -19,18 +19,21 @@ test('a project with an architecture offers the toggle, opening on screenshots',
   render(<App />);
   const modal = await openModalFor('Secret Sale');
 
-  const shots = within(modal).getByRole('tab', { name: /screenshots/i });
-  const arch = within(modal).getByRole('tab', { name: /architecture/i });
+  // Plain buttons, not tabs: the strip never implemented the roving-tabindex
+  // and tabpanel pairing the tablist/tab roles promise, so it doesn't claim
+  // them (see A2).
+  const shots = within(modal).getByRole('button', { name: /screenshots/i });
+  const arch = within(modal).getByRole('button', { name: /architecture/i });
 
-  expect(shots).toHaveAttribute('aria-selected', 'true');
-  expect(arch).toHaveAttribute('aria-selected', 'false');
+  expect(shots).toHaveAttribute('aria-pressed', 'true');
+  expect(arch).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('the toggle swaps the stage for the diagram', async () => {
   render(<App />);
   const modal = await openModalFor('Secret Sale');
 
-  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
+  await userEvent.click(within(modal).getByRole('button', { name: /architecture/i }));
 
   // Exact match: "Commerce API" also appears inside the figure's longer
   // accessible-description sentence, which a substring/regex match would
@@ -42,13 +45,13 @@ test('the toggle swaps the stage for the diagram', async () => {
 test('a project without an architecture shows no toggle at all', async () => {
   render(<App />);
   const modal = await openModalFor('Esorpa Inc Corporate Website');
-  expect(within(modal).queryByRole('tab')).not.toBeInTheDocument();
+  expect(modal.querySelector('.media-tabs')).not.toBeInTheDocument();
 });
 
 test('arrow keys do not change the image while the diagram is showing', async () => {
   render(<App />);
   const modal = await openModalFor('Secret Sale');
-  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
+  await userEvent.click(within(modal).getByRole('button', { name: /architecture/i }));
 
   await userEvent.keyboard('{ArrowRight}');
 
@@ -59,15 +62,37 @@ test('arrow keys do not change the image while the diagram is showing', async ()
   expect(within(modal).getByText('Commerce API')).toBeInTheDocument();
 });
 
+test('arrow keys still advance images on the Screenshots tab', async () => {
+  // Regression guard for A6: Task 5 added `if (activeTab !== "shots") return;`
+  // to the modal's keydown handler, but nothing asserted the positive case —
+  // inverting that condition still passed the whole suite. Comic Con Africa
+  // carries eleven images, so a single ArrowRight has somewhere real to go.
+  render(<App />);
+  // It's a featured project, so the unfiltered grid hides it; searching
+  // bypasses that and puts its card in the grid regardless of carousel state.
+  await userEvent.type(screen.getByLabelText('Search projects'), 'Comic Con Africa');
+  const modal = await openModalFor('Comic Con Africa');
+
+  expect(
+    within(modal).getByRole('img', { name: /comic con africa — 1 of 11/i })
+  ).toBeInTheDocument();
+
+  await userEvent.keyboard('{ArrowRight}');
+
+  expect(
+    within(modal).getByRole('img', { name: /comic con africa — 2 of 11/i })
+  ).toBeInTheDocument();
+});
+
 test('reopening a project starts on screenshots again', async () => {
   render(<App />);
   let modal = await openModalFor('Secret Sale');
-  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
+  await userEvent.click(within(modal).getByRole('button', { name: /architecture/i }));
   await userEvent.click(within(modal).getByRole('button', { name: /^close$/i }));
 
   modal = await openModalFor('Secret Sale');
-  expect(within(modal).getByRole('tab', { name: /screenshots/i })).toHaveAttribute(
-    'aria-selected',
+  expect(within(modal).getByRole('button', { name: /screenshots/i })).toHaveAttribute(
+    'aria-pressed',
     'true'
   );
 });
@@ -75,12 +100,32 @@ test('reopening a project starts on screenshots again', async () => {
 test('every card whose project has a diagram carries the marker', () => {
   render(<App />);
 
-  // The unfiltered grid hides featured work, so the expected count is the
-  // projects in the grid that have a record — not all twelve.
-  const expected = selectProjects().filter((p) => architectureFor(p.id)).length;
+  // The unfiltered grid hides featured work, so the grid's share of the count
+  // excludes it — but the featured spread now carries its own marker (A4),
+  // and it always shows exactly one project (index 0 by default).
+  const gridCount = selectProjects().filter((p) => architectureFor(p.id)).length;
+  const shownFeatured = projects.filter((p) => p.featured)[0];
+  const expected = gridCount + (architectureFor(shownFeatured.id) ? 1 : 0);
 
-  expect(expected).toBeGreaterThan(0);
+  expect(expected).toBeGreaterThan(gridCount);
   expect(screen.getAllByText(/^architecture$/i)).toHaveLength(expected);
+});
+
+test('the featured spread marks a featured project that has a diagram', () => {
+  // Dedicated regression test for A4: the grid's card-type marker was mirrored
+  // onto the featured spread's exact analogue, featured-type, which had been
+  // left without it — so the three most prominent projects with diagrams
+  // (secret-sale, rectron-summit, comic-con-africa) showed no marker on the
+  // landing view, where the unfiltered grid hides featured work entirely.
+  render(<App />);
+
+  const shownFeatured = projects.filter((p) => p.featured)[0];
+  expect(architectureFor(shownFeatured.id)).toBeDefined();
+
+  const featuredCard = screen
+    .getByRole('button', { name: new RegExp(`view details for ${shownFeatured.title}`, 'i') })
+    .closest('.featured-spread');
+  expect(within(featuredCard).getByText(/^architecture$/i)).toBeInTheDocument();
 });
 
 test('a card whose project has no diagram carries no marker', () => {
@@ -98,7 +143,7 @@ test('a card whose project has no diagram carries no marker', () => {
 test('Escape releases a pinned diagram node before it closes the modal', async () => {
   render(<App />);
   const modal = await openModalFor('Secret Sale');
-  await userEvent.click(within(modal).getByRole('tab', { name: /architecture/i }));
+  await userEvent.click(within(modal).getByRole('button', { name: /architecture/i }));
 
   // Pin a node — Architecture's own Escape handler only exists while
   // something is pinned, and that handler is the thing under test here: the
@@ -143,8 +188,55 @@ test('the palette can open a project straight onto its diagram', async () => {
   const modal = await screen.findByRole('dialog', {
     name: 'Secret Sale - E-commerce Platform',
   });
-  expect(within(modal).getByRole('tab', { name: /architecture/i })).toHaveAttribute(
-    'aria-selected',
+  expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+});
+
+test('reselecting the palette Architecture entry for an already-open project still lands on the diagram', async () => {
+  // Regression guard for A3. The tab used to live in two places — SiteContext's
+  // projectTab and a local mediaTab mirrored from it by an effect. The in-modal
+  // toggle only ever wrote the local copy, so switching tabs by hand (rather
+  // than through openProject) could leave context's projectTab already at
+  // "arch" while the modal displayed Screenshots. A second palette selection
+  // of the same project's Architecture entry then called setSelectedProject
+  // with the same reference and setProjectTab with a value already "arch" —
+  // both bailed as no-ops, the sync effect never ran, and the modal stayed on
+  // Screenshots. Driving the tab from context alone (this fix) removes the
+  // second source of truth entirely.
+  render(<App />);
+  let modal = await openModalFor('Secret Sale');
+
+  await userEvent.keyboard('{Meta>}k{/Meta}');
+  await userEvent.type(
+    screen.getByLabelText(/search projects, workflows, technologies/i),
+    'Architecture'
+  );
+  await userEvent.keyboard('{Enter}');
+  modal = await screen.findByRole('dialog', { name: 'Secret Sale - E-commerce Platform' });
+  expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+
+  // Switch back to Screenshots using the in-modal toggle rather than the palette.
+  await userEvent.click(within(modal).getByRole('button', { name: /screenshots/i }));
+  expect(within(modal).getByRole('button', { name: /screenshots/i })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+
+  // Re-invoke the same palette entry for the same, still-open project.
+  await userEvent.keyboard('{Meta>}k{/Meta}');
+  await userEvent.type(
+    screen.getByLabelText(/search projects, workflows, technologies/i),
+    'Architecture'
+  );
+  await userEvent.keyboard('{Enter}');
+  modal = await screen.findByRole('dialog', { name: 'Secret Sale - E-commerce Platform' });
+  expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
+    'aria-pressed',
     'true'
   );
 });

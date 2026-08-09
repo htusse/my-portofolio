@@ -122,6 +122,21 @@ describe('architecture records', () => {
     });
   });
 
+  // Edge labels are the one remaining place a product name could enter a
+  // rendered diagram — they render on the wire just like node labels do.
+  test('no edge label names a product', () => {
+    entries.forEach(([id, record]) => {
+      const edgeLabels = record.edges.map(([, , label]) => label).filter(Boolean);
+      edgeLabels.forEach((text) => {
+        const hit = PRODUCT_NAMES.find((name) =>
+          text.toLowerCase().includes(name.toLowerCase())
+        );
+        expect(`${id}: "${text}" ${hit ? `NAMES ${hit}` : 'is generic'}`)
+          .toBe(`${id}: "${text}" is generic`);
+      });
+    });
+  });
+
   test('external is the only non-default node kind', () => {
     entries.forEach(([, record]) => {
       record.layers.forEach((layer) => {

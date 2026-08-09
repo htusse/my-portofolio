@@ -4,6 +4,34 @@
 **Status:** Approved, ready for planning
 **Related:** `2026-08-09-layout-modes-design.md` (ten themes; this feature must survive all of them)
 
+## Superseded — 2026-08-09
+
+The author requested two changes after this document's design shipped (Tasks
+1-7 below). See the plan's **Addendum — 2026-08-09**
+(`docs/superpowers/plans/2026-08-09-architecture-diagrams.md`) for the full
+task-by-task record (Tasks 8-9). This document is left as-is below rather than
+rewritten; read it with the following corrections in mind:
+
+- **No service or software names in the diagrams.** Every `tech` field
+  described in this document — on nodes, in the record shape, in the "tech
+  appears verbatim in the stack" rule, and in the coverage/testing tables — was
+  removed entirely from the data, the component, and the accessibility tree.
+  Node labels are now role descriptions ("Commerce API", "Relational store"),
+  not product names ("MedusaJS v2 API", "PostgreSQL").
+- **Click-to-filter is gone.** The behaviour this document describes under
+  "Clicking a node with a `tech` toggles that technology filter…" no longer
+  exists — there is nothing left to filter by once `tech` is removed.
+- **Interaction is now connection highlighting**, not filtering: hovering or
+  focusing a node lights its direct neighbours and dims the rest; clicking
+  pins the highlight; Escape releases it.
+- The fixture in "The record" below (`tech: "Next.js 15"`, `"PostgreSQL"`,
+  etc.) and the `Architecture.test.js` row in "Testing" describing
+  tech-driven buttons are both stale for the same reason.
+
+Everything else here — the layout function, the geometry constants, the
+layer/edge model, adjacency-only edges, the modal integration, and the
+discoverability affordances — is unchanged and accurate.
+
 ## Goal
 
 Give each substantial project a real architecture diagram — the actual systems

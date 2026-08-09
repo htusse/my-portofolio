@@ -147,6 +147,7 @@ export function SiteProvider({ children }) {
     () => ({
       selectedProject,
       projectTab,
+      setProjectTab,
       openProject,
       closeProject,
       query,
@@ -164,6 +165,7 @@ export function SiteProvider({ children }) {
     [
       selectedProject,
       projectTab,
+      setProjectTab,
       openProject,
       closeProject,
       query,

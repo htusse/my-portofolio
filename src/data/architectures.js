@@ -155,7 +155,7 @@ export const architectures = {
           { id: "storage", label: "File storage" } ] },
     ],
     edges: [
-      ["app", "fb"], ["app", "fns"], ["canvas", "fns", "export"],
+      ["app", "fb"], ["app", "fns"], ["canvas", "fns", "download"],
       ["fns", "openai", "templates"], ["fns", "fonts"], ["fb", "storage"],
     ],
   },
