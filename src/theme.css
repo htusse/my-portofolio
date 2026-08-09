@@ -460,6 +460,325 @@
   --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
 }
 
+/* --- Index — a printed directory. Achromatic, one red accent. ------------ */
+:root[data-theme="index"] {
+  --ink: #0a0a0a;
+  --ink-2: #333333;
+  --ink-3: #5c5c5c;
+  --ink-4: #8a8a8a;
+
+  --paper: #ffffff;
+  --paper-2: #f2f2f3;
+  --card: #ffffff;
+
+  --rule: #e0e0e0;
+  --rule-strong: #c4c4c4;
+
+  --accent: #c8102e;
+  --accent-deep: #9b0c23;
+  --accent-tint: #fdeaed;
+
+  --c-green: #0b6b3a;
+  --c-blue: #1a4fb0;
+  --c-amber: #8a5000;
+  --c-plum: #6f2f86;
+  --c-teal: #0e6570;
+  --c-rose: #b3123a;
+
+  --c-green-tint: rgba(11, 107, 58, 0.1);
+  --c-blue-tint: rgba(26, 79, 176, 0.1);
+  --c-amber-tint: rgba(138, 80, 0, 0.1);
+  --c-plum-tint: rgba(111, 47, 134, 0.1);
+  --c-teal-tint: rgba(14, 101, 112, 0.1);
+  --c-rose-tint: rgba(179, 18, 58, 0.1);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -32px rgba(0, 0, 0, 0.35);
+
+  --scrim: rgba(10, 10, 10, 0.34);
+  --scrim-strong: rgba(10, 10, 10, 0.55);
+  --media-badge: rgba(10, 10, 10, 0.82);
+  --glass: rgba(255, 255, 255, 0.92);
+  --on-accent: #ffffff;
+
+  --container-w: 900px;
+  --grid-min: 100%;
+  --grid-gap: 0;
+  --hero-cols: 1fr;
+  --card-media: none;
+
+  --inv-ground: #0a0a0a;
+  --inv-paper: rgba(255, 255, 255, 0.04);
+  --inv-card: rgba(255, 255, 255, 0.06);
+  --inv-ink: #ffffff;
+  --inv-ink-2: #bfbfbf;
+  --inv-ink-3: #939393;
+  --inv-ink-4: #6c6c6c;
+  --inv-rule: rgba(255, 255, 255, 0.14);
+  --inv-rule-strong: rgba(255, 255, 255, 0.28);
+  --inv-hairline: rgba(255, 255, 255, 0.22);
+  --inv-wash: rgba(255, 255, 255, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #7fb3f5;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+}
+
+/* --- Gallery — a quiet grey so the screenshots carry the page. ----------- */
+:root[data-theme="gallery"] {
+  --ink: #1a1a18;
+  --ink-2: #3c3c39;
+  --ink-3: #5f5f5b;
+  --ink-4: #8a8a85;
+
+  --paper: #efeeec;
+  --paper-2: #e7e6e3;
+  --card: #f8f7f6;
+
+  --rule: #d8d7d3;
+  --rule-strong: #bebdb8;
+
+  --accent: #2f5d50;
+  --accent-deep: #23473d;
+  --accent-tint: #e3ebe8;
+
+  --c-green: #16624a;
+  --c-blue: #22528f;
+  --c-amber: #7d4a0e;
+  --c-plum: #6b3277;
+  --c-teal: #12626a;
+  --c-rose: #9c3149;
+
+  --c-green-tint: rgba(22, 98, 74, 0.1);
+  --c-blue-tint: rgba(34, 82, 143, 0.1);
+  --c-amber-tint: rgba(125, 74, 14, 0.1);
+  --c-plum-tint: rgba(107, 50, 119, 0.1);
+  --c-teal-tint: rgba(18, 98, 106, 0.1);
+  --c-rose-tint: rgba(156, 49, 73, 0.1);
+
+  --radius: 2px;
+  --radius-lg: 2px;
+  --rule-w: 1px;
+  --shadow-card: 0 18px 40px -28px rgba(26, 26, 24, 0.55);
+  --shadow-modal: 0 32px 64px -32px rgba(26, 26, 24, 0.5);
+
+  --scrim: rgba(26, 26, 24, 0.34);
+  --scrim-strong: rgba(26, 26, 24, 0.55);
+  --media-badge: rgba(26, 26, 24, 0.82);
+  --glass: rgba(248, 247, 246, 0.92);
+  --on-accent: #f2f1ef;
+
+  --container-w: 1320px;
+  --grid-min: 460px;
+  --grid-gap: clamp(1.5rem, 3vw, 2.75rem);
+  --hero-cols: 1fr;
+  --card-media: block;
+
+  --inv-ground: #1a1a18;
+  --inv-paper: rgba(242, 241, 239, 0.04);
+  --inv-card: rgba(242, 241, 239, 0.06);
+  --inv-ink: #f2f1ef;
+  --inv-ink-2: #bab9b7;
+  --inv-ink-3: #939290;
+  --inv-ink-4: #70706e;
+  --inv-rule: rgba(242, 241, 239, 0.14);
+  --inv-rule-strong: rgba(242, 241, 239, 0.28);
+  --inv-hairline: rgba(242, 241, 239, 0.22);
+  --inv-wash: rgba(242, 241, 239, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #8fbcf7;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(143, 188, 247, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+}
+
+/* --- Zine — warm cream, plum accent, one narrow column. ------------------
+   --c-plum is violet rather than the accent's rose-plum: at #7a2f52 it sat
+   17deg from --c-rose, under the 18deg separation floor. The accent carries no
+   categorical meaning, so it keeps the rose-plum. */
+:root[data-theme="zine"] {
+  --ink: #1a1512;
+  --ink-2: #3f3730;
+  --ink-3: #645a50;
+  --ink-4: #8d8276;
+
+  --paper: #faf6f0;
+  --paper-2: #f2ece2;
+  --card: #fffdfa;
+
+  --rule: #e5dbcd;
+  --rule-strong: #cdbfa9;
+
+  --accent: #7a2f52;
+  --accent-deep: #5c2340;
+  --accent-tint: #f5e8ee;
+
+  --c-green: #14663f;
+  --c-blue: #1e4f9c;
+  --c-amber: #87500f;
+  --c-plum: #6e2f80;
+  --c-teal: #10646c;
+  --c-rose: #a8283f;
+
+  --c-green-tint: rgba(20, 102, 63, 0.1);
+  --c-blue-tint: rgba(30, 79, 156, 0.1);
+  --c-amber-tint: rgba(135, 80, 15, 0.1);
+  --c-plum-tint: rgba(110, 47, 128, 0.1);
+  --c-teal-tint: rgba(16, 100, 108, 0.1);
+  --c-rose-tint: rgba(168, 40, 63, 0.1);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -32px rgba(26, 21, 18, 0.4);
+
+  --scrim: rgba(26, 21, 18, 0.34);
+  --scrim-strong: rgba(26, 21, 18, 0.55);
+  --media-badge: rgba(26, 21, 18, 0.82);
+  --glass: rgba(255, 253, 250, 0.92);
+  --on-accent: #faf6f0;
+
+  --container-w: 720px;
+  --grid-min: 100%;
+  --grid-gap: clamp(2rem, 4vw, 3rem);
+  --hero-cols: 1fr;
+  --card-media: block;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --measure: 60ch;
+
+  --inv-ground: #1a1512;
+  --inv-paper: rgba(250, 246, 240, 0.04);
+  --inv-card: rgba(250, 246, 240, 0.06);
+  --inv-ink: #faf6f0;
+  --inv-ink-2: #c0bcb6;
+  --inv-ink-3: #97938e;
+  --inv-ink-4: #746f6b;
+  --inv-rule: rgba(250, 246, 240, 0.14);
+  --inv-rule-strong: rgba(250, 246, 240, 0.28);
+  --inv-hairline: rgba(250, 246, 240, 0.22);
+  --inv-wash: rgba(250, 246, 240, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #9ab8f7;
+  --inv-c-amber: #e8bd72;
+  --inv-c-plum: #e2a3c2;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f79aa6;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
+  --inv-c-amber-tint: rgba(232, 189, 114, 0.14);
+  --inv-c-plum-tint: rgba(226, 163, 194, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+}
+
+/* --- Console — dark slate, amber, four dense columns, mono throughout. ---
+   The mono switch is a token change, not a rule: --font-body and --font-display
+   both point at the mono stack, so every element follows without a selector. */
+:root[data-theme="console"] {
+  --ink: #dfe5ec;
+  --ink-2: #b3bcc7;
+  --ink-3: #8b95a1;
+  --ink-4: #646d78;
+
+  --paper: #12161a;
+  --paper-2: #191e24;
+  --card: #1d2329;
+
+  --rule: #2a313a;
+  --rule-strong: #3c454f;
+
+  --accent: #ffb340;
+  --accent-deep: #ffc76b;
+  --accent-tint: rgba(255, 179, 64, 0.14);
+
+  --c-green: #4fd18a;
+  --c-blue: #6fb2ff;
+  --c-amber: #ffb340;
+  --c-plum: #c39aff;
+  --c-teal: #3fd0cc;
+  --c-rose: #ff8b9e;
+
+  --c-green-tint: rgba(79, 209, 138, 0.14);
+  --c-blue-tint: rgba(111, 178, 255, 0.14);
+  --c-amber-tint: rgba(255, 179, 64, 0.14);
+  --c-plum-tint: rgba(195, 154, 255, 0.14);
+  --c-teal-tint: rgba(63, 208, 204, 0.14);
+  --c-rose-tint: rgba(255, 139, 158, 0.14);
+
+  --font-display: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --font-body: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+
+  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(0, 0, 0, 0.75);
+  --media-badge: rgba(0, 0, 0, 0.86);
+  --glass: rgba(29, 35, 41, 0.93);
+  --on-accent: #12161a;
+
+  --container-w: 100%;
+  --grid-min: 240px;
+  --grid-gap: 0.75rem;
+  --hero-cols: 1.05fr 0.95fr;
+  --card-media: block;
+  --section-y: clamp(2rem, 3vw, 3rem);
+
+  --inv-ground: #e8ecf1;
+  --inv-paper: rgba(18, 22, 26, 0.04);
+  --inv-card: rgba(18, 22, 26, 0.06);
+  --inv-ink: #12161a;
+  --inv-ink-2: #4a4e52;
+  --inv-ink-3: #65696e;
+  --inv-ink-4: #92969b;
+  --inv-rule: rgba(18, 22, 26, 0.14);
+  --inv-rule-strong: rgba(18, 22, 26, 0.28);
+  --inv-hairline: rgba(18, 22, 26, 0.22);
+  --inv-wash: rgba(18, 22, 26, 0.1);
+
+  --inv-c-green: #0d6b46;
+  --inv-c-blue: #1f52c4;
+  --inv-c-amber: #8c5210;
+  --inv-c-plum: #6d33a8;
+  --inv-c-teal: #0d6a72;
+  --inv-c-rose: #b52a4d;
+
+  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
+  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
+  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
+  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
+  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
+  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+}
+
 /* Blueprint's drafting grid. The one texture in this file that is not a token;
    nothing depends on it, and it can be deleted if it fights the content. */
 :root[data-theme="blueprint"] body {

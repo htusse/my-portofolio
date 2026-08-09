@@ -8,12 +8,26 @@ import {
 } from './themes';
 
 describe('theme descriptors', () => {
-  test('there are six, in cycle order, starting with the default', () => {
+  test('there are ten, in cycle order, starting with the default', () => {
     expect(THEME_IDS).toEqual([
       'paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar',
+      'index', 'gallery', 'zine', 'console',
     ]);
     expect(DEFAULT_THEME).toBe('paper');
-    expect(THEMES).toHaveLength(6);
+    expect(THEMES).toHaveLength(10);
+  });
+
+  test('every theme belongs to a group, and both groups are used', () => {
+    THEMES.forEach((theme) => {
+      expect(['colour', 'layout']).toContain(theme.group);
+    });
+    const colour = THEMES.filter((t) => t.group === 'colour');
+    const layout = THEMES.filter((t) => t.group === 'layout');
+    expect(colour).toHaveLength(6);
+    expect(layout).toHaveLength(4);
+    // The six original modes share one arrangement; the four new ones are the
+    // whole point of the second group.
+    expect(layout.map((t) => t.id)).toEqual(['index', 'gallery', 'zine', 'console']);
   });
 
   test('every theme is fully described', () => {
@@ -30,11 +44,11 @@ describe('theme descriptors', () => {
   });
 
   test('labels and swatches are unique, so two rows never look alike', () => {
-    expect(new Set(THEMES.map((t) => t.label)).size).toBe(6);
-    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(6);
+    expect(new Set(THEMES.map((t) => t.label)).size).toBe(10);
+    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(10);
   });
 
-  test('isThemeId rejects anything that is not one of the six', () => {
+  test('isThemeId rejects anything that is not one of the ten', () => {
     expect(isThemeId('terminal')).toBe(true);
     expect(isThemeId('Terminal')).toBe(false);
     expect(isThemeId('dracula')).toBe(false);
@@ -50,7 +64,7 @@ describe('theme descriptors', () => {
 
   test('nextThemeId cycles and wraps', () => {
     expect(nextThemeId('paper')).toBe('ink');
-    expect(nextThemeId('solar')).toBe('paper');
+    expect(nextThemeId('console')).toBe('paper');
   });
 
   test('nextThemeId lands on the default when the current id is unknown', () => {
