@@ -1,5 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
+
+// The theme provider persists to localStorage and rewrites the query string,
+// so each test starts from a clean slate rather than inheriting the last one.
+beforeEach(() => {
+  window.history.replaceState(null, '', '/');
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+});
 
 test('renders the hero name', () => {
   render(<App />);
@@ -27,4 +36,62 @@ test('does not label any project with a status badge', () => {
   render(<App />);
   expect(screen.queryByText(/^completed$/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/^in progress$/i)).not.toBeInTheDocument();
+});
+
+describe('theme switching', () => {
+  const openPalette = () => {
+    userEvent.click(
+      screen.getByRole('button', { name: /search projects and commands/i })
+    );
+    return screen.getByRole('textbox', { name: /search projects, workflows/i });
+  };
+
+  test('starts on Paper', () => {
+    render(<App />);
+    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+  });
+
+  test('offers the switcher in the header', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: /^theme:/i })).toBeInTheDocument();
+  });
+
+  test('honours ?theme= on load', () => {
+    window.history.replaceState(null, '', '/?theme=solar');
+    render(<App />);
+    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
+  });
+
+  test('Shift+T cycles to the next theme', () => {
+    render(<App />);
+
+    fireEvent.keyDown(window, { key: 'T', shiftKey: true });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ink');
+
+    fireEvent.keyDown(window, { key: 'T', shiftKey: true });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'midnight');
+  });
+
+  test('Shift+T does not fire while typing', () => {
+    render(<App />);
+    const input = openPalette();
+
+    fireEvent.keyDown(input, { key: 'T', shiftKey: true });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+  });
+
+  test('Shift+T does not fire while the palette is open', () => {
+    render(<App />);
+    openPalette();
+
+    // Not the input this time — the palette still owns the keyboard.
+    fireEvent.keyDown(document.body, { key: 'T', shiftKey: true });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+  });
+
+  test('a modified Shift+T is left to the browser', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: 'T', shiftKey: true, metaKey: true });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+  });
 });

@@ -6,7 +6,9 @@ import Workflows from './components/Workflows';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
+import ThemeSwitcher from './components/ThemeSwitcher';
 import { SiteProvider, scrollToSection } from './SiteContext';
+import { ThemeProvider, useTheme } from './ThemeContext';
 import { setScrollLock } from './scrollLock';
 import {
   FaLinkedin,
@@ -32,6 +34,7 @@ function SiteShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const progressRef = useRef(null);
+  const { cycleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,18 +103,43 @@ function SiteShell() {
     };
   }, []);
 
-  // ⌘K / Ctrl+K from anywhere on the page.
+  // ⌘K / Ctrl+K opens the palette from anywhere; Shift+T cycles the theme.
   useEffect(() => {
+    const isTyping = (target) =>
+      target instanceof HTMLElement &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable);
+
     const handleKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((open) => !open);
+        return;
+      }
+
+      // Plain Shift+T only: no modifier combinations, never while typing, and
+      // not while the palette owns the keyboard.
+      if (
+        e.shiftKey &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key.toLowerCase() === 't' &&
+        !isTyping(e.target)
+      ) {
+        // Read the open state through the setter so the listener does not have
+        // to be re-bound on every open and close.
+        setPaletteOpen((open) => {
+          if (!open) cycleTheme();
+          return open;
+        });
       }
     };
 
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [cycleTheme]);
 
   useEffect(() => {
     setScrollLock('menu', mobileMenuOpen);
@@ -177,6 +205,8 @@ function SiteShell() {
                 <kbd className="header-search-kbd">⌘K</kbd>
               </button>
 
+              <ThemeSwitcher />
+
               <a
                 href="/Herve_Tusse_Resume.pdf"
                 className="btn btn-ghost header-cv"
@@ -229,10 +259,14 @@ function SiteShell() {
 }
 
 function App() {
+  // ThemeProvider outermost: appearance is independent of filter state, and
+  // SiteShell reads the theme through useTheme().
   return (
-    <SiteProvider>
-      <SiteShell />
-    </SiteProvider>
+    <ThemeProvider>
+      <SiteProvider>
+        <SiteShell />
+      </SiteProvider>
+    </ThemeProvider>
   );
 }
 
