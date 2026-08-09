@@ -1186,3 +1186,51 @@
     gap: 0.75rem 1rem;
   }
 }
+
+/* --- Architecture tab ----------------------------------------------------
+   The toggle only exists for projects that have a diagram, so it has to sit
+   above the stage without reserving height when it is absent. */
+
+.media-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem 0;
+}
+
+.media-tab {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: none;
+  border: var(--rule-w) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.media-tab:hover {
+  color: var(--ink);
+}
+
+.media-tab.is-active {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: var(--paper-2);
+}
+
+/* The diagram is a fixed pixel size, so the frame scrolls rather than
+   squashing it. At the sizes the data tests allow it should never need to. */
+.arch-frame {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+}
+
+@media (max-width: 900px) {
+  .arch-frame {
+    place-items: start center;
+  }
+}

@@ -71,6 +71,7 @@ function readUrlState() {
 
 export function SiteProvider({ children }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [projectTab, setProjectTab] = useState('shots');
 
   const initial = useMemo(readUrlState, []);
   const [query, setQuery] = useState(initial.query);
@@ -104,8 +105,11 @@ export function SiteProvider({ children }) {
     );
   }, [query, categoryFilter, techFilters, sort]);
 
-  const openProject = useCallback((project) => {
+  // The second argument lets the command palette open a project straight onto
+  // its diagram; everything else opens on the screenshots.
+  const openProject = useCallback((project, tab = 'shots') => {
     setSelectedProject(project);
+    setProjectTab(tab);
     setScrollLock('modal', true);
   }, []);
 
@@ -142,6 +146,7 @@ export function SiteProvider({ children }) {
   const value = useMemo(
     () => ({
       selectedProject,
+      projectTab,
       openProject,
       closeProject,
       query,
@@ -158,6 +163,7 @@ export function SiteProvider({ children }) {
     }),
     [
       selectedProject,
+      projectTab,
       openProject,
       closeProject,
       query,

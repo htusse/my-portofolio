@@ -21,6 +21,8 @@ import {
   techIndex,
 } from "../data/projects";
 import { useSite, SORTS, scrollToSection } from "../SiteContext";
+import { architectureFor } from "../data/architectures";
+import Architecture from "./Architecture";
 import "./Projects.css";
 
 const ALL_TECHS = techIndex();
@@ -122,6 +124,7 @@ const TechChip = ({ tech, onSelect, active }) => (
 const Projects = () => {
   const {
     selectedProject,
+    projectTab,
     openProject,
     closeProject,
     query,
@@ -139,6 +142,14 @@ const Projects = () => {
   const [currentProject, setCurrentProject] = useState(0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [stackOpen, setStackOpen] = useState(false);
+  const [mediaTab, setMediaTab] = useState("shots");
+
+  // The record for whatever is open, and the tab it should be showing. A
+  // project with no architecture can never land on the diagram tab.
+  const selectedArchitecture = selectedProject
+    ? architectureFor(selectedProject.id)
+    : undefined;
+  const activeTab = selectedArchitecture ? mediaTab : "shots";
 
   const filteredProjects = selectProjects({
     query,
@@ -172,10 +183,15 @@ const Projects = () => {
     [featuredProjects.length]
   );
 
-  const openProjectModal = (project) => {
+  const openProjectModal = (project, tab = "shots") => {
     setCurrentImageIndex(0);
-    openProject(project);
+    setMediaTab(tab);
+    openProject(project, tab);
   };
+
+  useEffect(() => {
+    setMediaTab(projectTab);
+  }, [selectedProject, projectTab]);
 
   const closeProjectModal = useCallback(() => {
     setCurrentImageIndex(0);
@@ -199,13 +215,14 @@ const Projects = () => {
 
     const handleKeyPress = (e) => {
       if (e.key === "Escape") closeProjectModal();
+      if (activeTab !== "shots") return;
       if (e.key === "ArrowLeft") navigateImage("prev");
       if (e.key === "ArrowRight") navigateImage("next");
     };
 
     document.addEventListener("keydown", handleKeyPress);
     return () => document.removeEventListener("keydown", handleKeyPress);
-  }, [selectedProject, closeProjectModal, navigateImage]);
+  }, [selectedProject, closeProjectModal, navigateImage, activeTab]);
 
   // The modal covers the grid, so filtering from inside it has to dismiss the
   // modal — otherwise the reader changes a filter and sees nothing happen.
@@ -228,7 +245,10 @@ const Projects = () => {
     const dx = e.clientX - swipeStart.current.x;
     const dy = e.clientY - swipeStart.current.y;
     swipeStart.current = null;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    // A plain tap can report non-finite coordinates in some environments; that
+    // must never be mistaken for a big-enough swipe (the `< 48` guard fails
+    // open on NaN, since every comparison with NaN is false).
+    if (!Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
     navigateToProject(dx < 0 ? "next" : "prev");
   };
 
@@ -646,7 +666,38 @@ const Projects = () => {
 
                 <div className="modal-content">
                   <div className="modal-image-section">
-                    {selectedProject.images && selectedProject.images.length > 0 ? (
+                    {selectedArchitecture && (
+                      <div className="media-tabs" role="tablist" aria-label="Project media">
+                        <button
+                          type="button"
+                          role="tab"
+                          className={`media-tab ${activeTab === "shots" ? "is-active" : ""}`}
+                          aria-selected={activeTab === "shots"}
+                          onClick={() => setMediaTab("shots")}
+                        >
+                          Screenshots
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          className={`media-tab ${activeTab === "arch" ? "is-active" : ""}`}
+                          aria-selected={activeTab === "arch"}
+                          onClick={() => setMediaTab("arch")}
+                        >
+                          Architecture
+                        </button>
+                      </div>
+                    )}
+
+                    {activeTab === "arch" ? (
+                      <div className="arch-frame">
+                        <Architecture
+                          architecture={selectedArchitecture}
+                          activeTechs={techFilters}
+                          onSelectTech={toggleTechFromModal}
+                        />
+                      </div>
+                    ) : selectedProject.images && selectedProject.images.length > 0 ? (
                       <>
                         <div className="modal-stage">
                           <ModalImage
