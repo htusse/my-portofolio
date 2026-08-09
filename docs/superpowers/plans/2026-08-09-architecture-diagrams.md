@@ -1393,10 +1393,16 @@ test('every card whose project has a diagram carries the marker', () => {
   expect(screen.getAllByText(/^architecture$/i)).toHaveLength(expected);
 });
 
-test('projects without a diagram carry no marker', () => {
+test('a card whose project has no diagram carries no marker', () => {
   render(<App />);
-  const withoutRecord = projects.filter((p) => !architectureFor(p.id));
-  expect(withoutRecord.length).toBe(5);
+
+  const esorpa = projects.find((p) => p.id === 'esorpa');
+  expect(architectureFor(esorpa.id)).toBeUndefined();
+
+  const card = screen
+    .getByRole('button', { name: `View details for ${esorpa.title}` })
+    .closest('.project-card');
+  expect(within(card).queryByText(/^architecture$/i)).not.toBeInTheDocument();
 });
 
 test('the palette can open a project straight onto its diagram', async () => {
