@@ -1,5 +1,6 @@
 import { render, screen, act } from '@testing-library/react';
 import { ThemeProvider, useTheme, resolveTheme, STORAGE_KEY } from './ThemeContext';
+import { THEME_IDS } from './data/themes';
 
 function Probe() {
   const { theme, setTheme, cycleTheme } = useTheme();
@@ -71,8 +72,8 @@ describe('ThemeProvider', () => {
 
   test('the default theme is not written to the URL', () => {
     renderWith({ stored: 'ink' });
-    // ink -> midnight -> blueprint -> terminal -> solar -> paper
-    for (let i = 0; i < 5; i += 1) {
+    // Cycle once for each theme after ink to get back to paper (the default).
+    for (let i = 0; i < THEME_IDS.length - 1; i += 1) {
       act(() => { screen.getByText('cycle').click(); });
     }
     expect(screen.getByTestId('theme')).toHaveTextContent('paper');
