@@ -780,10 +780,116 @@
 }
 
 /* Blueprint's drafting grid. The one texture in this file that is not a token;
-   nothing depends on it, and it can be deleted if it fights the content. */
+   nothing depends on it, and it can be deleted if it fights the content.
+   color-mix keeps this on the token layer — same rendered colour as the old
+   literal rgba(124, 196, 255, 0.05), since --accent is #7cc4ff here. */
 :root[data-theme="blueprint"] body {
   background-image:
-    linear-gradient(rgba(124, 196, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 196, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* ==========================================================================
+   Layout rules.
+
+   Everything a mode needs that could not be expressed as a token. Each rule is
+   scoped to one theme, and src/layout.test.js enforces two things about them:
+   the selector names a real theme, and the declarations are drawn from a narrow
+   allowlist of layout properties with no colour literals. Colour stays the
+   token layer's job.
+
+   The hard constraint these must not break: every project card keeps at least
+   one visible control that opens the modal. The only two are the .card-media
+   button and the Details button in .card-footer, so a mode hiding one keeps the
+   other. Index sets --card-media: none, which is exactly why its footer stays.
+   ========================================================================== */
+
+/* --- Index — cards collapse to hairline-separated directory rows. -------- */
+:root[data-theme="index"] .project-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  border: 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+  padding: 0.85rem 0;
+}
+
+/* display: contents lifts the body's children into the card's flex row, so the
+   type, title, period and footer lay out as one line without new markup. */
+:root[data-theme="index"] .card-body {
+  display: contents;
+}
+
+:root[data-theme="index"] .card-description,
+:root[data-theme="index"] .card-chips {
+  display: none;
+}
+
+:root[data-theme="index"] .card-title {
+  font-size: var(--t-base);
+}
+
+/* Kept deliberately: with --card-media: none this is the only way into the
+   project modal. */
+:root[data-theme="index"] .card-footer {
+  margin: 0;
+  margin-inline: auto 0;
+  padding: 0;
+}
+
+/* --- Gallery — the screenshot is the content; text is a caption. --------- */
+:root[data-theme="gallery"] .card-media {
+  aspect-ratio: 16 / 10;
+}
+
+:root[data-theme="gallery"] .card-description,
+:root[data-theme="gallery"] .card-chips {
+  display: none;
+}
+
+:root[data-theme="gallery"] .card-title {
+  font-size: var(--t-lg);
+}
+
+/* --- Zine — one narrow centred column, oversized display type. ----------- */
+:root[data-theme="zine"] .hero-lead {
+  text-align: center;
+  margin-inline: auto;
+}
+
+:root[data-theme="zine"] .hero-actions,
+:root[data-theme="zine"] .hero-contact,
+:root[data-theme="zine"] .hero-eyebrow {
+  justify-content: center;
+}
+
+:root[data-theme="zine"] .hero-name {
+  font-size: clamp(3rem, 13vw, 6rem);
+  line-height: 0.95;
+}
+
+:root[data-theme="zine"] .masthead-rule {
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+:root[data-theme="zine"] .card-body {
+  text-align: center;
+}
+
+/* --- Console — compressed rows in four narrow tracks. ------------------- */
+:root[data-theme="console"] .card-title {
+  font-size: var(--t-sm);
+  letter-spacing: 0;
+}
+
+:root[data-theme="console"] .card-description {
+  display: none;
+}
+
+:root[data-theme="console"] .card-media {
+  aspect-ratio: 4 / 3;
 }

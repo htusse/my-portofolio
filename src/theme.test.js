@@ -68,11 +68,14 @@ describe('theme.css', () => {
     expect(missing).toEqual([]);
   });
 
-  test('declares no selector that is not a theme block', () => {
+  test('declares no unscoped selector', () => {
+    // Layout rules are allowed, but only scoped to one theme — src/layout.test.js
+    // governs which properties they may set.
     const allowed = new Set(THEME_IDS.map((id) => `:root[data-theme="${id}"]`));
-    // Blueprint's grid is the one permitted exception.
-    allowed.add(':root[data-theme="blueprint"] body');
-    expect(Object.keys(themeBlocks).filter((s) => !allowed.has(s))).toEqual([]);
+    const stray = Object.keys(themeBlocks).filter(
+      (s) => !allowed.has(s) && !/^:root\[data-theme="[a-z]+"\]\s+\S/.test(s)
+    );
+    expect(stray).toEqual([]);
   });
 
   describe.each(THEME_IDS)('%s', (id) => {
