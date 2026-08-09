@@ -32,11 +32,13 @@
 
 .arch-layer {
   position: absolute;
-  /* Every layer after the first sits directly over the incoming wires'
-     terminal segments — the caption needs its own ground so the line doesn't
-     strike through the text. */
-  background: var(--card);
-  padding-right: 0.4rem;
+  /* Lives in the left-hand gutter, a column no wire ever crosses, so it
+     needs no ground of its own the way a caption sitting on a wire would.
+     Right-aligned so it reads toward the row it labels, and centred on that
+     row's vertical midpoint rather than pinned to its top. */
+  text-align: right;
+  transform: translateY(-50%);
+  padding-right: 0.5rem;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -94,8 +96,24 @@
   border: 0;
 }
 
-.arch-stage {
+/* Reserves exactly the diagram's scaled footprint in normal flow, so the
+   legend and caption below it — and the scrolling .arch-frame around it —
+   see the diagram's true on-screen size rather than its unscaled one. */
+.arch-scale-box {
   position: relative;
+}
+
+/* The diagram's real, unscaled coordinate space (matches architectureLayout's
+   width/height exactly — every node and wire position is relative to this).
+   Centred in .arch-scale-box and scaled about that same centre, so growing
+   or shrinking never shifts the diagram off-centre. transform is set inline
+   because the scale factor is computed at runtime. */
+.arch-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: transform 0.15s var(--ease);
 }
 
 /* Nodes control the connection highlight: hover, focus or click one to see
@@ -175,6 +193,7 @@ button.arch-node:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .arch,
+  .arch-stage,
   .arch-node,
   .arch-wire,
   .arch-wire-label {

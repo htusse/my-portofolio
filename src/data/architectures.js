@@ -22,7 +22,7 @@ export const architectures = {
           { id: "pos", label: "Admin & POS" },
           { id: "camp", label: "Campaign CMS" } ] },
       { label: "Service", nodes: [{ id: "api", label: "Commerce API" }] },
-      { label: "Data & integrations", nodes: [
+      { label: "Data", nodes: [
           { id: "pg", label: "Relational store" },
           { id: "redis", label: "Cache" },
           { id: "meili", label: "Search index" },
@@ -41,7 +41,7 @@ export const architectures = {
           { id: "app", label: "Event app" },
           { id: "admin", label: "Admin panel" } ] },
       { label: "Service", nodes: [{ id: "api", label: "API server" }] },
-      { label: "Backend services", nodes: [
+      { label: "Backend", nodes: [
           { id: "fs", label: "Document store" },
           { id: "storage", label: "File storage" },
           { id: "fcm", label: "Push delivery" } ] },
@@ -59,7 +59,7 @@ export const architectures = {
           { id: "strapi", label: "Headless CMS" },
           { id: "cognito", label: "Identity provider" },
           { id: "fs", label: "Document store" } ] },
-      { label: "Data & integrations", nodes: [
+      { label: "Data", nodes: [
           { id: "sdb", label: "Content store" },
           { id: "howler", label: "Ticketing partner", kind: "external" },
           { id: "quests", label: "Quest state" } ] },
@@ -77,7 +77,7 @@ export const architectures = {
           { id: "strapi", label: "Headless CMS" },
           { id: "regional", label: "Regional APIs" },
           { id: "fb", label: "Realtime backend" } ] },
-      { label: "Data & integrations", nodes: [
+      { label: "Data", nodes: [
           { id: "sdb", label: "Content store" },
           { id: "push", label: "Push delivery" },
           { id: "wallet", label: "Bank payouts", kind: "external" } ] },
@@ -97,7 +97,7 @@ export const architectures = {
           { id: "fns", label: "Serverless functions" },
           { id: "fs", label: "Document store" },
           { id: "maps", label: "Maps provider", kind: "external" } ] },
-      { label: "Integrations", nodes: [
+      { label: "External", nodes: [
           { id: "pay", label: "Payment gateways", kind: "external" },
           { id: "push", label: "Notifications" } ] },
     ],
@@ -114,7 +114,7 @@ export const architectures = {
       { label: "Services", nodes: [
           { id: "api", label: "API server" },
           { id: "fs", label: "Document store" } ] },
-      { label: "Integrations", nodes: [
+      { label: "External", nodes: [
           { id: "howler", label: "Ticketing partner", kind: "external" },
           { id: "push", label: "Notifications" } ] },
     ],
@@ -149,7 +149,7 @@ export const architectures = {
       { label: "Services", nodes: [
           { id: "fns", label: "Serverless functions" },
           { id: "fb", label: "Auth & datastore" } ] },
-      { label: "Integrations", nodes: [
+      { label: "External", nodes: [
           { id: "openai", label: "AI text service", kind: "external" },
           { id: "fonts", label: "Font service", kind: "external" },
           { id: "storage", label: "File storage" } ] },
@@ -186,7 +186,7 @@ export const architectures = {
       { label: "Services", nodes: [
           { id: "api", label: "Service API" },
           { id: "php", label: "Application backend" } ] },
-      { label: "Data & integrations", nodes: [
+      { label: "Data", nodes: [
           { id: "db", label: "Relational store" },
           { id: "pay", label: "Payments & credits", kind: "external" } ] },
     ],
@@ -217,7 +217,7 @@ export const architectures = {
       { label: "Services", nodes: [
           { id: "orders", label: "Ordering API" },
           { id: "inv", label: "Inventory service" } ] },
-      { label: "Data & integrations", nodes: [
+      { label: "Data", nodes: [
           { id: "db", label: "Relational store" },
           { id: "pay", label: "Payments", kind: "external" } ] },
     ],

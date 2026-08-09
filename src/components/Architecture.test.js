@@ -1,6 +1,7 @@
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import Architecture, { describeArchitecture } from './Architecture';
+import Architecture, { describeArchitecture, clampScale, fitScale } from './Architecture';
+import { architectureLayout } from '../architectureLayout';
 
 const RECORD = {
   layers: [
@@ -221,4 +222,136 @@ test('a legend appears only when the record has an external node', () => {
   };
   render(<Architecture architecture={noExternal} />);
   expect(screen.queryAllByText('Dashed — third-party service')).toHaveLength(1);
+});
+
+describe('clampScale', () => {
+  test('floors below the legibility limit', () => {
+    expect(clampScale(0.3)).toBe(0.85);
+  });
+
+  test('ceils above the cartoonish limit', () => {
+    expect(clampScale(5)).toBe(1.4);
+  });
+
+  test('passes a value already inside the range straight through', () => {
+    expect(clampScale(1.1)).toBe(1.1);
+  });
+
+  test('the boundaries themselves are untouched', () => {
+    expect(clampScale(0.85)).toBe(0.85);
+    expect(clampScale(1.4)).toBe(1.4);
+  });
+});
+
+describe('fitScale', () => {
+  test('picks the smaller of the two axis ratios', () => {
+    // width ratio 2, height ratio 1.1 -> the height axis is the constraint
+    expect(fitScale(1000, 220, 500, 200)).toBeCloseTo(1.1);
+  });
+
+  test('clamps a huge frame relative to a tiny diagram to the ceiling', () => {
+    expect(fitScale(2000, 2000, 100, 100)).toBe(1.4);
+  });
+
+  test('clamps a tiny frame relative to a huge diagram to the floor', () => {
+    expect(fitScale(100, 100, 2000, 2000)).toBe(0.85);
+  });
+
+  test('falls back to 1 when any dimension is unmeasured (jsdom before layout, or no frame at all)', () => {
+    expect(fitScale(0, 0, 500, 500)).toBe(1);
+    expect(fitScale(500, 500, 0, 0)).toBe(1);
+  });
+});
+
+describe('scale-to-fit rendering', () => {
+  afterEach(() => {
+    delete global.ResizeObserver;
+    jest.restoreAllMocks();
+  });
+
+  test('renders at scale 1 when no ResizeObserver exists (jsdom, no polyfill)', () => {
+    const { container } = render(<Architecture architecture={RECORD} />);
+    const stage = container.querySelector('.arch-stage');
+    expect(stage.style.transform).toContain('scale(1)');
+  });
+
+  test('renders at scale 1 when rendered with no .arch-frame ancestor to measure', () => {
+    global.ResizeObserver = class {
+      observe() {}
+      disconnect() {}
+    };
+    const { container } = render(<Architecture architecture={RECORD} />);
+    expect(container.querySelector('.arch-stage').style.transform).toContain('scale(1)');
+  });
+
+  test('scales the wrapper box to the clamped fit factor once a frame is measured', () => {
+    const { width, height } = architectureLayout(RECORD);
+
+    class FakeResizeObserver {
+      constructor(callback) {
+        this.callback = callback;
+      }
+      observe() {
+        this.callback();
+      }
+      disconnect() {}
+    }
+    global.ResizeObserver = FakeResizeObserver;
+
+    // A frame reported as far larger than the diagram forces the 1.4 ceiling
+    // — the diagram fills it rather than floating in dead space.
+    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 4000,
+      height: 4000,
+    });
+
+    const { container } = render(
+      <div className="arch-frame">
+        <Architecture architecture={RECORD} />
+      </div>
+    );
+
+    const box = container.querySelector('.arch-scale-box');
+    expect(box.style.width).toBe(`${width * 1.4}px`);
+    expect(box.style.height).toBe(`${height * 1.4}px`);
+    expect(container.querySelector('.arch-stage').style.transform).toContain('scale(1.4)');
+  });
+
+  test('the scaled wrapper is still sized to overflow at the 0.85 floor, so the frame can scroll to it', () => {
+    const { width, height } = architectureLayout(RECORD);
+
+    class FakeResizeObserver {
+      constructor(callback) {
+        this.callback = callback;
+      }
+      observe() {
+        this.callback();
+      }
+      disconnect() {}
+    }
+    global.ResizeObserver = FakeResizeObserver;
+
+    // A frame reported as far smaller than the diagram forces the 0.85
+    // floor — the diagram still overflows the frame at that floor, and the
+    // wrapper must be sized to the (still oversized) scaled dimensions for
+    // the frame's overflow:auto to have something correctly-sized to scroll.
+    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 10,
+      height: 10,
+    });
+
+    const { container } = render(
+      <div className="arch-frame">
+        <Architecture architecture={RECORD} />
+      </div>
+    );
+
+    const box = container.querySelector('.arch-scale-box');
+    expect(box.style.width).toBe(`${width * 0.85}px`);
+    expect(box.style.height).toBe(`${height * 0.85}px`);
+    // Still bigger than the 10x10 frame that was measured, i.e. genuinely
+    // overflowing and in need of the scrolling the wrapper's real size buys.
+    expect(width * 0.85).toBeGreaterThan(10);
+    expect(height * 0.85).toBeGreaterThan(10);
+  });
 });

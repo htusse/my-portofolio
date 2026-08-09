@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { architectureLayout } from '../architectureLayout';
 import './Architecture.css';
 
@@ -11,6 +11,22 @@ import './Architecture.css';
  * be hidden from assistive technology outright, with the nodes themselves
  * carrying the content.
  */
+
+// Never below 0.85 — text stops being legible — and never above 1.4, where a
+// small diagram starts looking cartoonish rather than merely filling its
+// frame. Split out and exported so the clamp itself is unit-testable without
+// a DOM.
+export const clampScale = (value) => Math.min(1.4, Math.max(0.85, value));
+
+// The presentation-only scale factor that makes the diagram fill its frame:
+// the larger of the two ratios would overflow one axis, so the smaller wins,
+// then gets clamped to the legible/non-cartoonish range. Any zero dimension
+// means measurement isn't available yet (or ever, as in jsdom) — 1 is the
+// only sane fallback.
+export const fitScale = (frameWidth, frameHeight, diagramWidth, diagramHeight) => {
+  if (!frameWidth || !frameHeight || !diagramWidth || !diagramHeight) return 1;
+  return clampScale(Math.min(frameWidth / diagramWidth, frameHeight / diagramHeight));
+};
 
 // The accessible text for the whole figure. Generated rather than authored so
 // it can never drift from the picture. External nodes are marked inline —
@@ -41,6 +57,35 @@ const Architecture = ({ architecture }) => {
   // useId produces ":r1:", which is a legal id but breaks url(#…) parsing.
   const markerId = `arch-arrow-${useId().replace(/:/g, '')}`;
   const { width, height, nodes, labels, edges } = architectureLayout(architecture);
+
+  // Scales the diagram to fill its frame (see Projects.css's .arch-frame,
+  // the scrolling ancestor this measures) instead of rendering at its raw
+  // pixel size and leaving dead space around it. Geometry itself stays fixed
+  // and untouched in architectureLayout — this is presentation only, and it
+  // is the one place that's allowed to live outside that module.
+  //
+  // jsdom has neither ResizeObserver nor non-zero element rects, so both are
+  // guarded: no observer means no measurement ever happens and scale simply
+  // stays at its default of 1, which is exactly the right behaviour for
+  // every test that renders this component without a sized ancestor.
+  const stageRef = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const frame = stageRef.current?.closest('.arch-frame');
+    if (!frame || typeof ResizeObserver === 'undefined') return undefined;
+
+    const measure = () => {
+      const rect = frame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      setScale(fitScale(rect.width, rect.height, width, height));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [width, height]);
 
   const [hovered, setHovered] = useState(null);
   const [pinned, setPinned] = useState(null);
@@ -98,85 +143,95 @@ const Architecture = ({ architecture }) => {
   };
 
   return (
-    <figure className="arch" style={{ width }}>
-      <div className="arch-stage" style={{ width, height }}>
-        <svg
-          className="arch-wires"
-          width={width}
-          height={height}
-          viewBox={`0 0 ${width} ${height}`}
-          aria-hidden="true"
-          focusable="false"
+    <figure className="arch" style={{ width: width * scale }}>
+      <div className="arch-scale-box" style={{ width: width * scale, height: height * scale }}>
+        <div
+          ref={stageRef}
+          className="arch-stage"
+          style={{ width, height, transform: `translate(-50%, -50%) scale(${scale})` }}
         >
-          <defs>
-            <marker
-              id={markerId}
-              markerWidth="7"
-              markerHeight="7"
-              refX="6"
-              refY="3.5"
-              orient="auto"
-            >
-              <path className="arch-head" d="M0,0 L7,3.5 L0,7 z" />
-            </marker>
-          </defs>
-          {edges.map((edge, index) => (
-            <path
-              key={`${index}-${edge.from}-${edge.to}`}
-              className={['arch-wire', edgeState(edge)].filter(Boolean).join(' ')}
-              d={edge.d}
-              style={{ '--i': index }}
-              markerEnd={`url(#${markerId})`}
-            />
-          ))}
-        </svg>
-
-        {labels.map((label, index) => (
-          <span
-            key={`layer-${index}`}
-            className="arch-layer"
+          <svg
+            className="arch-wires"
+            width={width}
+            height={height}
+            viewBox={`0 0 ${width} ${height}`}
             aria-hidden="true"
-            style={{ left: label.x, top: label.y }}
+            focusable="false"
           >
-            {label.text}
-          </span>
-        ))}
+            <defs>
+              <marker
+                id={markerId}
+                markerWidth="7"
+                markerHeight="7"
+                refX="6"
+                refY="3.5"
+                orient="auto"
+              >
+                <path className="arch-head" d="M0,0 L7,3.5 L0,7 z" />
+              </marker>
+            </defs>
+            {edges.map((edge, index) => (
+              <path
+                key={`${index}-${edge.from}-${edge.to}`}
+                className={['arch-wire', edgeState(edge)].filter(Boolean).join(' ')}
+                d={edge.d}
+                style={{ '--i': index }}
+                markerEnd={`url(#${markerId})`}
+              />
+            ))}
+          </svg>
 
-        {edges
-          .filter((edge) => edge.label)
-          .map((edge, index) => (
+          {labels.map((label, index) => (
             <span
-              key={`${index}-${edge.from}-${edge.to}-label`}
-              className={['arch-wire-label', edgeState(edge)].filter(Boolean).join(' ')}
+              key={`layer-${index}`}
+              className="arch-layer"
               aria-hidden="true"
-              style={{ left: edge.labelX, top: edge.labelY }}
+              // The box runs from the diagram's left edge to the end of the
+              // gutter; text-align + the CSS translateY do the rest (see
+              // Architecture.css) — right-aligned toward the row it labels,
+              // vertically centred on that row's midpoint.
+              style={{ left: 0, top: label.y, width: label.x }}
             >
-              {edge.label}
+              {label.text}
             </span>
           ))}
 
-        {nodes.map((node) => (
-          <button
-            key={node.id}
-            type="button"
-            data-node={node.id}
-            className={[
-              'arch-node',
-              node.kind === 'external' ? 'is-external' : '',
-              state(node.id),
-            ].filter(Boolean).join(' ')}
-            style={{ left: node.x, top: node.y, width: node.w, height: node.h, '--i': node.layer }}
-            onMouseEnter={() => setHovered(node.id)}
-            onMouseLeave={() => setHovered(null)}
-            onFocus={() => setHovered(node.id)}
-            onBlur={() => setHovered(null)}
-            onClick={() => setPinned((current) => (current === node.id ? null : node.id))}
-            aria-pressed={pinned === node.id}
-            title={`Highlight what ${node.label} connects to`}
-          >
-            {node.label}
-          </button>
-        ))}
+          {edges
+            .filter((edge) => edge.label)
+            .map((edge, index) => (
+              <span
+                key={`${index}-${edge.from}-${edge.to}-label`}
+                className={['arch-wire-label', edgeState(edge)].filter(Boolean).join(' ')}
+                aria-hidden="true"
+                style={{ left: edge.labelX, top: edge.labelY }}
+              >
+                {edge.label}
+              </span>
+            ))}
+
+          {nodes.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              data-node={node.id}
+              className={[
+                'arch-node',
+                node.kind === 'external' ? 'is-external' : '',
+                state(node.id),
+              ].filter(Boolean).join(' ')}
+              style={{ left: node.x, top: node.y, width: node.w, height: node.h, '--i': node.layer }}
+              onMouseEnter={() => setHovered(node.id)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={() => setHovered(node.id)}
+              onBlur={() => setHovered(null)}
+              onClick={() => setPinned((current) => (current === node.id ? null : node.id))}
+              aria-pressed={pinned === node.id}
+              title={`Highlight what ${node.label} connects to`}
+            >
+              {node.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {nodes.some((node) => node.kind === 'external') && (

@@ -14,27 +14,32 @@ const SAMPLE = {
 describe('architectureLayout', () => {
   test('sizes the canvas from the widest layer', () => {
     const { width, height } = architectureLayout(SAMPLE);
-    // widest row = 2*104 + 12 = 220, plus 2*20 padding
-    expect(width).toBe(260);
-    // 2*20 padding + two blocks of (22 + 52) + one 56 gap
-    expect(height).toBe(244);
+    // widest row = 2*104 + 12 = 220, plus 2*20 padding, plus the 64px gutter
+    expect(width).toBe(324);
+    // 2*20 padding + two 52-tall rows + one 56 gap (no LABEL_H any more —
+    // captions sit beside the rows now, not above them)
+    expect(height).toBe(200);
   });
 
-  test('centres each layer against the widest one', () => {
+  test('centres each layer against the widest one, offset past the gutter', () => {
     const { nodes } = architectureLayout(SAMPLE);
     const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
-    expect(byId.a).toMatchObject({ x: 20, y: 42, w: 104, h: 52, layer: 0 });
-    expect(byId.b).toMatchObject({ x: 136, y: 42, layer: 0 });
-    // the single node is centred: 20 + (220 - 104) / 2
-    expect(byId.c).toMatchObject({ x: 78, y: 172, layer: 1 });
+    // start = PAD + GUTTER = 20 + 64 = 84
+    expect(byId.a).toMatchObject({ x: 84, y: 20, w: 104, h: 52, layer: 0 });
+    expect(byId.b).toMatchObject({ x: 200, y: 20, layer: 0 });
+    // the single node is centred: 84 + (220 - 104) / 2 = 142
+    expect(byId.c).toMatchObject({ x: 142, y: 128, layer: 1 });
   });
 
-  test('places one caption per layer', () => {
+  test('places one caption per layer, right-aligned in the gutter and centred on its row', () => {
     const { labels } = architectureLayout(SAMPLE);
     expect(labels).toEqual([
-      { text: 'Client', x: 20, y: 20 },
-      { text: 'Data', x: 20, y: 150 },
+      // x = PAD + GUTTER = 84 (the gutter's right edge); y = row's vertical
+      // midpoint: 20 + 52/2 = 46
+      { text: 'Client', x: 84, y: 46 },
+      // row top = 20 + (52 + 56) = 128; midpoint = 128 + 26 = 154
+      { text: 'Data', x: 84, y: 154 },
     ]);
   });
 
@@ -47,9 +52,9 @@ describe('architectureLayout', () => {
 
   test('routes an edge as a rounded elbow between the two boxes', () => {
     const { edges } = architectureLayout(SAMPLE);
-    expect(edges[0].d).toBe('M 72 94 L 72 127 Q 72 133 78 133 L 124 133 Q 130 133 130 139 L 130 172');
+    expect(edges[0].d).toBe('M 136 72 L 136 94 Q 136 100 142 100 L 188 100 Q 194 100 194 106 L 194 128');
     // right-to-left is the mirror of the same shape
-    expect(edges[1].d).toBe('M 188 94 L 188 127 Q 188 133 182 133 L 136 133 Q 130 133 130 139 L 130 172');
+    expect(edges[1].d).toBe('M 252 72 L 252 94 Q 252 100 246 100 L 200 100 Q 194 100 194 106 L 194 128');
   });
 
   test('draws a straight line when the two boxes are vertically aligned', () => {
@@ -60,17 +65,20 @@ describe('architectureLayout', () => {
       ],
       edges: [['a', 'b']],
     });
-    expect(straight.edges[0].d).toBe('M 72 94 L 72 172');
+    expect(straight.edges[0].d).toBe('M 136 72 L 136 128');
   });
 
   test('positions an edge label at the midpoint of the run', () => {
     const { edges } = architectureLayout(SAMPLE);
-    expect(edges[1]).toMatchObject({ label: 'sync', labelX: 159, labelY: 133 });
+    expect(edges[1]).toMatchObject({ label: 'sync', labelX: 223, labelY: 100 });
     expect(edges[0].label).toBeUndefined();
   });
 
   test('survives an empty or missing record without throwing', () => {
     expect(architectureLayout(null)).toMatchObject({ nodes: [], edges: [], labels: [] });
-    expect(architectureLayout({ layers: [], edges: [] }).width).toBe(GEOMETRY.PAD * 2);
+    // an empty diagram still reserves the padding and the gutter
+    expect(architectureLayout({ layers: [], edges: [] }).width).toBe(
+      GEOMETRY.PAD * 2 + GEOMETRY.GUTTER
+    );
   });
 });
