@@ -66,18 +66,16 @@ feature, and it is deliberate.
         { id: "pos", label: "POS Admin" } ] },
     { label: "Service", nodes: [
         { id: "api", label: "MedusaJS v2 API", tech: "MedusaJS v2" } ] },
-    { label: "Data", nodes: [
-        { id: "pg", label: "PostgreSQL", tech: "PostgreSQL" },
+    { label: "Data & integrations", nodes: [
+        { id: "pg", label: "PostgreSQL",  tech: "PostgreSQL" },
         { id: "rd", label: "Redis",       tech: "Redis" },
-        { id: "ms", label: "Meilisearch", tech: "Meilisearch" } ] },
-    { label: "External", kind: "external", nodes: [
-        { id: "stripe",  label: "Stripe" },
-        { id: "payfast", label: "PayFast" } ] },
+        { id: "ms", label: "Meilisearch", tech: "Meilisearch" },
+        { id: "pay", label: "Stripe · PayFast", kind: "external" } ] },
   ],
   edges: [
-    ["web", "api"], ["pos", "api"],
-    ["api", "pg"], ["api", "rd"], ["api", "ms"],
-    ["api", "stripe", "webhook"], ["api", "payfast"],
+    ["web", "api"], ["pos", "api"], ["camp", "api"],
+    ["api", "pg"], ["api", "rd"], ["api", "ms", "index"],
+    ["api", "pay", "checkout"],
   ],
 }
 ```
@@ -86,7 +84,9 @@ feature, and it is deliberate.
 - A node's optional `tech` must be a string that appears verbatim in that
   project's `technologies` array. It makes the node clickable and ties the
   diagram into the filtering already on the site.
-- `kind: "external"` is the only special layer kind; it draws dashed.
+- `kind: "external"` sits on a **node**, not a layer, and draws dashed. External
+  services hang off the same layer as the data stores that the service calls,
+  because that is where they actually sit in the flow.
 - An edge is `[from, to]` or `[from, to, label]`.
 
 Layer labels are free text, but the house vocabulary is **Client / Service / Data
@@ -101,9 +101,17 @@ fit the tall, narrow box natively, survive the single-column mobile breakpoint
 without horizontal scrolling, and read in the same direction as the existing
 Workflows pipeline spine.
 
-**Edges are forward-only** — the target's layer index must be greater than the
-source's. This keeps the path router to a single case and forces each diagram to
-be modelled as a genuine flow. It is enforced by test, not by convention.
+**Edges connect adjacent layers only** — the target's layer index must be exactly
+one greater than the source's. This is stricter than it first appears necessary,
+and the reason is geometric: an edge that skips a layer has to run its horizontal
+segment straight through the intervening row of nodes. Restricting to adjacent
+layers makes crossings impossible by construction, keeps the path router to a
+single case, and forces each diagram to be modelled as a genuine flow rather than
+a bag of associations. Enforced by test.
+
+The practical consequence is that a Firebase app must place Firestore in the
+layer directly below its client, which is honest — for those projects Firestore
+*is* the backend, not a store behind one.
 
 ### Rendering: two pieces
 
@@ -123,19 +131,27 @@ the geometry is deterministic and unit-testable on its own.
 
 | Constant | Value |
 |---|---|
-| `NODE_W` / `NODE_H` | 116 / 52 |
-| `GAP_X` (within a row) | 12 |
+| `NODE_W` / `NODE_H` | 104 / 52 |
+| `GAP_X` (within a layer) | 12 |
 | `GAP_Y` (between layers) | 56 |
 | `LABEL_H` (layer caption) | 22 |
-| `PAD` | 16 |
+| `PAD` | 20 |
+| `RADIUS` (elbow corner) | 6 |
 
-Nodes in a row are centred horizontally against the widest row. Edges leave the
-bottom edge of the source and enter the top edge of the target as an orthogonal
-elbow with 6px rounded corners, or a straight line when the two are vertically
-aligned.
+Nodes in a layer are centred horizontally against the widest layer. Edges leave
+the bottom edge of the source and enter the top edge of the target as an
+orthogonal elbow with 6px rounded corners, or a straight line when the two are
+vertically aligned.
 
-A layer is capped at **4 nodes** (test-enforced): five would exceed the column
-width, and a five-node layer is a sign the diagram is describing too much.
+A layer is capped at **4 nodes** and a node label at **22 characters**, both
+test-enforced. These are what keep the diagram inside the modal: four nodes is
+`4×104 + 3×12 + 2×20 = 492px`, against roughly 500px of usable column. They are
+also editorial constraints — a five-node layer is a sign the diagram is trying to
+describe too much, and no wrapping logic is needed at any layer.
+
+Every node must appear in at least one edge (test-enforced). An unconnected box
+is a claim with no relationship behind it, which is exactly the kind of filler
+this feature exists to avoid.
 
 **`src/components/Architecture.js`** — renders an `<svg>` containing **only the
 connector paths and one arrowhead marker**, with the nodes and edge labels as
@@ -227,7 +243,7 @@ risk this feature carries.
 | File | Covers |
 |---|---|
 | `architectureLayout.test.js` | Geometry is deterministic; rows centre correctly; single-node layers; straight vs. elbow paths; width and height match the constants. |
-| `architectures.test.js` | Every edge endpoint resolves to a real node; edges are forward-only; node ids are unique within a record; every map key matches a real project id; every `tech` appears verbatim in that project's `technologies`; no layer exceeds 4 nodes. |
+| `architectures.test.js` | Every edge endpoint resolves to a real node; edges connect adjacent layers only; every node appears in at least one edge; node ids are unique within a record; every map key matches a real project id; every `tech` appears verbatim in that project's `technologies`; no layer exceeds 4 nodes; no label exceeds 22 characters. |
 | `Architecture.test.js` | Nodes with a `tech` render as buttons and fire the filter callback; nodes without render as non-interactive; the caption is generated; the SVG is `aria-hidden`. |
 | `Projects.test.js` (extended) | The toggle appears only when an architecture exists; opens on Screenshots; arrow keys do not change image while on Architecture. |
 
@@ -263,8 +279,9 @@ rotting as project stacks are edited.
 
 - **Accuracy.** Eleven diagrams are drafted from descriptions. Mitigated by an
   explicit author-review gate before merge, not by testing.
-- **Modal width.** A four-node layer is 532px against a ~500px usable column and
-  will scroll horizontally. Accepted rather than solved; the cap keeps it rare.
+- **Modal width.** The constants were chosen so a full four-node layer is 492px
+  against roughly 500px of usable column — it fits, with no margin to spare. Any
+  future increase to `NODE_W`, `GAP_X` or `PAD` reintroduces horizontal scroll.
 - **Layout modes.** The four layout modes are specced but not yet built. This
   feature touches the modal, which those modes do not restyle, so the two are
   expected to be independent — worth re-checking when layout modes land.
