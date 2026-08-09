@@ -62,15 +62,30 @@ test('the wires are hidden from assistive technology', () => {
 });
 
 test('two edges between the same pair render as two distinct wires', () => {
-  const record = {
-    layers: [
-      { label: 'Client', nodes: [{ id: 'app', label: 'App' }] },
-      { label: 'Data', nodes: [{ id: 'db', label: 'DB' }] },
-    ],
-    edges: [['app', 'db'], ['app', 'db', 'async']],
-  };
-  const { container } = render(<Architecture architecture={record} onSelectTech={jest.fn()} />);
-  expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
+  // The length assertion alone can't catch a key collision: React still mounts
+  // both siblings on initial render even when their keys collide, it just
+  // logs a diagnostic. The console.error spy is the actual guard here.
+  const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const record = {
+      layers: [
+        { label: 'Client', nodes: [{ id: 'app', label: 'App' }] },
+        { label: 'Data', nodes: [{ id: 'db', label: 'DB' }] },
+      ],
+      edges: [['app', 'db'], ['app', 'db', 'async']],
+    };
+    const { container } = render(
+      <Architecture architecture={record} onSelectTech={jest.fn()} />
+    );
+
+    expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
+    expect(consoleError).not.toHaveBeenCalledWith(
+      expect.stringContaining('Encountered two children with the same key'),
+      expect.anything()
+    );
+  } finally {
+    consoleError.mockRestore();
+  }
 });
 
 test('the marker id is unique per instance so two diagrams cannot collide', () => {
