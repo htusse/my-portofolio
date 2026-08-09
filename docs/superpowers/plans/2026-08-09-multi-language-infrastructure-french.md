@@ -2402,24 +2402,25 @@ In `public/index.html`, in `<head>`, add one tag per language plus a default.
 The site is served from the root, so the alternates are query-parameter URLs:
 
 ```html
-    <link rel="alternate" hreflang="x-default" href="https://hervetusse.com/">
-    <link rel="alternate" hreflang="en" href="https://hervetusse.com/">
-    <link rel="alternate" hreflang="fr" href="https://hervetusse.com/?lang=fr">
-    <link rel="alternate" hreflang="es" href="https://hervetusse.com/?lang=es">
-    <link rel="alternate" hreflang="pt" href="https://hervetusse.com/?lang=pt">
-    <link rel="alternate" hreflang="de" href="https://hervetusse.com/?lang=de">
-    <link rel="alternate" hreflang="nl" href="https://hervetusse.com/?lang=nl">
-    <link rel="alternate" hreflang="it" href="https://hervetusse.com/?lang=it">
-    <link rel="alternate" hreflang="zh-Hans" href="https://hervetusse.com/?lang=zh-Hans">
-    <link rel="alternate" hreflang="ja" href="https://hervetusse.com/?lang=ja">
-    <link rel="alternate" hreflang="hi" href="https://hervetusse.com/?lang=hi">
-    <link rel="alternate" hreflang="ar" href="https://hervetusse.com/?lang=ar">
-    <link rel="alternate" hreflang="af" href="https://hervetusse.com/?lang=af">
-    <link rel="alternate" hreflang="zu" href="https://hervetusse.com/?lang=zu">
+    <link rel="alternate" hreflang="x-default" href="https://my-portofolio-5u1j.onrender.com/">
+    <link rel="alternate" hreflang="en" href="https://my-portofolio-5u1j.onrender.com/">
+    <link rel="alternate" hreflang="fr" href="https://my-portofolio-5u1j.onrender.com/?lang=fr">
+    <link rel="alternate" hreflang="es" href="https://my-portofolio-5u1j.onrender.com/?lang=es">
+    <link rel="alternate" hreflang="pt" href="https://my-portofolio-5u1j.onrender.com/?lang=pt">
+    <link rel="alternate" hreflang="de" href="https://my-portofolio-5u1j.onrender.com/?lang=de">
+    <link rel="alternate" hreflang="nl" href="https://my-portofolio-5u1j.onrender.com/?lang=nl">
+    <link rel="alternate" hreflang="it" href="https://my-portofolio-5u1j.onrender.com/?lang=it">
+    <link rel="alternate" hreflang="zh-Hans" href="https://my-portofolio-5u1j.onrender.com/?lang=zh-Hans">
+    <link rel="alternate" hreflang="ja" href="https://my-portofolio-5u1j.onrender.com/?lang=ja">
+    <link rel="alternate" hreflang="hi" href="https://my-portofolio-5u1j.onrender.com/?lang=hi">
+    <link rel="alternate" hreflang="ar" href="https://my-portofolio-5u1j.onrender.com/?lang=ar">
+    <link rel="alternate" hreflang="af" href="https://my-portofolio-5u1j.onrender.com/?lang=af">
+    <link rel="alternate" hreflang="zu" href="https://my-portofolio-5u1j.onrender.com/?lang=zu">
 ```
 
-Confirm the production origin before committing — if the site is served from a
-different domain, use that one. A wrong `href` here is worse than no tag.
+This origin is taken from the `<link rel="canonical">` and `og:url` tags
+already in `public/index.html`. If those are stale, fix all of them together —
+a wrong `href` here is worse than no tag.
 
 - [ ] **Step 5: Extend the font stacks**
 
@@ -2564,15 +2565,22 @@ describe.each(written)('%s.json', (code, locale) => {
     });
   });
 
-  test('never translates a product or technology name', () => {
+  test('keeps product and technology names spelled exactly as in English', () => {
+    // Every one of these appears in the English content, so each assertion
+    // below is live — none can pass vacuously.
     const forbidden = ['MedusaJS', 'Next.js', 'Strapi', 'WordPress', 'n8n'];
+    const english = JSON.stringify({ projects, workflows });
     const blob = JSON.stringify(locale);
+
     forbidden.forEach((name) => {
-      // Present is fine — mangled is not. This asserts the spelling survived
-      // wherever the name appears at all.
-      if (blob.toLowerCase().includes(name.toLowerCase())) {
-        expect(`${name}: ${blob.includes(name)}`).toBe(`${name}: true`);
-      }
+      // Guard the fixture itself: if a name stops appearing in the English
+      // content, this test has quietly stopped testing anything.
+      expect(`${name} in English: ${english.includes(name)}`).toBe(`${name} in English: true`);
+
+      // A locale may legitimately not mention a name — but if it mentions it
+      // case-insensitively, the exact spelling must have survived.
+      const mentioned = blob.toLowerCase().includes(name.toLowerCase());
+      expect(`${name}: ${!mentioned || blob.includes(name)}`).toBe(`${name}: true`);
     });
   });
 });
