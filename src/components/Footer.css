@@ -5,6 +5,7 @@
 
 .site-footer {
   padding: clamp(4rem, 8vw, 7rem) 0 2rem;
+  padding-left: var(--rail-w);
   background: var(--inv-ground);
   color: var(--inv-ink-2);
 }

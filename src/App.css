@@ -157,6 +157,7 @@
   --grid-gap: clamp(1.25rem, 2.5vw, 1.75rem);
   --hero-cols: 1.05fr 0.95fr;
   --card-media: block;
+  --rail-w: 0px;   /* width of the vertical nav rail; 0 unless a mode uses one */
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
@@ -664,6 +665,7 @@ p {
 
 .main-content {
   padding-top: var(--header-h);
+  padding-left: var(--rail-w);
 }
 
 /* --------------------------------------------------------------------------
@@ -823,6 +825,12 @@ p {
        :root and would otherwise win at every width, mobile included. The
        mobile header height must never vary by theme. */
     --header-h: 60px !important;
+    /* Same hazard, same fix: console's token block sets --rail-w: 216px with
+       no media guard of its own. The rail itself only exists above 721px
+       (theme.css), so below that this zeroes the token before .main-content
+       and .site-footer read it — otherwise their left padding would strand
+       the page against a rail that no longer renders. */
+    --rail-w: 0px !important;
   }
 
   .mobile-menu-toggle {

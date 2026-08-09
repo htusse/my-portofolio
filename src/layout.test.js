@@ -47,6 +47,8 @@ const ALLOWED_PROPERTIES = new Set([
   'border', 'border-top', 'border-bottom', 'border-radius',
   'background-image', 'background-size',
   'align-self', 'justify-self', 'row-gap',
+  'position', 'inset', 'top', 'right', 'bottom', 'left', 'height', 'min-height',
+  'border-right', 'border-left', 'flex', 'writing-mode',
 ]);
 
 // Every rule in theme.css, as { selector, declarations: [[prop, value]] }.

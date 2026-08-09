@@ -752,6 +752,8 @@
   --hero-cols: 1.05fr 0.95fr;
   --card-media: block;
   --section-y: clamp(2rem, 3vw, 3rem);
+  --header-h: 0px;
+  --rail-w: 216px;
 
   --inv-ground: #e8ecf1;
   --inv-paper: rgba(18, 22, 26, 0.04);
@@ -939,6 +941,51 @@
   }
 
   :root[data-theme="gallery"] .contact-links {
+    display: none;
+  }
+
+  /* --- Console — the header becomes a fixed vertical rail. -------------
+     Console sets --header-h: 0px and --rail-w: 216px in its token block, so
+     .main-content and .site-footer shift right instead of down without either
+     of them being restated here. */
+  :root[data-theme="console"] .main-header {
+    inset: 0 auto 0 0;
+    width: var(--rail-w);
+    height: 100%;
+    align-items: stretch;
+    border-bottom: 0;
+    border-right: var(--rule-w) solid var(--rule);
+  }
+
+  :root[data-theme="console"] .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding-block: 1.25rem;
+    row-gap: 1.25rem;
+  }
+
+  :root[data-theme="console"] .navigation {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Pushed to the foot of the rail. */
+  :root[data-theme="console"] .contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: auto;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    row-gap: 0.75rem;
+  }
+
+  /* The progress bar tracks the bottom edge of a horizontal header; on a rail
+     it would be a 2px sliver down one side. Hidden rather than reoriented. */
+  :root[data-theme="console"] .scroll-progress {
     display: none;
   }
 }
