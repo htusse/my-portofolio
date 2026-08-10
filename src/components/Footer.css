@@ -168,6 +168,33 @@ a.footer-contact-item:hover svg {
   color: var(--inv-ground);
 }
 
+/* --- Language row --- */
+/* Quietest text treatment in the footer, on purpose: this is a utility row,
+   not a call to action, and it should read as one below the social icons. */
+
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.footer-language {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  color: var(--inv-ink-4);
+  transition: color 0.2s var(--ease);
+}
+
+.footer-language:hover {
+  color: var(--inv-ink-2);
+}
+
+.footer-language.is-active {
+  color: var(--inv-ink);
+}
+
 /* --- Bottom line --- */
 
 .footer-bottom {

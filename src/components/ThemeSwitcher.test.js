@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '../ThemeContext';
+import { I18nProvider } from '../i18n';
 import { readCss } from '../testUtils/css';
 import ThemeSwitcher from './ThemeSwitcher';
 
@@ -12,7 +13,9 @@ const setup = () => {
   window.history.replaceState(null, '', '/');
   localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
-  return render(<ThemeProvider><ThemeSwitcher /></ThemeProvider>);
+  // ThemeSwitcher now reads labels through useContent(), which needs
+  // I18nProvider even though every assertion here stays on English.
+  return render(<I18nProvider><ThemeProvider><ThemeSwitcher /></ThemeProvider></I18nProvider>);
 };
 
 const trigger = () => screen.getByRole('button', { name: /theme/i });

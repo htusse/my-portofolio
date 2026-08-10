@@ -8,12 +8,13 @@ import {
   FaMapMarkerAlt,
   FaArrowUp,
 } from 'react-icons/fa';
-import { useT } from '../i18n';
+import { useI18n, useT } from '../i18n';
 import CopyEmail from './CopyEmail';
 import './Footer.css';
 
 const Footer = () => {
   const t = useT();
+  const { lang, setLanguage, languages } = useI18n();
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -96,6 +97,21 @@ const Footer = () => {
             </div>
           </div>
         </div>
+
+        <nav className="footer-languages" aria-label={t('language.label')}>
+          {languages.map((language) => (
+            <button
+              key={language.code}
+              type="button"
+              lang={language.code}
+              className={`footer-language ${language.code === lang ? 'is-active' : ''}`}
+              aria-current={language.code === lang ? 'true' : undefined}
+              onClick={() => setLanguage(language.code)}
+            >
+              {language.nativeName}
+            </button>
+          ))}
+        </nav>
 
         <div className="footer-bottom">
           <p className="footer-copyright">

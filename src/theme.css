@@ -731,8 +731,15 @@
   --c-teal-tint: rgba(63, 208, 204, 0.14);
   --c-rose-tint: rgba(255, 139, 158, 0.14);
 
-  --font-display: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
-  --font-body: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  /* Same non-Latin fallbacks as the base stack in App.css (see comment
+     there) — Console overrides these to the mono family, but a CJK,
+     Devanagari or Arabic reader still needs a face that has those glyphs. */
+  --font-display: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas,
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', monospace;
+  --font-body: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas,
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', monospace;
 
   --radius: 0;
   --radius-lg: 0;

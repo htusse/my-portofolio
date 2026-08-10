@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FaCheck } from 'react-icons/fa';
 import { useTheme } from '../ThemeContext';
+import { useT } from '../i18n';
+import { useContent } from '../i18n/useContent';
 import './ThemeSwitcher.css';
 
 /**
@@ -8,16 +10,23 @@ import './ThemeSwitcher.css';
  *
  * A menu rather than a dialog: it is small and transient, so it deliberately
  * does not take a body scroll lock the way the palette and project modal do.
+ *
+ * Labels and hints come from useContent(), not the raw THEMES import, so a
+ * theme's name follows the reader's language the same way project and
+ * workflow copy does.
  */
 function ThemeSwitcher() {
-  const { theme, setTheme, themes } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const { themes } = useContent();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
   const triggerRef = useRef(null);
   const itemRefs = useRef([]);
 
-  const active = themes.find((t) => t.id === theme) || themes[0];
-  const activeIndex = themes.findIndex((t) => t.id === theme);
+  // Named to avoid shadowing the `t` translate function above.
+  const active = themes.find((entry) => entry.id === theme) || themes[0];
+  const activeIndex = themes.findIndex((entry) => entry.id === theme);
 
   const close = useCallback((returnFocus = true) => {
     setOpen(false);
@@ -70,7 +79,7 @@ function ThemeSwitcher() {
         className="theme-trigger"
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label={`Theme: ${active.label}`}
+        aria-label={t('a11y.theme', { label: active.label })}
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
         <span className="theme-chips" aria-hidden="true">
@@ -85,13 +94,13 @@ function ThemeSwitcher() {
         <div
           className="theme-menu"
           role="menu"
-          aria-label="Appearance"
+          aria-label={t('theme.appearance')}
           onKeyDown={onMenuKeyDown}
         >
-          <p className="theme-menu-title">Appearance</p>
+          <p className="theme-menu-title">{t('theme.appearance')}</p>
           {[
-            { key: 'colour', label: 'Colour' },
-            { key: 'layout', label: 'Layout' },
+            { key: 'colour', label: t('theme.colour') },
+            { key: 'layout', label: t('theme.layout') },
           ].map((group) => (
             <div className="theme-group" key={group.key}>
               <p className="theme-group-label" aria-hidden="true">{group.label}</p>

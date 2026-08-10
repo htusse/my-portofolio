@@ -12,13 +12,14 @@ import {
   FaArrowDown,
   FaRegCopy,
   FaCircleNotch,
+  FaGlobe,
 } from "react-icons/fa";
-import { projects, projectMatchesTech } from "../data/projects";
+import { projectMatchesTech } from "../data/projects";
 import { architectureFor } from "../data/architectures";
-import { workflows } from "../data/workflows";
-import { skillCategories } from "../data/skills";
 import { useSite, scrollToSection } from "../SiteContext";
 import { useTheme } from "../ThemeContext";
+import { useI18n, useT } from "../i18n";
+import { useContent } from "../i18n/useContent";
 import "./CommandPalette.css";
 
 const isMac = () =>
@@ -49,7 +50,13 @@ const fuzzyScore = (haystack, needle) => {
 
 const CommandPalette = ({ open, onClose }) => {
   const { openProject, filterByTech, clearFilters } = useSite();
-  const { setTheme, themes } = useTheme();
+  const { setTheme } = useTheme();
+  const { languages, setLanguage } = useI18n();
+  const t = useT();
+  // Projects, workflows and themes come from useContent() rather than the raw
+  // data imports, so a translated page shows translated palette entries
+  // instead of the English source falling through underneath it.
+  const { projects, workflows, skillCategories, themes } = useContent();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -71,17 +78,23 @@ const CommandPalette = ({ open, onClose }) => {
     const go = (id) => () => scrollToSection(id);
 
     const sections = [
-      { id: "go-home", group: "Go to", label: "Home", icon: <FaArrowRight />, run: go("home") },
-      { id: "go-work", group: "Go to", label: "Work", icon: <FaArrowRight />, run: go("projects") },
+      { id: "go-home", group: "Go to", label: t("nav.home"), icon: <FaArrowRight />, run: go("home") },
+      { id: "go-work", group: "Go to", label: t("nav.work"), icon: <FaArrowRight />, run: go("projects") },
       {
         id: "go-workflows",
         group: "Go to",
-        label: "Automation",
+        label: t("nav.automation"),
         icon: <FaArrowRight />,
         run: go("workflows"),
       },
-      { id: "go-skills", group: "Go to", label: "Skills", icon: <FaArrowRight />, run: go("skills") },
-      { id: "go-contact", group: "Go to", label: "Contact", icon: <FaArrowRight />, run: go("contact") },
+      { id: "go-skills", group: "Go to", label: t("nav.skills"), icon: <FaArrowRight />, run: go("skills") },
+      {
+        id: "go-contact",
+        group: "Go to",
+        label: t("footer.contactLabel"),
+        icon: <FaArrowRight />,
+        run: go("contact"),
+      },
     ];
 
     const projectItems = projects.map((project) => ({
@@ -99,7 +112,7 @@ const CommandPalette = ({ open, onClose }) => {
       .map((project) => ({
         id: `architecture-${project.id}`,
         group: "Projects",
-        label: `Architecture — ${project.title}`,
+        label: `${t("projects.architecture")} — ${project.title}`,
         hint: "System diagram",
         icon: <FaArrowRight />,
         run: () => openProject(project, "arch"),
@@ -107,7 +120,7 @@ const CommandPalette = ({ open, onClose }) => {
 
     const workflowItems = workflows.map((workflow) => ({
       id: `workflow-${workflow.id}`,
-      group: "Automation",
+      group: t("nav.automation"),
       label: workflow.name,
       hint: workflow.cadence,
       keywords: workflow.stack.join(" "),
@@ -131,7 +144,9 @@ const CommandPalette = ({ open, onClose }) => {
         id: `tech-${key}`,
         group: "Filter by tech",
         label: tech,
-        hint: `${count} project${count === 1 ? "" : "s"}`,
+        // Reuses the same pluralized key the projects grid's result count
+        // uses — "{display} project(s)" — rather than a hand-rolled plural.
+        hint: t("projects.resultCount", { count, display: count }),
         icon: <FaLayerGroup />,
         run: () => filterByTech(tech),
       });
@@ -141,7 +156,7 @@ const CommandPalette = ({ open, onClose }) => {
       {
         id: "action-cv",
         group: "Actions",
-        label: "Download CV",
+        label: t("hero.downloadCv"),
         icon: <FaArrowDown />,
         run: () => {
           const a = document.createElement("a");
@@ -153,7 +168,7 @@ const CommandPalette = ({ open, onClose }) => {
       {
         id: "action-copy",
         group: "Actions",
-        label: "Copy email address",
+        label: t("a11y.copyEmail"),
         hint: "hervetusse@gmail.com",
         icon: <FaRegCopy />,
         run: copyEmail,
@@ -200,12 +215,25 @@ const CommandPalette = ({ open, onClose }) => {
     // surface on a query and never crowd the resting shortlist.
     const themeItems = themes.map((theme) => ({
       id: `theme-${theme.id}`,
-      group: "Appearance",
-      label: `Theme: ${theme.label}`,
+      group: t("theme.appearance"),
+      label: t("a11y.theme", { label: theme.label }),
       hint: theme.hint,
       keywords: `theme appearance colour color mode ${theme.id}`,
       icon: <FaCircleNotch />,
       run: () => setTheme(theme.id),
+    }));
+
+    // One command per language, same "only on a query" treatment as themes.
+    // Searchable on native name, English name and code, so "fr", "French"
+    // and "Français" all find the same row.
+    const languageItems = languages.map((language) => ({
+      id: `language-${language.code}`,
+      group: t("language.label"),
+      label: language.nativeName,
+      hint: language.englishName,
+      keywords: `${language.nativeName} ${language.englishName} ${language.code}`,
+      icon: <FaGlobe />,
+      run: () => setLanguage(language.code),
     }));
 
     return [
@@ -215,9 +243,23 @@ const CommandPalette = ({ open, onClose }) => {
       ...workflowItems,
       ...techItems,
       ...themeItems,
+      ...languageItems,
       ...actions,
     ];
-  }, [openProject, filterByTech, clearFilters, copyEmail, setTheme, themes]);
+  }, [
+    openProject,
+    filterByTech,
+    clearFilters,
+    copyEmail,
+    setTheme,
+    themes,
+    languages,
+    setLanguage,
+    t,
+    projects,
+    workflows,
+    skillCategories,
+  ]);
 
   const results = useMemo(() => {
     if (!query.trim()) {
@@ -317,7 +359,7 @@ const CommandPalette = ({ open, onClose }) => {
         className="palette"
         role="dialog"
         aria-modal="true"
-        aria-label="Search and commands"
+        aria-label={t("a11y.palette")}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="palette-input-row">
@@ -328,8 +370,8 @@ const CommandPalette = ({ open, onClose }) => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search projects, workflows, technologies…"
-            aria-label="Search projects, workflows, technologies"
+            placeholder={t("palette.placeholder")}
+            aria-label={t("a11y.paletteInput")}
             autoComplete="off"
             spellCheck="false"
           />
@@ -379,7 +421,7 @@ const CommandPalette = ({ open, onClose }) => {
             <kbd>{isMac() ? "⌘" : "Ctrl"}</kbd>
             <kbd>K</kbd> toggle
           </span>
-          {copied && <span className="palette-copied">Email copied</span>}
+          {copied && <span className="palette-copied">{t("palette.copied")}</span>}
         </div>
       </div>
     </div>,
