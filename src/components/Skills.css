@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Skills — a matrix, not a scoreboard.
+
+   No percentages and no self-awarded "expert" ratings: a reader can judge the
+   depth from the work above. What is actually useful here is the shape of the
+   stack and how long each piece has been in production use.
+   ========================================================================== */
+
+.skills {
+  --tone: var(--c-blue);
+  --tone-tint: var(--c-blue-tint);
+  padding: var(--section-y) 0;
+  background: var(--paper);
+}
+
+.skills-matrix {
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.24fr) 1fr;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3vw, 2rem) 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.skill-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.skill-row-name {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+/* A dot in the row's colour, so the six areas of the stack are distinguishable
+   before you read a word of the labels. */
+.skill-row-name::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.skill-row-count {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+/* Only chips that lead to actual projects respond to the pointer — a hover
+   state on a dead end is a broken promise. */
+.skill-chip.is-linkable {
+  cursor: pointer;
+}
+
+.skill-chip.is-linkable:hover {
+  border-color: var(--tone);
+  background: var(--tone-tint);
+  transform: translateY(-1px);
+}
+
+.skill-chip-icon {
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  color: var(--tone);
+}
+
+.skill-chip-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.skill-chip-years {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-chip-cert {
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  background: var(--tone-tint);
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}

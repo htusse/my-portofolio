@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12140f" />
+    <meta
+      name="description"
+      content="Herve Tusse - Full Stack Software Engineer Portfolio. Experienced developer with 5+ years in React, React Native, Angular, and cloud services."
+    />
+    <meta name="keywords" content="Full Stack Developer, React, React Native, Angular, JavaScript, TypeScript, AWS, Portfolio" />
+    <meta name="author" content="Herve Tusse" />
+    <link rel="canonical" href="https://my-portofolio-5u1j.onrender.com/" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+
+    <!-- hreflang: same origin as the canonical above. Query-param
+         alternates because the site is served from the root — there is no
+         per-language path. Advertising a URL to crawlers for a language with
+         no locale file is actively harmful SEO (the page just renders
+         English under a false hreflang promise), so this list is scoped to
+         SHIPPED languages only. KEEP IN SYNC with LANGUAGES in
+         src/i18n/languages.js. -->
+    <link rel="alternate" hreflang="x-default" href="https://my-portofolio-5u1j.onrender.com/" />
+    <link rel="alternate" hreflang="en" href="https://my-portofolio-5u1j.onrender.com/" />
+    <link rel="alternate" hreflang="fr" href="https://my-portofolio-5u1j.onrender.com/?lang=fr" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://my-portofolio-5u1j.onrender.com/" />
+    <meta property="og:title" content="Herve Tusse - Full Stack Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full Stack Software Engineer with 5+ years building web and mobile applications in React, React Native, Angular, Node.js and AWS."
+    />
+    <meta property="og:image" content="https://my-portofolio-5u1j.onrender.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Herve Tusse - Full Stack Software Engineer" />
+    <meta property="og:site_name" content="Herve Tusse Portfolio" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Herve Tusse - Full Stack Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Software Engineer with 5+ years building web and mobile applications in React, React Native, Angular, Node.js and AWS."
+    />
+    <meta name="twitter:image" content="https://my-portofolio-5u1j.onrender.com/og-image.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Herve Tusse",
+        "url": "https://my-portofolio-5u1j.onrender.com/",
+        "jobTitle": "Full Stack Software Engineer",
+        "email": "mailto:hervetusse@gmail.com",
+        "telephone": "+27641704892",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pretoria",
+          "addressCountry": "ZA"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/herve-tusse-8a2479177/",
+          "https://github.com/htusse"
+        ],
+        "knowsAbout": [
+          "React",
+          "React Native",
+          "Angular",
+          "TypeScript",
+          "Node.js",
+          "AWS"
+        ]
+      }
+    </script>
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    
+    <!-- Typography: Geist for everything, Geist Mono for data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+    
+    <title>Herve Tusse - Full Stack Software Engineer</title>
+
+    <!--
+      Applies the stored theme and language before the bundle loads. Without
+      this, a visitor who chose Terminal sees a flash of Paper on every page
+      load, and an Arabic reader watches the layout flip after hydration.
+
+      KEEP IN SYNC with resolveTheme() in src/ThemeContext.js and
+      resolveLanguage() in src/i18n/resolve.js. src/prepaint.test.js fails if
+      the lists, storage keys or defaults drift apart.
+    -->
+    <script>
+      (function () {
+        var ids = ['paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar', 'index', 'gallery', 'zine', 'console'];
+        var dark = { ink: 1, midnight: 1, blueprint: 1, terminal: 1, console: 1 };
+        var chosen = null;
+        try {
+          var fromUrl = new URLSearchParams(window.location.search).get('theme');
+          if (ids.indexOf(fromUrl) > -1) chosen = fromUrl;
+          if (!chosen) {
+            var stored = localStorage.getItem('ht-theme');
+            if (ids.indexOf(stored) > -1) chosen = stored;
+          }
+        } catch (e) {
+          /* private mode; fall through to the default */
+        }
+        chosen = chosen || 'blueprint';
+        document.documentElement.setAttribute('data-theme', chosen);
+        document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';
+
+        // Language. Only lang and dir — the locale file itself is loaded by
+        // the bundle. Without this an Arabic reader sees the layout flip.
+        //
+        // Scoped to SHIPPED languages only (src/i18n/languages.js) — a code
+        // with no locale file would stamp lang="xx" on the document while
+        // the bundle quietly falls back to English underneath it.
+        //
+        // KEEP IN SYNC with resolveLanguage() in src/i18n/resolve.js.
+        var langs = ['en', 'fr'];
+        var rtl = { ar: 1 };
+        var lang = null;
+        try {
+          var langFromUrl = new URLSearchParams(window.location.search).get('lang');
+          if (langs.indexOf(langFromUrl) > -1) lang = langFromUrl;
+          if (!lang) {
+            // Storage gets its own try/catch (mirrors readStored() in
+            // src/storage.js): a throw here must only skip storage, not the
+            // negotiation below it, or private-mode readers who asked for
+            // 'ar' get 'en'/ltr instead of the rtl they're owed.
+            var storedLang = null;
+            try {
+              storedLang = localStorage.getItem('ht-lang');
+            } catch (storageError) {
+              /* private mode; storage unavailable, negotiation still runs */
+            }
+            if (langs.indexOf(storedLang) > -1) lang = storedLang;
+          }
+          if (!lang) {
+            var preferred = navigator.languages || [navigator.language || ''];
+            for (var i = 0; i < preferred.length && !lang; i++) {
+              var tag = String(preferred[i]).toLowerCase();
+              // Only honor the zh->zh-Hans alias while zh-Hans is actually
+              // shipped — otherwise a Chinese browser would get stamped with
+              // a lang code that has no locale file behind it.
+              if (tag.indexOf('zh') === 0 && langs.indexOf('zh-Hans') > -1) { lang = 'zh-Hans'; break; }
+              for (var j = 0; j < langs.length; j++) {
+                if (langs[j].toLowerCase() === tag || langs[j].toLowerCase() === tag.split('-')[0]) {
+                  lang = langs[j];
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {
+          /* private mode; fall through to the default */
+        }
+        lang = lang || 'en';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', rtl[lang] ? 'rtl' : 'ltr');
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>

@@ -1,0 +1,439 @@
+/* ==========================================================================
+   Hero — a title page.
+
+   Nameplate on the left, an index of shipped work on the right. The index is
+   the signature: real rows of real projects, typeset like the contents page of
+   a report, each one linking to the live product.
+   ========================================================================== */
+
+/* Sized by its content plus deliberate breathing room, not stretched to fill
+   the viewport. Forcing 100svh here left roughly 375px of dead space on a
+   900px screen — the page opened on a mostly empty screen. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 4.25rem) 0 clamp(2.75rem, 5vw, 3.75rem);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: var(--hero-cols);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   Nameplate
+   -------------------------------------------------------------------------- */
+
+.hero-eyebrow {
+  color: var(--accent);
+}
+
+.hero-eyebrow > span[aria-hidden] {
+  margin: 0 0.35em;
+  color: var(--ink-4);
+}
+
+/* Live local time — small, but it makes the header feel switched on, and it
+   answers the first question a remote employer has. */
+.hero-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.85rem;
+  padding-left: 0.85rem;
+  border-left: var(--rule-w) solid var(--rule);
+  color: var(--ink-4);
+}
+
+.hero-clock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: clock-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes clock-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-clock-dot {
+    animation: none;
+  }
+}
+
+.hero-name {
+  margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+  font-size: var(--t-3xl);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.hero-lede {
+  max-width: 46ch;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: var(--t-lg);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.hero-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease);
+}
+
+.hero-contact-item svg {
+  font-size: 0.9em;
+  color: var(--ink-4);
+  transition: color 0.2s var(--ease);
+}
+
+.hero-contact-item:hover,
+.hero-contact-item:hover svg {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   The index
+   -------------------------------------------------------------------------- */
+
+.hero-index {
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Preview — mirrors whichever row is under the pointer. Gives the hero the one
+   thing it was missing (an image of the actual work) without a carousel, and
+   makes the index something you operate rather than read.
+   -------------------------------------------------------------------------- */
+
+.index-preview {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-bottom: var(--rule-w) solid var(--rule);
+  background: var(--paper-2);
+}
+
+.index-preview-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 2 / 1;
+  padding: 0.6rem;
+  overflow: hidden;
+  background: var(--media-bed);
+}
+
+/* Contained, like every other image on the site. Cover filled the frame more
+   fully but sliced the bottom off the laptop and phone mockups, which carry
+   their own margins — the crop read as a broken image rather than a detail. */
+.index-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: preview-in 0.35s var(--ease);
+}
+
+@keyframes preview-in {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: none; }
+}
+
+.index-preview-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-2);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-4);
+}
+
+.index-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-top: var(--rule-w) solid var(--rule);
+  background: var(--card);
+}
+
+.index-preview-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.index-preview-open {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--tone-tint, var(--accent-tint));
+  color: var(--tone, var(--accent));
+  font-size: 0.6rem;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.index-preview:hover .index-preview-open {
+  background: var(--tone, var(--accent));
+  color: var(--paper);
+}
+
+.index-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: var(--rule-w) solid var(--ink);
+}
+
+.index-head-label,
+.index-head-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.index-head-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.index-head-note {
+  color: var(--ink-3);
+}
+
+.index-list {
+  list-style: none;
+}
+
+.index-row {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.72rem 1.25rem;
+  border-bottom: var(--rule-w) solid var(--rule);
+  text-align: left;
+  transition: background-color 0.2s var(--ease);
+}
+
+.index-list li:last-child .index-row {
+  border-bottom: none;
+}
+
+/* The row's category colour, held to a 2px stripe on the leading edge. */
+.index-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--tone);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+/* Hover and the "currently previewed" state are the same state — the preview
+   above is showing this row, so it has to look selected. */
+.index-row:hover,
+.index-row.is-active {
+  background: var(--tone-tint);
+}
+
+.index-row:hover::before,
+.index-row.is-active::before {
+  opacity: 1;
+}
+
+.index-row:hover .index-title,
+.index-row.is-active .index-title {
+  color: var(--tone);
+}
+
+.index-year {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-stack {
+  justify-self: end;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--tone);
+}
+
+.index-title {
+  display: block;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+
+.index-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border-top: var(--rule-w) solid var(--rule);
+  background: var(--paper-2);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.index-more svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.index-more:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.index-more:hover svg {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Load sequence — one orchestrated entrance, then the page sits still.
+   -------------------------------------------------------------------------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-eyebrow,
+.hero-name,
+.hero-lede,
+.hero-actions,
+.hero-contact,
+.hero-index {
+  animation: hero-rise 0.8s var(--ease) both;
+}
+
+.hero-name { animation-delay: 0.06s; }
+.hero-lede { animation-delay: 0.14s; }
+.hero-actions { animation-delay: 0.2s; }
+.hero-contact { animation-delay: 0.26s; }
+.hero-index { animation-delay: 0.16s; }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 7vw, 3.5rem);
+  }
+
+  .hero-lede {
+    max-width: 54ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-name {
+    letter-spacing: -0.035em;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .index-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    padding-inline: 1rem;
+  }
+
+  .index-stack {
+    display: none;
+  }
+
+  /* Narrow enough that truncating clips the ↗ off the end — wrap instead. */
+  .index-title {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .index-head,
+  .index-more {
+    padding-inline: 1rem;
+  }
+}

@@ -1,0 +1,1305 @@
+/* ==========================================================================
+   Work — a featured spread, then the full catalogue.
+   ========================================================================== */
+
+.projects {
+  padding: var(--section-y) 0;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Imagery — every screenshot sits on the same recessed bed, contained rather
+   than cropped, because most of them are device mockups with their own margins.
+   -------------------------------------------------------------------------- */
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-2);
+}
+
+.placeholder-initials {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-4);
+}
+
+/* --------------------------------------------------------------------------
+   Featured spread
+   -------------------------------------------------------------------------- */
+
+.featured {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  /* Focusable for arrow-key navigation, but the ring belongs on the whole
+     region only when reached by keyboard. */
+  outline: none;
+}
+
+.featured:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: var(--radius);
+}
+
+.featured-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.featured-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.featured-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.featured-count {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-count span {
+  color: var(--ink-4);
+}
+
+.step-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.step-btn:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Both columns size themselves, neither is stretched to the other. Stretching
+   made the frame height depend on the text and the text height depend on the
+   frame: projects with a lot to say squeezed the screenshot, and terse ones
+   left a 200px hole under the copy. Fixed ratios keep it predictable, and the
+   detail column is trimmed (2 highlights, 6 chips) so the two land close. */
+.featured-spread {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.featured-media {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--media-bed);
+  overflow: hidden;
+  transition: border-color 0.25s var(--ease);
+}
+
+.featured-media:hover {
+  border-color: var(--rule-strong);
+}
+
+.images-grid {
+  display: grid;
+  gap: 1px;
+  aspect-ratio: 4 / 3;
+  background: var(--rule);
+}
+
+/* A lone screenshot is a wide one — match the frame to it so it is not sitting
+   in a letterbox. */
+.images-grid.grid-single {
+  grid-template-columns: 1fr;
+  aspect-ratio: 16 / 10;
+}
+
+/* Contained, never cropped. Cover looked tempting for filling the frame, but a
+   16:10 screenshot in a near-square box loses its left and right edges — the
+   navigation and prices get cut mid-word. The detail column is trimmed instead
+   so the frame does not need to be that tall. */
+.images-grid.grid-single .image-item {
+  padding: 0.75rem;
+}
+
+.images-grid.grid-double {
+  grid-template-columns: 1fr 1fr;
+}
+
+.images-grid.grid-triple {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.images-grid.grid-triple .item-1 {
+  grid-row: span 2;
+}
+
+.images-grid.grid-quad,
+.images-grid.grid-multiple {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.image-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--media-bed);
+  padding: 0.75rem;
+}
+
+.overlay-count {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  background: var(--media-badge);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+}
+
+/* A column, so the links can sit on the bottom edge level with the foot of the
+   image beside them. */
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.featured-type,
+.card-type,
+.modal-type {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.featured-title {
+  margin-top: 0.65rem;
+  font-size: var(--t-xl);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.featured-period,
+.card-period,
+.modal-period {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+}
+
+.featured-description {
+  margin-top: 0.9rem;
+  max-width: 52ch;
+  font-size: var(--t-base);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.featured-benefits {
+  margin-top: 1rem;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.featured-benefits li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.featured-benefits li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 1px;
+  background: var(--tone);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1.35rem;
+}
+
+.chip-more {
+  color: var(--ink-4);
+}
+
+.featured-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Project links — one treatment for every destination. The icon says where it
+   goes; the styling does not need to shout as well.
+   -------------------------------------------------------------------------- */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 34px;
+  padding: 0 0.75rem;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.project-link svg {
+  font-size: 0.95em;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease);
+}
+
+.project-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.project-link:hover svg {
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Filter bar
+   -------------------------------------------------------------------------- */
+
+.filters {
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: var(--rule-w) solid var(--ink);
+  border-bottom: var(--rule-w) solid var(--ink);
+  scroll-margin-top: 6rem;
+}
+
+.filters-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.filters-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.filters-foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+}
+
+.filters-label,
+.filters-count {
+  flex: 0 0 auto;
+  padding-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.filters-row .filters-label {
+  width: 4.5rem;
+}
+
+.filters-count {
+  padding-top: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Search --- */
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-field > svg {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--ink-4);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  color: var(--ink);
+}
+
+.search-input::placeholder {
+  color: var(--ink-4);
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  color: var(--ink-3);
+  font-size: 0.65rem;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.search-clear:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- Sort --- */
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.sort-control .filters-label {
+  padding-top: 0;
+}
+
+.sort-options {
+  display: flex;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sort-btn {
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.sort-btn + .sort-btn {
+  border-left: var(--rule-w) solid var(--rule);
+}
+
+.sort-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.sort-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+/* --- Active technology filter --- */
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.6rem;
+  border: var(--rule-w) solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  animation: pill-in 0.2s var(--ease);
+}
+
+@keyframes pill-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tech-pill > svg {
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+.tech-pill-label {
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tech-pill-clear {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  color: var(--accent);
+  font-size: 0.6rem;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.tech-pill-clear:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* --- Stack picker --- */
+
+.stack-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.stack-selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stack-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+
+.stack-toggle svg {
+  font-size: 0.65em;
+}
+
+.stack-toggle:hover,
+.stack-toggle.is-open {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.stack-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1px;
+  max-height: 268px;
+  margin-top: 0.75rem;
+  padding: 1px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--rule);
+  overflow-y: auto;
+  animation: picker-in 0.18s var(--ease);
+}
+
+@keyframes picker-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.stack-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--card);
+  text-align: left;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.stack-option-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: 0.5rem;
+  color: var(--paper);
+}
+
+.stack-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stack-option-count {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-option:hover {
+  background: var(--paper-2);
+}
+
+.stack-option.is-active {
+  background: var(--accent-tint);
+}
+
+.stack-option.is-active .stack-option-name {
+  color: var(--accent);
+}
+
+.stack-option.is-active .stack-option-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* --- Clear all --- */
+
+.filters-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.filters-clear svg {
+  font-size: 0.7em;
+}
+
+.filters-clear:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- Empty state --- */
+
+.projects-empty {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+
+.projects-empty-title {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.projects-empty-hint {
+  max-width: 42ch;
+  margin: 0.5rem auto 1.5rem;
+  font-size: var(--t-base);
+  color: var(--ink-3);
+}
+
+.filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.filter-count {
+  font-size: 0.625rem;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* An option leading to nothing stays readable but stops inviting a click. */
+.filter-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.filter-btn:disabled:hover {
+  color: var(--ink-3);
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tone);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn.active {
+  color: var(--tone);
+}
+
+.filter-btn.active::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Catalogue grid
+   -------------------------------------------------------------------------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
+  gap: var(--grid-gap);
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  overflow: hidden;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease), opacity 0.7s var(--ease);
+}
+
+/* A hairline of the project's own colour along the top edge — the quietest way
+   to let the grid be read by category at a glance. It thickens on hover. */
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--tone);
+  transform: scaleY(0.5);
+  transform-origin: top;
+  transition: transform 0.25s var(--ease);
+  z-index: 1;
+}
+
+.project-card:hover {
+  border-color: var(--rule-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.project-card:hover::before {
+  transform: scaleY(1);
+}
+
+/* White, not the tinted paper: every screenshot is itself on a white ground, so
+   a tinted bed would frame the image instead of letting it sit in the card.
+
+   flex: none + min-height: 0 matter: as a flex item the media's automatic
+   minimum size is its content, which lets a tall screenshot override
+   aspect-ratio and makes rows of cards disagree about how tall an image is. */
+.card-media {
+  display: var(--card-media);
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: 1rem;
+  background: var(--media-bed);
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.card-title {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.card-description {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-chips {
+  margin-top: 1rem;
+}
+
+/* align-items: flex-end keeps "Details" pinned to the bottom-right corner even
+   when a project carries enough store links to wrap onto a second line. */
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.card-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease);
+}
+
+.card-details svg {
+  font-size: 0.85em;
+  transition: transform 0.25s var(--ease);
+}
+
+.card-details:hover {
+  color: var(--accent);
+}
+
+.card-details:hover svg {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Detail modal
+   -------------------------------------------------------------------------- */
+
+.project-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: var(--scrim-strong);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: modal-fade 0.24s var(--ease);
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* display: flex is load-bearing, not decoration. The modal's height is
+   `auto` clamped by max-height, and a grid child of such a parent still sizes
+   its own row track to its content — so .modal-details-section grew to its
+   full 1044-1208px, overflowed the 780px box, and was silently cut off by the
+   overflow: hidden below with no way to scroll to the rest (measured in
+   Chrome across every theme). A flex column is the one layout that resolves
+   the clamp for its children: the item shrinks to the clamped height, and
+   from there `overflow-y: auto` on the details column finally has something
+   to scroll. */
+.project-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1060px, 100%);
+  max-height: min(780px, 90vh);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: modal-rise 0.3s var(--ease);
+}
+
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--glass);
+  border: var(--rule-w) solid var(--rule);
+  color: var(--ink);
+  font-size: 0.85rem;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.modal-close-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* The height now comes from the flex parent rather than a second copy of the
+   same max-height, which is what let the two disagree. min-height: 0 lets this
+   item shrink to the clamped height instead of standing at its content size,
+   and the explicit minmax(0, 1fr) row passes that definite height down: an
+   `auto` row track would size to content again and re-open the clipping one
+   level lower. */
+.modal-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+/* The Architecture tab holds a diagram, not a photo — it doesn't need half
+   the modal split evenly with the text column. Widening the media column
+   here gives scale-to-fit more room to grow on the vertical axis instead of
+   sitting width-bound at its floor (see Architecture.js's clampScale). */
+.modal-content.is-arch {
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+.modal-image-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Same reason as .modal-content's: without it this column stands at the
+     height of whatever it holds and the .arch-frame inside it never scrolls. */
+  min-height: 0;
+  background: var(--media-bed);
+  border-right: var(--rule-w) solid var(--rule);
+}
+
+/* --media-bed is deliberately white in every theme because a screenshot is
+   itself white and a tinted bed would frame it (see App.css). The
+   Architecture tab is the one thing in this column that is not a screenshot:
+   it is drawn entirely from palette tokens, and its nodes are filled with
+   --card. On Paper --card is #ffffff, identical to the bed, which is why the
+   diagram has always looked right there — the nodes sit in the panel and only
+   their coloured hairline borders show. Every other theme paints dark or
+   tinted --card nodes onto that forced-white bed, so the diagram reads as a
+   foreign object pasted into the modal instead of part of it, and the wire
+   hues (tuned for the theme's own ground) wash out.
+   Putting the diagram on --card restores Paper's relationship in all ten. */
+.modal-content.is-arch .modal-image-section {
+  background: var(--card);
+}
+
+.modal-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 1.5rem;
+}
+
+.modal-main-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-placeholder {
+  border-radius: var(--radius);
+}
+
+.modal-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: 0.75rem;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.modal-nav-btn.prev { left: 0.75rem; }
+.modal-nav-btn.next { right: 0.75rem; }
+
+.modal-nav-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.modal-image-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: var(--rule-w) solid var(--rule);
+  overflow-x: auto;
+}
+
+.modal-thumbnail {
+  flex: 0 0 auto;
+  width: 62px;
+  height: 44px;
+  padding: 2px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--media-bed);
+  transition: border-color 0.2s var(--ease);
+}
+
+.modal-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modal-thumbnail.active {
+  border-color: var(--ink);
+}
+
+.modal-details-section {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow-y: auto;
+}
+
+.modal-title {
+  margin-top: 0.65rem;
+  font-size: var(--t-xl);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.modal-description {
+  margin-top: 1.25rem;
+  font-size: var(--t-base);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.modal-block {
+  margin-top: 1.75rem;
+}
+
+.modal-block-title {
+  padding-bottom: 0.5rem;
+  border-bottom: var(--rule-w) solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.modal-benefits {
+  margin-top: 0.9rem;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.modal-benefits li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.modal-benefits li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 1px;
+  background: var(--tone);
+}
+
+.modal-block .chip-row {
+  margin-top: 0.9rem;
+}
+
+.modal-details-section .project-links {
+  margin-top: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .featured-spread {
+    grid-template-columns: 1fr;
+  }
+
+  /* One column, and the whole modal scrolls as a single document rather than
+     each panel scrolling inside its own clamped box — so every constraint the
+     desktop layout adds above is unwound here, not just the column count. */
+  .modal-content,
+  .modal-content.is-arch {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    flex: none;
+    min-height: auto;
+  }
+
+  .modal-details-section {
+    overflow: visible;
+  }
+
+  .modal-image-section {
+    border-right: none;
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+
+  .modal-stage {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-modal {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 780px) {
+  .filters-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .sort-control {
+    justify-content: space-between;
+  }
+
+  .filters-row {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .filters-row .filters-label {
+    width: auto;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .sort-options {
+    flex: 1;
+  }
+
+  .sort-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .stack-picker {
+    grid-template-columns: 1fr 1fr;
+    max-height: 220px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-footer {
+    gap: 0.75rem 1rem;
+  }
+}
+
+/* --- Architecture tab ----------------------------------------------------
+   The toggle only exists for projects that have a diagram, so it has to sit
+   above the stage without reserving height when it is absent. */
+
+.media-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem 0;
+}
+
+.media-tab {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: none;
+  border: var(--rule-w) solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.media-tab:hover {
+  color: var(--ink);
+}
+
+.media-tab.is-active {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: var(--paper-2);
+}
+
+/* The diagram is a fixed pixel size, so the frame scrolls rather than
+   squashing it. At the sizes the data tests allow it should never need to. */
+.arch-frame {
+  flex: 1;
+  /* Lets the frame shrink to the modal's clamped height so `overflow: auto`
+     engages. Without it the frame stood at the diagram's full height, pushed
+     the legend below the modal's bottom edge, and left the diagram itself
+     stranded off-centre with dead space above it. */
+  min-height: 0;
+  display: grid;
+  place-items: safe center;
+  overflow: auto;
+  padding: 1rem;
+}
+
+@media (max-width: 900px) {
+  .arch-frame {
+    place-items: start center;
+  }
+}
+
+/* Signals that this card's modal has a diagram behind the second tab. Plain
+   inline text, so it survives the layout modes that drop card media. */
+.card-arch-flag {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: var(--rule-w) solid var(--rule);
+  color: var(--tone, var(--ink-3));
+}

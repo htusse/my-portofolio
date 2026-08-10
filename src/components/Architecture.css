@@ -1,0 +1,386 @@
+/* Architecture diagram.
+   Geometry arrives as inline styles from architectureLayout; this file only
+   handles appearance. Colours are tokens exclusively, so every theme — including
+   the four layout modes — gets this for free. */
+
+.arch {
+  margin: 0;
+  animation: arch-stage-in 0.18s var(--ease) backwards;
+}
+
+.arch-wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* Each wire is coloured by the layer it flows out of (--layer-tone, set
+   inline per edge from architectureLayout's sourceLayer — see Architecture.js
+   layerHueVars). Idle strokes mix that hue down into the neutral rule token
+   rather than showing it at full strength: a wire is still a hairline on a
+   technical drawing at rest, just one that now says which layer it started
+   in. Lit wires drop the mix and show the hue at full strength instead. */
+.arch-wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--layer-tone) 50%, var(--rule-strong));
+  stroke-width: 1;
+  /* Drawn in on mount: 600 comfortably covers the longest path these layouts
+     can produce, so the offset alone controls how much of the line shows. */
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: arch-draw 0.5s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.arch-head {
+  fill: var(--rule-strong);
+}
+
+/* Flow: a short bright pulse travelling from source toward target, in the
+   same direction as the arrowhead, then repeating. A pulse reads as "data
+   moving through this connection" — the eye tracks a moving object — where
+   the earlier drifting-dash treatment (1px dot, 32% opacity, ~1.7px/s) did
+   not: two frames a few hundred ms apart looked identical. Always present,
+   not only while lit — the author asked for visible movement at rest.
+
+   The dash pattern is one short "on" segment followed by a gap of 600, the
+   same constant the entrance animation (below) uses as a length that
+   comfortably exceeds any real path — reusing it here means the gap is
+   guaranteed longer than the path, so at most one pulse is ever visible at
+   once, with no getTotalLength() call needed to prove it. Animating
+   stroke-dashoffset from the pulse's own length down to -600 moves the
+   pattern through exactly one full period (pulse length + 600), so the
+   pulse starts just off the path's start (hidden), sweeps once across the
+   full path, and ends just off the path's end (hidden) — one clean
+   traversal per animation cycle, not a partial or repeating sweep.
+
+   A negative stroke-dashoffset shifts the dash pattern forward along the
+   path's own start-to-end direction, which is how these paths are routed
+   (source-bottom to target-top) — verified by screenshot, not assumed (see
+   Task 12's direction-check harness, re-confirmed for this pulse shape in
+   Task 14). Each edge's animation-delay reads --i (already set on the wire;
+   also set on this path — see Architecture.js) so pulses fire in sequence
+   rather than in lockstep, which is what makes the diagram read as a
+   system rather than one mechanism copy-pasted per connector.
+
+   Lit wires drop the sparse pulse for a dense, continuous, full-strength
+   flow instead — visibly faster and busier than the ambient pulse, not
+   just brighter — and reset animation-delay to 0 so every lit wire moves
+   in the same unified rhythm the moment something is engaged. A wire
+   dimmed by someone else's engagement stops moving entirely, so attention
+   stays on the engaged path. */
+.arch-flow {
+  fill: none;
+  stroke: var(--layer-tone);
+  stroke-width: 1.5;
+  stroke-dasharray: 12 600;
+  stroke-dashoffset: 12;
+  opacity: 0.7;
+  animation: arch-flow-idle 3s linear infinite;
+  animation-delay: calc(var(--i, 0) * 260ms);
+  transition: opacity 0.15s var(--ease);
+}
+
+.arch-flow.is-lit {
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  opacity: 1;
+  animation: arch-flow 1.3s linear infinite;
+  animation-delay: 0s;
+}
+
+.arch-flow.is-dimmed {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes arch-flow-idle {
+  from {
+    stroke-dashoffset: 12; /* pulse just before the path's start, hidden */
+  }
+  to {
+    stroke-dashoffset: -600; /* one full (12 + 600) period: exactly one pass */
+  }
+}
+
+@keyframes arch-flow {
+  to {
+    stroke-dashoffset: -8; /* one full 2+6 dash cycle, forward along the path */
+  }
+}
+
+.arch-layer {
+  position: absolute;
+  /* Lives in the left-hand gutter, a column no wire ever crosses, so it
+     needs no ground of its own the way a caption sitting on a wire would.
+     Right-aligned so it reads toward the row it labels, and centred on that
+     row's vertical midpoint rather than pinned to its top. Coloured by the
+     same --layer-tone the row's own nodes and outgoing wires carry, mixed
+     down for restraint the same way the idle wire stroke is. */
+  text-align: right;
+  transform: translateY(-50%);
+  padding-right: 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--layer-tone) 55%, var(--ink-3));
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Border colour mixes the node's own layer hue into the neutral rule token —
+   restrained at rest, so the diagram still reads as a technical drawing on
+   paper rather than a toy, with the full hue reserved for .is-lit and
+   .is-engaged below. The fill stays plain --card at idle; colour lives in
+   the line work only until something is engaged. */
+.arch-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0 0.5rem;
+  margin: 0;
+  text-align: center;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--rule-w) solid color-mix(in srgb, var(--layer-tone) 45%, var(--rule-strong));
+  border-radius: var(--radius);
+  animation: arch-node-in 0.4s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.arch-node.is-external {
+  border-style: dashed;
+  color: var(--ink-3);
+}
+
+/* Sits on the wire, so it needs the panel's own ground behind it. */
+.arch-wire-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 0.3rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  background: var(--card);
+  white-space: nowrap;
+}
+
+/* The figure's text alternative: the SVG is aria-hidden and the nodes alone do
+   not convey the connections. */
+.arch-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reserves exactly the diagram's scaled footprint in normal flow, so the
+   legend and caption below it — and the scrolling .arch-frame around it —
+   see the diagram's true on-screen size rather than its unscaled one. */
+.arch-scale-box {
+  position: relative;
+}
+
+/* The diagram's real, unscaled coordinate space (matches architectureLayout's
+   width/height exactly — every node and wire position is relative to this).
+   Centred in .arch-scale-box and scaled about that same centre, so growing
+   or shrinking never shifts the diagram off-centre. transform is set inline
+   because the scale factor is computed at runtime. */
+.arch-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: transform 0.15s var(--ease);
+}
+
+/* Nodes control the connection highlight: hover, focus or click one to see
+   what it talks to. */
+button.arch-node {
+  cursor: pointer;
+}
+
+button.arch-node:focus-visible {
+  outline: calc(var(--rule-w) * 2) solid var(--layer-tone);
+  outline-offset: 2px;
+}
+
+/* A modest lift on hover/focus — translateY only, never scale. Scaling this
+   text would blur it mid-transition, which this flat design deliberately
+   avoids everywhere else. */
+button.arch-node:hover,
+button.arch-node:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Engaged gets a thicker border on top of the tinted fill, so it reads as
+   distinct from a merely-lit neighbour at a glance rather than only on
+   close inspection of the background. */
+.arch-node.is-engaged {
+  border-width: calc(var(--rule-w) * 2);
+  border-color: var(--layer-tone);
+  background: var(--layer-tint);
+  color: var(--ink);
+}
+
+.arch-node.is-lit {
+  border-color: var(--layer-tone);
+}
+
+/* Traced border on the engaged node: a bright arc in --layer-tone travels
+   around the perimeter, so the node under inspection is unmistakable even
+   before you register the thicker solid border above (which is what every
+   other browser still shows — see the @supports guard below).
+
+   Painted with two background layers clipped to different boxes rather than
+   a masked pseudo-element: the fill layer is clipped to padding-box (stays
+   inside the border), the conic-gradient layer is clipped to border-box and
+   only shows through where .is-engaged has already made the real border
+   transparent. That gap is exactly the border's own ring, so the arc is
+   confined to it with no separate masking step to get wrong. Driven by an
+   @property-registered angle so the browser can animate the gradient's
+   rotation directly — an ordinary custom property cannot be animated.
+
+   Gated on @property support specifically (not gradients or background-clip,
+   which are older and near-universally supported): without it, --arch-angle
+   cannot be animated at all and the ring would either not move or jump
+   discretely between keyframe stops. @supports with an unrecognised
+   condition — a browser too old to know the `at-rule()` syntax itself —
+   evaluates to false, so the whole block simply does not apply and the
+   solid --layer-tone border set above is the only thing an unsupporting
+   browser ever shows. */
+@supports at-rule(@property) {
+  @property --arch-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  /* The --card layer under the tint is load-bearing, not a belt-and-braces
+     duplicate of .arch-node's own background — the shorthand here replaces
+     that, so without it nothing opaque is left in the padding box.
+     --layer-tint is an opaque hex on Paper and rgba(…, 0.10–0.14) in the
+     other nine themes, and the arc is only confined to the border ring
+     because the padding-box layer hides the rest of the conic gradient. At
+     14% alpha it hid nothing: the gradient flooded the whole node as a blurry
+     blob instead of tracing its edge — the one theme where the effect looked
+     right was the one whose tint happened to be opaque. Compositing the tint
+     over --card here is what the node was always meant to resolve to, and it
+     makes the stack opaque in all ten. */
+  .arch-node.is-engaged {
+    border-color: transparent;
+    background: linear-gradient(var(--layer-tint), var(--layer-tint)) padding-box,
+      linear-gradient(var(--card), var(--card)) padding-box,
+      conic-gradient(
+          from var(--arch-angle),
+          transparent 0deg,
+          var(--layer-tone) 70deg,
+          transparent 170deg,
+          transparent 360deg
+        )
+        border-box;
+    animation: arch-trace 2.4s linear infinite;
+  }
+
+  @keyframes arch-trace {
+    to {
+      --arch-angle: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-node.is-engaged {
+      border-color: var(--layer-tone);
+      background: var(--layer-tint);
+      animation: none;
+    }
+  }
+}
+
+.arch-node.is-dimmed,
+.arch-wire.is-dimmed {
+  opacity: 0.24;
+}
+
+/* Labels only matter once something is engaged. Hiding the uninvolved ones
+   outright — rather than merely dimming them, like nodes and wires — keeps
+   the lit path readable instead of merely quieter. */
+.arch-wire-label.is-dimmed {
+  opacity: 0;
+}
+
+.arch-wire.is-lit {
+  stroke: var(--layer-tone);
+  stroke-width: 1.5;
+}
+
+.arch-node,
+.arch-wire-label {
+  transition: opacity 0.15s var(--ease), border-color 0.15s var(--ease),
+    border-width 0.15s var(--ease), background 0.15s var(--ease),
+    transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.arch-wire {
+  transition: opacity 0.15s var(--ease), stroke 0.15s var(--ease);
+}
+
+.arch-legend {
+  margin: 0.75rem 0 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+@keyframes arch-stage-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes arch-draw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes arch-node-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch,
+  .arch-stage,
+  .arch-node,
+  .arch-wire,
+  .arch-wire-label {
+    animation: none;
+    transition: none;
+  }
+
+  /* Pre-existing gap, found while verifying this task: disabling arch-draw
+     via animation: none leaves stroke-dashoffset at its un-animated base
+     value of 600 — the wire's fully-undrawn state — rather than the 0 the
+     animation would have settled on. Every wire, lit or not, is invisible
+     under reduced motion without this. The entrance motion is still off;
+     only the end state it would have reached is restored. */
+  .arch-wire {
+    stroke-dashoffset: 0;
+  }
+
+  /* Flow is motion by definition — no reduced form of it, just off. The
+     underlying .arch-wire.is-lit colour/width change (unaffected by this
+     rule) still marks which wires are lit with no motion involved. */
+  .arch-flow {
+    display: none;
+  }
+}

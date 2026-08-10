@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Command palette — ⌘K.
+
+   Styled as a terminal-adjacent panel: mono throughout, hairline groups, no
+   rounded-pill chrome. It is the one place on the site where the whole thing
+   is addressable from the keyboard.
+   ========================================================================== */
+
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  display: flex;
+  justify-content: center;
+  padding: clamp(3rem, 12vh, 9rem) 1rem 2rem;
+  background: var(--scrim-strong);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: palette-fade 0.16s var(--ease);
+}
+
+@keyframes palette-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(560px, 76vh);
+  background: var(--card);
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  animation: palette-rise 0.2s var(--ease);
+}
+
+@keyframes palette-rise {
+  from { opacity: 0; transform: translateY(-8px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Input --- */
+
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border-bottom: var(--rule-w) solid var(--ink);
+}
+
+.palette-input-icon {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--ink-4);
+}
+
+.palette-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.palette-input::placeholder {
+  color: var(--ink-4);
+}
+
+.palette-esc,
+.palette-legend kbd {
+  padding: 0.1rem 0.35rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--ink-3);
+}
+
+/* --- Results --- */
+
+.palette-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.4rem 0;
+  overscroll-behavior: contain;
+}
+
+.palette-group + .palette-group {
+  border-top: var(--rule-w) solid var(--rule);
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+}
+
+.palette-group-name {
+  padding: 0.4rem 1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.palette-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 1rem;
+  text-align: left;
+}
+
+/* Keyboard and pointer share one highlight, so there is never a second,
+   competing idea of "where you are". */
+.palette-item[data-active='true'] {
+  background: var(--accent-tint);
+}
+
+.palette-item[data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+.palette-item-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  font-size: 0.75rem;
+  color: var(--ink-4);
+}
+
+.palette-item[data-active='true'] .palette-item-icon {
+  color: var(--accent);
+}
+
+.palette-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-item-hint {
+  flex: 0 0 auto;
+  max-width: 45%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-empty {
+  padding: 1.5rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+/* --- Footer --- */
+
+.palette-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-top: var(--rule-w) solid var(--rule);
+  background: var(--paper);
+}
+
+.palette-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.palette-copied {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .palette-overlay {
+    padding-top: 3rem;
+  }
+
+  .palette-footer .palette-legend:not(:last-of-type) {
+    display: none;
+  }
+
+  .palette-item-hint {
+    display: none;
+  }
+}

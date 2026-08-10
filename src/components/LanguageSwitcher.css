@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Language switcher — the header control for the thirteen locales.
+
+   A deliberate sibling of ThemeSwitcher.css: same tokens, same spacing scale,
+   same menu treatment, so the two controls read as a matched pair rather than
+   two different designers' work.
+   ========================================================================== */
+
+.language-switcher {
+  position: relative;
+}
+
+.language-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink-3);
+  font-size: var(--t-2xs);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.language-trigger:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+/* Data, per the design system: the code is a value read off the current
+   language, not prose, so it takes the mono face like every other data
+   chip in the header. */
+.language-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: var(--z-drawer);
+  width: 16rem;
+  padding: 0.4rem;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-modal);
+  /* Thirteen rows is more than the header has room to grow into. */
+  max-height: min(60vh, 30rem);
+  overflow-y: auto;
+}
+
+.language-menu-title {
+  padding: 0.4rem 0.5rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.language-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.language-item:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.language-item.is-active {
+  color: var(--ink);
+}
+
+/* The native name is prose in that language, not data, so it takes the body
+   face — mono is reserved for the code chip on the trigger. */
+.language-native {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  font-weight: 550;
+}
+
+.language-english {
+  flex: none;
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+}
+
+.language-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+/* On a narrow header there is no room for both the globe and the code, and
+   the globe alone still identifies the control.
+
+   This collapses earlier than the shared 900px breakpoint that sheds
+   .header-cv and .header-search-kbd: adding this trigger's ~55px pushes
+   .contact-info's right edge past the viewport between roughly 901px and
+   980px (measured: 977px right edge at 960px viewport, 17px of overflow,
+   silently clipped by body's overflow-x: hidden rather than scrollable —
+   it took the GitHub contact link with it). Dropping just the code chip
+   ~25-30px earlier, at 1000px, clears that band without touching
+   header-cv/header-search-kbd, which would remove the CV button for widths
+   where it's still meant to show. */
+@media (max-width: 1040px) {
+  .language-code {
+    display: none;
+  }
+}
+
+/* Console's trigger lives in .contact-info, which theme.css pins to the foot
+   of a fixed, full-height 216px-wide left rail (min-width: 780.02px only —
+   below that Console has no rail and the header is a normal top bar; raised
+   from 720.02px in task 12 fix round 2 in lockstep with App.css's
+   mobile-header cliff, theme.css's per-mode header block, and
+   ThemeSwitcher.css's copy of this same rule — all four must move together).
+   LanguageSwitcher sits in that same rail, immediately before ThemeSwitcher,
+   so it inherits the identical overflow hazard ThemeSwitcher.css documents
+   above its own version of this rule: a popover anchored under a trigger
+   near the foot of a bottom-anchored rail runs off the left edge and past
+   the bottom of the viewport, with overflow-x: hidden on body leaving no way
+   to scroll it back into view. Anchor to the viewport instead, exactly as
+   ThemeSwitcher does, so the two menus fail the same way nowhere. */
+@media (min-width: 780.02px) {
+  :root[data-theme="console"] .language-menu {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: 1rem;
+    left: calc(var(--rail-w) + 0.5rem);
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* On a narrow screen the trigger is no longer near the right edge — the
+   mobile header puts the menu toggle and wordmark to its left — so anchoring
+   the popover to the trigger pushes it off the left of the viewport. Pin it
+   to the viewport instead, where it cannot overflow whatever the header
+   does. Same fix as ThemeSwitcher, same reason. */
+@media (max-width: 560px) {
+  .language-menu {
+    position: fixed;
+    top: calc(var(--header-h) + 0.5rem);
+    right: 1rem;
+    left: auto;
+    width: min(16rem, calc(100vw - 2rem));
+  }
+}

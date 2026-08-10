@@ -1,0 +1,1041 @@
+/* ==========================================================================
+   Theme modes.
+
+   Six palettes, selected by `data-theme` on <html>. Tokens only — nothing in
+   this file may select a component.
+
+   Selectors are `:root[data-theme=...]`, not the bare attribute. A bare
+   `[data-theme="ink"]` has the same specificity as `:root` (0,1,0), and @import
+   must come first in a stylesheet — so App.css's :root would necessarily come
+   later, win every tie, and no theme would ever apply. The extra :root makes
+   these (0,2,0) and settles it regardless of order.
+
+   App.css's :root remains the fallback base, so a token a theme forgets still
+   resolves to something legible; the completeness test in theme.test.js is what
+   stops that happening silently.
+
+   Rules that keep this file honest:
+   - Every ink and category colour is opaque hex. Only tints and scrims use
+     rgba(), because the contrast test cannot composite.
+   - Every theme declares all six --c-* hues. Colour is information here: hue
+     maps to a project category. A theme may not collapse them to its accent.
+   - The --inv-* set is the "other sheet of paper" the Automation band and the
+     footer sit on. On light themes it is darker than the page; on dark themes
+     it is *lighter*, so the band stays a visible chapter break either way.
+   - --inv-ink-2/3/4 are the opaque equivalents of that surface's ink at
+     0.74 / 0.56 / 0.40 — the scale the Automation band has always used —
+     deepened only where a light inverted ground would otherwise miss 4.5:1.
+
+   GENERATED — see scratchpad/gen_theme.py in the theme-modes work. Edit by
+   hand freely, but re-run the contrast test afterwards.
+   ========================================================================== */
+
+
+/* --- Paper — Ink on warm paper. The default and the original design. */
+:root[data-theme="paper"] {
+  --ink: #12140f;
+  --ink-2: #3b3f36;
+  --ink-3: #6b6e66;
+  --ink-4: #9a9c93;
+
+  --paper: #fbfaf7;
+  --paper-2: #f4f2ec;
+  --card: #ffffff;
+
+  --rule: #e4e2da;
+  --rule-strong: #cbc8bd;
+
+  --accent: #0e6e4e;
+  --accent-deep: #0a5239;
+  --accent-tint: #e9f2ed;
+
+  --c-green: #0e6e4e;
+  --c-blue: #1f5aa8;
+  --c-amber: #8f5410;
+  --c-plum: #74357f;
+  --c-teal: #0f666e;
+  --c-rose: #a1364f;
+
+  --c-green-tint: #e9f2ed;
+  --c-blue-tint: #e8eef8;
+  --c-amber-tint: #f6efe4;
+  --c-plum-tint: #f2eaf4;
+  --c-teal-tint: #e6f0f1;
+  --c-rose-tint: #f8eaee;
+
+  --radius: 4px;
+  --radius-lg: 6px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
+  --shadow-modal: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+
+  --scrim: rgba(18, 20, 15, 0.34);
+  --scrim-strong: rgba(18, 20, 15, 0.55);
+  --media-badge: rgba(18, 20, 15, 0.82);
+  --glass: rgba(251, 250, 247, 0.9);
+  --on-accent: #ffffff;
+
+  --inv-ground: #12140f;
+  --inv-paper: rgba(251, 250, 247, 0.04);
+  --inv-card: rgba(251, 250, 247, 0.06);
+  --inv-ink: #fbfaf7;
+  --inv-ink-2: #bebebb;
+  --inv-ink-3: #949591;
+  --inv-ink-4: #6f706c;
+  --inv-rule: rgba(251, 250, 247, 0.14);
+  --inv-rule-strong: rgba(251, 250, 247, 0.28);
+  --inv-hairline: rgba(251, 250, 247, 0.22);
+  --inv-wash: rgba(251, 250, 247, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #7fb3f5;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+}
+
+/* --- Ink — The same page, at night. Warm greys, same green, same radius. */
+:root[data-theme="ink"] {
+  --ink: #f2f1ea;
+  --ink-2: #c6c5bb;
+  --ink-3: #9d9c93;
+  --ink-4: #74736c;
+
+  --paper: #101210;
+  --paper-2: #171a17;
+  --card: #1b1e1b;
+
+  --rule: #2b2f2b;
+  --rule-strong: #3f443f;
+
+  --accent: #5fd39b;
+  --accent-deep: #86e4b5;
+  --accent-tint: rgba(95, 211, 155, 0.14);
+
+  --c-green: #5fd39b;
+  --c-blue: #7fb3f5;
+  --c-amber: #e6b566;
+  --c-plum: #c9a2e0;
+  --c-teal: #58cfc4;
+  --c-rose: #f0929f;
+
+  --c-green-tint: rgba(95, 211, 155, 0.14);
+  --c-blue-tint: rgba(127, 179, 245, 0.14);
+  --c-amber-tint: rgba(230, 181, 102, 0.14);
+  --c-plum-tint: rgba(201, 162, 224, 0.14);
+  --c-teal-tint: rgba(88, 207, 196, 0.14);
+  --c-rose-tint: rgba(240, 146, 159, 0.14);
+
+  --radius: 4px;
+  --radius-lg: 6px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
+
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(8, 10, 8, 0.86);
+  --glass: rgba(27, 30, 27, 0.92);
+  --on-accent: #0a120d;
+
+  --inv-ground: #f4f2ec;
+  --inv-paper: rgba(18, 20, 15, 0.04);
+  --inv-card: rgba(18, 20, 15, 0.06);
+  --inv-ink: #12140f;
+  --inv-ink-2: #4d4e48;
+  --inv-ink-3: #6f6f6a;
+  --inv-ink-4: #9a9994;
+  --inv-rule: rgba(18, 20, 15, 0.14);
+  --inv-rule-strong: rgba(18, 20, 15, 0.28);
+  --inv-hairline: rgba(18, 20, 15, 0.22);
+  --inv-wash: rgba(18, 20, 15, 0.1);
+
+  --inv-c-green: #0e6e4e;
+  --inv-c-blue: #1f5aa8;
+  --inv-c-amber: #8f5410;
+  --inv-c-plum: #74357f;
+  --inv-c-teal: #0f666e;
+  --inv-c-rose: #a1364f;
+
+  --inv-c-green-tint: rgba(14, 110, 78, 0.12);
+  --inv-c-blue-tint: rgba(31, 90, 168, 0.12);
+  --inv-c-amber-tint: rgba(143, 84, 16, 0.12);
+  --inv-c-plum-tint: rgba(116, 53, 127, 0.12);
+  --inv-c-teal-tint: rgba(15, 102, 110, 0.12);
+  --inv-c-rose-tint: rgba(161, 54, 79, 0.12);
+}
+
+/* --- Midnight — The conventional app dark. Neutral greys, and the one theme where
+     radius goes up rather than down. */
+:root[data-theme="midnight"] {
+  --ink: #e8eaed;
+  --ink-2: #bcc0c7;
+  --ink-3: #93989f;
+  --ink-4: #6b7078;
+
+  --paper: #0e0f11;
+  --paper-2: #16181c;
+  --card: #1a1d21;
+
+  --rule: #292d33;
+  --rule-strong: #3b4048;
+
+  --accent: #8ab4ff;
+  --accent-deep: #a9c8ff;
+  --accent-tint: rgba(138, 180, 255, 0.14);
+
+  --c-green: #5ddba0;
+  --c-blue: #8ab4ff;
+  --c-amber: #e8b569;
+  --c-plum: #c4a5f0;
+  --c-teal: #4fd4d4;
+  --c-rose: #f4909f;
+
+  --c-green-tint: rgba(93, 219, 160, 0.14);
+  --c-blue-tint: rgba(138, 180, 255, 0.14);
+  --c-amber-tint: rgba(232, 181, 105, 0.14);
+  --c-plum-tint: rgba(196, 165, 240, 0.14);
+  --c-teal-tint: rgba(79, 212, 212, 0.14);
+  --c-rose-tint: rgba(244, 144, 159, 0.14);
+
+  --radius: 8px;
+  --radius-lg: 12px;
+  --rule-w: 1px;
+  --shadow-card: 0 14px 34px -20px rgba(0, 0, 0, 0.85);
+  --shadow-modal: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.72);
+  --media-badge: rgba(6, 7, 9, 0.86);
+  --glass: rgba(26, 29, 33, 0.92);
+  --on-accent: #0b1220;
+
+  --inv-ground: #eceef1;
+  --inv-paper: rgba(20, 22, 26, 0.04);
+  --inv-card: rgba(20, 22, 26, 0.06);
+  --inv-ink: #14161a;
+  --inv-ink-2: #4c4e52;
+  --inv-ink-3: #6a6c70;
+  --inv-ink-4: #96989b;
+  --inv-rule: rgba(20, 22, 26, 0.14);
+  --inv-rule-strong: rgba(20, 22, 26, 0.28);
+  --inv-hairline: rgba(20, 22, 26, 0.22);
+  --inv-wash: rgba(20, 22, 26, 0.1);
+
+  --inv-c-green: #0f7146;
+  --inv-c-blue: #1f52c4;
+  --inv-c-amber: #8c5210;
+  --inv-c-plum: #6d33a8;
+  --inv-c-teal: #0d6a72;
+  --inv-c-rose: #b52a4d;
+
+  --inv-c-green-tint: rgba(15, 113, 70, 0.12);
+  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
+  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
+  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
+  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
+  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+}
+
+/* --- Blueprint — Drafting cyan on navy, square corners, hairline grid. */
+:root[data-theme="blueprint"] {
+  --ink: #e4eefc;
+  --ink-2: #b6cde8;
+  --ink-3: #8ba7c8;
+  --ink-4: #65809f;
+
+  --paper: #0b1a2e;
+  --paper-2: #0f2038;
+  --card: #12263f;
+
+  --rule: #1e3a5c;
+  --rule-strong: #2d5480;
+
+  --accent: #7cc4ff;
+  --accent-deep: #a3d6ff;
+  --accent-tint: rgba(124, 196, 255, 0.14);
+
+  --c-green: #6ee7a8;
+  --c-blue: #7cc4ff;
+  --c-amber: #f0c274;
+  --c-plum: #cbaaf0;
+  --c-teal: #4fd8d0;
+  --c-rose: #ff9ab0;
+
+  --c-green-tint: rgba(110, 231, 168, 0.14);
+  --c-blue-tint: rgba(124, 196, 255, 0.14);
+  --c-amber-tint: rgba(240, 194, 116, 0.14);
+  --c-plum-tint: rgba(203, 170, 240, 0.14);
+  --c-teal-tint: rgba(79, 216, 208, 0.14);
+  --c-rose-tint: rgba(255, 154, 176, 0.14);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.75);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+
+  --scrim: rgba(4, 12, 22, 0.55);
+  --scrim-strong: rgba(4, 12, 22, 0.75);
+  --media-badge: rgba(4, 12, 22, 0.86);
+  --glass: rgba(18, 38, 63, 0.92);
+  --on-accent: #06182b;
+
+  --inv-ground: #dde8f5;
+  --inv-paper: rgba(8, 19, 31, 0.04);
+  --inv-card: rgba(8, 19, 31, 0.06);
+  --inv-ink: #08131f;
+  --inv-ink-2: #3f4a57;
+  --inv-ink-3: #5d6875;
+  --inv-ink-4: #88939f;
+  --inv-rule: rgba(8, 19, 31, 0.14);
+  --inv-rule-strong: rgba(8, 19, 31, 0.28);
+  --inv-hairline: rgba(8, 19, 31, 0.22);
+  --inv-wash: rgba(8, 19, 31, 0.1);
+
+  --inv-c-green: #0d6b46;
+  --inv-c-blue: #14509e;
+  --inv-c-amber: #8a5310;
+  --inv-c-plum: #6d3383;
+  --inv-c-teal: #0d626c;
+  --inv-c-rose: #a82f4e;
+
+  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
+  --inv-c-blue-tint: rgba(20, 80, 158, 0.12);
+  --inv-c-amber-tint: rgba(138, 83, 16, 0.12);
+  --inv-c-plum-tint: rgba(109, 51, 131, 0.12);
+  --inv-c-teal-tint: rgba(13, 98, 108, 0.12);
+  --inv-c-rose-tint: rgba(168, 47, 78, 0.12);
+}
+
+/* --- Terminal — Phosphor on black. Heavy rules, no shadow, no radius.
+     Six hues that survive on near-black: a green-phosphor mode still has to
+     encode six categories, so these separate by hue, not by brightness. */
+:root[data-theme="terminal"] {
+  --ink: #c8f5d2;
+  --ink-2: #94d6a4;
+  --ink-3: #71ab7f;
+  --ink-4: #527d5d;
+
+  --paper: #080a08;
+  --paper-2: #0d100d;
+  --card: #0f130f;
+
+  --rule: #1d2a1f;
+  --rule-strong: #2f4433;
+
+  --accent: #4ade80;
+  --accent-deep: #7af0a4;
+  --accent-tint: rgba(74, 222, 128, 0.14);
+
+  --c-green: #4ade80;
+  --c-blue: #7aa2ff;
+  --c-amber: #ffc857;
+  --c-plum: #d0a2ff;
+  --c-teal: #2dd4bf;
+  --c-rose: #ff8fa3;
+
+  --c-green-tint: rgba(74, 222, 128, 0.14);
+  --c-blue-tint: rgba(122, 162, 255, 0.14);
+  --c-amber-tint: rgba(255, 200, 87, 0.14);
+  --c-plum-tint: rgba(208, 162, 255, 0.14);
+  --c-teal-tint: rgba(45, 212, 191, 0.14);
+  --c-rose-tint: rgba(255, 143, 163, 0.14);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 2px;
+  --shadow-card: none;
+  --shadow-modal: none;
+
+  --scrim: rgba(0, 0, 0, 0.6);
+  --scrim-strong: rgba(0, 0, 0, 0.82);
+  --media-badge: rgba(0, 0, 0, 0.88);
+  --glass: rgba(15, 19, 15, 0.94);
+  --on-accent: #04180b;
+
+  --inv-ground: #c8f5d2;
+  --inv-paper: rgba(5, 10, 6, 0.04);
+  --inv-card: rgba(5, 10, 6, 0.06);
+  --inv-ink: #050a06;
+  --inv-ink-2: #38473b;
+  --inv-ink-3: #596f5e;
+  --inv-ink-4: #7a9780;
+  --inv-rule: rgba(5, 10, 6, 0.14);
+  --inv-rule-strong: rgba(5, 10, 6, 0.28);
+  --inv-hairline: rgba(5, 10, 6, 0.22);
+  --inv-wash: rgba(5, 10, 6, 0.1);
+
+  --inv-c-green: #0b6b34;
+  --inv-c-blue: #1e40af;
+  --inv-c-amber: #7c4a06;
+  --inv-c-plum: #6b21a8;
+  --inv-c-teal: #0d6d63;
+  --inv-c-rose: #a3123a;
+
+  --inv-c-green-tint: rgba(11, 107, 52, 0.12);
+  --inv-c-blue-tint: rgba(30, 64, 175, 0.12);
+  --inv-c-amber-tint: rgba(124, 74, 6, 0.12);
+  --inv-c-plum-tint: rgba(107, 33, 168, 0.12);
+  --inv-c-teal-tint: rgba(13, 109, 99, 0.12);
+  --inv-c-rose-tint: rgba(163, 18, 58, 0.12);
+}
+
+/* --- Solar — Warm light, thick rules, hard offset shadows. */
+:root[data-theme="solar"] {
+  --ink: #1c1408;
+  --ink-2: #3d2f18;
+  --ink-3: #645032;
+  --ink-4: #8a7350;
+
+  --paper: #fff6e6;
+  --paper-2: #ffedd0;
+  --card: #fffdf8;
+
+  --rule: #e8d2a8;
+  --rule-strong: #d4b273;
+
+  --accent: #a8500a;
+  --accent-deep: #7d3a06;
+  --accent-tint: #ffe9c9;
+
+  --c-green: #126b33;
+  --c-blue: #1d4ed8;
+  --c-amber: #a8500a;
+  --c-plum: #7e22ce;
+  --c-teal: #0f766e;
+  --c-rose: #be123c;
+
+  --c-green-tint: rgba(18, 107, 51, 0.14);
+  --c-blue-tint: rgba(29, 78, 216, 0.14);
+  --c-amber-tint: rgba(168, 80, 10, 0.14);
+  --c-plum-tint: rgba(126, 34, 206, 0.14);
+  --c-teal-tint: rgba(15, 118, 110, 0.14);
+  --c-rose-tint: rgba(190, 18, 60, 0.14);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 2px;
+  --shadow-card: 3px 3px 0 var(--ink);
+  --shadow-modal: 6px 6px 0 var(--ink);
+
+  --scrim: rgba(28, 20, 8, 0.4);
+  --scrim-strong: rgba(28, 20, 8, 0.6);
+  --media-badge: rgba(28, 20, 8, 0.85);
+  --glass: rgba(255, 253, 248, 0.93);
+  --on-accent: #fff6e6;
+
+  --inv-ground: #1c1408;
+  --inv-paper: rgba(255, 246, 230, 0.04);
+  --inv-card: rgba(255, 246, 230, 0.06);
+  --inv-ink: #fff6e6;
+  --inv-ink-2: #c4bbac;
+  --inv-ink-3: #9b9384;
+  --inv-ink-4: #776e61;
+  --inv-rule: rgba(255, 246, 230, 0.14);
+  --inv-rule-strong: rgba(255, 246, 230, 0.28);
+  --inv-hairline: rgba(255, 246, 230, 0.22);
+  --inv-wash: rgba(255, 246, 230, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #9ab8f7;
+  --inv-c-amber: #f0bd6a;
+  --inv-c-plum: #d4aae8;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f79aa6;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
+  --inv-c-amber-tint: rgba(240, 189, 106, 0.14);
+  --inv-c-plum-tint: rgba(212, 170, 232, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+}
+
+/* --- Index — a printed directory. Achromatic, one red accent. ------------ */
+:root[data-theme="index"] {
+  --ink: #0a0a0a;
+  --ink-2: #333333;
+  --ink-3: #5c5c5c;
+  --ink-4: #8a8a8a;
+
+  --paper: #ffffff;
+  --paper-2: #f2f2f3;
+  --card: #ffffff;
+
+  --rule: #e0e0e0;
+  --rule-strong: #c4c4c4;
+
+  --accent: #c8102e;
+  --accent-deep: #9b0c23;
+  --accent-tint: #fdeaed;
+
+  --c-green: #0b6b3a;
+  --c-blue: #1a4fb0;
+  --c-amber: #8a5000;
+  --c-plum: #6f2f86;
+  --c-teal: #0e6570;
+  --c-rose: #b3123a;
+
+  --c-green-tint: rgba(11, 107, 58, 0.1);
+  --c-blue-tint: rgba(26, 79, 176, 0.1);
+  --c-amber-tint: rgba(138, 80, 0, 0.1);
+  --c-plum-tint: rgba(111, 47, 134, 0.1);
+  --c-teal-tint: rgba(14, 101, 112, 0.1);
+  --c-rose-tint: rgba(179, 18, 58, 0.1);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -32px rgba(0, 0, 0, 0.35);
+
+  --scrim: rgba(10, 10, 10, 0.34);
+  --scrim-strong: rgba(10, 10, 10, 0.55);
+  --media-badge: rgba(10, 10, 10, 0.82);
+  --glass: rgba(255, 255, 255, 0.92);
+  --on-accent: #ffffff;
+
+  --container-w: 900px;
+  --grid-min: 100%;
+  --grid-gap: 0;
+  --hero-cols: 1fr;
+  --card-media: none;
+
+  --inv-ground: #0a0a0a;
+  --inv-paper: rgba(255, 255, 255, 0.04);
+  --inv-card: rgba(255, 255, 255, 0.06);
+  --inv-ink: #ffffff;
+  --inv-ink-2: #bfbfbf;
+  --inv-ink-3: #939393;
+  --inv-ink-4: #6c6c6c;
+  --inv-rule: rgba(255, 255, 255, 0.14);
+  --inv-rule-strong: rgba(255, 255, 255, 0.28);
+  --inv-hairline: rgba(255, 255, 255, 0.22);
+  --inv-wash: rgba(255, 255, 255, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #7fb3f5;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+}
+
+/* --- Gallery — a quiet grey so the screenshots carry the page. ----------- */
+:root[data-theme="gallery"] {
+  --ink: #1a1a18;
+  --ink-2: #3c3c39;
+  --ink-3: #5f5f5b;
+  --ink-4: #8a8a85;
+
+  --paper: #efeeec;
+  --paper-2: #e7e6e3;
+  --card: #f8f7f6;
+
+  --rule: #d8d7d3;
+  --rule-strong: #bebdb8;
+
+  --accent: #2f5d50;
+  --accent-deep: #23473d;
+  --accent-tint: #e3ebe8;
+
+  --c-green: #16624a;
+  --c-blue: #22528f;
+  --c-amber: #7d4a0e;
+  --c-plum: #6b3277;
+  --c-teal: #12626a;
+  --c-rose: #9c3149;
+
+  --c-green-tint: rgba(22, 98, 74, 0.1);
+  --c-blue-tint: rgba(34, 82, 143, 0.1);
+  --c-amber-tint: rgba(125, 74, 14, 0.1);
+  --c-plum-tint: rgba(107, 50, 119, 0.1);
+  --c-teal-tint: rgba(18, 98, 106, 0.1);
+  --c-rose-tint: rgba(156, 49, 73, 0.1);
+
+  --radius: 2px;
+  --radius-lg: 2px;
+  --rule-w: 1px;
+  --shadow-card: 0 18px 40px -28px rgba(26, 26, 24, 0.55);
+  --shadow-modal: 0 32px 64px -32px rgba(26, 26, 24, 0.5);
+
+  --scrim: rgba(26, 26, 24, 0.34);
+  --scrim-strong: rgba(26, 26, 24, 0.55);
+  --media-badge: rgba(26, 26, 24, 0.82);
+  --glass: rgba(248, 247, 246, 0.92);
+  --on-accent: #f2f1ef;
+
+  --container-w: 1320px;
+  --grid-min: 460px;
+  --grid-gap: clamp(1.5rem, 3vw, 2.75rem);
+  --hero-cols: 1fr;
+  --card-media: block;
+
+  --inv-ground: #1a1a18;
+  --inv-paper: rgba(242, 241, 239, 0.04);
+  --inv-card: rgba(242, 241, 239, 0.06);
+  --inv-ink: #f2f1ef;
+  --inv-ink-2: #bab9b7;
+  --inv-ink-3: #939290;
+  --inv-ink-4: #70706e;
+  --inv-rule: rgba(242, 241, 239, 0.14);
+  --inv-rule-strong: rgba(242, 241, 239, 0.28);
+  --inv-hairline: rgba(242, 241, 239, 0.22);
+  --inv-wash: rgba(242, 241, 239, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #8fbcf7;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(143, 188, 247, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+}
+
+/* --- Zine — warm cream, plum accent, one narrow column. ------------------
+   --c-plum is violet rather than the accent's rose-plum: at #7a2f52 it sat
+   17deg from --c-rose, under the 18deg separation floor. The accent carries no
+   categorical meaning, so it keeps the rose-plum. */
+:root[data-theme="zine"] {
+  --ink: #1a1512;
+  --ink-2: #3f3730;
+  --ink-3: #645a50;
+  --ink-4: #8d8276;
+
+  --paper: #faf6f0;
+  --paper-2: #f2ece2;
+  --card: #fffdfa;
+
+  --rule: #e5dbcd;
+  --rule-strong: #cdbfa9;
+
+  --accent: #7a2f52;
+  --accent-deep: #5c2340;
+  --accent-tint: #f5e8ee;
+
+  --c-green: #14663f;
+  --c-blue: #1e4f9c;
+  --c-amber: #87500f;
+  --c-plum: #6e2f80;
+  --c-teal: #10646c;
+  --c-rose: #a8283f;
+
+  --c-green-tint: rgba(20, 102, 63, 0.1);
+  --c-blue-tint: rgba(30, 79, 156, 0.1);
+  --c-amber-tint: rgba(135, 80, 15, 0.1);
+  --c-plum-tint: rgba(110, 47, 128, 0.1);
+  --c-teal-tint: rgba(16, 100, 108, 0.1);
+  --c-rose-tint: rgba(168, 40, 63, 0.1);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -32px rgba(26, 21, 18, 0.4);
+
+  --scrim: rgba(26, 21, 18, 0.34);
+  --scrim-strong: rgba(26, 21, 18, 0.55);
+  --media-badge: rgba(26, 21, 18, 0.82);
+  --glass: rgba(255, 253, 250, 0.92);
+  --on-accent: #faf6f0;
+
+  --container-w: 720px;
+  --grid-min: 100%;
+  --grid-gap: clamp(2rem, 4vw, 3rem);
+  --hero-cols: 1fr;
+  --card-media: block;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+  --measure: 60ch;
+  --header-h: 132px;
+
+  --inv-ground: #1a1512;
+  --inv-paper: rgba(250, 246, 240, 0.04);
+  --inv-card: rgba(250, 246, 240, 0.06);
+  --inv-ink: #faf6f0;
+  --inv-ink-2: #c0bcb6;
+  --inv-ink-3: #97938e;
+  --inv-ink-4: #746f6b;
+  --inv-rule: rgba(250, 246, 240, 0.14);
+  --inv-rule-strong: rgba(250, 246, 240, 0.28);
+  --inv-hairline: rgba(250, 246, 240, 0.22);
+  --inv-wash: rgba(250, 246, 240, 0.1);
+
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #9ab8f7;
+  --inv-c-amber: #e8bd72;
+  --inv-c-plum: #e2a3c2;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f79aa6;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
+  --inv-c-amber-tint: rgba(232, 189, 114, 0.14);
+  --inv-c-plum-tint: rgba(226, 163, 194, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+}
+
+/* --- Console — dark slate, amber, four dense columns, mono throughout. ---
+   The mono switch is a token change, not a rule: --font-body and --font-display
+   both point at the mono stack, so every element follows without a selector. */
+:root[data-theme="console"] {
+  --ink: #dfe5ec;
+  --ink-2: #b3bcc7;
+  --ink-3: #8b95a1;
+  --ink-4: #646d78;
+
+  --paper: #12161a;
+  --paper-2: #191e24;
+  --card: #1d2329;
+
+  --rule: #2a313a;
+  --rule-strong: #3c454f;
+
+  --accent: #ffb340;
+  --accent-deep: #ffc76b;
+  --accent-tint: rgba(255, 179, 64, 0.14);
+
+  --c-green: #4fd18a;
+  --c-blue: #6fb2ff;
+  --c-amber: #ffb340;
+  --c-plum: #c39aff;
+  --c-teal: #3fd0cc;
+  --c-rose: #ff8b9e;
+
+  --c-green-tint: rgba(79, 209, 138, 0.14);
+  --c-blue-tint: rgba(111, 178, 255, 0.14);
+  --c-amber-tint: rgba(255, 179, 64, 0.14);
+  --c-plum-tint: rgba(195, 154, 255, 0.14);
+  --c-teal-tint: rgba(63, 208, 204, 0.14);
+  --c-rose-tint: rgba(255, 139, 158, 0.14);
+
+  /* Same non-Latin fallbacks as the base stack in App.css (see comment
+     there) — Console overrides these to the mono family, but a CJK,
+     Devanagari or Arabic reader still needs a face that has those glyphs. */
+  --font-display: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas,
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', monospace;
+  --font-body: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas,
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', monospace;
+
+  --radius: 0;
+  --radius-lg: 0;
+  --rule-w: 1px;
+  --shadow-card: none;
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+
+  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(0, 0, 0, 0.75);
+  --media-badge: rgba(0, 0, 0, 0.86);
+  --glass: rgba(29, 35, 41, 0.93);
+  --on-accent: #12161a;
+
+  --container-w: 100%;
+  --grid-min: 240px;
+  --grid-gap: 0.75rem;
+  --hero-cols: 1.05fr 0.95fr;
+  --card-media: block;
+  --section-y: clamp(2rem, 3vw, 3rem);
+  --header-h: 0px;
+  --rail-w: 216px;
+
+  --inv-ground: #e8ecf1;
+  --inv-paper: rgba(18, 22, 26, 0.04);
+  --inv-card: rgba(18, 22, 26, 0.06);
+  --inv-ink: #12161a;
+  --inv-ink-2: #4a4e52;
+  --inv-ink-3: #65696e;
+  --inv-ink-4: #92969b;
+  --inv-rule: rgba(18, 22, 26, 0.14);
+  --inv-rule-strong: rgba(18, 22, 26, 0.28);
+  --inv-hairline: rgba(18, 22, 26, 0.22);
+  --inv-wash: rgba(18, 22, 26, 0.1);
+
+  --inv-c-green: #0d6b46;
+  --inv-c-blue: #1f52c4;
+  --inv-c-amber: #8c5210;
+  --inv-c-plum: #6d33a8;
+  --inv-c-teal: #0d6a72;
+  --inv-c-rose: #b52a4d;
+
+  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
+  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
+  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
+  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
+  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
+  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+}
+
+/* Blueprint's drafting grid — pure decoration, not a layout rule, and nothing
+   else depends on it: delete it outright if it ever fights the content.
+   It is deliberately coupled to --accent via color-mix() rather than a
+   literal, so retuning Blueprint's --accent also retunes the grid's tint —
+   that follow-the-accent behaviour is intended, not accidental. */
+:root[data-theme="blueprint"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ==========================================================================
+   Layout rules.
+
+   Everything a mode needs that could not be expressed as a token. Each rule is
+   scoped to one theme, and src/layout.test.js enforces two things about them:
+   the selector names a real theme, and the declarations are drawn from a narrow
+   allowlist of layout properties with no colour literals. Colour stays the
+   token layer's job.
+
+   The hard constraint these must not break: every project card keeps at least
+   one visible control that opens the modal. The only two are the .card-media
+   button and the Details button in .card-footer, so a mode hiding one keeps the
+   other. Index sets --card-media: none, which is exactly why its footer stays.
+   ========================================================================== */
+
+/* --- Index — cards collapse to hairline-separated directory rows. -------- */
+:root[data-theme="index"] .project-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  border: 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+  padding: 0.85rem 0;
+}
+
+/* display: contents lifts the body's children into the card's flex row, so the
+   type, title, period and footer lay out as one line without new markup. */
+:root[data-theme="index"] .card-body {
+  display: contents;
+}
+
+:root[data-theme="index"] .card-description,
+:root[data-theme="index"] .card-chips {
+  display: none;
+}
+
+:root[data-theme="index"] .card-title {
+  font-size: var(--t-base);
+}
+
+/* Kept deliberately: with --card-media: none this is the only way into the
+   project modal. */
+:root[data-theme="index"] .card-footer {
+  margin: 0;
+  margin-inline: auto 0;
+  padding: 0;
+}
+
+/* --- Gallery — the screenshot is the content; text is a caption. --------- */
+:root[data-theme="gallery"] .card-media {
+  aspect-ratio: 16 / 10;
+}
+
+:root[data-theme="gallery"] .card-description,
+:root[data-theme="gallery"] .card-chips {
+  display: none;
+}
+
+:root[data-theme="gallery"] .card-title {
+  font-size: var(--t-lg);
+}
+
+/* --- Zine — one narrow centred column, oversized display type. ----------- */
+:root[data-theme="zine"] .hero-lead {
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* .hero-eyebrow is deliberately not listed here: .eyebrow (App.css) is
+   display: inline-block, so justify-content has no effect on it — it is
+   already centred by .hero-lead's text-align: center above. */
+:root[data-theme="zine"] .hero-actions,
+:root[data-theme="zine"] .hero-contact {
+  justify-content: center;
+}
+
+:root[data-theme="zine"] .hero-name {
+  font-size: clamp(3rem, 13vw, 6rem);
+  line-height: 0.95;
+}
+
+:root[data-theme="zine"] .masthead-rule {
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+:root[data-theme="zine"] .card-body {
+  text-align: center;
+}
+
+/* --- Console — compressed rows in four narrow tracks. ------------------- */
+:root[data-theme="console"] .card-title {
+  font-size: var(--t-sm);
+  letter-spacing: 0;
+}
+
+:root[data-theme="console"] .card-description {
+  display: none;
+}
+
+:root[data-theme="console"] .card-media {
+  aspect-ratio: 4 / 3;
+}
+
+/* --------------------------------------------------------------------------
+   Per-mode header arrangement.
+
+   All of it is confined to desktop. Below 781px the header collapses to a
+   hamburger and .navigation becomes a slide-in drawer; rearranging it there
+   would break the drawer, so the mobile header stays identical in every mode.
+   -------------------------------------------------------------------------- */
+
+/* 780.02px, not 781px: App.css's mobile overrides stop at max-width: 780px
+   (raised from 720px in task 12 fix round 2, to give LanguageSwitcher's
+   always-visible trigger room in the header), so a bare 781px leaves a
+   fractional dead zone between them — reachable via browser zoom — where
+   Console gets --header-h: 0px and --rail-w: 216px with neither the rail
+   rules nor the mobile !important overrides applied. ThemeSwitcher.css and
+   LanguageSwitcher.css each carry their own copy of this same threshold, for
+   their console-rail popover fix; all three must move together. */
+@media (min-width: 780.02px) {
+  /* --- Zine — a centred masthead: name, then nav, then actions. ---------
+     --header-h is raised in Zine's token block rather than here, because it
+     also drives .main-content's top padding and html's scroll-padding-top. */
+  :root[data-theme="zine"] .header-content {
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  /* .wordmark's margin-right: auto (App.css) is a main-axis margin in the
+     default row header, but .header-content is column here, which makes it
+     a cross-axis margin instead — auto absorbs the free space on the right
+     and pins the wordmark to the left edge, the one thing left uncentred in
+     the masthead. Zero it so .header-content's own base align-items: center
+     (App.css) centres the wordmark like everything else in the stack. */
+  :root[data-theme="zine"] .wordmark {
+    margin-inline: 0;
+  }
+
+  :root[data-theme="zine"] .contact-info {
+    padding-left: 0;
+    margin-left: 0;
+    border: 0;
+  }
+
+  /* --- Index — utilitarian: nav pulled hard against the wordmark. ------- */
+  :root[data-theme="index"] .navigation {
+    margin-inline: 0.5rem auto;
+  }
+
+  :root[data-theme="index"] .contact-links {
+    display: none;
+  }
+
+  /* Index runs a 900px --container-w, so its header bar is ~280px narrower
+     than every other row theme's at the same window width — narrow enough
+     that dropping .contact-links above is not enough once "Herve Tusse" is
+     held on one line (measured: 57-65px of clipping from 1100px up, at every
+     width, because the bar stops growing with the window). The CV button goes
+     too. It is the same trade App.css already makes below 960px, made
+     permanent here: the CV stays reachable from the hero and the footer. */
+  :root[data-theme="index"] .header-cv {
+    display: none;
+  }
+
+  /* Index's 900px --container-w squeezes the header enough that "Herve
+     Tusse" wraps across two lines inside the 68px bar. white-space is a
+     deliberate addition to the allowlist here — it's a typographic layout
+     property (how text occupies its box), not a colour or font choice. */
+  :root[data-theme="index"] .wordmark-name {
+    white-space: nowrap;
+  }
+
+  /* --- Gallery — the default header. Distinction is the two-column image
+     grid, not the header; a half-centred bar would compete with the
+     screenshots for no gain. Only .contact-links is trimmed, same as
+     Index, to keep the bar quiet. --------------------------------------- */
+  :root[data-theme="gallery"] .contact-links {
+    display: none;
+  }
+
+  /* --- Console — the header becomes a fixed vertical rail. -------------
+     Console sets --header-h: 0px and --rail-w: 216px in its token block, so
+     .main-content and .site-footer shift right instead of down without either
+     of them being restated here. */
+  :root[data-theme="console"] .main-header {
+    inset: 0 auto 0 0;
+    width: var(--rail-w);
+    height: 100%;
+    align-items: stretch;
+    border-bottom: 0;
+    border-right: var(--rule-w) solid var(--rule);
+  }
+
+  :root[data-theme="console"] .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding-block: 1.25rem;
+    row-gap: 1.25rem;
+  }
+
+  :root[data-theme="console"] .navigation {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Pushed to the foot of the rail. */
+  :root[data-theme="console"] .contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: auto;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    row-gap: 0.75rem;
+  }
+
+  /* App.css drops .contact-links below 1200px, where a row header runs out of
+     width. Console has no row to run out of — its header is a 216px rail with
+     the links on their own line — so the crowding that rule answers never
+     happens here, and hiding them would only thin out the rail on every
+     window narrower than 1200px. */
+  :root[data-theme="console"] .contact-links {
+    display: flex;
+  }
+
+  /* The progress bar tracks the bottom edge of a horizontal header; on a rail
+     it would be a 2px sliver down one side. Hidden rather than reoriented. */
+  :root[data-theme="console"] .scroll-progress {
+    display: none;
+  }
+}

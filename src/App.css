@@ -1,0 +1,993 @@
+/* The ten theme palettes. Must be first — @import has to precede every rule.
+   Its blocks are :root[data-theme=...] (0,2,0) precisely so they still beat the
+   :root below despite coming earlier in the cascade. */
+@import './theme.css';
+
+/* ==========================================================================
+   Herve Tusse — portfolio
+   Design system: "engineering document"
+
+   Ink on warm paper, hairline rules, one deep-green accent carried over from
+   the résumé. Prose is set in a sans; every piece of *data* (dates, counts,
+   stack names, labels) is set in mono. That split is the structural rule of
+   the whole site — if it's a fact, it's monospace.
+   ========================================================================== */
+
+:root {
+  /* --- Ink ------------------------------------------------------------- */
+  --ink: #12140f;          /* headings, primary text */
+  --ink-2: #3b3f36;        /* body copy */
+  --ink-3: #6b6e66;        /* metadata, captions */
+  --ink-4: #9a9c93;        /* faint — placeholders, disabled */
+
+  /* --- Paper ----------------------------------------------------------- */
+  --paper: #fbfaf7;        /* page ground */
+  --paper-2: #f4f2ec;      /* recessed blocks, image beds */
+  --card: #ffffff;
+
+  /* --- Rules ----------------------------------------------------------- */
+  --rule: #e4e2da;
+  --rule-strong: #cbc8bd;
+
+  /* --- Accent ---------------------------------------------------------- */
+  --accent: #0e6e4e;
+  --accent-deep: #0a5239;
+  --accent-tint: #e9f2ed;
+
+  /* --- Category palette -------------------------------------------------
+     Colour is information here, not decoration: each hue is tied to a kind of
+     work (web / mobile / WordPress / Strapi) or an area of the stack, so a
+     reader can scan by colour. All six sit at the same depth so they read as
+     one family, and all clear 4.5:1 on paper. */
+  --c-green: #0e6e4e;
+  --c-blue: #1f5aa8;
+  --c-amber: #8f5410;
+  --c-plum: #74357f;
+  --c-teal: #0f666e;
+  --c-rose: #a1364f;
+
+  --c-green-tint: #e9f2ed;
+  --c-blue-tint: #e8eef8;
+  --c-amber-tint: #f6efe4;
+  --c-plum-tint: #f2eaf4;
+  --c-teal-tint: #e6f0f1;
+  --c-rose-tint: #f8eaee;
+
+  /* Fallback for anything that opts into the scheme without setting a tone. */
+  --tone: var(--accent);
+  --tone-tint: var(--accent-tint);
+
+  /* --- Type ------------------------------------------------------------ */
+  /* One superfamily. Display and body share a skeleton, so the page reads as a
+     single voice; weight and tracking do the work that a second family would. */
+  /* Geist covers Latin only. The system-font names below are the CJK,
+     Devanagari and Arabic faces macOS/iOS, Windows and Android already ship,
+     so a reader in one of those scripts gets a real face instead of tofu, at
+     no network cost. */
+  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', sans-serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
+    'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  --t-2xs: 0.6875rem;
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-base: 1rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --t-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --t-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --t-3xl: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+
+  /* --- Rhythm ---------------------------------------------------------- */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Seam between two sections is twice this. At 8rem the page had ~257px of
+     identical empty ground between chapters, which reads as a gap rather than
+     as breathing room. */
+  --section-y: clamp(3rem, 5.5vw, 5rem);
+  --measure: 62ch;
+
+  --radius: 4px;
+  --radius-lg: 6px;
+
+  /* --- Texture ----------------------------------------------------------
+     The knobs a theme turns to stop being merely a recolour. Border weight is
+     a token because Terminal and Solar want a heavier hairline; the three
+     shadows are the site's entire elevation vocabulary. */
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
+  --shadow-modal: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+
+  /* --- Overlays ---------------------------------------------------------- */
+  --scrim: rgba(18, 20, 15, 0.34);          /* behind the mobile drawer */
+  --scrim-strong: rgba(18, 20, 15, 0.55);   /* behind modals and the palette */
+  --media-badge: rgba(18, 20, 15, 0.82);    /* label chip over a screenshot */
+  --glass: rgba(251, 250, 247, 0.9);        /* floating control over media */
+  --on-accent: #ffffff;                     /* text on an accent-filled ground */
+
+  /* The bed a screenshot sits on. White in every theme, on purpose: the
+     screenshots are themselves on white, so a tinted or dark bed frames them
+     instead of letting them sit in the card. This is the one surface that does
+     not follow the palette — no theme block may override it. */
+  --media-bed: #ffffff;
+
+  /* --- Inverted surface --------------------------------------------------
+     The Automation band and the footer are a different sheet, not the same
+     paper. They used to hardcode "dark ground, light type", which is
+     meaningless once the page itself is dark — so each theme now says what its
+     inverted surface is. On light themes it goes dark, as it always has; on
+     dark themes it goes *lighter* than the page, so the band still reads as a
+     separate chapter.
+
+     Written as literal colours on purpose. `--inv-ink: var(--paper)` would
+     resolve against whatever --paper is in the consuming block, which is how
+     headings go invisible. */
+  --inv-ground: #12140f;
+  --inv-paper: rgba(251, 250, 247, 0.04);
+  --inv-card: rgba(251, 250, 247, 0.06);
+  /* The opaque equivalents of the alpha scale the Automation band already used
+     (1.0 / 0.74 / 0.56 / 0.40 over the ground). Opaque because the contrast
+     test cannot composite. The footer previously ran a slightly dimmer scale of
+     its own; folding both onto this one lightens its faintest labels a little,
+     which also lifts them off 4.41:1. */
+  --inv-ink: #fbfaf7;
+  --inv-ink-2: #bebebb;
+  --inv-ink-3: #949591;
+  --inv-ink-4: #6f706c;
+  --inv-rule: rgba(251, 250, 247, 0.14);
+  --inv-rule-strong: rgba(251, 250, 247, 0.28);
+
+  /* Components set --tone inline as var(--c-teal); inside an inverted band that
+     has to resolve to the inverted palette, not the page-tuned one. */
+  --inv-c-green: #5fd39b;
+  --inv-c-blue: #7fb3f5;
+  --inv-c-amber: #e6b566;
+  --inv-c-plum: #c9a2e0;
+  --inv-c-teal: #58cfc4;
+  --inv-c-rose: #f0929f;
+
+  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
+  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
+  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
+  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
+  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
+  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+
+  /* Controls that sit on the inverted surface. */
+  --inv-hairline: rgba(251, 250, 247, 0.22);
+  --inv-wash: rgba(251, 250, 247, 0.1);
+
+  --header-h: 68px;
+
+  /* --- Layout -----------------------------------------------------------
+     The knobs the layout modes turn. --grid-min does most of the work on its
+     own: a large minmax() floor forces fewer, wider project columns, a small
+     one allows more, and 100% collapses the grid to a single column. */
+  --container-w: 1180px;
+  --grid-min: 300px;
+  --grid-gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  --hero-cols: 1.05fr 0.95fr;
+  --card-media: block;
+  --rail-w: 0px;   /* width of the vertical nav rail; 0 unless a mode uses one */
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* The drawer lives inside the header, so it inherits the header's stacking
+     context — the scrim has to sit below the header, not below the drawer. */
+  --z-scrim: 1020;
+  --z-header: 1030;
+  --z-drawer: 1040;
+  --z-modal: 1050;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: var(--t-md);
+  line-height: 1.6;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* --------------------------------------------------------------------------
+   Typography primitives
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+/* Every label, date, count and stack name on the site uses this. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   Section masthead — the résumé's section rule, scaled up.
+   Label + note sit on a hairline; the title hangs below it.
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.masthead-rule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--rule-w) solid var(--ink);
+}
+
+.masthead-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tone, var(--accent));
+}
+
+.masthead-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.masthead-title {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  font-size: var(--t-2xl);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+}
+
+.masthead-lede {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  font-size: var(--t-lg);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0 1.4rem;
+  border: var(--rule-w) solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.btn svg {
+  font-size: 0.9em;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+.btn-ghost {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Small text-link with a rule that fills in on hover */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 2px;
+  border-bottom: var(--rule-w) solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.link-quiet:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Chips — stack names. Data, so: mono.
+   -------------------------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* A chip that filters. It stays visually quiet at rest so a card does not read
+   as a row of buttons, and only announces itself under the pointer. */
+.chip-btn {
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+
+.chip-btn:hover {
+  color: var(--tone, var(--accent));
+  border-color: var(--tone, var(--accent));
+  background: var(--tone-tint, var(--accent-tint));
+}
+
+/* A chip already in the filter set reads as pressed, so clicking it again to
+   remove it is an obvious move. */
+.chip-btn.is-active {
+  color: var(--paper);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.chip-btn.is-active:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+/* Deliberately opaque, with no backdrop-filter: the filter would make the
+   header a containing block for its fixed-position descendants, which traps
+   the mobile drawer inside the 60px header strip. On a flat paper ground the
+   blur bought nothing anyway. */
+.main-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border-bottom: var(--rule-w) solid transparent;
+  z-index: var(--z-header);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.main-header.scrolled {
+  border-bottom-color: var(--rule);
+  box-shadow: var(--shadow-card);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* --- Wordmark --- */
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-right: auto;
+}
+
+.wordmark-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s var(--ease);
+}
+
+.wordmark:hover .wordmark-mark {
+  background: var(--accent);
+}
+
+.wordmark-name {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  /* The name is a wordmark, not prose — it stays on one line in every theme
+     and at every width rather than breaking across the header bar. */
+  white-space: nowrap;
+}
+
+/* --- Nav --- */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-btn {
+  position: relative;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease);
+}
+
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.25rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav-btn:hover {
+  color: var(--ink);
+}
+
+.nav-btn.active {
+  color: var(--ink);
+}
+
+.nav-btn.active::after {
+  transform: scaleX(1);
+}
+
+/* --- Contact rail --- */
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  /* 0.75rem, not 1rem: trimmed 4px in task 12 fix round 2, the one
+     additional lever authorised once moving the responsive cliffs (see the
+     960px/780px media queries below) still left the header tight right
+     above each one. Four seams (search, language, theme, cv, links) each
+     give back 4px, recovering headroom without touching visibility. */
+  gap: 0.75rem;
+  padding-left: 1rem;
+  margin-left: 0.5rem;
+  border-left: var(--rule-w) solid var(--rule);
+}
+
+.contact-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.contact-link {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.contact-link:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.header-cv {
+  min-height: 36px;
+  padding: 0 0.9rem;
+  font-size: var(--t-2xs);
+}
+
+/* --- Search --- */
+
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.6rem 0 0.7rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.header-search svg {
+  font-size: 0.75rem;
+}
+
+.header-search:hover {
+  border-color: var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.header-search-kbd {
+  padding: 0.1rem 0.3rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--ink-4);
+}
+
+/* --- Scroll progress --- */
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* --- Mobile toggle --- */
+
+.mobile-menu-toggle {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -0.5rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  z-index: calc(var(--z-drawer) + 1);
+}
+
+.main-content {
+  padding-top: var(--header-h);
+  padding-left: var(--rail-w);
+}
+
+/* --------------------------------------------------------------------------
+   Copy-to-clipboard — sits beside an address, appears on hover or focus
+   -------------------------------------------------------------------------- */
+
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  opacity: 0;
+  transition: opacity 0.18s var(--ease), color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.copy-email svg {
+  font-size: 0.9em;
+}
+
+/* Revealed by hovering the address it belongs to, not the whole section. */
+.hero-contact-pair:hover .copy-email,
+.footer-contact-pair:hover .copy-email,
+.copy-email:focus-visible,
+.copy-email.is-copied {
+  opacity: 1;
+}
+
+.copy-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.copy-email.is-copied {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.hero-contact-pair,
+.footer-contact-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* On the inverted footer the same control has to flip. */
+.copy-email.on-ink {
+  border-color: var(--inv-hairline);
+  background: transparent;
+  color: var(--inv-ink-2);
+}
+
+.copy-email.on-ink:hover,
+.copy-email.on-ink.is-copied {
+  color: var(--inv-ink);
+  border-color: var(--inv-ink);
+  background: var(--inv-wash);
+}
+
+/* Touch devices have no hover to reveal with, so the control just stays out. */
+@media (hover: none) {
+  .copy-email {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reveal-on-scroll — one shared, quiet motion primitive
+   -------------------------------------------------------------------------- */
+
+/* Items opt into a staggered entrance by setting --i to their position; the
+   delay is capped so a long grid never leaves the reader waiting on the last
+   card. Delay applies on the way in only — .reveal has no delay, so anything
+   re-hidden snaps back without a queue. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(min(var(--i, 0), 6) * 70ms);
+}
+
+/* A little more travel for cards, which are large enough to carry it. */
+.project-card.reveal {
+  transform: translateY(26px) scale(0.985);
+}
+
+.project-card.reveal.is-visible {
+  transform: none;
+}
+
+/* Pipeline stages draw in one after another, which is what a pipeline does. */
+.stage.reveal {
+  transform: translateY(10px);
+  transition-duration: 0.45s;
+}
+
+.stage.reveal.is-visible {
+  transition-delay: calc(min(var(--i, 0), 8) * 85ms);
+}
+
+/* The index rows cascade on load rather than on scroll — they are above the
+   fold, so there is nothing to scroll to. */
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.index-row {
+  animation: row-in 0.5s var(--ease) both;
+  animation-delay: calc(0.22s + var(--i, 0) * 55ms);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .header-search-text {
+    display: none;
+  }
+
+  .header-search {
+    padding: 0 0.55rem;
+  }
+}
+
+/* 960px, not 900px: raised from 900 when LanguageSwitcher joined .contact-info
+   (task 12 fix round 2). Adding a permanently-visible control right at this
+   cliff left .contact-info's right edge clipping the last contact link for a
+   ~50px band just above the old threshold, because header-cv/header-search-kbd
+   snapped back to visible before there was room for them plus the new
+   control. Measured in a real browser: raising this to 960px clears the whole
+   band with zero overflow, at the cost of header-cv/header-search-kbd now
+   hiding between 900 and 960px where they previously showed — an accepted,
+   deliberate trade (the CV stays reachable from the hero and footer). */
+@media (max-width: 960px) {
+  .header-cv,
+  .header-search-kbd {
+    display: none;
+  }
+
+  .contact-info {
+    padding-left: 0.75rem;
+    margin-left: 0.25rem;
+  }
+}
+
+/* The desktop tight band — wide enough that the header is still a row, narrow
+   enough that the row does not fit once .wordmark-name is held on one line.
+   Measured at 781px: wordmark 126 + nav 317 + contact-info 298 + three 16px
+   gaps = 789 against 719 of usable width. The bar already overflowed across
+   this range while the name still wrapped (2-28px depending on theme and
+   width); one line turns that into 9-71px, so the space has to come from
+   somewhere. .contact-links is the redundant piece — email, phone and the
+   profile links all appear again in the hero and the footer — so it drops out
+   first, exactly as .header-cv already does above.
+
+   Bounds are both fractional, and both butt against a neighbouring block
+   rather than standing on their own: 780.02px against the mobile block below
+   (where the icons return, the drawer having taken the nav out of the bar),
+   1199.98px against nothing — measured, that is where --container-w's 1180px
+   ceiling finally leaves room for the icons alongside a one-line name in every
+   row-header theme (paper/terminal at 1100px still clip by 9-20px, at 1200px
+   by nothing). Console opts back out in theme.css: its header is a rail, not a
+   row, so it never had this problem to fix. */
+@media (min-width: 780.02px) and (max-width: 1199.98px) {
+  .contact-links {
+    display: none;
+  }
+}
+
+/* 780px, not 720px: same reason and same fix-round as the 960px cliff above —
+   the mobile header's own weight (hamburger toggle appears, wordmark name and
+   header-cv/kbd margins change) used to resume right at 721px with just
+   enough slack; LanguageSwitcher's always-visible trigger consumed that
+   slack too. Raising this to 780px must move in lockstep with theme.css's
+   "720.02px" per-mode header block and the two ThemeSwitcher.css/
+   LanguageSwitcher.css console-rail-popover media queries (all also
+   720.02px) — all four exist to keep the console rail, the popover fix that
+   anchors to it, and the mobile drawer in sync with the same threshold, and
+   moving one without the others reopens the "fractional dead zone" the
+   720.02px comments already warn about, just at a different pixel. */
+@media (max-width: 780px) {
+  :root {
+    /* !important: a theme's own token block (e.g. zine's 132px masthead,
+       console's 0px rail header) is a more specific selector than this bare
+       :root and would otherwise win at every width, mobile included. The
+       mobile header height must never vary by theme. */
+    --header-h: 60px !important;
+    /* Same hazard, same fix: console's token block sets --rail-w: 216px with
+       no media guard of its own. The rail itself only exists above 781px
+       (theme.css), so below that this zeroes the token before .main-content
+       and .site-footer read it — otherwise their left padding would strand
+       the page against a rail that no longer renders. */
+    --rail-w: 0px !important;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+  }
+
+  .wordmark-name {
+    display: none;
+  }
+
+  .navigation {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(78%, 300px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: calc(var(--header-h) + 1.5rem) 1.25rem 2rem;
+    background: var(--paper);
+    border-right: var(--rule-w) solid var(--rule);
+    transform: translateX(-101%);
+    transition: transform 0.32s var(--ease);
+    z-index: var(--z-drawer);
+  }
+
+  .navigation.mobile-open {
+    transform: none;
+  }
+
+  .nav-btn {
+    padding: 1rem 0;
+    border-bottom: var(--rule-w) solid var(--rule);
+    text-align: left;
+    font-size: var(--t-sm);
+  }
+
+  .nav-btn::after {
+    left: 0;
+    right: auto;
+    bottom: -1px;
+    width: 28px;
+  }
+
+  .contact-link {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-links {
+    gap: 0;
+  }
+
+  .contact-link {
+    width: 30px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Backdrop behind the mobile drawer */
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+  z-index: var(--z-scrim);
+}
+
+.nav-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

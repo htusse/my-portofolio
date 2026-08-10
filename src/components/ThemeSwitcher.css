@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Theme switcher — the header control for the ten visual modes.
+
+   Written entirely against the semantic tokens, so it themes itself along with
+   everything else.
+   ========================================================================== */
+
+.theme-switcher {
+  position: relative;
+}
+
+.theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.theme-trigger:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.theme-chips {
+  display: inline-flex;
+  flex: none;
+}
+
+.theme-chip {
+  width: 9px;
+  height: 14px;
+  border: var(--rule-w) solid var(--rule);
+}
+
+.theme-chip + .theme-chip {
+  border-left: none;
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: var(--z-drawer);
+  width: 16rem;
+  padding: 0.4rem;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-modal);
+  max-height: min(70vh, 40rem);
+  overflow-y: auto;
+}
+
+.theme-menu-title {
+  padding: 0.4rem 0.5rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.theme-group + .theme-group {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.theme-group-label {
+  padding: 0.3rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.theme-option:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.theme-option.is-active {
+  color: var(--ink);
+}
+
+.theme-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.theme-option-label {
+  font-size: var(--t-sm);
+  font-weight: 550;
+}
+
+.theme-option-hint {
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+}
+
+.theme-option-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+/* On a narrow header the label goes, the swatches stay — they are the part that
+   tells you what you are looking at. */
+@media (max-width: 900px) {
+  .theme-trigger-text {
+    display: none;
+  }
+}
+
+/* Console's trigger lives in .contact-info, which theme.css pins to the foot
+   of a fixed, full-height 216px-wide left rail (min-width: 780.02px only —
+   below that Console has no rail and the header is a normal top bar; raised
+   from 720.02px in task 12 fix round 2 along with App.css's mobile-header
+   cliff and theme.css's per-mode header block — all three must move
+   together, or this fix applies in a band where the rail it anchors to no
+   longer exists). The
+   default popover anchors under the trigger, which on a bottom-anchored rail
+   control sends it off the left edge and past the bottom of the viewport,
+   with overflow-x: hidden on body leaving no way to scroll it back into view.
+   Anchoring it to the trigger at all is the problem: the trigger sits near
+   the foot of the rail, so a popover that grows upward from the trigger's
+   bottom edge runs past the top of the viewport on any short-ish window
+   (1366×700, for instance) even with a height cap, because the cap alone
+   doesn't stop the box's own bottom edge from starting too close to the
+   viewport's bottom in the first place.
+   Anchor to the viewport instead, not the trigger: position: fixed makes
+   `bottom`/`left` relative to the viewport (nothing in the ancestor chain —
+   .main-header included — has a transform/filter/perspective that would
+   give descendants a different containing block for fixed positioning), so
+   `bottom: 1rem` combined with `max-height: calc(100vh - 2rem)` guarantees
+   the box's top can never go above `1rem` from the viewport's top, at any
+   window height. `left` is pinned just past the rail's own width rather than
+   the trigger's position, for the same reason. */
+@media (min-width: 780.02px) {
+  :root[data-theme="console"] .theme-menu {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: 1rem;
+    left: calc(var(--rail-w) + 0.5rem);
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* On a narrow screen the trigger is no longer near the right edge — the mobile
+   header puts the menu toggle and wordmark to its left — so anchoring the
+   popover to the trigger pushes it off the left of the viewport. Pin it to the
+   viewport instead, where it cannot overflow whatever the header does. */
+@media (max-width: 560px) {
+  .theme-menu {
+    position: fixed;
+    top: calc(var(--header-h) + 0.5rem);
+    right: 1rem;
+    left: auto;
+    width: min(16rem, calc(100vw - 2rem));
+  }
+}
