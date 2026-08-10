@@ -7,6 +7,7 @@ import Skills from './components/Skills';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
 import ThemeSwitcher from './components/ThemeSwitcher';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import { SiteProvider, scrollToSection } from './SiteContext';
 import { ThemeProvider, useTheme } from './ThemeContext';
 import { I18nProvider, useT } from './i18n';
@@ -207,6 +208,7 @@ function SiteShell() {
                 <kbd className="header-search-kbd">⌘K</kbd>
               </button>
 
+              <LanguageSwitcher />
               <ThemeSwitcher />
 
               <a
