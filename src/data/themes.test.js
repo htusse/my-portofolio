@@ -8,12 +8,12 @@ import {
 } from './themes';
 
 describe('theme descriptors', () => {
-  test('there are ten, in cycle order, starting with the default', () => {
+  test('there are ten, in cycle order; the default is one of them', () => {
     expect(THEME_IDS).toEqual([
       'paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar',
       'index', 'gallery', 'zine', 'console',
     ]);
-    expect(DEFAULT_THEME).toBe('paper');
+    expect(DEFAULT_THEME).toBe('blueprint');
     expect(THEMES).toHaveLength(10);
   });
 

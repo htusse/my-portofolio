@@ -95,20 +95,25 @@ export const THEMES = [
 
 export const THEME_IDS = THEMES.map((theme) => theme.id);
 
-export const DEFAULT_THEME = 'paper';
+export const DEFAULT_THEME = 'blueprint';
 
 export function isThemeId(value) {
   return typeof value === 'string' && THEME_IDS.includes(value);
 }
 
 export function themeById(id) {
-  return THEMES.find((theme) => theme.id === id) || THEMES[0];
+  // Fall back to DEFAULT_THEME, not array position — the two aren't the same
+  // theme once the default isn't the first entry in THEMES.
+  return THEMES.find((theme) => theme.id === id)
+    || THEMES.find((theme) => theme.id === DEFAULT_THEME);
 }
 
-// Used by Shift+T. An unknown id lands on the default rather than throwing
-// (indexOf gives -1, so the cycle restarts), so a stale ?theme= value in the
-// URL cannot wedge the shortcut.
+// Used by Shift+T. An unknown id lands on the default rather than throwing,
+// so a stale ?theme= value in the URL cannot wedge the shortcut. Handled
+// explicitly rather than via the indexOf(-1) + 1 = 0 trick, which only landed
+// on the default back when it also happened to be THEME_IDS[0].
 export function nextThemeId(id) {
   const index = THEME_IDS.indexOf(id);
+  if (index === -1) return DEFAULT_THEME;
   return THEME_IDS[(index + 1) % THEME_IDS.length];
 }

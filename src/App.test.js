@@ -59,9 +59,9 @@ describe('theme switching', () => {
     return screen.getByRole('textbox', { name: /search projects, workflows/i });
   };
 
-  test('starts on Paper', () => {
+  test('starts on Blueprint', () => {
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
   });
 
   test('offers the switcher in the header', () => {
@@ -79,10 +79,10 @@ describe('theme switching', () => {
     render(<App />);
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'ink');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'midnight');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
   });
 
   test('Shift+T does not fire while typing', () => {
@@ -90,7 +90,7 @@ describe('theme switching', () => {
     const input = openPalette();
 
     fireEvent.keyDown(input, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
   });
 
   test('Shift+T does not fire while the palette is open', () => {
@@ -99,13 +99,13 @@ describe('theme switching', () => {
 
     // Not the input this time — the palette still owns the keyboard.
     fireEvent.keyDown(document.body, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
   });
 
   test('a modified Shift+T is left to the browser', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: 'T', shiftKey: true, metaKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'paper');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
   });
 });
 

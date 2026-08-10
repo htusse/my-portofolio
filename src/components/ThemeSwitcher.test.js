@@ -36,7 +36,7 @@ describe('ThemeSwitcher', () => {
 
     expect(trigger()).toHaveAttribute('aria-expanded', 'true');
     expect(options()).toHaveLength(10);
-    expect(option(/paper/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/blueprint/i)).toHaveAttribute('aria-checked', 'true');
     expect(option(/terminal/i)).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -58,6 +58,10 @@ describe('ThemeSwitcher', () => {
 
   test('arrow keys cross the group boundary', () => {
     setup();
+    // Force Paper (0) active so the walk below is independent of whichever
+    // theme is the current default.
+    userEvent.click(trigger());
+    userEvent.click(option(/paper/i));
     userEvent.click(trigger());
     const items = options();
 
@@ -122,6 +126,10 @@ describe('ThemeSwitcher', () => {
 
   test('arrow keys move through the list and wrap', () => {
     setup();
+    // Force Paper (0) active so the wrap below is independent of whichever
+    // theme is the current default.
+    userEvent.click(trigger());
+    userEvent.click(option(/paper/i));
     userEvent.click(trigger());
     const items = options();
 
@@ -135,7 +143,8 @@ describe('ThemeSwitcher', () => {
 
   test('opens with focus on the active row, not always the first', () => {
     setup();
-    // Paper is active and is row 0, so prove it with a theme that is not.
+    // Prove focus follows the active theme, not row 0, by picking a theme
+    // that is neither the default nor the first row.
     userEvent.click(trigger());
     userEvent.click(option(/terminal/i));
     userEvent.click(trigger());
@@ -145,7 +154,7 @@ describe('ThemeSwitcher', () => {
 
   test('names the current theme for screen readers', () => {
     setup();
-    expect(trigger()).toHaveAccessibleName(/paper/i);
+    expect(trigger()).toHaveAccessibleName(/blueprint/i);
 
     userEvent.click(trigger());
     userEvent.click(option(/solar/i));

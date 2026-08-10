@@ -1,6 +1,6 @@
 import { render, screen, act } from '@testing-library/react';
 import { ThemeProvider, useTheme, resolveTheme, STORAGE_KEY } from './ThemeContext';
-import { THEME_IDS } from './data/themes';
+import { THEME_IDS, DEFAULT_THEME } from './data/themes';
 
 function Probe() {
   const { theme, setTheme, cycleTheme } = useTheme();
@@ -30,14 +30,14 @@ describe('resolveTheme', () => {
     expect(resolveTheme({ search: '', stored: 'solar' })).toBe('solar');
   });
 
-  test('falls back to paper — the OS preference is never consulted', () => {
-    expect(resolveTheme({ search: '', stored: null })).toBe('paper');
+  test('falls back to blueprint — the OS preference is never consulted', () => {
+    expect(resolveTheme({ search: '', stored: null })).toBe('blueprint');
   });
 
   test('ignores an unknown value rather than throwing', () => {
-    expect(resolveTheme({ search: '?theme=dracula', stored: null })).toBe('paper');
+    expect(resolveTheme({ search: '?theme=dracula', stored: null })).toBe('blueprint');
     expect(resolveTheme({ search: '?theme=dracula', stored: 'ink' })).toBe('ink');
-    expect(resolveTheme({ search: '', stored: 'nonsense' })).toBe('paper');
+    expect(resolveTheme({ search: '', stored: 'nonsense' })).toBe('blueprint');
   });
 });
 
@@ -72,11 +72,14 @@ describe('ThemeProvider', () => {
 
   test('the default theme is not written to the URL', () => {
     renderWith({ stored: 'ink' });
-    // Cycle once for each theme after ink to get back to paper (the default).
-    for (let i = 0; i < THEME_IDS.length - 1; i += 1) {
+    // Cycle from ink around to the default, wherever it sits in THEME_IDS —
+    // the point under test is the URL param, not which theme is which.
+    const steps = (THEME_IDS.indexOf(DEFAULT_THEME) - THEME_IDS.indexOf('ink') + THEME_IDS.length)
+      % THEME_IDS.length;
+    for (let i = 0; i < steps; i += 1) {
       act(() => { screen.getByText('cycle').click(); });
     }
-    expect(screen.getByTestId('theme')).toHaveTextContent('paper');
+    expect(screen.getByTestId('theme')).toHaveTextContent(DEFAULT_THEME);
     expect(window.location.search).toBe('');
   });
 
@@ -108,7 +111,7 @@ describe('ThemeProvider', () => {
     window.history.replaceState(null, '', '/');
     document.documentElement.removeAttribute('data-theme');
     expect(() => render(<ThemeProvider><Probe /></ThemeProvider>)).not.toThrow();
-    expect(screen.getByTestId('theme')).toHaveTextContent('paper');
+    expect(screen.getByTestId('theme')).toHaveTextContent('blueprint');
     act(() => { screen.getByText('solar').click(); });
     expect(screen.getByTestId('theme')).toHaveTextContent('solar');
 
