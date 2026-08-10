@@ -195,7 +195,7 @@ const CommandPalette = ({ open, onClose }) => {
         icon: <FaArrowDown />,
         run: () => {
           const a = document.createElement("a");
-          a.href = "/Herve_Tusse_Resume.pdf";
+          a.href = t("resume.file");
           a.download = "";
           a.click();
         },

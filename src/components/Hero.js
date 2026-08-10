@@ -91,7 +91,7 @@ const Hero = () => {
                 {t('hero.viewWork')}
                 <FaArrowDown />
               </button>
-              <a href="/Herve_Tusse_Resume.pdf" className="btn btn-ghost" download>
+              <a href={t('resume.file')} className="btn btn-ghost" download>
                 {t('hero.downloadCv')}
               </a>
             </div>

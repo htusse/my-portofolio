@@ -38,7 +38,7 @@ const Footer = () => {
                 {t('footer.getInTouch')}
               </a>
               <a
-                href="/Herve_Tusse_Resume.pdf"
+                href={t('resume.file')}
                 className="footer-btn footer-btn-secondary"
                 download
               >

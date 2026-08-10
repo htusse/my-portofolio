@@ -212,7 +212,7 @@ function SiteShell() {
               <ThemeSwitcher />
 
               <a
-                href="/Herve_Tusse_Resume.pdf"
+                href={t('resume.file')}
                 className="btn btn-ghost header-cv"
                 download
               >
