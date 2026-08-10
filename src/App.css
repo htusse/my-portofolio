@@ -568,7 +568,12 @@ p {
 .contact-info {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  /* 0.75rem, not 1rem: trimmed 4px in task 12 fix round 2, the one
+     additional lever authorised once moving the responsive cliffs (see the
+     960px/780px media queries below) still left the header tight right
+     above each one. Four seams (search, language, theme, cv, links) each
+     give back 4px, recovering headroom without touching visibility. */
+  gap: 0.75rem;
   padding-left: 1rem;
   margin-left: 0.5rem;
   border-left: var(--rule-w) solid var(--rule);
@@ -812,7 +817,16 @@ p {
   }
 }
 
-@media (max-width: 900px) {
+/* 960px, not 900px: raised from 900 when LanguageSwitcher joined .contact-info
+   (task 12 fix round 2). Adding a permanently-visible control right at this
+   cliff left .contact-info's right edge clipping the last contact link for a
+   ~50px band just above the old threshold, because header-cv/header-search-kbd
+   snapped back to visible before there was room for them plus the new
+   control. Measured in a real browser: raising this to 960px clears the whole
+   band with zero overflow, at the cost of header-cv/header-search-kbd now
+   hiding between 900 and 960px where they previously showed — an accepted,
+   deliberate trade (the CV stays reachable from the hero and footer). */
+@media (max-width: 960px) {
   .header-cv,
   .header-search-kbd {
     display: none;
@@ -824,7 +838,18 @@ p {
   }
 }
 
-@media (max-width: 720px) {
+/* 780px, not 720px: same reason and same fix-round as the 960px cliff above —
+   the mobile header's own weight (hamburger toggle appears, wordmark name and
+   header-cv/kbd margins change) used to resume right at 721px with just
+   enough slack; LanguageSwitcher's always-visible trigger consumed that
+   slack too. Raising this to 780px must move in lockstep with theme.css's
+   "720.02px" per-mode header block and the two ThemeSwitcher.css/
+   LanguageSwitcher.css console-rail-popover media queries (all also
+   720.02px) — all four exist to keep the console rail, the popover fix that
+   anchors to it, and the mobile drawer in sync with the same threshold, and
+   moving one without the others reopens the "fractional dead zone" the
+   720.02px comments already warn about, just at a different pixel. */
+@media (max-width: 780px) {
   :root {
     /* !important: a theme's own token block (e.g. zine's 132px masthead,
        console's 0px rail header) is a more specific selector than this bare
@@ -832,7 +857,7 @@ p {
        mobile header height must never vary by theme. */
     --header-h: 60px !important;
     /* Same hazard, same fix: console's token block sets --rail-w: 216px with
-       no media guard of its own. The rail itself only exists above 721px
+       no media guard of its own. The rail itself only exists above 781px
        (theme.css), so below that this zeroes the token before .main-content
        and .site-footer read it — otherwise their left padding would strand
        the page against a rail that no longer renders. */

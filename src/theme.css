@@ -903,16 +903,20 @@
 /* --------------------------------------------------------------------------
    Per-mode header arrangement.
 
-   All of it is confined to desktop. Below 721px the header collapses to a
+   All of it is confined to desktop. Below 781px the header collapses to a
    hamburger and .navigation becomes a slide-in drawer; rearranging it there
    would break the drawer, so the mobile header stays identical in every mode.
    -------------------------------------------------------------------------- */
 
-/* 720.02px, not 721px: App.css's mobile overrides stop at max-width: 720px, so
-   a bare 721px leaves a fractional dead zone between them — reachable via
-   browser zoom — where Console gets --header-h: 0px and --rail-w: 216px with
-   neither the rail rules nor the mobile !important overrides applied. */
-@media (min-width: 720.02px) {
+/* 780.02px, not 781px: App.css's mobile overrides stop at max-width: 780px
+   (raised from 720px in task 12 fix round 2, to give LanguageSwitcher's
+   always-visible trigger room in the header), so a bare 781px leaves a
+   fractional dead zone between them — reachable via browser zoom — where
+   Console gets --header-h: 0px and --rail-w: 216px with neither the rail
+   rules nor the mobile !important overrides applied. ThemeSwitcher.css and
+   LanguageSwitcher.css each carry their own copy of this same threshold, for
+   their console-rail popover fix; all three must move together. */
+@media (min-width: 780.02px) {
   /* --- Zine — a centred masthead: name, then nav, then actions. ---------
      --header-h is raised in Zine's token block rather than here, because it
      also drives .main-content's top padding and html's scroll-padding-top. */

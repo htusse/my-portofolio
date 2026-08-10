@@ -140,8 +140,12 @@
 }
 
 /* Console's trigger lives in .contact-info, which theme.css pins to the foot
-   of a fixed, full-height 216px-wide left rail (min-width: 720.02px only —
-   below that Console has no rail and the header is a normal top bar). The
+   of a fixed, full-height 216px-wide left rail (min-width: 780.02px only —
+   below that Console has no rail and the header is a normal top bar; raised
+   from 720.02px in task 12 fix round 2 along with App.css's mobile-header
+   cliff and theme.css's per-mode header block — all three must move
+   together, or this fix applies in a band where the rail it anchors to no
+   longer exists). The
    default popover anchors under the trigger, which on a bottom-anchored rail
    control sends it off the left edge and past the bottom of the viewport,
    with overflow-x: hidden on body leaving no way to scroll it back into view.
@@ -159,7 +163,7 @@
    the box's top can never go above `1rem` from the viewport's top, at any
    window height. `left` is pinned just past the rail's own width rather than
    the trigger's position, for the same reason. */
-@media (min-width: 720.02px) {
+@media (min-width: 780.02px) {
   :root[data-theme="console"] .theme-menu {
     position: fixed;
     top: auto;
