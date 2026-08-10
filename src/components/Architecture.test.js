@@ -2,6 +2,20 @@ import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Architecture, { describeArchitecture, clampScale, fitScale } from './Architecture';
 import { architectureLayout } from '../architectureLayout';
+import { translate } from '../i18n/translate';
+import { I18nProvider } from '../i18n';
+
+// describeArchitecture takes `t` as a parameter (it's a module-level pure
+// function with no hook access). Binding straight to `translate` against the
+// real English catalog — not a stub that echoes keys — is what makes the
+// assertion below a check against the real sentence a reader sees.
+const t = (key, vars) => translate(null, key, vars, 'en');
+
+// The component itself now calls useT() (for the node title, the legend and
+// the accessible caption), which throws outside an I18nProvider. None of
+// these tests care about language switching, so a single English provider
+// around each render is enough.
+const renderArch = (children) => render(<I18nProvider>{children}</I18nProvider>);
 
 const RECORD = {
   layers: [
@@ -18,14 +32,14 @@ const RECORD = {
 };
 
 test('layer captions and edge labels render', () => {
-  render(<Architecture architecture={RECORD} />);
+  renderArch(<Architecture architecture={RECORD} />);
   expect(screen.getByText('Client')).toBeInTheDocument();
   expect(screen.getByText('Data')).toBeInTheDocument();
   expect(screen.getByText('checkout')).toBeInTheDocument();
 });
 
 test('the wires are hidden from assistive technology', () => {
-  const { container } = render(<Architecture architecture={RECORD} />);
+  const { container } = renderArch(<Architecture architecture={RECORD} />);
   const svg = container.querySelector('svg');
   expect(svg).toHaveAttribute('aria-hidden', 'true');
   // one path per edge, plus the arrowhead marker's own path
@@ -45,7 +59,7 @@ test('two edges between the same pair render as two distinct wires', () => {
       ],
       edges: [['app', 'db'], ['app', 'db', 'async']],
     };
-    const { container } = render(<Architecture architecture={record} />);
+    const { container } = renderArch(<Architecture architecture={record} />);
 
     expect(container.querySelectorAll('path.arch-wire')).toHaveLength(2);
     expect(consoleError).not.toHaveBeenCalledWith(
@@ -58,7 +72,7 @@ test('two edges between the same pair render as two distinct wires', () => {
 });
 
 test('the marker id is unique per instance so two diagrams cannot collide', () => {
-  const { container } = render(
+  const { container } = renderArch(
     <>
       <Architecture architecture={RECORD} />
       <Architecture architecture={RECORD} />
@@ -71,7 +85,7 @@ test('the marker id is unique per instance so two diagrams cannot collide', () =
 
 describe('describeArchitecture', () => {
   test('spells out the layers and the connections', () => {
-    expect(describeArchitecture(RECORD)).toBe(
+    expect(describeArchitecture(RECORD, t)).toBe(
       'Architecture diagram. Client: Web App. Data: PostgreSQL, Stripe (third-party). ' +
         'Connections: Web App to PostgreSQL; Web App to Stripe (third-party) over checkout.'
     );
@@ -94,17 +108,17 @@ const cls = (container, id) =>
   container.querySelector(`[data-node="${id}"]`).className;
 
 test('every node is a button, and none of them filters anything', () => {
-  render(<Architecture architecture={NET} />);
+  renderArch(<Architecture architecture={NET} />);
   expect(screen.getAllByRole('button')).toHaveLength(5);
 });
 
 test('nothing is dimmed until a node is engaged', () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
   expect(container.querySelectorAll('.is-dimmed')).toHaveLength(0);
 });
 
 test('hovering a node lights its neighbours and dims the rest', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
 
   await userEvent.hover(screen.getByRole('button', { name: 'API' }));
 
@@ -116,7 +130,7 @@ test('hovering a node lights its neighbours and dims the rest', async () => {
 });
 
 test('a leaf node dims everything it does not touch', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
 
   await userEvent.hover(screen.getByRole('button', { name: 'App' }));
 
@@ -129,7 +143,7 @@ test('a leaf node dims everything it does not touch', async () => {
 });
 
 test('unhovering clears the highlight', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
   const node = screen.getByRole('button', { name: 'App' });
 
   await userEvent.hover(node);
@@ -139,7 +153,7 @@ test('unhovering clears the highlight', async () => {
 });
 
 test('clicking pins the highlight so it survives unhover', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
   const node = screen.getByRole('button', { name: 'App' });
 
   await userEvent.click(node);
@@ -150,7 +164,7 @@ test('clicking pins the highlight so it survives unhover', async () => {
 });
 
 test('clicking the pinned node again releases it', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
   const node = screen.getByRole('button', { name: 'App' });
 
   await userEvent.click(node);
@@ -168,7 +182,7 @@ test('clicking the pinned node again releases it', async () => {
 });
 
 test('Escape releases a pinned node', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
   const node = screen.getByRole('button', { name: 'App' });
 
   await userEvent.click(node);
@@ -181,7 +195,7 @@ test('Escape releases a pinned node', async () => {
 });
 
 test('edges dim with the nodes they connect', async () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
 
   await userEvent.hover(screen.getByRole('button', { name: 'App' }));
 
@@ -192,7 +206,7 @@ test('edges dim with the nodes they connect', async () => {
 });
 
 test('keyboard focus engages a node the same way hover does', () => {
-  const { container } = render(<Architecture architecture={NET} />);
+  const { container } = renderArch(<Architecture architecture={NET} />);
 
   // A raw DOM .focus() call (unlike userEvent's helpers) isn't routed through
   // Testing Library's act-wrapped event dispatch, so React 19 won't flush the
@@ -210,7 +224,7 @@ test('a legend appears only when the record has an external node', () => {
   // now appends "(third-party)" to external nodes' names in the figcaption
   // too (see A7), so a loose match would ambiguously hit both that hidden
   // caption and the legend itself.
-  render(<Architecture architecture={NET} />);
+  renderArch(<Architecture architecture={NET} />);
   expect(screen.getByText('Dashed — third-party service')).toBeInTheDocument();
 
   const noExternal = {
@@ -220,7 +234,7 @@ test('a legend appears only when the record has an external node', () => {
     ],
     edges: [['x', 'y']],
   };
-  render(<Architecture architecture={noExternal} />);
+  renderArch(<Architecture architecture={noExternal} />);
   expect(screen.queryAllByText('Dashed — third-party service')).toHaveLength(1);
 });
 
@@ -270,7 +284,7 @@ describe('scale-to-fit rendering', () => {
   });
 
   test('renders at scale 1 when no ResizeObserver exists (jsdom, no polyfill)', () => {
-    const { container } = render(<Architecture architecture={RECORD} />);
+    const { container } = renderArch(<Architecture architecture={RECORD} />);
     const stage = container.querySelector('.arch-stage');
     expect(stage.style.transform).toContain('scale(1)');
   });
@@ -280,7 +294,7 @@ describe('scale-to-fit rendering', () => {
       observe() {}
       disconnect() {}
     };
-    const { container } = render(<Architecture architecture={RECORD} />);
+    const { container } = renderArch(<Architecture architecture={RECORD} />);
     expect(container.querySelector('.arch-stage').style.transform).toContain('scale(1)');
   });
 
@@ -305,7 +319,7 @@ describe('scale-to-fit rendering', () => {
       height: 4000,
     });
 
-    const { container } = render(
+    const { container } = renderArch(
       <div className="arch-frame">
         <Architecture architecture={RECORD} />
       </div>
@@ -340,7 +354,7 @@ describe('scale-to-fit rendering', () => {
       height: 10,
     });
 
-    const { container } = render(
+    const { container } = renderArch(
       <div className="arch-frame">
         <Architecture architecture={RECORD} />
       </div>

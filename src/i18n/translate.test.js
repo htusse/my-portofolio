@@ -34,6 +34,42 @@ describe('translate', () => {
   });
 });
 
+describe('plural selection', () => {
+  const dict = { 'x_one': '{count} file', 'x_other': '{count} files' };
+
+  test('a count of 1 selects the English _one form', () => {
+    expect(translate(dict, 'x', { count: 1 })).toBe('1 file');
+  });
+
+  test('a count other than 1 selects the English _other form', () => {
+    expect(translate(dict, 'x', { count: 5 })).toBe('5 files');
+  });
+
+  test('falls back to _other when the exact category is missing', () => {
+    // English's plural rules never select "few", so a catalog with only
+    // _other still has to resolve a count of 3.
+    const otherOnly = { 'y_other': '{count} things' };
+    expect(translate(otherOnly, 'y', { count: 3 })).toBe('3 things');
+  });
+
+  test('a vars object without a numeric count behaves exactly as before', () => {
+    expect(translate({ 'a11y.openProject': 'Ouvrir {title}' }, 'a11y.openProject', { title: 'Vaya X' }))
+      .toBe('Ouvrir Vaya X');
+    // count present but not a number must not trigger plural selection either
+    expect(translate({ 'z': 'Count: {count}' }, 'z', { count: 'many' })).toBe('Count: many');
+  });
+
+  test('an Arabic count selects a category English never uses, and falls back to _other when the locale has not supplied it', () => {
+    // Arabic n=3 falls in the "few" category (n % 100 is 3..10) — a category
+    // that has no English analogue at all.
+    const withFew = { 'w_few': 'قليل {count}', 'w_other': 'كثير {count}' };
+    expect(translate(withFew, 'w', { count: 3 }, 'ar')).toBe('قليل 3');
+
+    const withoutFew = { 'w_other': 'كثير {count}' };
+    expect(translate(withoutFew, 'w', { count: 3 }, 'ar')).toBe('كثير 3');
+  });
+});
+
 describe('the English catalog', () => {
   test('has a ui section and no empty strings', () => {
     expect(Object.keys(en.ui).length).toBeGreaterThan(0);

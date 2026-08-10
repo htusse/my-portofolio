@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { architectureLayout } from '../architectureLayout';
+import { useT } from '../i18n';
 import './Architecture.css';
 
 /**
@@ -45,28 +46,38 @@ export const fitScale = (frameWidth, frameHeight, diagramWidth, diagramHeight) =
 // it can never drift from the picture. External nodes are marked inline —
 // the dashed border is a purely visual convention otherwise, with no way for
 // a screen-reader user to learn it applies to a given node.
-const nameOf = (node) => (node.kind === 'external' ? `${node.label} (third-party)` : node.label);
+//
+// Module-level pure functions have no hook access, so `t` is threaded in as a
+// parameter rather than called via useT() here — the caller (the component,
+// or a test binding `translate` directly) owns which catalog resolves.
+const nameOf = (node, t) => (node.kind === 'external' ? t('arch.external', { label: node.label }) : node.label);
 
-export const describeArchitecture = (architecture) => {
+export const describeArchitecture = (architecture, t) => {
   const labelOf = new Map();
   architecture.layers.forEach((layer) =>
-    layer.nodes.forEach((node) => labelOf.set(node.id, nameOf(node)))
+    layer.nodes.forEach((node) => labelOf.set(node.id, nameOf(node, t)))
   );
 
+  // Joiners ('. ', '; ', ', ') are punctuation, not translated text — they
+  // hold the composed sentence together the same way in every language.
   const layers = architecture.layers
-    .map((layer) => `${layer.label}: ${layer.nodes.map(nameOf).join(', ')}`)
+    .map((layer) =>
+      t('arch.layer', { label: layer.label, nodes: layer.nodes.map((node) => nameOf(node, t)).join(', ') })
+    )
     .join('. ');
 
   const edges = architecture.edges
-    .map(([from, to, label]) =>
-      `${labelOf.get(from)} to ${labelOf.get(to)}${label ? ` over ${label}` : ''}`
-    )
+    .map(([from, to, label]) => {
+      const vars = { from: labelOf.get(from), to: labelOf.get(to), label };
+      return label ? t('arch.edgeLabelled', vars) : t('arch.edge', vars);
+    })
     .join('; ');
 
-  return `Architecture diagram. ${layers}. Connections: ${edges}.`;
+  return t('arch.caption', { layers, edges });
 };
 
 const Architecture = ({ architecture }) => {
+  const t = useT();
   // useId produces ":r1:", which is a legal id but breaks url(#…) parsing.
   const markerId = `arch-arrow-${useId().replace(/:/g, '')}`;
   const { width, height, nodes, labels, edges } = architectureLayout(architecture);
@@ -262,7 +273,7 @@ const Architecture = ({ architecture }) => {
               onBlur={() => setHovered(null)}
               onClick={() => setPinned((current) => (current === node.id ? null : node.id))}
               aria-pressed={pinned === node.id}
-              title={`Highlight what ${node.label} connects to`}
+              title={t('a11y.highlightConnections', { node: node.label })}
             >
               {node.label}
             </button>
@@ -271,10 +282,10 @@ const Architecture = ({ architecture }) => {
       </div>
 
       {nodes.some((node) => node.kind === 'external') && (
-        <p className="arch-legend">Dashed — third-party service</p>
+        <p className="arch-legend">{t('arch.legend')}</p>
       )}
 
-      <figcaption className="arch-caption">{describeArchitecture(architecture)}</figcaption>
+      <figcaption className="arch-caption">{describeArchitecture(architecture, t)}</figcaption>
     </figure>
   );
 };

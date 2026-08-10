@@ -110,13 +110,13 @@ const pad = (n) => String(n).padStart(2, "0");
 
 // Stack names are the site's cross-reference: click one anywhere and the grid
 // narrows to the work it was used on. Selected chips read as selected.
-const TechChip = ({ tech, onSelect, active }) => (
+const TechChip = ({ tech, onSelect, active, t }) => (
   <button
     type="button"
     className={`chip chip-btn ${active ? "is-active" : ""}`}
     onClick={() => onSelect(tech)}
     aria-pressed={active}
-    title={active ? `Stop filtering by ${tech}` : `Filter by ${tech}`}
+    title={t(active ? 'a11y.stopFilteringByTech' : 'a11y.filterByTech', { tech })}
   >
     {tech}
   </button>
@@ -267,10 +267,10 @@ const Projects = () => {
     if (!links) return null;
 
     const items = [
-      { key: "website", href: links.website, icon: <FaGlobe />, label: "Live site" },
-      { key: "appStore", href: links.appStore, icon: <FaApple />, label: "App Store" },
-      { key: "playStore", href: links.playStore, icon: <FaGooglePlay />, label: "Play Store" },
-      { key: "github", href: links.github, icon: <FaGithub />, label: "Source" },
+      { key: "website", href: links.website, icon: <FaGlobe />, label: t('projects.linkWebsite') },
+      { key: "appStore", href: links.appStore, icon: <FaApple />, label: t('projects.linkAppStore') },
+      { key: "playStore", href: links.playStore, icon: <FaGooglePlay />, label: t('projects.linkPlayStore') },
+      { key: "github", href: links.github, icon: <FaGithub />, label: t('projects.linkSource') },
     ].filter((item) => item.href);
 
     if (items.length === 0) return null;
@@ -378,7 +378,7 @@ const Projects = () => {
               <button
                 className="featured-media"
                 onClick={() => openProjectModal(featured)}
-                aria-label={`View details for ${featured.title}`}
+                aria-label={t('projects.viewDetails', { title: featured.title })}
               >
                 {renderCollage(featured)}
               </button>
@@ -412,6 +412,7 @@ const Projects = () => {
                       tech={tech}
                       onSelect={toggleTech}
                       active={techFilters.includes(tech)}
+                      t={t}
                     />
                   ))}
                   {featured.technologies.length > 6 && (
@@ -511,7 +512,7 @@ const Projects = () => {
                       type="button"
                       className="tech-pill-clear"
                       onClick={() => toggleTech(tech)}
-                      aria-label={`Stop filtering by ${tech}`}
+                      aria-label={t('a11y.stopFilteringByTech', { tech })}
                     >
                       <FaTimes />
                     </button>
@@ -526,10 +527,10 @@ const Projects = () => {
                 >
                   {stackOpen ? <FaTimes /> : <FaPlus />}
                   {stackOpen
-                    ? "Close list"
+                    ? t('projects.stackClose')
                     : techFilters.length > 0
-                    ? "Add another"
-                    : "Choose technologies"}
+                    ? t('projects.stackAddAnother')
+                    : t('projects.stackChoose')}
                 </button>
               </div>
 
@@ -560,8 +561,10 @@ const Projects = () => {
 
           <div className="filters-foot">
             <span className="filters-count" aria-live="polite">
-              {pad(filteredProjects.length)}{" "}
-              {filteredProjects.length === 1 ? "project" : "projects"}
+              {t('projects.resultCount', {
+                count: filteredProjects.length,
+                display: pad(filteredProjects.length),
+              })}
             </span>
             {hasFilters && (
               <button type="button" className="filters-clear" onClick={clearFilters}>
@@ -578,8 +581,8 @@ const Projects = () => {
             <p className="projects-empty-title">{t('projects.empty')}</p>
             <p className="projects-empty-hint">
               {techFilters.length > 1
-                ? "Projects have to carry every technology you pick — try removing one."
-                : "Try a broader search, or a different type."}
+                ? t('projects.emptyHintTech')
+                : t('projects.emptyHintSearch')}
             </p>
             <button type="button" className="btn btn-ghost" onClick={clearFilters}>
               {t('projects.clearAllFilters')}
@@ -597,7 +600,7 @@ const Projects = () => {
               <button
                 className="card-media"
                 onClick={() => openProjectModal(project)}
-                aria-label={`View details for ${project.title}`}
+                aria-label={t('projects.viewDetails', { title: project.title })}
               >
                 <ProjectImage
                   src={project.images?.[0]}
@@ -625,6 +628,7 @@ const Projects = () => {
                       tech={tech}
                       onSelect={toggleTech}
                       active={techFilters.includes(tech)}
+                      t={t}
                     />
                   ))}
                   {project.technologies.length > 3 && (
@@ -704,7 +708,11 @@ const Projects = () => {
                         <div className="modal-stage">
                           <ModalImage
                             src={selectedProject.images[currentImageIndex]}
-                            alt={`${selectedProject.title} — ${currentImageIndex + 1} of ${selectedProject.images.length}`}
+                            alt={t('a11y.imageAlt', {
+                              title: selectedProject.title,
+                              index: currentImageIndex + 1,
+                              total: selectedProject.images.length,
+                            })}
                             title={selectedProject.title}
                           />
 
@@ -738,7 +746,7 @@ const Projects = () => {
                                 key={img}
                                 className={`modal-thumbnail ${currentImageIndex === idx ? "active" : ""}`}
                                 onClick={() => setCurrentImageIndex(idx)}
-                                aria-label={`Show image ${idx + 1}`}
+                                aria-label={t('a11y.showImage', { index: idx + 1 })}
                               >
                                 <img
                                   src={img}
@@ -791,6 +799,7 @@ const Projects = () => {
                             tech={tech}
                             onSelect={toggleTechFromModal}
                             active={techFilters.includes(tech)}
+                            t={t}
                           />
                         ))}
                       </div>

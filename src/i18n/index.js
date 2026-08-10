@@ -113,7 +113,7 @@ export function I18nProvider({ children }) {
     if (isLanguageCode(code)) setLangState(code);
   }, []);
 
-  const t = useCallback((key, vars) => translate(dict?.ui, key, vars), [dict]);
+  const t = useCallback((key, vars) => translate(dict?.ui, key, vars, lang), [dict, lang]);
 
   const value = useMemo(
     () => ({ lang, setLanguage, languages: LANGUAGES, dict, t, dir: dirFor(lang) }),

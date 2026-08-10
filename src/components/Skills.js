@@ -74,7 +74,7 @@ const Skills = () => {
                           type="button"
                           className="skill-chip is-linkable"
                           onClick={() => filterByTech(skill.name)}
-                          title={`Show projects built with ${skill.name}`}
+                          title={t('a11y.showProjectsWith', { skill: skill.name })}
                         >
                           {inner}
                         </button>
