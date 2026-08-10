@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Herve Tusse – Ingénieur Full Stack</title>
+<style>
+  @font-face {
+    font-family: 'Work Sans';
+    src: url('fonts/WorkSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Work Sans';
+    src: url('fonts/WorkSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Work Sans';
+    src: url('fonts/WorkSans-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @page {
+    size: A4;
+    margin: 25pt 39.68pt 34pt 39.68pt;
+  }
+
+  :root {
+    --accent: #40E68E;
+    --ink: #000000;
+    --muted: #666666;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 10pt;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  /* ---------- header ---------- */
+  .name-line {
+    display: flex;
+    align-items: baseline;
+    gap: 15.7pt;
+  }
+  .name {
+    font-size: 27.5pt;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .role {
+    font-size: 18.15pt;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .contacts {
+    margin-top: 5.6pt;
+    display: flex;
+    flex-direction: column;
+    gap: 5.85pt;          /* 20.25pt pitch − 14.4pt icon */
+  }
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 6.9pt;
+    height: 14.4pt;
+  }
+  .contact svg { flex: none; }
+  .contact span { line-height: 1; }
+
+  .summary { margin-top: 21.3pt; }
+
+  /* ---------- sections ---------- */
+  .section { margin-top: 22.4pt; }
+  .section-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    letter-spacing: 0.45pt;
+    text-transform: uppercase;
+    line-height: 1.2;
+    padding-bottom: 0.7pt;
+    border-bottom: 1.8pt solid var(--accent);
+    margin-bottom: 9pt;
+    break-after: avoid;
+  }
+
+  /* ---------- two-column entries ---------- */
+  .entry {
+    display: flex;
+    gap: 12.5pt;
+    margin-bottom: 13pt;
+    break-inside: avoid;
+  }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-main { width: 390pt; }
+  .entry-meta {
+    flex: 1;
+    text-align: right;
+    line-height: 1.35;
+  }
+
+  .entry-title {
+    font-size: 11.5pt;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .entry-title em {
+    font-weight: 400;
+    font-style: italic;
+  }
+  .link-icon {
+    display: inline-block;
+    vertical-align: 0.4pt;
+    margin-left: 2.6pt;
+  }
+
+  ul { list-style: none; }
+  li {
+    position: relative;
+    padding-left: 9pt;
+  }
+  li + li { margin-top: 4.5pt; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 1.5pt;
+    top: 5.2pt;
+    width: 2.4pt;
+    height: 2.4pt;
+    background: #1a1a1a;
+  }
+
+  /* ---------- skills / languages ---------- */
+  .inline-list { line-height: 1.7; }
+  .inline-list .sep {
+    display: inline-block;
+    width: 2.4pt;
+    height: 2.4pt;
+    background: #1a1a1a;
+    vertical-align: 2.2pt;
+    margin: 0 5.2pt;
+  }
+  .lang-name { font-weight: 700; }
+  .lang-level { color: var(--muted); }
+
+  /* ---------- projects ---------- */
+  .sub-head {
+    font-weight: 700;
+    margin-top: 6.5pt;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="name-line">
+      <span class="name">Herve Tusse</span>
+      <span class="role">Ingénieur Full Stack</span>
+    </div>
+
+    <div class="contacts">
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><path d="M3 4.6h8v4.8H3z" fill="none" stroke="#fff" stroke-width="1.05" stroke-linejoin="round"/><path d="M3.2 4.9 7 7.6l3.8-2.7" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>hervetusse@gmail.com</span>
+      </div>
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><path d="M4.9 3.4c.4 0 .6.2.8.6l.5 1.2c.1.4 0 .7-.3.9l-.5.4c.4.9 1.1 1.6 2.1 2.1l.4-.5c.2-.3.5-.4.9-.3l1.2.5c.4.2.6.4.6.8v1c0 .5-.4.9-.9.8C6.4 10.5 3.5 7.6 3.1 4.3c0-.5.3-.9.8-.9h1z" fill="#fff"/></svg>
+        <span>+27641704892</span>
+      </div>
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><path d="M7 2.9c1.7 0 3 1.3 3 3 0 2.1-3 5.2-3 5.2s-3-3.1-3-5.2c0-1.7 1.3-3 3-3z" fill="#fff"/><circle cx="7" cy="5.9" r="1.1" fill="#40E68E"/></svg>
+        <span>Pretoria, Gauteng, 0081, Afrique du Sud</span>
+      </div>
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><path d="M7 2.6a4.4 4.4 0 0 0-1.4 8.6c.2 0 .3-.1.3-.3v-.8c-1.2.3-1.5-.5-1.5-.5-.2-.5-.5-.7-.5-.7-.4-.3 0-.3 0-.3.5 0 .7.5.7.5.4.7 1.1.5 1.4.4 0-.3.2-.5.3-.6-1-.1-2-.5-2-2.2 0-.5.2-.9.5-1.2 0-.1-.2-.6 0-1.2 0 0 .4-.1 1.3.5a4.3 4.3 0 0 1 2.3 0c.9-.6 1.3-.5 1.3-.5.2.6 0 1.1 0 1.2.3.3.5.7.5 1.2 0 1.7-1 2.1-2 2.2.2.1.3.4.3.9v1.3c0 .2.1.3.3.3A4.4 4.4 0 0 0 7 2.6z" fill="#fff"/></svg>
+        <span>https://github.com/htusse</span>
+      </div>
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><path d="M6.1 7.9a1.8 1.8 0 0 0 2.7.2l1.1-1.1a1.8 1.8 0 0 0-2.6-2.6l-.6.6" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/><path d="M7.9 6.1a1.8 1.8 0 0 0-2.7-.2L4.1 7a1.8 1.8 0 0 0 2.6 2.6l.6-.6" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/></svg>
+        <span>https://my-portofolio-5u1j.onrender.com/</span>
+      </div>
+      <div class="contact">
+        <svg width="19.2" height="19.2" viewBox="0 0 14 14"><rect width="14" height="14" rx="3.2" fill="#40E68E"/><rect x="3.4" y="5.5" width="1.6" height="5.1" fill="#fff"/><circle cx="4.2" cy="3.9" r="1" fill="#fff"/><path d="M6.2 5.5h1.5v.7c.3-.5.8-.8 1.5-.8 1.2 0 1.9.7 1.9 2.1v3.1H9.5V7.8c0-.7-.3-1-.8-1s-.9.4-.9 1.1v2.7H6.2V5.5z" fill="#fff"/></svg>
+        <span>https://www.linkedin.com/in/herve-tusse-8a2479177/</span>
+      </div>
+    </div>
+
+    <p class="summary">Ingénieur Full Stack fort de plusieurs années d'expérience complète en développement frontend, backend et mobile, avec un solide historique de livraison d'applications prêtes pour la production.</p>
+  </header>
+
+  <!-- ============ EXPÉRIENCE ============ -->
+  <section class="section">
+    <h2 class="section-title">Expérience professionnelle</h2>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Responsable technique, <em>XCELLENCETECH (PTY) LTD</em><svg class="link-icon" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="#555" stroke-width="1"><path d="M4 1H1v8h8V6"/><path d="M6 1h3v3M9 1 5 5"/></svg></div>
+        <ul>
+          <li>Développer et maintenir des applications mobiles full-stack avec React Native et des services backend Node.js</li>
+          <li>Concevoir et intégrer des API REST pour une communication fluide frontend-backend</li>
+          <li>Gérer les déploiements Linux et optimiser les performances applicatives</li>
+          <li>Mettre en place une authentification sécurisée via JWT et OAuth</li>
+          <li>Collaborer avec les équipes et mener des revues de code approfondies</li>
+          <li>Gérer le processus de déploiement complet : configuration des serveurs et migrations de bases de données</li>
+        </ul>
+      </div>
+      <div class="entry-meta">
+        11/2024 – Aujourd'hui<br>
+        Pretoria, Gauteng,<br>Afrique du Sud
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Ingénieur Full Stack, <em>Ganitech</em><svg class="link-icon" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="#555" stroke-width="1"><path d="M4 1H1v8h8V6"/><path d="M6 1h3v3M9 1 5 5"/></svg></div>
+        <ul>
+          <li>Développé des applications web et mobiles responsives avec React Native et des frameworks JavaScript modernes</li>
+          <li>Développé des services backend Node.js et intégré des API REST pour la synchronisation des données</li>
+          <li>Optimisé les performances, avec 40 % de gain sur les temps de chargement</li>
+          <li>Réalisé des migrations de bases de données et optimisé les requêtes SQL</li>
+          <li>Géré les déploiements Linux et configuré les services de messagerie</li>
+          <li>Collaboré avec les équipes UX/UI sur des interfaces multi-écrans</li>
+        </ul>
+      </div>
+      <div class="entry-meta">
+        10/2022 – 10/2024<br>
+        Randburg, Gauteng,<br>Afrique du Sud
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Ingénieur Full Stack, <em>Naskisoft</em><svg class="link-icon" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="#555" stroke-width="1"><path d="M4 1H1v8h8V6"/><path d="M6 1h3v3M9 1 5 5"/></svg></div>
+        <ul>
+          <li>Développé des applications responsives pour le secteur financier</li>
+          <li>Intégré l'authentification sécurisée (JWT, Firebase) sur mobile</li>
+          <li>Mis en œuvre des API REST pour le traitement des données en temps réel</li>
+          <li>Appliqué les bonnes pratiques de sécurité mobile aux données sensibles</li>
+          <li>Collaboré avec les équipes backend pour optimiser les API côté mobile</li>
+          <li>Géré les migrations de bases de données et les stratégies d'indexation</li>
+        </ul>
+      </div>
+      <div class="entry-meta">
+        02/2021 – 09/2022<br>
+        Pretoria, Gauteng,<br>Afrique du Sud
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMATION ============ -->
+  <section class="section">
+    <h2 class="section-title">Formation</h2>
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Diplôme d'études secondaires, <em>Dansa international college</em></div>
+      </div>
+      <div class="entry-meta">01/2014 – 01/2015</div>
+    </div>
+  </section>
+
+  <!-- ============ COMPÉTENCES ============ -->
+  <section class="section">
+    <h2 class="section-title">Compétences clés</h2>
+    <div class="inline-list">
+      React Native<i class="sep"></i>NativeScript<i class="sep"></i>JavaScript<i class="sep"></i>TypeScript<i class="sep"></i>Git<i class="sep"></i>Node.js<i class="sep"></i>Firebase<i class="sep"></i>Express.js<i class="sep"></i>MySQL<i class="sep"></i>PostgreSQL<i class="sep"></i>MongoDB<i class="sep"></i>Développement d'API REST<i class="sep"></i>JWT<i class="sep"></i>OAuth<i class="sep"></i>React js<i class="sep"></i>Angular<i class="sep"></i>HTML5<i class="sep"></i>CSS3<i class="sep"></i>Développement mobile-first<i class="sep"></i>Linux<i class="sep"></i>AWS<i class="sep"></i>n8n<i class="sep"></i>Next js<i class="sep"></i>Strapi
+    </div>
+  </section>
+
+  <!-- ============ LANGUES ============ -->
+  <section class="section">
+    <h2 class="section-title">Langues</h2>
+    <div class="inline-list">
+      <span class="lang-name">Anglais</span> <span class="lang-level">(Courant)</span><i class="sep"></i><span class="lang-name">Français</span> <span class="lang-level">(Langue maternelle)</span>
+    </div>
+  </section>
+
+  <!-- ============ PROJETS ============ -->
+  <section class="section">
+    <h2 class="section-title">Projets</h2>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Equity Bank Data Portal</div>
+        <p>Application web permettant le traitement à distance des demandes de cartes de crédit au Congo, offrant un accès mondial aux citoyens congolais.</p>
+        <div class="sub-head">Points forts</div>
+        <ul>
+          <li>Permet aux citoyens congolais de demander une carte de crédit depuis n'importe où dans le monde</li>
+          <li>Supprime les contraintes géographiques et favorise l'inclusion financière</li>
+          <li>Satisfaction des utilisateurs améliorée grâce à la prise en charge multilingue</li>
+        </ul>
+        <div class="sub-head">Technologies</div>
+        <div>Angular 7, Java Spring Boot, MongoDB, MySQL, JWT, Firebase</div>
+      </div>
+      <div class="entry-meta">01/2021 – 01/2022</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">JOJ Mobile App, <em>application de festival</em><svg class="link-icon" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="#555" stroke-width="1"><path d="M4 1H1v8h8V6"/><path d="M6 1h3v3M9 1 5 5"/></svg></div>
+        <p>Application mobile pour les festivaliers, offrant des informations à jour sur la programmation et les horaires, disponible sur le Play Store et l'App Store.</p>
+        <div class="sub-head">Points forts</div>
+        <ul>
+          <li>Programmation et horaires détaillés, avec mises à jour en temps réel</li>
+          <li>Fonctionnalités engageantes : programmes personnalisés et cartes interactives</li>
+          <li>Expérience et satisfaction améliorées pour les festivaliers</li>
+        </ul>
+        <div class="sub-head">Technologies</div>
+        <div>React Native, Firebase, Node.js, Howler API</div>
+      </div>
+      <div class="entry-meta">10/2022 – 12/2023</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Cricut Ambassador App, <em>plateforme de gestion d'ambassadeurs</em></div>
+        <p>Plateforme complète de gestion d'ambassadeurs multi-pays pour Cricut, intégrant gamification, modules de formation, planification de démonstrations, portefeuille numérique avec intégration bancaire et classements en temps réel en Afrique du Sud, au Moyen-Orient, en Israël et en Turquie.</p>
+        <div class="sub-head">Points forts</div>
+        <ul>
+          <li>Prise en charge multi-pays : portefeuille et versements pour 4 marchés</li>
+          <li>Gamification complète : défis, classements et récompenses par paliers</li>
+          <li>Formation intégrée : modules vidéo, quiz et suivi des certifications</li>
+          <li>Planification de démonstrations avec vérification GPS et système de binômes pour la coordination des événements</li>
+          <li>Portefeuille numérique avec intégration bancaire pour le versement des commissions et l'achat de produits</li>
+          <li>Notifications push en temps réel et mises à jour OTA via Expo</li>
+        </ul>
+        <div class="sub-head">Technologies</div>
+        <div>React Native, Strapi CMS, Firebase, Sentry, API multi-régions, notifications push, géolocalisation</div>
+      </div>
+      <div class="entry-meta">10/2024 – 03/2025</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">Secret Sale – Plateforme e-commerce,<br><em>solution e-commerce full-stack</em><svg class="link-icon" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="#555" stroke-width="1"><path d="M4 1H1v8h8V6"/><path d="M6 1h3v3M9 1 5 5"/></svg></div>
+        <p>Plateforme e-commerce multi-services de niveau entreprise, construite sur MedusaJS v2, comprenant une boutique client, un système de point de vente, la gestion des campagnes et un traitement complet des commandes avec plusieurs intégrations de paiement.</p>
+        <div class="sub-head">Points forts</div>
+        <ul>
+          <li>Solution e-commerce complète avec un backend MedusaJS v2 et une boutique Next.js 15</li>
+          <li>Interface d'administration point de vente avec gestion des commandes et impression d'étiquettes</li>
+          <li>Intégration de plusieurs passerelles de paiement (Stripe, PayFast, paiements manuels)</li>
+          <li>Recherche produit avancée grâce à l'intégration Meilisearch</li>
+          <li>Gestion en masse des produits avec import/export CSV</li>
+          <li>Prise en charge des expéditions partielles avec suivi au niveau de l'article</li>
+        </ul>
+        <div class="sub-head">Technologies</div>
+        <div>Next.js 15, MedusaJS v2, TypeScript, PostgreSQL, Redis, Meilisearch, Docker, TailwindCSS, Shadcn UI</div>
+      </div>
+      <div class="entry-meta">08/2025 – 09/2025</div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATS ============ -->
+  <section class="section">
+    <h2 class="section-title">Certificats</h2>
+    <div class="entry">
+      <div class="entry-main">
+        <div class="entry-title">AWS Certified Cloud Practitioner</div>
+        <div>Amazon Web Services Training and Certification</div>
+      </div>
+      <div class="entry-meta"></div>
+    </div>
+  </section>
+
+</body>
+</html>
