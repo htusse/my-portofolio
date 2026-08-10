@@ -951,12 +951,15 @@
     display: none;
   }
 
-  /* Index's 900px --container-w squeezes the header enough that "Herve
-     Tusse" wraps across two lines inside the 68px bar. white-space is a
-     deliberate addition to the allowlist here — it's a typographic layout
-     property (how text occupies its box), not a colour or font choice. */
-  :root[data-theme="index"] .wordmark-name {
-    white-space: nowrap;
+  /* Index runs a 900px --container-w, so its header bar is ~280px narrower
+     than every other row theme's at the same window width — narrow enough
+     that dropping .contact-links above is not enough once "Herve Tusse" is
+     held on one line (measured: 57-65px of clipping from 1100px up, at every
+     width, because the bar stops growing with the window). The CV button goes
+     too. It is the same trade App.css already makes below 960px, made
+     permanent here: the CV stays reachable from the hero and the footer. */
+  :root[data-theme="index"] .header-cv {
+    display: none;
   }
 
   /* --- Gallery — the default header. Distinction is the two-column image
@@ -1004,6 +1007,15 @@
     padding-left: 0;
     border-left: 0;
     row-gap: 0.75rem;
+  }
+
+  /* App.css drops .contact-links below 1200px, where a row header runs out of
+     width. Console has no row to run out of — its header is a 216px rail with
+     the links on their own line — so the crowding that rule answers never
+     happens here, and hiding them would only thin out the rail on every
+     window narrower than 1200px. */
+  :root[data-theme="console"] .contact-links {
+    display: flex;
   }
 
   /* The progress bar tracks the bottom edge of a horizontal header; on a rail

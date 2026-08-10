@@ -906,8 +906,19 @@
   to { opacity: 1; }
 }
 
+/* display: flex is load-bearing, not decoration. The modal's height is
+   `auto` clamped by max-height, and a grid child of such a parent still sizes
+   its own row track to its content — so .modal-details-section grew to its
+   full 1044-1208px, overflowed the 780px box, and was silently cut off by the
+   overflow: hidden below with no way to scroll to the rest (measured in
+   Chrome across every theme). A flex column is the one layout that resolves
+   the clamp for its children: the item shrinks to the clamped height, and
+   from there `overflow-y: auto` on the details column finally has something
+   to scroll. */
 .project-modal {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(1060px, 100%);
   max-height: min(780px, 90vh);
   background: var(--card);
@@ -944,10 +955,18 @@
   border-color: var(--ink);
 }
 
+/* The height now comes from the flex parent rather than a second copy of the
+   same max-height, which is what let the two disagree. min-height: 0 lets this
+   item shrink to the clamped height instead of standing at its content size,
+   and the explicit minmax(0, 1fr) row passes that definite height down: an
+   `auto` row track would size to content again and re-open the clipping one
+   level lower. */
 .modal-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  max-height: min(780px, 90vh);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
 }
 
 /* The Architecture tab holds a diagram, not a photo — it doesn't need half
@@ -962,8 +981,26 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  /* Same reason as .modal-content's: without it this column stands at the
+     height of whatever it holds and the .arch-frame inside it never scrolls. */
+  min-height: 0;
   background: var(--media-bed);
   border-right: var(--rule-w) solid var(--rule);
+}
+
+/* --media-bed is deliberately white in every theme because a screenshot is
+   itself white and a tinted bed would frame it (see App.css). The
+   Architecture tab is the one thing in this column that is not a screenshot:
+   it is drawn entirely from palette tokens, and its nodes are filled with
+   --card. On Paper --card is #ffffff, identical to the bed, which is why the
+   diagram has always looked right there — the nodes sit in the panel and only
+   their coloured hairline borders show. Every other theme paints dark or
+   tinted --card nodes onto that forced-white bed, so the diagram reads as a
+   foreign object pasted into the modal instead of part of it, and the wire
+   hues (tuned for the theme's own ground) wash out.
+   Putting the diagram on --card restores Paper's relationship in all ten. */
+.modal-content.is-arch .modal-image-section {
+  background: var(--card);
 }
 
 .modal-stage {
@@ -1129,10 +1166,19 @@
     grid-template-columns: 1fr;
   }
 
+  /* One column, and the whole modal scrolls as a single document rather than
+     each panel scrolling inside its own clamped box — so every constraint the
+     desktop layout adds above is unwound here, not just the column count. */
   .modal-content,
   .modal-content.is-arch {
     grid-template-columns: 1fr;
-    max-height: none;
+    grid-template-rows: auto;
+    flex: none;
+    min-height: auto;
+  }
+
+  .modal-details-section {
+    overflow: visible;
   }
 
   .modal-image-section {
@@ -1232,6 +1278,11 @@
    squashing it. At the sizes the data tests allow it should never need to. */
 .arch-frame {
   flex: 1;
+  /* Lets the frame shrink to the modal's clamped height so `overflow: auto`
+     engages. Without it the frame stood at the diagram's full height, pushed
+     the legend below the modal's bottom edge, and left the diagram itself
+     stranded off-centre with dead space above it. */
+  min-height: 0;
   display: grid;
   place-items: safe center;
   overflow: auto;

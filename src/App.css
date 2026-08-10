@@ -517,6 +517,9 @@ p {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
+  /* The name is a wordmark, not prose — it stays on one line in every theme
+     and at every width rather than breaking across the header bar. */
+  white-space: nowrap;
 }
 
 /* --- Nav --- */
@@ -835,6 +838,30 @@ p {
   .contact-info {
     padding-left: 0.75rem;
     margin-left: 0.25rem;
+  }
+}
+
+/* The desktop tight band — wide enough that the header is still a row, narrow
+   enough that the row does not fit once .wordmark-name is held on one line.
+   Measured at 781px: wordmark 126 + nav 317 + contact-info 298 + three 16px
+   gaps = 789 against 719 of usable width. The bar already overflowed across
+   this range while the name still wrapped (2-28px depending on theme and
+   width); one line turns that into 9-71px, so the space has to come from
+   somewhere. .contact-links is the redundant piece — email, phone and the
+   profile links all appear again in the hero and the footer — so it drops out
+   first, exactly as .header-cv already does above.
+
+   Bounds are both fractional, and both butt against a neighbouring block
+   rather than standing on their own: 780.02px against the mobile block below
+   (where the icons return, the drawer having taken the nav out of the bar),
+   1199.98px against nothing — measured, that is where --container-w's 1180px
+   ceiling finally leaves room for the icons alongside a one-line name in every
+   row-header theme (paper/terminal at 1100px still clip by 9-20px, at 1200px
+   by nothing). Console opts back out in theme.css: its header is a rail, not a
+   row, so it never had this problem to fix. */
+@media (min-width: 780.02px) and (max-width: 1199.98px) {
+  .contact-links {
+    display: none;
   }
 }
 

@@ -265,9 +265,21 @@ button.arch-node:focus-visible {
     initial-value: 0deg;
   }
 
+  /* The --card layer under the tint is load-bearing, not a belt-and-braces
+     duplicate of .arch-node's own background — the shorthand here replaces
+     that, so without it nothing opaque is left in the padding box.
+     --layer-tint is an opaque hex on Paper and rgba(…, 0.10–0.14) in the
+     other nine themes, and the arc is only confined to the border ring
+     because the padding-box layer hides the rest of the conic gradient. At
+     14% alpha it hid nothing: the gradient flooded the whole node as a blurry
+     blob instead of tracing its edge — the one theme where the effect looked
+     right was the one whose tint happened to be opaque. Compositing the tint
+     over --card here is what the node was always meant to resolve to, and it
+     makes the stack opaque in all ten. */
   .arch-node.is-engaged {
     border-color: transparent;
     background: linear-gradient(var(--layer-tint), var(--layer-tint)) padding-box,
+      linear-gradient(var(--card), var(--card)) padding-box,
       conic-gradient(
           from var(--arch-angle),
           transparent 0deg,
