@@ -108,8 +108,18 @@
 }
 
 /* On a narrow header there is no room for both the globe and the code, and
-   the globe alone still identifies the control. */
-@media (max-width: 900px) {
+   the globe alone still identifies the control.
+
+   This collapses earlier than the shared 900px breakpoint that sheds
+   .header-cv and .header-search-kbd: adding this trigger's ~55px pushes
+   .contact-info's right edge past the viewport between roughly 901px and
+   980px (measured: 977px right edge at 960px viewport, 17px of overflow,
+   silently clipped by body's overflow-x: hidden rather than scrollable —
+   it took the GitHub contact link with it). Dropping just the code chip
+   ~25-30px earlier, at 1000px, clears that band without touching
+   header-cv/header-search-kbd, which would remove the CV button for widths
+   where it's still meant to show. */
+@media (max-width: 1000px) {
   .language-code {
     display: none;
   }

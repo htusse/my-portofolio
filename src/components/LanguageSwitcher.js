@@ -70,7 +70,7 @@ function LanguageSwitcher() {
         type="button"
         ref={triggerRef}
         className="language-trigger"
-        aria-haspopup="menu"
+        aria-haspopup="true"
         aria-expanded={open}
         aria-label={t('a11y.language', { label: active.nativeName })}
         onClick={() => setOpen((isOpen) => !isOpen)}
