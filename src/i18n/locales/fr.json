@@ -103,8 +103,8 @@
 
     "arch.legend": "Pointillés — service tiers",
     "arch.external": "{label} (tiers)",
-    "arch.caption": "Diagramme d’architecture. {layers}. Connexions : {edges}.",
-    "arch.layer": "{label} : {nodes}",
+    "arch.caption": "Diagramme d’architecture. {layers}. Connexions : {edges}.",
+    "arch.layer": "{label} : {nodes}",
     "arch.edge": "{from} vers {to}",
     "arch.edgeLabelled": "{from} vers {to} via {label}",
     "a11y.highlightConnections": "Mettre en évidence les connexions de {node}",
@@ -136,7 +136,7 @@
     "palette.openLinkedIn": "Ouvrir LinkedIn",
     "palette.openGitHub": "Ouvrir GitHub",
     "palette.clearFilters": "Effacer les filtres de projets",
-    "palette.empty": "Rien ne correspond à « {query} ». Essayez une technologie, un nom de client, ou « automatisation ».",
+    "palette.empty": "Rien ne correspond à « {query} ». Essayez une technologie, un nom de client, ou « automatisation ».",
     "palette.navigate": "naviguer",
     "palette.select": "sélectionner",
     "palette.toggle": "activer/désactiver",
@@ -144,12 +144,457 @@
     "theme.appearance": "Apparence",
     "theme.colour": "Couleur",
     "theme.layout": "Disposition",
-    "a11y.theme": "Thème : {label}",
+    "a11y.theme": "Thème : {label}",
 
     "language.label": "Langue",
-    "a11y.language": "Langue : {label}",
+    "a11y.language": "Langue : {label}",
 
     "meta.title": "Herve Tusse - Ingénieur logiciel Full Stack",
     "meta.description": "Ingénieur logiciel Full Stack construisant des applications web et mobiles de bout en bout."
+  },
+
+  "projects": {
+    "secret-sale": {
+      "title": "Secret Sale — Plateforme e-commerce",
+      "type": "Solution e-commerce full-stack",
+      "description": "Plateforme e-commerce multi-service de qualité professionnelle construite sur MedusaJS v2, avec une boutique client, un système de point de vente, une gestion des campagnes et un traitement complet des commandes avec plusieurs intégrations de paiement.",
+      "benefits": [
+        "Solution e-commerce complète avec un backend MedusaJS v2 et une boutique Next.js 15",
+        "Interface d’administration du point de vente avec gestion des commandes et impression d’étiquettes",
+        "Plusieurs intégrations de passerelles de paiement (Stripe, PayFast, paiements manuels)",
+        "Recherche produit avancée avec intégration Meilisearch",
+        "Gestion des produits en masse avec import/export CSV",
+        "Prise en charge des expéditions partielles avec suivi article par article"
+      ]
+    },
+    "jaride": {
+      "title": "Jaride — Plateforme multiservices",
+      "type": "Plateforme multiservices WordPress",
+      "description": "Plateforme multiservices complète proposant la réservation de taxi, la livraison de repas, la réservation d’hébergement et des services de fret, avec des systèmes de paiement intégrés et des applications mobiles disponibles.",
+      "benefits": [
+        "Plateforme unifiée pour plusieurs services de transport et de style de vie",
+        "Système de paiement intégré avec fonction d’achat de crédits",
+        "Applications mobiles disponibles sur iOS et Android",
+        "Réservation et suivi en temps réel sur tous les services",
+        "Prise en charge multilingue et moyens de paiement localisés"
+      ]
+    },
+    "jacasa": {
+      "title": "JaCASA — Plateforme d’hébergement",
+      "type": "Plateforme immobilière WordPress",
+      "description": "Plateforme complète d’hébergement et d’immobilier proposant des annonces de biens, une gestion des agents et une fonction de réservation, avec une recherche et des filtres avancés.",
+      "benefits": [
+        "Recherche de biens avancée avec plusieurs filtres et équipements",
+        "Système de réservation intégré pour la location et la vente",
+        "Gestion des agents et des agences avec mise en avant des annonces",
+        "Prise en charge de plusieurs types de biens : appartements, résidences, bureaux et commerces",
+        "Recherche géolocalisée sur plusieurs villes"
+      ]
+    },
+    "jaride-eat": {
+      "title": "Jaride Eat — Plateforme de livraison de repas",
+      "type": "Plateforme de livraison de repas WordPress",
+      "description": "Plateforme de livraison de repas et de restaurants proposant la commande en ligne, la vente à emporter et la livraison d’épicerie, avec un menu classé par catégories et des prix promotionnels.",
+      "benefits": [
+        "Système de commande de repas complet avec options de retrait et de livraison",
+        "Intégration des restaurants et épiceries avec un inventaire en temps réel",
+        "Navigation par catégorie de plats (barbecue, burger, pizza, végétarien, etc.)",
+        "Système de prix promotionnels avec des articles du menu à prix réduit",
+        "Fonction de panier avec gestion des comptes utilisateurs"
+      ]
+    },
+    "esorpa": {
+      "title": "Esorpa Inc — Site institutionnel",
+      "type": "Site institutionnel React",
+      "description": "Site institutionnel moderne construit avec React, avec un design responsive et une présentation professionnelle des services et informations de l’entreprise.",
+      "benefits": [
+        "Design moderne et responsive optimisé pour tous les appareils",
+        "Chargement rapide grâce à l’optimisation React",
+        "Présentation et image de marque professionnelles",
+        "Structure optimisée pour le référencement (SEO)"
+      ]
+    },
+    "rectron-summit": {
+      "title": "Rectron Summit — Application",
+      "type": "Application de gestion d’événement",
+      "description": "Application complète pour le Summit, développée en trois semaines, offrant l’engagement des participants, la mise en réseau et la navigation dans l’événement.",
+      "benefits": [
+        "Expérience participant enrichie grâce à des objectifs et des récompenses",
+        "Mise en réseau facilitée avec le partage de cartes de visite numériques",
+        "Navigation dans l’événement améliorée grâce à un plan interactif",
+        "Communication simplifiée via les notifications et les mises à jour du programme"
+      ]
+    },
+    "comic-con-africa": {
+      "title": "Comic Con Africa",
+      "type": "Application événementielle et de gamification",
+      "description": "Application de gestion d’événement riche en fonctionnalités pour la plus grande convention pop culture d’Afrique, avec gamification (quêtes et chasses au trésor), programme en temps réel, découverte des exposants, scan de QR codes, classements et billetterie intégrée.",
+      "benefits": [
+        "Système de gamification avec quêtes, chasses au trésor et classements compétitifs",
+        "Programme en temps réel avec informations détaillées sur les événements et notifications",
+        "Annuaire des exposants interactif avec profils détaillés et navigation sur le plan",
+        "Scan de QR codes pour les check-ins, les chasses au trésor et le déblocage de contenus exclusifs",
+        "Billetterie intégrée via l’API Howler avec entrée sécurisée par scan",
+        "Prise en charge de zones spéciales, dont KidsCon, StreamerCon et le contenu Otaku"
+      ]
+    },
+    "equity-bank-portal": {
+      "title": "Equity Bank — Portail de données",
+      "type": "Application financière",
+      "description": "Application web pour le traitement à distance des demandes de carte de crédit au Congo, permettant un accès mondial aux citoyens congolais.",
+      "benefits": [
+        "Permet un accès mondial aux demandes de carte de crédit congolaises",
+        "Supprime les limites géographiques et renforce l’inclusion financière",
+        "Satisfaction utilisateur améliorée grâce à la prise en charge multilingue"
+      ]
+    },
+    "cricut-ambassador": {
+      "title": "Cricut — Application ambassadeurs",
+      "type": "Plateforme de gestion des ambassadeurs",
+      "description": "Plateforme complète de gestion des ambassadeurs multi-pays pour Cricut, avec gamification, modules de formation, planification de démonstrations, portefeuille numérique avec intégration bancaire, et classements en temps réel en Afrique du Sud, au Moyen-Orient, en Israël et en Turquie.",
+      "benefits": [
+        "Prise en charge multi-pays avec des systèmes de portefeuille et de paiement propres à chaque région, pour 4 marchés",
+        "Système de gamification complet avec défis, classements et récompenses par paliers",
+        "Plateforme de formation intégrée avec modules vidéo, quiz et suivi des certifications",
+        "Planification des démonstrations avec vérification GPS et système de binômes pour coordonner les événements",
+        "Portefeuille numérique avec intégration bancaire pour le versement des commissions et l’achat de produits",
+        "Notifications push en temps réel et mises à jour OTA via Expo pour une expérience utilisateur fluide"
+      ]
+    },
+    "cricut-wishlist": {
+      "title": "Cricut — Extension liste de souhaits",
+      "type": "Extension WordPress",
+      "description": "Extension WordPress riche en fonctionnalités pour créer et partager des listes de souhaits personnalisées de produits Cricut, avec aperçu en direct, génération de QR codes, intégration aux réseaux sociaux et un tableau de bord d’analyse complet pour l’administration.",
+      "benefits": [
+        "Créateur de liste de souhaits interactif avec aperçu en direct via HTML5 Canvas",
+        "Partage sur les réseaux sociaux avec des balises Open Graph optimisées pour Facebook et Twitter",
+        "Génération de QR codes pour faciliter le partage mobile et la découverte des produits",
+        "Tableau de bord d’administration complet avec suivi des partages et statistiques des listes",
+        "Plusieurs messages et images de fond personnalisables par campagne",
+        "Design responsive pensé mobile d’abord, avec une typographie personnalisée"
+      ]
+    },
+    "joj": {
+      "title": "JOJ — Application mobile",
+      "type": "Application de festival",
+      "description": "Application mobile pour les festivaliers, offrant la programmation et les horaires à jour, disponible sur le Play Store et l’App Store.",
+      "benefits": [
+        "Programmation et horaires détaillés avec mises à jour en temps réel",
+        "Fonctionnalités engageantes comme des plannings personnalisés et des cartes interactives",
+        "Expérience et satisfaction améliorées pour les festivaliers"
+      ]
+    },
+    "vaya-x": {
+      "title": "Vaya X",
+      "type": "Plateforme de transport multiservices",
+      "description": "Plateforme de transport multiservices de qualité professionnelle, construite en architecture monorepo avec Yarn workspaces, prenant en charge la réservation de taxi, la livraison de repas, l’hébergement et le fret dans plus de 20 pays africains, avec des systèmes de paiement intégrés et un suivi en temps réel.",
+      "benefits": [
+        "Prise en charge multi-pays et multidevise pour plus de 20 régions africaines, avec conformité à la billetterie électronique en Tanzanie",
+        "Intégration de paiement complète avec plus de 15 passerelles, dont Stripe, PayPal, PayStack et Flutterwave",
+        "Architecture monorepo avec une logique métier partagée entre l’application mobile, le tableau de bord web et les fonctions cloud",
+        "Système de réservation en temps réel avec mise en relation des chauffeurs, suivi des trajets et notifications automatiques",
+        "Tableau de bord de gestion de flotte pour les administrateurs et opérateurs, avec des statistiques détaillées",
+        "Système de portefeuille avec solde bloqué pour les primes de parrainage et les crédits promotionnels"
+      ]
+    },
+    "poster-builder": {
+      "title": "AmissihArt — Créateur d’affiches",
+      "type": "Plateforme de design SaaS",
+      "description": "Plateforme professionnelle de création d’affiches et de designs, avec génération de modèles par IA, des outils de design avancés et des fonctions de collaboration fluides pour créer des affiches, flyers et visuels pour réseaux sociaux.",
+      "benefits": [
+        "Génération intelligente de modèles par IA à partir de requêtes textuelles, via OpenAI",
+        "Éditeur professionnel par glisser-déposer avec un canevas Fabric.js",
+        "Visualisation de données avancée avec 5 types de graphiques (barres, lignes, secteurs, anneau, aires)",
+        "Plus de 500 modèles professionnels pour l’entreprise, le marketing, l’éducation et les événements",
+        "Export multi-format (PNG, JPG, PDF, SVG) avec des options de qualité jusqu’à une résolution 2x",
+        "Système d’abonnement par paliers avec les offres Gratuite, Pro et Business"
+      ]
+    },
+    "whatsapp-bot": {
+      "title": "WhatsApp Business Bot",
+      "type": "Application bot Node.js",
+      "description": "Bot WhatsApp automatisé utilisant l’API Meta WhatsApp Business Platform pour la communication d’entreprise, avec intégration de webhooks, réponses automatiques et messagerie interactive.",
+      "benefits": [
+        "Système de réponse client automatisé avec des commandes personnalisables",
+        "Intégration de webhooks pour le traitement des messages en temps réel",
+        "Prise en charge des boutons interactifs et des messages multimédias",
+        "Déploiement simplifié avec ngrok pour le développement local",
+        "Architecture évolutive pour les besoins de communication d’entreprise",
+        "Système de commandes complet (salutation, aide, infos, contact)"
+      ]
+    },
+    "strapi-excel-exporter": {
+      "title": "Strapi — Extension d’export Excel",
+      "type": "Extension Strapi CMS",
+      "description": "Extension Strapi sur mesure permettant aux administrateurs d’exporter les données d’une collection vers des feuilles Excel, avec des colonnes, des filtres et des options de mise en forme configurables, pour simplifier l’analyse et les rapports.",
+      "benefits": [
+        "Export Excel en un clic depuis n’importe quelle collection Strapi, avec sélection personnalisée des colonnes",
+        "Prise en charge des exports filtrés selon les réglages de la vue en cours",
+        "Mise en forme des colonnes et transformation des données configurables",
+        "Intégration transparente à l’interface d’administration Strapi",
+        "Export de données en masse pour les flux de travail de reporting et d’analyse"
+      ]
+    },
+    "strapi-ambassador-dashboard": {
+      "title": "Extension tableau de bord des ambassadeurs",
+      "type": "Extension Strapi CMS",
+      "description": "Extension d’administration Strapi sur mesure fournissant un tableau de bord complet pour la gestion du programme d’ambassadeurs, avec des statistiques en temps réel, des indicateurs de performance et un suivi d’activité sur plusieurs régions.",
+      "benefits": [
+        "Indicateurs de performance des ambassadeurs en temps réel et visualisation des KPI",
+        "Vue d’ensemble multi-région avec filtrage par pays",
+        "Suivi d’activité des démonstrations, formations terminées et engagements",
+        "Intégration d’un classement basé sur un système de points",
+        "Accès rapide aux profils des ambassadeurs et aux actions de gestion"
+      ]
+    },
+    "strapi-email-plugin": {
+      "title": "Extension e-mail personnalisée",
+      "type": "Extension Strapi CMS",
+      "description": "Extension Strapi sur mesure qui étend les fonctionnalités e-mail avec la gestion de modèles, l’envoi en masse et l’intégration SendGrid, pour les communications avec les ambassadeurs et les notifications automatiques.",
+      "benefits": [
+        "Gestion de modèles d’e-mail personnalisés avec prise en charge de variables dynamiques",
+        "Envoi d’e-mails en masse à des groupes d’utilisateurs filtrés (ambassadeurs, stagiaires, formateurs)",
+        "Intégration SendGrid avec suivi de livraison et statistiques",
+        "Campagnes d’e-mail planifiées avec automatisation par cron",
+        "Ciblage des e-mails par rôle pour des communications ciblées"
+      ]
+    }
+  },
+
+  "workflows": {
+    "job-board-aggregator": {
+      "name": "Agrégateur d’offres d’emploi → Résumé par e-mail",
+      "type": "Flux n8n · auto-hébergé",
+      "cadence": "Quotidien · 08:00",
+      "problem": "Consulter huit sites d’offres d’emploi chaque matin est lent et facile à oublier, et la plupart des annonces en télétravail sont géo-restreintes aux États-Unis, à l’UE ou à l’Amérique latine — inutilisables depuis l’Afrique du Sud. Ce flux scanne les huit sites, ne garde que les postes à la fois éligibles et pertinents, et envoie un résumé clair par e-mail.",
+      "stages": [
+        { "label": "Déclencheur", "detail": "Le cron se déclenche à 08 h 00 chaque jour." },
+        { "label": "Collecte", "detail": "Huit sources d’emplois à distance / freelance interrogées en parallèle — RemoteOK, trois flux WeWorkRemotely, Remotive, Himalayas, Jobicy et Hacker News (offres et commentaires « seeking freelancer »), un mélange de flux RSS et d’API JSON." },
+        { "label": "Normalisation", "detail": "Chaque source est ramenée à la même structure — titre, url, localisation, source, type — pour que le reste du pipeline n’ait jamais à se soucier de la provenance d’une annonce." },
+        { "label": "Filtrage", "detail": "Deux axes indépendants. L’éligibilité lit le champ de localisation structuré quand une source en fournit un, et se rabat sur une liste d’exclusion géographique appliquée au texte de l’annonce sinon. La pertinence se base sur un ensemble de mots-clés full-stack." },
+        { "label": "Déduplication", "detail": "Une feuille Google Sheets des postes déjà envoyés sert de mémoire, pour qu’une même offre ne soit jamais envoyée deux fois." },
+        { "label": "Envoi", "detail": "Rien de nouveau, pas d’e-mail. Sinon, un résumé scindé en Emplois à distance et Missions freelance part par SMTP, et les nouvelles lignes sont ajoutées à la feuille Seen." }
+      ],
+      "facts": [
+        { "key": "Déclencheur", "value": "Cron — quotidien 08:00" },
+        { "key": "Sources", "value": "8 flux, RSS + JSON" },
+        { "key": "État", "value": "Google Sheets — Seen" },
+        { "key": "Sortie", "value": "E-mail résumé par SMTP" },
+        { "key": "Tests", "value": "22 tests unitaires" },
+        { "key": "Coût d’exécution", "value": "R0 — paliers gratuits uniquement" }
+      ]
+    },
+    "eventapp-lead-outreach": {
+      "name": "Génération de prospects et prise de contact validée en amont",
+      "type": "Flux n8n · auto-hébergé",
+      "cadence": "Hebdomadaire · lun. 07:00",
+      "problem": "Trouver des organisateurs d’événements et des lieux sud-africains pour EventApp, puis rédiger à chacun un message d’introduction personnalisé, représente des heures de recherche que personne ne tient à jour. Ce flux tourne chaque semaine, collecte de nouveaux prospects à partir de sources publiques gratuites, et prépare des brouillons Gmail personnalisés — la prise de contact se résume alors à un clic d’approbation.",
+      "stages": [
+        { "label": "Déclencheur", "detail": "Le cron se déclenche le lundi à 07 h 00." },
+        { "label": "Collecte", "detail": "Trois sources publiques — les annonces d’événements sud-africains 10times et Quicket pour les organisateurs, et l’API Overpass d’OpenStreetMap pour les lieux de conférences et d’expositions qui publient un site web." },
+        { "label": "Enrichissement", "detail": "La page d’accueil de chaque organisation est récupérée et analysée pour en extraire un e-mail de contact public ; les lignes sans résultat sont écartées." },
+        { "label": "Déduplication", "detail": "Tout ce dont l’e-mail existe déjà dans la feuille Google Sheets est écarté, et chaque exécution est plafonnée à 20 nouveaux prospects." },
+        { "label": "Brouillon", "detail": "Les survivants sont ajoutés à la feuille et un brouillon Gmail personnalisé est créé pour chacun. Rien n’est envoyé à ce stade." },
+        { "label": "Approbation", "detail": "Une personne relit la feuille — marquer une ligne approved pour l’envoyer, skip pour l’écarter, ou modifier les champs entreprise et contexte pour améliorer le corps de l’e-mail." },
+        { "label": "Envoi", "detail": "Un sous-flux distinct, lancé à la demande, envoie un e-mail pour chaque ligne approuvée et la marque sent. Un flux d’erreur dédié signale les échecs plutôt que de laisser une exécution échouer en silence." }
+      ],
+      "facts": [
+        { "key": "Déclencheur", "value": "Cron — hebdomadaire lun. 07:00" },
+        { "key": "Sources", "value": "3 sources publiques" },
+        { "key": "État", "value": "Google Sheets — Leads" },
+        { "key": "Sortie", "value": "Brouillons Gmail, validation préalable" },
+        { "key": "Plafond", "value": "20 nouveaux prospects / exécution" },
+        { "key": "Conformité", "value": "Prudence POPIA" }
+      ]
+    }
+  },
+
+  "skills": {
+    "frontend": "Front-end",
+    "backend": "Back-end",
+    "database": "Données",
+    "cloud": "Cloud & DevOps",
+    "mobile": "Mobile",
+    "other": "Autres"
+  },
+
+  "themes": {
+    "paper": { "label": "Papier", "hint": "Encre sur papier chaud" },
+    "ink": { "label": "Encre", "hint": "La même page, la nuit" },
+    "midnight": { "label": "Minuit", "hint": "Gris neutres, contours adoucis" },
+    "blueprint": { "label": "Plan technique", "hint": "Cyan technique sur bleu marine" },
+    "terminal": { "label": "Terminal", "hint": "Phosphore sur noir" },
+    "solar": { "label": "Solaire", "hint": "Ombres dures, lumière chaude" },
+    "index": { "label": "Index", "hint": "Un répertoire dense, sans images" },
+    "gallery": { "label": "Galerie", "hint": "Images d’abord, texte en légende" },
+    "zine": { "label": "Zine", "hint": "Une colonne étroite, grands caractères" },
+    "console": { "label": "Console", "hint": "Quatre colonnes, mono, dense" }
+  },
+
+  "architectures": {
+    "secret-sale": {
+      "layers": ["Client", "Service", "Données"],
+      "nodes": {
+        "store": "Boutique",
+        "pos": "Admin & PDV",
+        "camp": "CMS campagnes",
+        "api": "API commerce",
+        "pg": "Stockage relationnel",
+        "redis": "Cache",
+        "meili": "Index de recherche",
+        "pay": "Passerelles paiement"
+      },
+      "edges": {
+        "api>meili": "index",
+        "api>pay": "paiement"
+      }
+    },
+    "rectron-summit": {
+      "layers": ["Client", "Service", "Back-end"],
+      "nodes": {
+        "app": "Appli événement",
+        "admin": "Panneau admin",
+        "api": "Serveur API",
+        "fs": "Stockage documents",
+        "storage": "Stockage fichiers",
+        "fcm": "Envoi push"
+      },
+      "edges": {
+        "api>fcm": "push"
+      }
+    },
+    "comic-con-africa": {
+      "layers": ["Client", "Services", "Données"],
+      "nodes": {
+        "app": "Appli événement",
+        "strapi": "CMS sans tête",
+        "cognito": "Fournisseur identité",
+        "fs": "Stockage documents",
+        "sdb": "Stockage contenu",
+        "howler": "Partenaire billets",
+        "quests": "État des quêtes"
+      },
+      "edges": {
+        "strapi>howler": "billets"
+      }
+    },
+    "cricut-ambassador": {
+      "layers": ["Client", "Services", "Données"],
+      "nodes": {
+        "app": "Appli ambassadeurs",
+        "strapi": "CMS sans tête",
+        "regional": "API régionales",
+        "fb": "Backend temps réel",
+        "sdb": "Stockage contenu",
+        "push": "Envoi push",
+        "wallet": "Versements bancaires"
+      },
+      "edges": {
+        "regional>wallet": "versements"
+      }
+    },
+    "vaya-x": {
+      "layers": ["Client", "Services", "Externe"],
+      "nodes": {
+        "app": "Passager & chauffeur",
+        "dash": "Tableau flotte",
+        "fns": "Fonctions serverless",
+        "fs": "Stockage documents",
+        "maps": "Service de cartes",
+        "pay": "Passerelles paiement",
+        "push": "Notifications"
+      },
+      "edges": {
+        "fns>pay": "paiement"
+      }
+    },
+    "joj": {
+      "layers": ["Client", "Services", "Externe"],
+      "nodes": {
+        "app": "Appli festival",
+        "api": "Serveur API",
+        "fs": "Stockage documents",
+        "howler": "Partenaire billets",
+        "push": "Notifications"
+      },
+      "edges": {
+        "api>howler": "billets"
+      }
+    },
+    "equity-bank-portal": {
+      "layers": ["Client", "Service", "Données"],
+      "nodes": {
+        "web": "Portail web",
+        "api": "API applicative",
+        "jwt": "Auth par jeton",
+        "mysql": "Stockage relationnel",
+        "mongo": "Stockage documents",
+        "notify": "Service notifications"
+      }
+    },
+    "poster-builder": {
+      "layers": ["Client", "Services", "Externe"],
+      "nodes": {
+        "app": "Appli éditeur",
+        "canvas": "Moteur canevas",
+        "fns": "Fonctions serverless",
+        "fb": "Auth et stockage",
+        "openai": "Service IA texte",
+        "fonts": "Service polices",
+        "storage": "Stockage fichiers"
+      },
+      "edges": {
+        "canvas>fns": "téléchargement",
+        "fns>openai": "modèles"
+      }
+    },
+    "whatsapp-bot": {
+      "layers": ["Utilisateur", "Plateforme", "Entrée", "Bot"],
+      "nodes": {
+        "wa": "Utilisateur messages",
+        "meta": "Plateforme messagerie",
+        "ngrok": "Tunnel",
+        "hook": "Terminaison webhook",
+        "srv": "Serveur HTTP",
+        "cmds": "Gestion des commandes"
+      },
+      "edges": {
+        "wa>meta": "message"
+      }
+    },
+    "jaride": {
+      "layers": ["Client", "Services", "Données"],
+      "nodes": {
+        "web": "Plateforme web",
+        "apps": "Applis mobiles",
+        "api": "API de service",
+        "php": "Backend applicatif",
+        "db": "Stockage relationnel",
+        "pay": "Paiements et crédits"
+      }
+    },
+    "jacasa": {
+      "layers": ["Client", "Services", "Données"],
+      "nodes": {
+        "web": "Plateforme web",
+        "listings": "API annonces",
+        "booking": "Service réservation",
+        "geo": "Recherche géo",
+        "db": "Stockage relationnel"
+      }
+    },
+    "jaride-eat": {
+      "layers": ["Client", "Services", "Données"],
+      "nodes": {
+        "web": "Boutique web",
+        "orders": "API commandes",
+        "inv": "Service inventaire",
+        "db": "Stockage relationnel",
+        "pay": "Paiements"
+      },
+      "edges": {
+        "orders>pay": "paiement"
+      }
+    }
   }
 }
