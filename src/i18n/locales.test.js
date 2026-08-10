@@ -147,6 +147,99 @@ describe.each(written)('%s.json', (code, locale) => {
     });
   });
 
+  // Coverage, not just correctness. Every test above only ever inspects a
+  // field the locale actually supplied — a field the translator never
+  // touched falls back to English (by design; see useContent.js's
+  // `overlayFields`/`present()`) and sails through every assertion above
+  // without ever being looked at. That is exactly how fr.json shipped
+  // missing `rectron-summit`'s `api` node label with a fully green suite.
+  //
+  // The fix needs a notion of "not translated yet" that is still allowed,
+  // because locales land incrementally and a partial locale must stay
+  // shippable. The unit that increment happens in is the *file*, landing one
+  // whole locale at a time — never a lone field inside an otherwise-started
+  // section. So "not started, and that's fine" is scoped to the top-level
+  // section key (`projects`, `workflows`, `skills`, `themes`,
+  // `architectures`): if a locale never touched a section it simply omits
+  // that key, and this test skips the section entirely. But the moment the
+  // key is present, every record English has in that section — and every
+  // field and array element inside every record — is required. A section
+  // that is *mostly* done is precisely the bug this test exists to catch:
+  // it renders correctly via English fallback and looks finished, right up
+  // until someone reads the untranslated string next to its neighbours.
+  test('every started section is fully translated', () => {
+    const missing = (label, value) => {
+      const ok = typeof value === 'string' && value.trim().length > 0;
+      expect(`${label}: ${ok ? 'present' : 'MISSING'}`).toBe(`${label}: present`);
+    };
+
+    if (locale.projects !== undefined) {
+      projects.forEach((project) => {
+        const entry = locale.projects[project.id] || {};
+        missing(`${code}: project ${project.id}.title`, entry.title);
+        missing(`${code}: project ${project.id}.type`, entry.type);
+        missing(`${code}: project ${project.id}.description`, entry.description);
+        project.benefits.forEach((_benefit, i) => {
+          missing(`${code}: project ${project.id}.benefits[${i}]`, entry.benefits?.[i]);
+        });
+      });
+    }
+
+    if (locale.workflows !== undefined) {
+      workflows.forEach((workflow) => {
+        const entry = locale.workflows[workflow.id] || {};
+        missing(`${code}: workflow ${workflow.id}.name`, entry.name);
+        missing(`${code}: workflow ${workflow.id}.type`, entry.type);
+        missing(`${code}: workflow ${workflow.id}.cadence`, entry.cadence);
+        missing(`${code}: workflow ${workflow.id}.problem`, entry.problem);
+        workflow.stages.forEach((_stage, i) => {
+          const stage = entry.stages?.[i] || {};
+          missing(`${code}: workflow ${workflow.id}.stages[${i}].label`, stage.label);
+          missing(`${code}: workflow ${workflow.id}.stages[${i}].detail`, stage.detail);
+        });
+        workflow.facts.forEach((_fact, i) => {
+          const fact = entry.facts?.[i] || {};
+          missing(`${code}: workflow ${workflow.id}.facts[${i}].key`, fact.key);
+          missing(`${code}: workflow ${workflow.id}.facts[${i}].value`, fact.value);
+        });
+      });
+    }
+
+    if (locale.skills !== undefined) {
+      skillCategories.forEach((group) => {
+        missing(`${code}: skill ${group.id}.name`, locale.skills[group.id]);
+      });
+    }
+
+    if (locale.themes !== undefined) {
+      THEMES.forEach((theme) => {
+        const entry = locale.themes[theme.id] || {};
+        missing(`${code}: theme ${theme.id}.label`, entry.label);
+        missing(`${code}: theme ${theme.id}.hint`, entry.hint);
+      });
+    }
+
+    if (locale.architectures !== undefined) {
+      Object.entries(architectures).forEach(([id, architecture]) => {
+        const entry = locale.architectures[id] || {};
+        architecture.layers.forEach((layer, i) => {
+          missing(`${code}: architecture ${id}.layers[${i}]`, entry.layers?.[i]);
+          layer.nodes.forEach((node) => {
+            missing(`${code}: architecture ${id}.nodes.${node.id}`, entry.nodes?.[node.id]);
+          });
+        });
+        architecture.edges.forEach(([from, to, label]) => {
+          // A bare [from, to] tuple carries no label to translate — nothing
+          // falls back because there is nothing there, so it must never be
+          // demanded. Only 3-element [from, to, label] edges are checked.
+          if (label === undefined) return;
+          const key = `${from}>${to}`;
+          missing(`${code}: architecture ${id}.edges.${key}`, entry.edges?.[key]);
+        });
+      });
+    }
+  });
+
   test('keeps product and technology names spelled exactly as in English', () => {
     // Every one of these appears in the English content, so each assertion
     // below is live — none can pass vacuously.
