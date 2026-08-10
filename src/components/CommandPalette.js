@@ -25,6 +25,22 @@ import "./CommandPalette.css";
 const isMac = () =>
   typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || "");
 
+// `command.group` is an identity key as well as a rendered heading — it is
+// compared against literals (the resting-state filter below) and used as a
+// Map key to bucket results. It must stay a stable, untranslated id so those
+// comparisons keep matching once the language changes; the translated text
+// shown to the reader is resolved separately, from this table, at render
+// time.
+const GROUP_LABEL_KEYS = {
+  goto: "palette.groupGoTo",
+  projects: "palette.groupProjects",
+  automation: "nav.automation",
+  tech: "palette.groupTech",
+  actions: "palette.groupActions",
+  appearance: "theme.appearance",
+  language: "language.label",
+};
+
 // Subsequence match: "rnat" finds "React Native". Cheap, no dependency, and it
 // behaves the way people expect an editor's quick-open to behave.
 const fuzzyScore = (haystack, needle) => {
@@ -78,19 +94,19 @@ const CommandPalette = ({ open, onClose }) => {
     const go = (id) => () => scrollToSection(id);
 
     const sections = [
-      { id: "go-home", group: "Go to", label: t("nav.home"), icon: <FaArrowRight />, run: go("home") },
-      { id: "go-work", group: "Go to", label: t("nav.work"), icon: <FaArrowRight />, run: go("projects") },
+      { id: "go-home", group: "goto", label: t("nav.home"), icon: <FaArrowRight />, run: go("home") },
+      { id: "go-work", group: "goto", label: t("nav.work"), icon: <FaArrowRight />, run: go("projects") },
       {
         id: "go-workflows",
-        group: "Go to",
+        group: "goto",
         label: t("nav.automation"),
         icon: <FaArrowRight />,
         run: go("workflows"),
       },
-      { id: "go-skills", group: "Go to", label: t("nav.skills"), icon: <FaArrowRight />, run: go("skills") },
+      { id: "go-skills", group: "goto", label: t("nav.skills"), icon: <FaArrowRight />, run: go("skills") },
       {
         id: "go-contact",
-        group: "Go to",
+        group: "goto",
         label: t("footer.contactLabel"),
         icon: <FaArrowRight />,
         run: go("contact"),
@@ -99,7 +115,7 @@ const CommandPalette = ({ open, onClose }) => {
 
     const projectItems = projects.map((project) => ({
       id: `project-${project.title}`,
-      group: "Projects",
+      group: "projects",
       label: project.title,
       hint: project.type,
       keywords: project.technologies.join(" "),
@@ -111,16 +127,16 @@ const CommandPalette = ({ open, onClose }) => {
       .filter((project) => architectureFor(project.id))
       .map((project) => ({
         id: `architecture-${project.id}`,
-        group: "Projects",
+        group: "projects",
         label: `${t("projects.architecture")} — ${project.title}`,
-        hint: "System diagram",
+        hint: t("palette.hintDiagram"),
         icon: <FaArrowRight />,
         run: () => openProject(project, "arch"),
       }));
 
     const workflowItems = workflows.map((workflow) => ({
       id: `workflow-${workflow.id}`,
-      group: t("nav.automation"),
+      group: "automation",
       label: workflow.name,
       hint: workflow.cadence,
       keywords: workflow.stack.join(" "),
@@ -142,7 +158,7 @@ const CommandPalette = ({ open, onClose }) => {
       if (count === 0) return;
       techItems.push({
         id: `tech-${key}`,
-        group: "Filter by tech",
+        group: "tech",
         label: tech,
         // Reuses the same pluralized key the projects grid's result count
         // uses — "{display} project(s)" — rather than a hand-rolled plural.
@@ -155,7 +171,7 @@ const CommandPalette = ({ open, onClose }) => {
     const actions = [
       {
         id: "action-cv",
-        group: "Actions",
+        group: "actions",
         label: t("hero.downloadCv"),
         icon: <FaArrowDown />,
         run: () => {
@@ -167,7 +183,7 @@ const CommandPalette = ({ open, onClose }) => {
       },
       {
         id: "action-copy",
-        group: "Actions",
+        group: "actions",
         label: t("a11y.copyEmail"),
         hint: "hervetusse@gmail.com",
         icon: <FaRegCopy />,
@@ -176,8 +192,8 @@ const CommandPalette = ({ open, onClose }) => {
       },
       {
         id: "action-email",
-        group: "Actions",
-        label: "Send an email",
+        group: "actions",
+        label: t("palette.sendEmail"),
         icon: <FaEnvelope />,
         run: () => {
           window.location.href = "mailto:hervetusse@gmail.com";
@@ -185,8 +201,8 @@ const CommandPalette = ({ open, onClose }) => {
       },
       {
         id: "action-linkedin",
-        group: "Actions",
-        label: "Open LinkedIn",
+        group: "actions",
+        label: t("palette.openLinkedIn"),
         icon: <FaLinkedin />,
         run: () =>
           window.open(
@@ -197,25 +213,26 @@ const CommandPalette = ({ open, onClose }) => {
       },
       {
         id: "action-github",
-        group: "Actions",
-        label: "Open GitHub",
+        group: "actions",
+        label: t("palette.openGitHub"),
         icon: <FaGithub />,
         run: () => window.open("https://github.com/htusse", "_blank", "noopener"),
       },
       {
         id: "action-clear",
-        group: "Actions",
-        label: "Clear project filters",
+        group: "actions",
+        label: t("palette.clearFilters"),
         icon: <FaLayerGroup />,
         run: clearFilters,
       },
     ];
 
-    // One command per visual mode. Grouped under "Appearance" so they only
-    // surface on a query and never crowd the resting shortlist.
+    // One command per visual mode. Grouped under Appearance (not "goto" or
+    // "actions") so they only surface on a query and never crowd the resting
+    // shortlist.
     const themeItems = themes.map((theme) => ({
       id: `theme-${theme.id}`,
-      group: t("theme.appearance"),
+      group: "appearance",
       label: t("a11y.theme", { label: theme.label }),
       hint: theme.hint,
       keywords: `theme appearance colour color mode ${theme.id}`,
@@ -228,7 +245,7 @@ const CommandPalette = ({ open, onClose }) => {
     // and "Français" all find the same row.
     const languageItems = languages.map((language) => ({
       id: `language-${language.code}`,
-      group: t("language.label"),
+      group: "language",
       label: language.nativeName,
       hint: language.englishName,
       keywords: `${language.nativeName} ${language.englishName} ${language.code}`,
@@ -264,9 +281,9 @@ const CommandPalette = ({ open, onClose }) => {
   const results = useMemo(() => {
     if (!query.trim()) {
       // Resting state: a useful shortlist rather than all 90-odd commands.
-      return commands.filter(
-        (c) => c.group === "Go to" || c.group === "Actions"
-      );
+      // Compared against the stable group id, not the translated heading —
+      // see the GROUP_LABEL_KEYS comment above.
+      return commands.filter((c) => c.group === "goto" || c.group === "actions");
     }
 
     const scored = commands
@@ -293,7 +310,9 @@ const CommandPalette = ({ open, onClose }) => {
   }, [commands, query]);
 
   // Results are rendered under group headings, but arrow keys move through the
-  // flat list, so the two orders have to agree.
+  // flat list, so the two orders have to agree. Bucketing happens on the
+  // stable group id; the heading text is resolved from GROUP_LABEL_KEYS here,
+  // at render time, so it follows the language without disturbing the id.
   const groups = useMemo(() => {
     const order = [];
     const byGroup = new Map();
@@ -304,8 +323,12 @@ const CommandPalette = ({ open, onClose }) => {
       }
       byGroup.get(command.group).push({ command, index });
     });
-    return order.map((name) => ({ name, items: byGroup.get(name) }));
-  }, [results]);
+    return order.map((id) => ({
+      id,
+      name: t(GROUP_LABEL_KEYS[id] || id),
+      items: byGroup.get(id),
+    }));
+  }, [results, t]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -380,14 +403,11 @@ const CommandPalette = ({ open, onClose }) => {
 
         <div className="palette-results" ref={listRef}>
           {results.length === 0 && (
-            <p className="palette-empty">
-              Nothing matches &ldquo;{query}&rdquo;. Try a technology, a client name, or
-              &ldquo;automation&rdquo;.
-            </p>
+            <p className="palette-empty">{t("palette.empty", { query })}</p>
           )}
 
           {groups.map((group) => (
-            <div className="palette-group" key={group.name}>
+            <div className="palette-group" key={group.id}>
               <p className="palette-group-name">{group.name}</p>
               {group.items.map(({ command, index }) => (
                 <button
@@ -412,14 +432,14 @@ const CommandPalette = ({ open, onClose }) => {
         <div className="palette-footer">
           <span className="palette-legend">
             <kbd>↑</kbd>
-            <kbd>↓</kbd> navigate
+            <kbd>↓</kbd> {t("palette.navigate")}
           </span>
           <span className="palette-legend">
-            <kbd>↵</kbd> select
+            <kbd>↵</kbd> {t("palette.select")}
           </span>
           <span className="palette-legend">
             <kbd>{isMac() ? "⌘" : "Ctrl"}</kbd>
-            <kbd>K</kbd> toggle
+            <kbd>K</kbd> {t("palette.toggle")}
           </span>
           {copied && <span className="palette-copied">{t("palette.copied")}</span>}
         </div>
