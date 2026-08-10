@@ -9,7 +9,7 @@ import React, {
 import { readStored, writeStored } from '../storage';
 import { translate } from './translate';
 import { resolveLanguage } from './resolve';
-import { DEFAULT_LANGUAGE, LANGUAGES, dirFor, isLanguageCode } from './languages';
+import { DEFAULT_LANGUAGE, SHIPPED_LANGUAGES, dirFor, isShippedLanguageCode } from './languages';
 
 /**
  * Which language the site is being read in.
@@ -122,13 +122,18 @@ export function I18nProvider({ children }) {
   }, [dict]);
 
   const setLanguage = useCallback((code) => {
-    if (isLanguageCode(code)) setLangState(code);
+    if (isShippedLanguageCode(code)) setLangState(code);
   }, []);
 
   const t = useCallback((key, vars) => translate(dict?.ui, key, vars, lang), [dict, lang]);
 
+  // languages: SHIPPED_LANGUAGES, not the full registry — every consumer
+  // (header switcher, ⌘K palette, footer) renders this list directly, and an
+  // unshipped entry here would make it choosable with no locale file behind
+  // it: resolveLanguage() would then refuse it and silently fall back to
+  // English while lang="xx" sat on the document.
   const value = useMemo(
-    () => ({ lang, setLanguage, languages: LANGUAGES, dict, t, dir: dirFor(lang) }),
+    () => ({ lang, setLanguage, languages: SHIPPED_LANGUAGES, dict, t, dir: dirFor(lang) }),
     [lang, setLanguage, dict, t]
   );
 

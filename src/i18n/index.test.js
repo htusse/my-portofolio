@@ -43,9 +43,15 @@ describe('I18nProvider', () => {
     expect(document.documentElement).toHaveAttribute('dir', 'ltr');
   });
 
-  test('flips dir to rtl for Arabic and back', async () => {
+  // Arabic is reserved in the registry (dirFor('ar') === 'rtl') but has no
+  // locale file yet, so it is not shipped: resolveLanguage() must refuse a
+  // stored 'ar' rather than stamping dir="rtl" on the document over English
+  // content. The rtl-stamping mechanism itself (`dirFor(lang)`) is unit
+  // tested directly in languages.test.js; this checks the refusal.
+  test('an unshipped stored language (e.g. Arabic) falls back to English, ltr', async () => {
     const { unmount } = renderWith({ stored: 'ar' });
-    await waitFor(() => expect(document.documentElement).toHaveAttribute('dir', 'rtl'));
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'en'));
+    expect(document.documentElement).toHaveAttribute('dir', 'ltr');
     unmount();
 
     renderWith({ stored: 'fr' });

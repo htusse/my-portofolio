@@ -3,7 +3,7 @@ const path = require('path');
 const vm = require('vm');
 const { THEMES, THEME_IDS, DEFAULT_THEME } = require('./data/themes');
 const { STORAGE_KEY } = require('./ThemeContext');
-const { LANGUAGE_CODES, DEFAULT_LANGUAGE, dirFor } = require('./i18n/languages');
+const { SHIPPED_LANGUAGE_CODES, DEFAULT_LANGUAGE, dirFor } = require('./i18n/languages');
 const { STORAGE_KEY: LANG_KEY } = require('./i18n');
 const { resolveLanguage } = require('./i18n/resolve');
 
@@ -102,11 +102,31 @@ describe('pre-paint language script', () => {
     expect(head).toContain('dir');
   });
 
-  test('knows every language code', () => {
-    const missing = LANGUAGE_CODES
-      .filter((code) => code !== DEFAULT_LANGUAGE)
-      .filter((code) => !head.includes(`'${code}'`));
-    expect(missing).toEqual([]);
+  // "Every language code" used to mean the full registry. Now it means every
+  // SHIPPED code, exactly — an unshipped code appearing here would make the
+  // script stamp lang="xx" on the document for a language with no locale
+  // file, and a shipped code missing here would flash English/ltr before
+  // React corrects it on mount. Parsed and compared as a set (not a
+  // substring scan) so it fails in both directions if the two drift.
+  test('knows exactly the shipped language codes, no more and no less', () => {
+    const match = /var langs = \[([^\]]*)\]/.exec(head);
+    expect(match).not.toBeNull();
+    const scriptCodes = match[1]
+      .split(',')
+      .map((entry) => entry.trim().replace(/['"]/g, ''))
+      .filter(Boolean);
+    expect([...scriptCodes].sort()).toEqual([...SHIPPED_LANGUAGE_CODES].sort());
+  });
+
+  // hreflang tells crawlers a translated page exists at that URL. Advertising
+  // one for a language with no locale file is actively harmful SEO: the page
+  // just renders English under a false promise. x-default is excluded since
+  // it names a fallback, not a language.
+  test('hreflang advertises exactly the shipped languages to crawlers', () => {
+    const hreflangCodes = [...head.matchAll(/hreflang="([^"]+)"/g)]
+      .map((entryMatch) => entryMatch[1])
+      .filter((code) => code !== 'x-default');
+    expect([...hreflangCodes].sort()).toEqual([...SHIPPED_LANGUAGE_CODES].sort());
   });
 
   test('uses the same storage key and default as the provider', () => {

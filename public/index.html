@@ -16,21 +16,14 @@
 
     <!-- hreflang: same origin as the canonical above. Query-param
          alternates because the site is served from the root — there is no
-         per-language path. KEEP IN SYNC with LANGUAGES in src/i18n/languages.js. -->
+         per-language path. Advertising a URL to crawlers for a language with
+         no locale file is actively harmful SEO (the page just renders
+         English under a false hreflang promise), so this list is scoped to
+         SHIPPED languages only. KEEP IN SYNC with LANGUAGES in
+         src/i18n/languages.js. -->
     <link rel="alternate" hreflang="x-default" href="https://my-portofolio-5u1j.onrender.com/" />
     <link rel="alternate" hreflang="en" href="https://my-portofolio-5u1j.onrender.com/" />
     <link rel="alternate" hreflang="fr" href="https://my-portofolio-5u1j.onrender.com/?lang=fr" />
-    <link rel="alternate" hreflang="es" href="https://my-portofolio-5u1j.onrender.com/?lang=es" />
-    <link rel="alternate" hreflang="pt" href="https://my-portofolio-5u1j.onrender.com/?lang=pt" />
-    <link rel="alternate" hreflang="de" href="https://my-portofolio-5u1j.onrender.com/?lang=de" />
-    <link rel="alternate" hreflang="nl" href="https://my-portofolio-5u1j.onrender.com/?lang=nl" />
-    <link rel="alternate" hreflang="it" href="https://my-portofolio-5u1j.onrender.com/?lang=it" />
-    <link rel="alternate" hreflang="zh-Hans" href="https://my-portofolio-5u1j.onrender.com/?lang=zh-Hans" />
-    <link rel="alternate" hreflang="ja" href="https://my-portofolio-5u1j.onrender.com/?lang=ja" />
-    <link rel="alternate" hreflang="hi" href="https://my-portofolio-5u1j.onrender.com/?lang=hi" />
-    <link rel="alternate" hreflang="ar" href="https://my-portofolio-5u1j.onrender.com/?lang=ar" />
-    <link rel="alternate" hreflang="af" href="https://my-portofolio-5u1j.onrender.com/?lang=af" />
-    <link rel="alternate" hreflang="zu" href="https://my-portofolio-5u1j.onrender.com/?lang=zu" />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
@@ -137,8 +130,12 @@
         // Language. Only lang and dir — the locale file itself is loaded by
         // the bundle. Without this an Arabic reader sees the layout flip.
         //
+        // Scoped to SHIPPED languages only (src/i18n/languages.js) — a code
+        // with no locale file would stamp lang="xx" on the document while
+        // the bundle quietly falls back to English underneath it.
+        //
         // KEEP IN SYNC with resolveLanguage() in src/i18n/resolve.js.
-        var langs = ['en', 'fr', 'es', 'pt', 'de', 'nl', 'it', 'zh-Hans', 'ja', 'hi', 'ar', 'af', 'zu'];
+        var langs = ['en', 'fr'];
         var rtl = { ar: 1 };
         var lang = null;
         try {
@@ -161,7 +158,10 @@
             var preferred = navigator.languages || [navigator.language || ''];
             for (var i = 0; i < preferred.length && !lang; i++) {
               var tag = String(preferred[i]).toLowerCase();
-              if (tag.indexOf('zh') === 0) { lang = 'zh-Hans'; break; }
+              // Only honor the zh->zh-Hans alias while zh-Hans is actually
+              // shipped — otherwise a Chinese browser would get stamped with
+              // a lang code that has no locale file behind it.
+              if (tag.indexOf('zh') === 0 && langs.indexOf('zh-Hans') > -1) { lang = 'zh-Hans'; break; }
               for (var j = 0; j < langs.length; j++) {
                 if (langs[j].toLowerCase() === tag || langs[j].toLowerCase() === tag.split('-')[0]) {
                   lang = langs[j];

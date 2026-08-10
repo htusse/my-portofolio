@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import en from './locales/en.json';
-import { LANGUAGES, DEFAULT_LANGUAGE } from './languages';
+import { LANGUAGES, SHIPPED_LANGUAGES, DEFAULT_LANGUAGE } from './languages';
 import { projects } from '../data/projects';
 import { workflows } from '../data/workflows';
 import { skillCategories } from '../data/skills';
@@ -62,6 +62,21 @@ const english = groupUiKeys(Object.keys(en.ui));
 
 test('at least one locale has been written', () => {
   expect(written.length).toBeGreaterThan(0);
+});
+
+// The two-way guard: `shipped: true` in languages.js is what makes a language
+// selectable (LanguageSwitcher, CommandPalette, Footer, hreflang all read
+// from SHIPPED_LANGUAGES), but none of that is worth anything if the file
+// behind it doesn't exist — and a file sitting on disk for a language that
+// was never flipped shipped is a locale nobody can reach. Either drift is a
+// deploy-time trap this test exists to catch before it ships.
+test('every shipped language has a locale file, and every locale file is shipped', () => {
+  const shippedCodes = SHIPPED_LANGUAGES.map((language) => language.code);
+  const fileCodes = fs.readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => name.replace(/\.json$/, ''));
+
+  expect([...fileCodes].sort()).toEqual([...shippedCodes].sort());
 });
 
 describe.each(written)('%s.json', (code, locale) => {

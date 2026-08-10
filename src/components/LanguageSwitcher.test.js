@@ -28,14 +28,16 @@ describe('LanguageSwitcher', () => {
     await waitFor(() => expect(menu()).toBeInTheDocument());
   });
 
-  test('lists every language by its native name', async () => {
+  test('lists every shipped language by its native name, and nothing else', async () => {
     setup();
     userEvent.click(trigger());
     await waitFor(() => expect(menu()).toBeInTheDocument());
 
     expect(screen.getByRole('menuitem', { name: /Français/ })).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: /日本語/ })).toBeInTheDocument();
-    expect(screen.getAllByRole('menuitem')).toHaveLength(13);
+    // Japanese is reserved in the registry but has no locale file yet, so it
+    // must not be offered — see src/i18n/languages.js's `shipped` flag.
+    expect(screen.queryByRole('menuitem', { name: /日本語/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('menuitem')).toHaveLength(2);
   });
 
   test('marks the current language', async () => {
