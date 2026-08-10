@@ -150,7 +150,8 @@
     "a11y.language": "Langue : {label}",
 
     "meta.title": "Herve Tusse - Ingénieur logiciel Full Stack",
-    "meta.description": "Ingénieur logiciel Full Stack construisant des applications web et mobiles de bout en bout."
+    "meta.description": "Herve Tusse - Portfolio d’ingénieur logiciel Full Stack. Développeur expérimenté avec plus de 5 ans d’expérience en React, React Native, Angular et services cloud.",
+    "meta.socialDescription": "Ingénieur logiciel Full Stack avec plus de 5 ans d’expérience dans la création d’applications web et mobiles en React, React Native, Angular, Node.js et AWS."
   },
 
   "projects": {
@@ -382,6 +383,12 @@
         { "key": "Sortie", "value": "E-mail résumé par SMTP" },
         { "key": "Tests", "value": "22 tests unitaires" },
         { "key": "Coût d’exécution", "value": "R0 — paliers gratuits uniquement" }
+      ],
+      "notes": [
+        "L’éligibilité et la pertinence sont volontairement séparées : un poste peut être ouvert à tous et sans intérêt, ou parfait mais réservé aux citoyens américains. Les fusionner en un seul filtre ferait perdre cette distinction.",
+        "Les mots-clés bruts developer, engineer et software sont exclus — ils correspondent à presque toutes les annonces et videraient le filtrage de son sens.",
+        "Les règles de filtrage, de déduplication et de résumé vivent dans un seul module sans dépendance, couvert par des tests unitaires, plutôt que cachées uniquement dans des nodes Code n8n opaques.",
+        "Remplace environ 30 minutes de vérification manuelle des sites d’offres chaque jour."
       ]
     },
     "eventapp-lead-outreach": {
@@ -405,6 +412,12 @@
         { "key": "Sortie", "value": "Brouillons Gmail, validation préalable" },
         { "key": "Plafond", "value": "20 nouveaux prospects / exécution" },
         { "key": "Conformité", "value": "Prudence POPIA" }
+      ],
+      "notes": [
+        "L’humain dans la boucle est structurel, pas une option : le flux planifié ne peut que créer des brouillons, et l’envoi vit dans un second flux qui lit la colonne d’approbation.",
+        "Le cycle de statut suit ready → drafted → approved → sent, avec skip pour exclure. La feuille sert à la fois de piste d’audit et de mémoire de déduplication, indexée sur l’e-mail.",
+        "Pensé pour POPIA dès la conception — uniquement des contacts professionnels et organisationnels, une ligne de désinscription dans chaque e-mail, et un faible volume hebdomadaire derrière une vérification humaine.",
+        "Les parties fragiles, le scraping HTML et la composition des e-mails, sont extraites dans des modules testés unitairement plutôt que laissées en ligne."
       ]
     }
   },

@@ -93,6 +93,50 @@ describe.each(written)('%s.json', (code, locale) => {
     });
   });
 
+  // `translate()` does a plain split/join on `{name}` placeholders — it never
+  // validates that the locale's string kept them. A translator who drops
+  // `{display}` from a sentence ships a page that silently renders a counter
+  // with no number, and every other test above still passes (the string is
+  // non-empty, the key exists, the key set matches English). This is the only
+  // check that actually opens each value and looks at what is inside it.
+  test('keeps the same {placeholders} as English', () => {
+    const placeholdersOf = (value) =>
+      new Set([...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]));
+
+    const checkPair = (label, enValue, localeValue) => {
+      const expected = [...placeholdersOf(enValue)].sort();
+      const actual = [...placeholdersOf(localeValue)].sort();
+      expect(`${label}: {${actual.join(', ')}}`).toBe(`${label}: {${expected.join(', ')}}`);
+    };
+
+    const localeGroups = groupUiKeys(Object.keys(locale.ui || {}));
+
+    // Plain keys: compared 1:1 against English, skipping anything the
+    // translator hasn't reached yet (which falls back to English at runtime,
+    // so there is nothing of the locale's own to check).
+    english.plain.forEach((key) => {
+      const localeValue = locale.ui?.[key];
+      if (localeValue === undefined) return;
+      checkPair(`${code}: ${key}`, en.ui[key], localeValue);
+    });
+
+    // Plural families: grouped the same way the key-coverage test above
+    // groups them, since a locale only supplies the categories its own
+    // language distinguishes. Each supplied category is checked against its
+    // own English variant when one exists, falling back to the family's
+    // `_other` — the same candidate `translate()` itself falls back to when a
+    // locale distinguishes a category (e.g. Arabic's `_few`) that English's
+    // one/other split never needed a dedicated string for.
+    english.plurals.forEach((_categories, base) => {
+      const supplied = localeGroups.plurals.get(base) || new Set();
+      supplied.forEach((category) => {
+        const key = `${base}_${category}`;
+        const enKey = en.ui[key] !== undefined ? key : `${base}_other`;
+        checkPair(`${code}: ${key}`, en.ui[enKey], locale.ui[key]);
+      });
+    });
+  });
+
   test('has no empty strings anywhere', () => {
     const walk = (value, trail) => {
       if (typeof value === 'string') {
@@ -130,6 +174,10 @@ describe.each(written)('%s.json', (code, locale) => {
       if (entry.facts) {
         expect(`${workflow.id} facts: ${entry.facts.length}`)
           .toBe(`${workflow.id} facts: ${workflow.facts.length}`);
+      }
+      if (entry.notes) {
+        expect(`${workflow.id} notes: ${entry.notes.length}`)
+          .toBe(`${workflow.id} notes: ${workflow.notes.length}`);
       }
     });
   });
@@ -201,6 +249,9 @@ describe.each(written)('%s.json', (code, locale) => {
           const fact = entry.facts?.[i] || {};
           missing(`${code}: workflow ${workflow.id}.facts[${i}].key`, fact.key);
           missing(`${code}: workflow ${workflow.id}.facts[${i}].value`, fact.value);
+        });
+        workflow.notes.forEach((_note, i) => {
+          missing(`${code}: workflow ${workflow.id}.notes[${i}]`, entry.notes?.[i]);
         });
       });
     }

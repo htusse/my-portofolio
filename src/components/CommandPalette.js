@@ -14,7 +14,7 @@ import {
   FaCircleNotch,
   FaGlobe,
 } from "react-icons/fa";
-import { projectMatchesTech } from "../data/projects";
+import { projects as englishProjects, projectMatchesTech } from "../data/projects";
 import { architectureFor } from "../data/architectures";
 import { useSite, scrollToSection } from "../SiteContext";
 import { useTheme } from "../ThemeContext";
@@ -31,6 +31,13 @@ const isMac = () =>
 // comparisons keep matching once the language changes; the translated text
 // shown to the reader is resolved separately, from this table, at render
 // time.
+// English title/type/description for each project id, so a search in a
+// translated language still finds a project by its English text — the same
+// fallback `searchCorpus` in src/data/projects.js gives the grid. Built once
+// from the untranslated data import, never from useContent()'s merged
+// records (which would just be the current language again).
+const ENGLISH_PROJECT_BY_ID = new Map(englishProjects.map((project) => [project.id, project]));
+
 const GROUP_LABEL_KEYS = {
   goto: "palette.groupGoTo",
   projects: "palette.groupProjects",
@@ -113,15 +120,27 @@ const CommandPalette = ({ open, onClose }) => {
       },
     ];
 
-    const projectItems = projects.map((project) => ({
-      id: `project-${project.title}`,
-      group: "projects",
-      label: project.title,
-      hint: project.type,
-      keywords: project.technologies.join(" "),
-      icon: <FaRegFolderOpen />,
-      run: () => openProject(project),
-    }));
+    const projectItems = projects.map((project) => {
+      const english = ENGLISH_PROJECT_BY_ID.get(project.id);
+      // `english !== project` mirrors the identity check in searchCorpus():
+      // when the reader is on English, `english` and `project` are the same
+      // object, so appending its own text again would be a no-op that just
+      // wastes cycles rather than doubling the corpus.
+      const englishKeywords =
+        english && english !== project
+          ? `${english.title} ${english.type} ${english.description}`
+          : "";
+
+      return {
+        id: `project-${project.title}`,
+        group: "projects",
+        label: project.title,
+        hint: project.type,
+        keywords: [project.technologies.join(" "), englishKeywords].filter(Boolean).join(" "),
+        icon: <FaRegFolderOpen />,
+        run: () => openProject(project),
+      };
+    });
 
     const architectureCommands = projects
       .filter((project) => architectureFor(project.id))

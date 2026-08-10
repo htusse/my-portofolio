@@ -33,7 +33,10 @@ describe('Hero clock', () => {
   });
 
   test('stays 24-hour for a locale that defaults to 12-hour', () => {
-    window.history.replaceState(null, '', '/?lang=ja');
+    // 'ja' resolves to h23 natively even without the pin below, so it can't
+    // tell a regression apart from a pass. 'hi' (Hindi) defaults to 12-hour,
+    // so this case only passes if the explicit hourCycle pin is doing work.
+    window.history.replaceState(null, '', '/?lang=hi');
     const { container } = render(<App />);
     const clock = container.querySelector('.hero-clock');
     expect(clock.textContent).toMatch(/^\d{2}:\d{2}$/);

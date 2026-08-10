@@ -102,11 +102,23 @@ export function I18nProvider({ children }) {
   }, [lang]);
 
   // Title and description follow the language too, so a shared link previews
-  // in the language it opens in.
+  // in the language it opens in. og:description and twitter:description are
+  // updated alongside the plain description tag — those are what Facebook,
+  // LinkedIn, Slack and X actually read when unfurling a shared link, and a
+  // stale English blurb under a translated title/description would be a
+  // half-translated preview.
   useEffect(() => {
     document.title = translate(dict?.ui, 'meta.title');
+
+    const description = translate(dict?.ui, 'meta.description');
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', translate(dict?.ui, 'meta.description'));
+    if (meta) meta.setAttribute('content', description);
+
+    const socialDescription = translate(dict?.ui, 'meta.socialDescription');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.setAttribute('content', socialDescription);
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) twitterDescription.setAttribute('content', socialDescription);
   }, [dict]);
 
   const setLanguage = useCallback((code) => {

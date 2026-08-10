@@ -180,7 +180,7 @@ a.footer-contact-item:hover svg {
 }
 
 .footer-language {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--t-2xs);
   letter-spacing: 0.04em;
   color: var(--inv-ink-4);
