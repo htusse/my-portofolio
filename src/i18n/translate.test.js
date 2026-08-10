@@ -52,6 +52,17 @@ describe('plural selection', () => {
     expect(translate(otherOnly, 'y', { count: 3 })).toBe('3 things');
   });
 
+  test('a key with no plural variants at all still resolves with a numeric count', () => {
+    // projects.count / skills.count / workflows.count are exactly this shape:
+    // one always-plural string, no _one or _other suffix. The candidate chain
+    // is key_category -> key_other -> key, and this exercises the last rung —
+    // neither of the first two exists, so it has to fall all the way through
+    // to the bare key rather than missing and returning the key itself.
+    const bareOnly = { 'v': '{count} projects' };
+    expect(translate(bareOnly, 'v', { count: 1 })).toBe('1 projects');
+    expect(translate(bareOnly, 'v', { count: 5 })).toBe('5 projects');
+  });
+
   test('a vars object without a numeric count behaves exactly as before', () => {
     expect(translate({ 'a11y.openProject': 'Ouvrir {title}' }, 'a11y.openProject', { title: 'Vaya X' }))
       .toBe('Ouvrir Vaya X');

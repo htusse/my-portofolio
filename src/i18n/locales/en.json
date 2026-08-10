@@ -72,6 +72,8 @@
     "a11y.stopFilteringByTech": "Stop filtering by {tech}",
     "a11y.showImage": "Show image {index}",
     "a11y.imageAlt": "{title} — {index} of {total}",
+    "a11y.screenshotAlt": "{title} screenshot",
+    "a11y.screenshotAltNumbered": "{title} screenshot {index}",
 
     "category.all": "All Projects",
     "category.mobile": "Mobile Apps",

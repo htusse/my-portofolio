@@ -314,7 +314,7 @@ const Projects = () => {
           <div key={image} className={`image-item item-${index + 1}`}>
             <ProjectImage
               src={image}
-              alt={`${project?.title} screenshot ${index + 1}`}
+              alt={t('a11y.screenshotAltNumbered', { title: project?.title, index: index + 1 })}
               title={project?.title}
             />
             {hidden > 0 && index === visible.length - 1 && (
@@ -604,7 +604,7 @@ const Projects = () => {
               >
                 <ProjectImage
                   src={project.images?.[0]}
-                  alt={`${project.title} screenshot`}
+                  alt={t('a11y.screenshotAlt', { title: project.title })}
                   title={project.title}
                 />
               </button>
