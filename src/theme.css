@@ -962,6 +962,14 @@
     display: none;
   }
 
+  /* Index's 900px --container-w squeezes the header enough that "Herve
+     Tusse" wraps across two lines inside the 68px bar. white-space is a
+     deliberate addition to the allowlist here — it's a typographic layout
+     property (how text occupies its box), not a colour or font choice. */
+  :root[data-theme="index"] .wordmark-name {
+    white-space: nowrap;
+  }
+
   /* --- Gallery — the default header. Distinction is the two-column image
      grid, not the header; a half-centred bar would compete with the
      screenshots for no gain. Only .contact-links is trimmed, same as
