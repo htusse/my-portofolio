@@ -7,7 +7,7 @@ function Probe() {
   return (
     <div>
       <span data-testid="theme">{theme}</span>
-      <button onClick={() => setTheme('solar')}>solar</button>
+      <button onClick={() => setTheme('kente')}>kente</button>
       <button onClick={cycleTheme}>cycle</button>
     </div>
   );
@@ -23,38 +23,38 @@ const renderWith = ({ search = '', stored = null } = {}) => {
 
 describe('resolveTheme', () => {
   test('prefers the URL param', () => {
-    expect(resolveTheme({ search: '?theme=terminal', stored: 'solar' })).toBe('terminal');
+    expect(resolveTheme({ search: '?theme=clay', stored: 'kente' })).toBe('clay');
   });
 
   test('falls back to storage', () => {
-    expect(resolveTheme({ search: '', stored: 'solar' })).toBe('solar');
+    expect(resolveTheme({ search: '', stored: 'kente' })).toBe('kente');
   });
 
-  test('falls back to blueprint — the OS preference is never consulted', () => {
-    expect(resolveTheme({ search: '', stored: null })).toBe('blueprint');
+  test('falls back to ember — the OS preference is never consulted', () => {
+    expect(resolveTheme({ search: '', stored: null })).toBe('ember');
   });
 
   test('ignores an unknown value rather than throwing', () => {
-    expect(resolveTheme({ search: '?theme=dracula', stored: null })).toBe('blueprint');
-    expect(resolveTheme({ search: '?theme=dracula', stored: 'ink' })).toBe('ink');
-    expect(resolveTheme({ search: '', stored: 'nonsense' })).toBe('blueprint');
+    expect(resolveTheme({ search: '?theme=dracula', stored: null })).toBe('ember');
+    expect(resolveTheme({ search: '?theme=dracula', stored: 'baobab' })).toBe('baobab');
+    expect(resolveTheme({ search: '', stored: 'nonsense' })).toBe('ember');
   });
 });
 
 describe('ThemeProvider', () => {
   test('starts on the resolved theme', () => {
-    renderWith({ stored: 'blueprint' });
-    expect(screen.getByTestId('theme')).toHaveTextContent('blueprint');
+    renderWith({ stored: 'ember' });
+    expect(screen.getByTestId('theme')).toHaveTextContent('ember');
   });
 
   test('stamps data-theme and color-scheme on <html>', () => {
-    renderWith({ stored: 'terminal' });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+    renderWith({ stored: 'clay' });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
     expect(document.documentElement.style.colorScheme).toBe('dark');
   });
 
   test('a light theme declares a light color-scheme', () => {
-    renderWith({ stored: 'solar' });
+    renderWith({ stored: 'kente' });
     expect(document.documentElement.style.colorScheme).toBe('light');
   });
 
@@ -62,19 +62,19 @@ describe('ThemeProvider', () => {
     renderWith();
     const before = window.history.length;
 
-    act(() => { screen.getByText('solar').click(); });
+    act(() => { screen.getByText('kente').click(); });
 
-    expect(screen.getByTestId('theme')).toHaveTextContent('solar');
-    expect(localStorage.getItem(STORAGE_KEY)).toBe('solar');
-    expect(window.location.search).toBe('?theme=solar');
+    expect(screen.getByTestId('theme')).toHaveTextContent('kente');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('kente');
+    expect(window.location.search).toBe('?theme=kente');
     expect(window.history.length).toBe(before);
   });
 
   test('the default theme is not written to the URL', () => {
-    renderWith({ stored: 'ink' });
+    renderWith({ stored: 'baobab' });
     // Cycle from ink around to the default, wherever it sits in THEME_IDS —
     // the point under test is the URL param, not which theme is which.
-    const steps = (THEME_IDS.indexOf(DEFAULT_THEME) - THEME_IDS.indexOf('ink') + THEME_IDS.length)
+    const steps = (THEME_IDS.indexOf(DEFAULT_THEME) - THEME_IDS.indexOf('baobab') + THEME_IDS.length)
       % THEME_IDS.length;
     for (let i = 0; i < steps; i += 1) {
       act(() => { screen.getByText('cycle').click(); });
@@ -85,9 +85,9 @@ describe('ThemeProvider', () => {
 
   test('preserves other query params', () => {
     renderWith({ search: '?category=mobile' });
-    act(() => { screen.getByText('solar').click(); });
+    act(() => { screen.getByText('kente').click(); });
     expect(window.location.search).toContain('category=mobile');
-    expect(window.location.search).toContain('theme=solar');
+    expect(window.location.search).toContain('theme=kente');
   });
 
   test('updates the meta theme-color so mobile chrome matches', () => {
@@ -96,8 +96,8 @@ describe('ThemeProvider', () => {
     meta.setAttribute('content', '#12140f');
     document.head.appendChild(meta);
 
-    renderWith({ stored: 'blueprint' });
-    expect(meta.getAttribute('content')).toBe('#0b1a2e');
+    renderWith({ stored: 'ember' });
+    expect(meta.getAttribute('content')).toBe('#17110d');
 
     document.head.removeChild(meta);
   });
@@ -111,9 +111,9 @@ describe('ThemeProvider', () => {
     window.history.replaceState(null, '', '/');
     document.documentElement.removeAttribute('data-theme');
     expect(() => render(<ThemeProvider><Probe /></ThemeProvider>)).not.toThrow();
-    expect(screen.getByTestId('theme')).toHaveTextContent('blueprint');
-    act(() => { screen.getByText('solar').click(); });
-    expect(screen.getByTestId('theme')).toHaveTextContent('solar');
+    expect(screen.getByTestId('theme')).toHaveTextContent('ember');
+    act(() => { screen.getByText('kente').click(); });
+    expect(screen.getByTestId('theme')).toHaveTextContent('kente');
 
     getItem.mockRestore();
     setItem.mockRestore();

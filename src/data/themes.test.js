@@ -10,10 +10,10 @@ import {
 describe('theme descriptors', () => {
   test('there are ten, in cycle order; the default is one of them', () => {
     expect(THEME_IDS).toEqual([
-      'paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar',
+      'savanna', 'baobab', 'indigo', 'ember', 'clay', 'kente',
       'index', 'gallery', 'zine', 'console',
     ]);
-    expect(DEFAULT_THEME).toBe('blueprint');
+    expect(DEFAULT_THEME).toBe('ember');
     expect(THEMES).toHaveLength(10);
   });
 
@@ -49,7 +49,7 @@ describe('theme descriptors', () => {
   });
 
   test('isThemeId rejects anything that is not one of the ten', () => {
-    expect(isThemeId('terminal')).toBe(true);
+    expect(isThemeId('clay')).toBe(true);
     expect(isThemeId('Terminal')).toBe(false);
     expect(isThemeId('dracula')).toBe(false);
     expect(isThemeId(null)).toBe(false);
@@ -58,13 +58,13 @@ describe('theme descriptors', () => {
   });
 
   test('themeById falls back to the default rather than returning undefined', () => {
-    expect(themeById('solar').id).toBe('solar');
+    expect(themeById('kente').id).toBe('kente');
     expect(themeById('nonsense').id).toBe(DEFAULT_THEME);
   });
 
   test('nextThemeId cycles and wraps', () => {
-    expect(nextThemeId('paper')).toBe('ink');
-    expect(nextThemeId('console')).toBe('paper');
+    expect(nextThemeId('savanna')).toBe('baobab');
+    expect(nextThemeId('console')).toBe('savanna');
   });
 
   test('nextThemeId lands on the default when the current id is unknown', () => {

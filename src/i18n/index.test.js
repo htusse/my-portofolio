@@ -83,10 +83,10 @@ describe('I18nProvider', () => {
   });
 
   test('preserves other query params', async () => {
-    renderWith({ search: '?theme=terminal&category=mobile' });
+    renderWith({ search: '?theme=clay&category=mobile' });
     act(() => { screen.getByText('fr').click(); });
     await waitFor(() => expect(window.location.search).toContain('lang=fr'));
-    expect(window.location.search).toContain('theme=terminal');
+    expect(window.location.search).toContain('theme=clay');
     expect(window.location.search).toContain('category=mobile');
   });
 

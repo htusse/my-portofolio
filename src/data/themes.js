@@ -12,52 +12,52 @@
 
 export const THEMES = [
   {
-    id: 'paper',
-    label: 'Paper',
-    hint: 'Ink on warm paper',
+    id: 'savanna',
+    label: 'Savanna',
+    hint: 'Ink on warm sand',
     scheme: 'light',
     group: 'colour',
-    swatch: ['#fbfaf7', '#0e6e4e', '#12140f'],
+    swatch: ['#f4e9d8', '#a8431f', '#2a1d14'],
   },
   {
-    id: 'ink',
-    label: 'Ink',
-    hint: 'The same page, at night',
+    id: 'baobab',
+    label: 'Baobab',
+    hint: 'Deep forest, soft gold',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#101210', '#5fd39b', '#f2f1ea'],
+    swatch: ['#10231b', '#e5a823', '#f1f5e9'],
   },
   {
-    id: 'midnight',
-    label: 'Midnight',
-    hint: 'Neutral greys, softer edges',
+    id: 'indigo',
+    label: 'Indigo',
+    hint: 'Adire-dyed blues, gold thread',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#0e0f11', '#8ab4ff', '#e8eaed'],
+    swatch: ['#141b3d', '#f0b638', '#eef1fb'],
   },
   {
-    id: 'blueprint',
-    label: 'Blueprint',
-    hint: 'Drafting cyan on navy',
+    id: 'ember',
+    label: 'Ember',
+    hint: 'Earth at night, ochre light',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#0b1a2e', '#7cc4ff', '#e4eefc'],
+    swatch: ['#17110d', '#e9ad2c', '#fbf5ea'],
   },
   {
-    id: 'terminal',
-    label: 'Terminal',
-    hint: 'Phosphor on black',
+    id: 'clay',
+    label: 'Clay',
+    hint: 'Terracotta ground, pale gold',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#080a08', '#4ade80', '#c8f5d2'],
+    swatch: ['#8f3519', '#f4d58a', '#fbf5ea'],
   },
   {
-    id: 'solar',
-    label: 'Solar',
-    hint: 'Hard shadows, warm light',
+    id: 'kente',
+    label: 'Kente',
+    hint: 'Bold gold, hard contrast',
     scheme: 'light',
     group: 'colour',
-    swatch: ['#fff6e6', '#a8500a', '#1c1408'],
+    swatch: ['#e5a823', '#6b250c', '#17110d'],
   },
   {
     id: 'index',
@@ -95,7 +95,7 @@ export const THEMES = [
 
 export const THEME_IDS = THEMES.map((theme) => theme.id);
 
-export const DEFAULT_THEME = 'blueprint';
+export const DEFAULT_THEME = 'ember';
 
 export function isThemeId(value) {
   return typeof value === 'string' && THEME_IDS.includes(value);

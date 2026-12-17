@@ -12,7 +12,7 @@ const dict = {
     },
   },
   skills: { frontend: 'Interface' },
-  themes: { paper: { label: 'Papier', hint: 'Encre sur papier chaud' } },
+  themes: { savanna: { label: 'Savane', hint: 'Encre sur sable chaud' } },
 };
 
 describe('mergeContent', () => {
@@ -74,11 +74,11 @@ describe('mergeContent', () => {
   });
 
   test('translates theme labels and hints, never ids or swatches', () => {
-    const paper = mergeContent(dict).themes.find((t) => t.id === 'paper');
-    expect(paper.label).toBe('Papier');
-    expect(paper.hint).toBe('Encre sur papier chaud');
-    expect(paper.id).toBe('paper');
-    expect(paper.swatch).toEqual(['#fbfaf7', '#0e6e4e', '#12140f']);
+    const savanna = mergeContent(dict).themes.find((t) => t.id === 'savanna');
+    expect(savanna.label).toBe('Savane');
+    expect(savanna.hint).toBe('Encre sur sable chaud');
+    expect(savanna.id).toBe('savanna');
+    expect(savanna.swatch).toEqual(['#f4e9d8', '#a8431f', '#2a1d14']);
   });
 
   test('ignores a key that matches no record', () => {

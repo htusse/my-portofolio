@@ -433,12 +433,12 @@
   },
 
   "themes": {
-    "paper": { "label": "Papier", "hint": "Encre sur papier chaud" },
-    "ink": { "label": "Encre", "hint": "La même page, la nuit" },
-    "midnight": { "label": "Minuit", "hint": "Gris neutres, contours adoucis" },
-    "blueprint": { "label": "Plan technique", "hint": "Cyan technique sur bleu marine" },
-    "terminal": { "label": "Terminal", "hint": "Phosphore sur noir" },
-    "solar": { "label": "Solaire", "hint": "Ombres dures, lumière chaude" },
+    "savanna": { "label": "Savane", "hint": "Encre sur sable chaud" },
+    "baobab": { "label": "Baobab", "hint": "Forêt profonde, or doux" },
+    "indigo": { "label": "Indigo", "hint": "Bleus teints adire, fil d’or" },
+    "ember": { "label": "Braise", "hint": "Terre de nuit, lumière ocre" },
+    "clay": { "label": "Argile", "hint": "Fond terracotta, or pâle" },
+    "kente": { "label": "Kente", "hint": "Or vif, contraste franc" },
     "index": { "label": "Index", "hint": "Un répertoire dense, sans images" },
     "gallery": { "label": "Galerie", "hint": "Images d’abord, texte en légende" },
     "zine": { "label": "Zine", "hint": "Une colonne étroite, grands caractères" },
