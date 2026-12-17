@@ -2,11 +2,15 @@
   "ui": {
     "nav.home": "Accueil",
     "nav.work": "Travaux",
-    "nav.automation": "Automatisation",
+    "nav.automation": "Workflows",
+    "hero.statYears": "Ans d’expérience",
+    "hero.statProjects": "Projets livrés",
+    "hero.statTech": "Technologies",
+    "nav.designs": "Designs",
+    "nav.lab": "Labo",
     "nav.skills": "Compétences",
-
     "header.search": "Rechercher",
-    "header.cv": "CV",
+    "header.cv": "Télécharger le CV",
     "a11y.searchCommands": "Rechercher des projets et des commandes",
     "a11y.openMenu": "Ouvrir le menu",
     "a11y.closeMenu": "Fermer le menu",
@@ -16,20 +20,18 @@
     "a11y.github": "Visiter le profil GitHub",
     "contact.email": "E-mail",
     "contact.phone": "Téléphone",
-
-    "hero.role": "Ingénieur Full Stack",
+    "hero.role": "Ingénieur full stack",
     "hero.location": "Pretoria, Afrique du Sud",
     "hero.lede": "Je construis des applications web et mobiles de bout en bout — interfaces React et React Native, services et API Node.js qui les alimentent, et déploiements Linux qui les font tourner.",
     "hero.viewWork": "Voir le travail",
     "hero.downloadCv": "Télécharger le CV",
     "resume.file": "/Herve_Tusse_CV_FR.pdf",
     "hero.recentWork": "Travaux récents",
-    "hero.totalCount": "{count} au total",
+    "hero.totalCount": "{count} projets",
     "hero.seeEvery": "Voir tous les projets",
     "a11y.localTime": "Heure locale {time}",
     "a11y.openProject": "Ouvrir {title}",
-
-    "projects.label": "Travaux sélectionnés",
+    "projects.label": "Travaux",
     "projects.title": "Ce que j’ai livré",
     "projects.featured": "En vedette",
     "projects.architecture": "Architecture",
@@ -75,33 +77,42 @@
     "a11y.imageAlt": "{title} — {index} sur {total}",
     "a11y.screenshotAlt": "Capture d’écran de {title}",
     "a11y.screenshotAltNumbered": "Capture d’écran {index} de {title}",
-
     "category.all": "Tous les projets",
     "category.mobile": "Applications mobiles",
     "category.web": "Applications web",
     "category.wordpress": "Extensions WordPress",
     "category.strapi": "Extensions Strapi",
-
     "sort.recent": "Plus récents",
     "sort.oldest": "Plus anciens",
     "sort.az": "A–Z",
-
-    "workflows.label": "Automatisation",
-    "workflows.title": "Le travail qui tourne sans moi",
+    "workflows.label": "Workflows · n8n, auto-hébergé",
+    "workflows.title": "Des workflows qui tournent\npendant que je construis",
     "workflows.pipeline": "Pipeline",
     "workflows.notes": "Notes",
     "workflows.atAGlance": "En un coup d’œil",
     "workflows.builtWith": "Construit avec",
     "workflows.count": "{count} flux de travail",
     "workflows.lede": "Des pipelines n8n programmés, construits avec des outils gratuits — chacun prend une tâche répétitive que je remettais sans cesse à plus tard et la transforme en quelque chose qui arrive tout seul.",
-
+    "designs.label": "Designs · Figma",
+    "designs.title": "Mes designs Figma",
+    "designs.count": "{count} designs",
+    "designs.lede": "Des interfaces que j’ai conçues, du premier écran au design system qui les porte.",
+    "designs.open": "Ouvrir dans Figma",
+    "lab.label": "Labo · Construit au grand jour",
+    "lab.title": "Applications en cours",
+    "lab.count": "{count} applications",
+    "lab.lede": "Petites applications et expériences. Les nouvelles arrivent ici pendant qu’elles sont encore en construction.",
+    "lab.try": "Essayer",
+    "lab.source": "Code",
+    "lab.statusInProgress": "En cours",
+    "lab.statusPrototype": "Prototype",
+    "lab.statusLive": "Démo en ligne",
     "skills.label": "Compétences",
     "skills.title": "Avec quoi je travaille",
     "skills.certified": "Certifié",
     "skills.count": "{count} technologies",
     "skills.lede": "Les outils que j’utilise au quotidien, regroupés selon leur place dans la stack. Les années représentent le temps passé à les utiliser en production — choisissez-en un pour voir les projets sur lesquels il a servi.",
     "a11y.showProjectsWith": "Afficher les projets construits avec {skill}",
-
     "arch.legend": "Pointillés — service tiers",
     "arch.external": "{label} (tiers)",
     "arch.caption": "Diagramme d’architecture. {layers}. Connexions : {edges}.",
@@ -109,21 +120,18 @@
     "arch.edge": "{from} vers {to}",
     "arch.edgeLabelled": "{from} vers {to} via {label}",
     "a11y.highlightConnections": "Mettre en évidence les connexions de {node}",
-
     "footer.contactLabel": "Contact",
-    "footer.contactTitle": "Construisons quelque chose ensemble",
+    "footer.contactTitle": "Construisons\nquelque chose ensemble.",
     "footer.direct": "Direct",
     "footer.location": "Pretoria, Afrique du Sud",
-    "footer.contactText": "Je suis ouvert à de nouvelles opportunités et à des projets intéressants. Que vous ayez un poste en tête ou simplement envie de discuter, ma boîte de réception est toujours ouverte.",
+    "footer.contactText": "Disponible pour des missions freelance — web, mobile et automatisation.",
     "footer.getInTouch": "Me contacter",
     "footer.backToTop": "Retour en haut",
-    "footer.copyright": "© {year} Herve Tusse. Construit avec React.",
-
+    "footer.copyright": "© {year} Herve Tusse",
     "copyEmail.copy": "Copier",
     "copyEmail.copied": "Copié",
     "a11y.copyEmail": "Copier l’adresse e-mail",
     "a11y.emailCopied": "Adresse e-mail copiée",
-
     "palette.copied": "E-mail copié",
     "a11y.palette": "Recherche et commandes",
     "palette.placeholder": "Rechercher projets, flux de travail, technologies…",
@@ -141,20 +149,56 @@
     "palette.navigate": "naviguer",
     "palette.select": "sélectionner",
     "palette.toggle": "activer/désactiver",
-
     "theme.appearance": "Apparence",
     "theme.colour": "Couleur",
     "theme.layout": "Disposition",
     "a11y.theme": "Thème : {label}",
-
     "language.label": "Langue",
     "a11y.language": "Langue : {label}",
-
     "meta.title": "Herve Tusse - Ingénieur logiciel Full Stack",
     "meta.description": "Herve Tusse - Portfolio d’ingénieur logiciel Full Stack. Développeur expérimenté avec plus de 5 ans d’expérience en React, React Native, Angular et services cloud.",
-    "meta.socialDescription": "Ingénieur logiciel Full Stack avec plus de 5 ans d’expérience dans la création d’applications web et mobiles en React, React Native, Angular, Node.js et AWS."
+    "meta.socialDescription": "Ingénieur logiciel Full Stack avec plus de 5 ans d’expérience dans la création d’applications web et mobiles en React, React Native, Angular, Node.js et AWS.",
+    "projects.visitLive": "Voir le site",
+    "projects.caseStudy": "Voir l’étude de cas",
+    "projects.seeAll": "Voir les {count} projets",
+    "projects.showFewer": "Voir moins",
+    "projects.kind.mobile": "Application mobile",
+    "projects.kind.web": "Application web",
+    "projects.kind.wordpress": "Extension WordPress",
+    "projects.kind.strapi": "Extension Strapi",
+    "designs.note": "UI · Produit · Design systems",
+    "designs.view": "Voir le design",
+    "designs.viewDetails": "Voir les détails de {title}",
+    "designs.eyebrow": "Design · Figma",
+    "designs.tabFrames": "Écrans",
+    "designs.tabSystem": "Système",
+    "designs.colour": "Couleur",
+    "designs.type": "Typographie",
+    "designs.typeHeadings": "titres",
+    "designs.typeBody": "texte courant et boutons",
+    "designs.typeLabels": "libellés et données",
+    "designs.inside": "Contenu",
+    "designs.tools": "Outils",
+    "lab.note": "Ajoutées au fur et à mesure",
+    "lab.details": "Détails",
+    "lab.viewDetails": "Voir les détails de {title}",
+    "lab.started": "Commencé en {year}",
+    "lab.tabPreview": "Aperçu",
+    "lab.buildLog": "Journal",
+    "lab.features": "Fonctionnalités",
+    "lab.stack": "Stack",
+    "lab.eyebrow": "Labo",
+    "workflows.howItWorks": "Comment ça marche",
+    "skills.note": "{count} technologies · Années en production",
+    "designs.nextTitle": "Prochain design",
+    "designs.nextNote": "Image de couverture · titre · lien Figma",
+    "lab.nextTitle": "Prochaine application",
+    "lab.nextNote": "À ajouter dès le début du travail",
+    "workflows.nextTitle": "Prochain workflow",
+    "workflows.nextNote": "Déclencheur · étapes · faits — même carte que ci-dessus",
+    "workflows.all": "Tous les workflows",
+    "workflows.allTitle": "Tous les workflows"
   },
-
   "projects": {
     "secret-sale": {
       "title": "Secret Sale — Plateforme e-commerce",
@@ -362,7 +406,6 @@
       ]
     }
   },
-
   "workflows": {
     "job-board-aggregator": {
       "name": "Agrégateur d’offres d’emploi → Résumé par e-mail",
@@ -370,20 +413,56 @@
       "cadence": "Quotidien · 08:00",
       "problem": "Consulter huit sites d’offres d’emploi chaque matin est lent et facile à oublier, et la plupart des annonces en télétravail sont géo-restreintes aux États-Unis, à l’UE ou à l’Amérique latine — inutilisables depuis l’Afrique du Sud. Ce flux scanne les huit sites, ne garde que les postes à la fois éligibles et pertinents, et envoie un résumé clair par e-mail.",
       "stages": [
-        { "label": "Déclencheur", "detail": "Le cron se déclenche à 08 h 00 chaque jour." },
-        { "label": "Collecte", "detail": "Huit sources d’emplois à distance / freelance interrogées en parallèle — RemoteOK, trois flux WeWorkRemotely, Remotive, Himalayas, Jobicy et Hacker News (offres et commentaires « seeking freelancer »), un mélange de flux RSS et d’API JSON." },
-        { "label": "Normalisation", "detail": "Chaque source est ramenée à la même structure — titre, url, localisation, source, type — pour que le reste du pipeline n’ait jamais à se soucier de la provenance d’une annonce." },
-        { "label": "Filtrage", "detail": "Deux axes indépendants. L’éligibilité lit le champ de localisation structuré quand une source en fournit un, et se rabat sur une liste d’exclusion géographique appliquée au texte de l’annonce sinon. La pertinence se base sur un ensemble de mots-clés full-stack." },
-        { "label": "Déduplication", "detail": "Une feuille Google Sheets des postes déjà envoyés sert de mémoire, pour qu’une même offre ne soit jamais envoyée deux fois." },
-        { "label": "Envoi", "detail": "Rien de nouveau, pas d’e-mail. Sinon, un résumé scindé en Emplois à distance et Missions freelance part par SMTP, et les nouvelles lignes sont ajoutées à la feuille Seen." }
+        {
+          "label": "Déclencheur",
+          "detail": "Le cron se déclenche à 08 h 00 chaque jour."
+        },
+        {
+          "label": "Collecte",
+          "detail": "Huit sources d’emplois à distance / freelance interrogées en parallèle — RemoteOK, trois flux WeWorkRemotely, Remotive, Himalayas, Jobicy et Hacker News (offres et commentaires « seeking freelancer »), un mélange de flux RSS et d’API JSON."
+        },
+        {
+          "label": "Normalisation",
+          "detail": "Chaque source est ramenée à la même structure — titre, url, localisation, source, type — pour que le reste du pipeline n’ait jamais à se soucier de la provenance d’une annonce."
+        },
+        {
+          "label": "Filtrage",
+          "detail": "Deux axes indépendants. L’éligibilité lit le champ de localisation structuré quand une source en fournit un, et se rabat sur une liste d’exclusion géographique appliquée au texte de l’annonce sinon. La pertinence se base sur un ensemble de mots-clés full-stack."
+        },
+        {
+          "label": "Déduplication",
+          "detail": "Une feuille Google Sheets des postes déjà envoyés sert de mémoire, pour qu’une même offre ne soit jamais envoyée deux fois."
+        },
+        {
+          "label": "Envoi",
+          "detail": "Rien de nouveau, pas d’e-mail. Sinon, un résumé scindé en Emplois à distance et Missions freelance part par SMTP, et les nouvelles lignes sont ajoutées à la feuille Seen."
+        }
       ],
       "facts": [
-        { "key": "Déclencheur", "value": "Cron — quotidien 08:00" },
-        { "key": "Sources", "value": "8 flux, RSS + JSON" },
-        { "key": "État", "value": "Google Sheets — Seen" },
-        { "key": "Sortie", "value": "E-mail résumé par SMTP" },
-        { "key": "Tests", "value": "22 tests unitaires" },
-        { "key": "Coût d’exécution", "value": "R0 — paliers gratuits uniquement" }
+        {
+          "key": "Déclencheur",
+          "value": "Cron — quotidien 08:00"
+        },
+        {
+          "key": "Sources",
+          "value": "8 flux, RSS + JSON"
+        },
+        {
+          "key": "État",
+          "value": "Google Sheets — Seen"
+        },
+        {
+          "key": "Sortie",
+          "value": "E-mail résumé par SMTP"
+        },
+        {
+          "key": "Tests",
+          "value": "22 tests unitaires"
+        },
+        {
+          "key": "Coût d’exécution",
+          "value": "R0 — paliers gratuits uniquement"
+        }
       ],
       "notes": [
         "L’éligibilité et la pertinence sont volontairement séparées : un poste peut être ouvert à tous et sans intérêt, ou parfait mais réservé aux citoyens américains. Les fusionner en un seul filtre ferait perdre cette distinction.",
@@ -398,21 +477,60 @@
       "cadence": "Hebdomadaire · lun. 07:00",
       "problem": "Trouver des organisateurs d’événements et des lieux sud-africains pour EventApp, puis rédiger à chacun un message d’introduction personnalisé, représente des heures de recherche que personne ne tient à jour. Ce flux tourne chaque semaine, collecte de nouveaux prospects à partir de sources publiques gratuites, et prépare des brouillons Gmail personnalisés — la prise de contact se résume alors à un clic d’approbation.",
       "stages": [
-        { "label": "Déclencheur", "detail": "Le cron se déclenche le lundi à 07 h 00." },
-        { "label": "Collecte", "detail": "Trois sources publiques — les annonces d’événements sud-africains 10times et Quicket pour les organisateurs, et l’API Overpass d’OpenStreetMap pour les lieux de conférences et d’expositions qui publient un site web." },
-        { "label": "Enrichissement", "detail": "La page d’accueil de chaque organisation est récupérée et analysée pour en extraire un e-mail de contact public ; les lignes sans résultat sont écartées." },
-        { "label": "Déduplication", "detail": "Tout ce dont l’e-mail existe déjà dans la feuille Google Sheets est écarté, et chaque exécution est plafonnée à 20 nouveaux prospects." },
-        { "label": "Brouillon", "detail": "Les survivants sont ajoutés à la feuille et un brouillon Gmail personnalisé est créé pour chacun. Rien n’est envoyé à ce stade." },
-        { "label": "Approbation", "detail": "Une personne relit la feuille — marquer une ligne approved pour l’envoyer, skip pour l’écarter, ou modifier les champs entreprise et contexte pour améliorer le corps de l’e-mail." },
-        { "label": "Envoi", "detail": "Un sous-flux distinct, lancé à la demande, envoie un e-mail pour chaque ligne approuvée et la marque sent. Un flux d’erreur dédié signale les échecs plutôt que de laisser une exécution échouer en silence." }
+        {
+          "label": "Déclencheur",
+          "detail": "Le cron se déclenche le lundi à 07 h 00."
+        },
+        {
+          "label": "Collecte",
+          "detail": "Trois sources publiques — les annonces d’événements sud-africains 10times et Quicket pour les organisateurs, et l’API Overpass d’OpenStreetMap pour les lieux de conférences et d’expositions qui publient un site web."
+        },
+        {
+          "label": "Enrichissement",
+          "detail": "La page d’accueil de chaque organisation est récupérée et analysée pour en extraire un e-mail de contact public ; les lignes sans résultat sont écartées."
+        },
+        {
+          "label": "Déduplication",
+          "detail": "Tout ce dont l’e-mail existe déjà dans la feuille Google Sheets est écarté, et chaque exécution est plafonnée à 20 nouveaux prospects."
+        },
+        {
+          "label": "Brouillon",
+          "detail": "Les survivants sont ajoutés à la feuille et un brouillon Gmail personnalisé est créé pour chacun. Rien n’est envoyé à ce stade."
+        },
+        {
+          "label": "Approbation",
+          "detail": "Une personne relit la feuille — marquer une ligne approved pour l’envoyer, skip pour l’écarter, ou modifier les champs entreprise et contexte pour améliorer le corps de l’e-mail."
+        },
+        {
+          "label": "Envoi",
+          "detail": "Un sous-flux distinct, lancé à la demande, envoie un e-mail pour chaque ligne approuvée et la marque sent. Un flux d’erreur dédié signale les échecs plutôt que de laisser une exécution échouer en silence."
+        }
       ],
       "facts": [
-        { "key": "Déclencheur", "value": "Cron — hebdomadaire lun. 07:00" },
-        { "key": "Sources", "value": "3 sources publiques" },
-        { "key": "État", "value": "Google Sheets — Leads" },
-        { "key": "Sortie", "value": "Brouillons Gmail, validation préalable" },
-        { "key": "Plafond", "value": "20 nouveaux prospects / exécution" },
-        { "key": "Conformité", "value": "Prudence POPIA" }
+        {
+          "key": "Déclencheur",
+          "value": "Cron — hebdomadaire lun. 07:00"
+        },
+        {
+          "key": "Sources",
+          "value": "3 sources publiques"
+        },
+        {
+          "key": "État",
+          "value": "Google Sheets — Leads"
+        },
+        {
+          "key": "Sortie",
+          "value": "Brouillons Gmail, validation préalable"
+        },
+        {
+          "key": "Plafond",
+          "value": "20 nouveaux prospects / exécution"
+        },
+        {
+          "key": "Conformité",
+          "value": "Prudence POPIA"
+        }
       ],
       "notes": [
         "L’humain dans la boucle est structurel, pas une option : le flux planifié ne peut que créer des brouillons, et l’envoi vit dans un second flux qui lit la colonne d’approbation.",
@@ -422,7 +540,6 @@
       ]
     }
   },
-
   "skills": {
     "frontend": "Front-end",
     "backend": "Back-end",
@@ -431,23 +548,117 @@
     "mobile": "Mobile",
     "other": "Autres"
   },
-
   "themes": {
-    "paper": { "label": "Papier", "hint": "Encre sur papier chaud" },
-    "ink": { "label": "Encre", "hint": "La même page, la nuit" },
-    "midnight": { "label": "Minuit", "hint": "Gris neutres, contours adoucis" },
-    "blueprint": { "label": "Plan technique", "hint": "Cyan technique sur bleu marine" },
-    "terminal": { "label": "Terminal", "hint": "Phosphore sur noir" },
-    "solar": { "label": "Solaire", "hint": "Ombres dures, lumière chaude" },
-    "index": { "label": "Index", "hint": "Un répertoire dense, sans images" },
-    "gallery": { "label": "Galerie", "hint": "Images d’abord, texte en légende" },
-    "zine": { "label": "Zine", "hint": "Une colonne étroite, grands caractères" },
-    "console": { "label": "Console", "hint": "Quatre colonnes, mono, dense" }
+    "savanna": {
+      "label": "Savane",
+      "hint": "Encre sur sable chaud"
+    },
+    "baobab": {
+      "label": "Baobab",
+      "hint": "Forêt profonde, or doux"
+    },
+    "indigo": {
+      "label": "Indigo",
+      "hint": "Bleus teints adire, fil d’or"
+    },
+    "ember": {
+      "label": "Braise",
+      "hint": "Terre de nuit, lumière ocre"
+    },
+    "clay": {
+      "label": "Argile",
+      "hint": "Fond terracotta, or pâle"
+    },
+    "kente": {
+      "label": "Kente",
+      "hint": "Or vif, contraste franc"
+    },
+    "index": {
+      "label": "Index",
+      "hint": "Un répertoire dense, sans images"
+    },
+    "gallery": {
+      "label": "Galerie",
+      "hint": "Images d’abord, texte en légende"
+    },
+    "zine": {
+      "label": "Zine",
+      "hint": "Une colonne étroite, grands caractères"
+    },
+    "console": {
+      "label": "Console",
+      "hint": "Quatre colonnes, mono, dense"
+    }
   },
-
+  "designs": {
+    "portfolio-redesign": {
+      "title": "Portfolio — Refonte africaine",
+      "kind": "Portfolio · 2026",
+      "summary": "Une refonte complète de ce site : une palette de terres chaudes, une géométrie inspirée des textiles, et un système qui tient à travers les langues, les thèmes et les dispositions.",
+      "scope": [
+        "Desktop",
+        "Mobile",
+        "6 thèmes",
+        "4 dispositions"
+      ],
+      "surfaces": "Desktop · Mobile",
+      "inside": [
+        "Pages d’accueil desktop et mobile",
+        "Six thèmes de couleur pilotés par des variables",
+        "Quatre dispositions — Index, Gallery, Zine, Console",
+        "Anglais et français",
+        "Kit UI : modales, formulaires, retours et graphiques"
+      ]
+    },
+    "eventapp-redesign": {
+      "title": "EventApp — Refonte",
+      "kind": "Produit · Refonte d’application",
+      "summary": "Écrans et parcours d’une plateforme événementielle : découverte, billetterie, enregistrement et outils organisateur.",
+      "scope": [
+        "Application événementielle",
+        "Écrans et parcours"
+      ],
+      "surfaces": "Application web",
+      "inside": [
+        "Découverte d’événements et achat de billets",
+        "Enregistrement pour les sessions sur place et virtuelles",
+        "Outils organisateur et écrans d’administration"
+      ]
+    }
+  },
+  "lab": {
+    "eventapp": {
+      "name": "EventApp",
+      "summary": "Découverte d’événements, billetterie, enregistrement et outils organisateur pour les événements d’entreprise et la formation.",
+      "description": "Une plateforme React, TypeScript et Firebase pour la découverte d’événements, la vente de billets, les outils organisateur, l’enregistrement sur place et les sessions virtuelles.",
+      "features": [
+        "Découverte d’événements et vente de billets",
+        "Enregistrement sur place et sessions virtuelles",
+        "Outils organisateur et opérations d’administration",
+        "Fil social et blog",
+        "Installable en PWA",
+        "Paiements PayFast"
+      ]
+    },
+    "vaya-x": {
+      "name": "Vaya X",
+      "summary": "VTC pensé pour l’Afrique du Sud — paiements en espèces et mobiles, langues locales, faible consommation de données.",
+      "description": "VTC pensé pour l’Afrique du Sud — paiements en espèces et mobiles, langues locales, faible consommation de données.",
+      "features": [
+        "Réservation de taxi avec attribution du chauffeur et suivi du trajet",
+        "Paiements en espèces et mobiles",
+        "Prise en charge de plusieurs pays et devises",
+        "Tableau de bord de flotte pour administrateurs et opérateurs"
+      ]
+    }
+  },
   "architectures": {
     "secret-sale": {
-      "layers": ["Client", "Service", "Données"],
+      "layers": [
+        "Client",
+        "Service",
+        "Données"
+      ],
       "nodes": {
         "store": "Boutique",
         "pos": "Admin & PDV",
@@ -464,7 +675,11 @@
       }
     },
     "rectron-summit": {
-      "layers": ["Client", "Service", "Back-end"],
+      "layers": [
+        "Client",
+        "Service",
+        "Back-end"
+      ],
       "nodes": {
         "app": "Appli événement",
         "admin": "Panneau admin",
@@ -478,7 +693,11 @@
       }
     },
     "comic-con-africa": {
-      "layers": ["Client", "Services", "Données"],
+      "layers": [
+        "Client",
+        "Services",
+        "Données"
+      ],
       "nodes": {
         "app": "Appli événement",
         "strapi": "CMS sans tête",
@@ -493,7 +712,11 @@
       }
     },
     "cricut-ambassador": {
-      "layers": ["Client", "Services", "Données"],
+      "layers": [
+        "Client",
+        "Services",
+        "Données"
+      ],
       "nodes": {
         "app": "Appli ambassadeurs",
         "strapi": "CMS sans tête",
@@ -508,7 +731,11 @@
       }
     },
     "vaya-x": {
-      "layers": ["Client", "Services", "Externe"],
+      "layers": [
+        "Client",
+        "Services",
+        "Externe"
+      ],
       "nodes": {
         "app": "Passager & chauffeur",
         "dash": "Tableau flotte",
@@ -523,7 +750,11 @@
       }
     },
     "joj": {
-      "layers": ["Client", "Services", "Externe"],
+      "layers": [
+        "Client",
+        "Services",
+        "Externe"
+      ],
       "nodes": {
         "app": "Appli festival",
         "api": "Serveur API",
@@ -536,7 +767,11 @@
       }
     },
     "equity-bank-portal": {
-      "layers": ["Client", "Service", "Données"],
+      "layers": [
+        "Client",
+        "Service",
+        "Données"
+      ],
       "nodes": {
         "web": "Portail web",
         "api": "API applicative",
@@ -547,7 +782,11 @@
       }
     },
     "poster-builder": {
-      "layers": ["Client", "Services", "Externe"],
+      "layers": [
+        "Client",
+        "Services",
+        "Externe"
+      ],
       "nodes": {
         "app": "Appli éditeur",
         "canvas": "Moteur canevas",
@@ -563,7 +802,12 @@
       }
     },
     "whatsapp-bot": {
-      "layers": ["Utilisateur", "Plateforme", "Entrée", "Bot"],
+      "layers": [
+        "Utilisateur",
+        "Plateforme",
+        "Entrée",
+        "Bot"
+      ],
       "nodes": {
         "wa": "Utilisateur messages",
         "meta": "Plateforme messagerie",
@@ -577,7 +821,11 @@
       }
     },
     "jaride": {
-      "layers": ["Client", "Services", "Données"],
+      "layers": [
+        "Client",
+        "Services",
+        "Données"
+      ],
       "nodes": {
         "web": "Plateforme web",
         "apps": "Applis mobiles",
@@ -588,7 +836,11 @@
       }
     },
     "jacasa": {
-      "layers": ["Client", "Services", "Données"],
+      "layers": [
+        "Client",
+        "Services",
+        "Données"
+      ],
       "nodes": {
         "web": "Plateforme web",
         "listings": "API annonces",
@@ -598,7 +850,11 @@
       }
     },
     "jaride-eat": {
-      "layers": ["Client", "Services", "Données"],
+      "layers": [
+        "Client",
+        "Services",
+        "Données"
+      ],
       "nodes": {
         "web": "Boutique web",
         "orders": "API commandes",

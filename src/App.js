@@ -2,7 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
+import Designs from './components/Designs';
+import Lab from './components/Lab';
 import Workflows from './components/Workflows';
+import PatternBand from './components/PatternBand';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
@@ -26,6 +29,8 @@ import {
 const NAV_ITEMS = [
   { id: 'home', key: 'nav.home' },
   { id: 'projects', key: 'nav.work' },
+  { id: 'designs', key: 'nav.designs' },
+  { id: 'lab', key: 'nav.lab' },
   { id: 'workflows', key: 'nav.automation' },
   { id: 'skills', key: 'nav.skills' },
 ];
@@ -250,8 +255,13 @@ function SiteShell() {
         <section id="home">
           <Hero />
         </section>
+{/* Woven bands mark the joins: under the hero, under the workflows. */}
+        <PatternBand variant="hero" />
         <Projects />
+        <Designs />
+        <Lab />
         <Workflows />
+        <PatternBand variant="mid" />
         <Skills />
       </main>
 

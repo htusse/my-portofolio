@@ -18,6 +18,10 @@ const TOKEN_ONLY = [
   'components/Footer.css',
   'components/Architecture.css',
   'components/ThemeSwitcher.css',
+  'components/Cover.css',
+  'components/PatternBand.css',
+  'components/Designs.css',
+  'components/Lab.css',
 ];
 
 describe('colour literals', () => {
@@ -155,9 +159,22 @@ describe('theme.css', () => {
     });
   });
 
-  test('no two themes share a page ground', () => {
-    const grounds = THEME_IDS.map((id) => tokensFor(id)['--paper']);
-    expect(new Set(grounds).size).toBe(THEME_IDS.length);
+  // The layouts are arrangements, not palettes: in the design they all wear
+  // Ember's colours. Only the six colour themes must be tellable apart.
+  test('no two colour themes share a page ground', () => {
+    const colourIds = THEMES.filter((theme) => theme.group !== 'layout').map((theme) => theme.id);
+    const grounds = colourIds.map((id) => tokensFor(id)['--paper']);
+    expect(new Set(grounds).size).toBe(colourIds.length);
+  });
+
+  test('every layout wears the Ember palette', () => {
+    const ember = tokensFor('ember');
+    THEMES.filter((theme) => theme.group === 'layout').forEach((theme) => {
+      const t = tokensFor(theme.id);
+      ['--paper', '--card', '--ink', '--accent', '--brand', '--inv-ground'].forEach((token) => {
+        expect(`${theme.id} ${token} ${t[token]}`).toBe(`${theme.id} ${token} ${ember[token]}`);
+      });
+    });
   });
 });
 

@@ -10,7 +10,14 @@ beforeEach(() => {
   document.documentElement.removeAttribute('data-theme');
 });
 
+// The landing grid shows six cards; the rest sit behind "See all".
+const showAll = async () => {
+  const more = screen.queryByRole('button', { name: /see all \d+ projects/i });
+  if (more) await userEvent.click(more);
+};
+
 const openModalFor = async (name) => {
+  await showAll();
   await userEvent.click(screen.getAllByRole('button', { name: new RegExp(`view details for ${name}`, 'i') })[0]);
   return screen.getByRole('dialog');
 };
@@ -68,8 +75,8 @@ test('arrow keys still advance images on the Screenshots tab', async () => {
   // inverting that condition still passed the whole suite. Comic Con Africa
   // carries eleven images, so a single ArrowRight has somewhere real to go.
   render(<App />);
-  // It's a featured project, so the unfiltered grid hides it; searching
-  // bypasses that and puts its card in the grid regardless of carousel state.
+  // The search field belongs to the full catalogue, behind "See all".
+  await showAll();
   await userEvent.type(screen.getByLabelText('Search projects'), 'Comic Con Africa');
   const modal = await openModalFor('Comic Con Africa');
 
@@ -97,12 +104,13 @@ test('reopening a project starts on screenshots again', async () => {
   );
 });
 
-test('every card whose project has a diagram carries the marker', () => {
+test('every card whose project has a diagram carries the marker', async () => {
   render(<App />);
+  await showAll();
 
-  // The unfiltered grid hides featured work, so the grid's share of the count
-  // excludes it — but the featured spread now carries its own marker (A4),
-  // and it always shows exactly one project (index 0 by default).
+  // The unfiltered grid leaves out the one project in the featured spread, so
+  // the grid's share of the count excludes it — but the spread carries its own
+  // marker (A4).
   const gridCount = selectProjects().filter((p) => architectureFor(p.id)).length;
   const shownFeatured = projects.filter((p) => p.featured)[0];
   const expected = gridCount + (architectureFor(shownFeatured.id) ? 1 : 0);
@@ -128,8 +136,9 @@ test('the featured spread marks a featured project that has a diagram', () => {
   expect(within(featuredCard).getByText(/^architecture$/i)).toBeInTheDocument();
 });
 
-test('a card whose project has no diagram carries no marker', () => {
+test('a card whose project has no diagram carries no marker', async () => {
   render(<App />);
+  await showAll();
 
   const esorpa = projects.find((p) => p.id === 'esorpa');
   expect(architectureFor(esorpa.id)).toBeUndefined();

@@ -437,3 +437,312 @@
     padding-inline: 1rem;
   }
 }
+
+/* ==========================================================================
+   African redesign — hero
+
+   A two-line name in the display face, the lede, two buttons and three
+   figures on the left; the recent-work card on the right, headed by a woven
+   tile. The clock and the contact row step back: both live in the footer.
+   ========================================================================== */
+
+.hero {
+  padding: clamp(3rem, 6.1vw, 5.5rem) 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: var(--hero-cols);
+  gap: clamp(2rem, 5.5vw, 5rem);
+  align-items: center;
+}
+
+.hero-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-size: var(--t-sm);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.hero-clock,
+.hero-contact {
+  display: none;
+}
+
+.hero-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 2rem + 8.2vw, 8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-name-line {
+  display: block;
+}
+
+.hero-lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3.5rem;
+  margin: 0;
+  padding-top: 0.75rem;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.hero-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.hero-stat dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* --- Recent-work card ---------------------------------------------------- */
+.hero-index {
+  overflow: hidden;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.index-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.index-preview-frame {
+  display: block;
+  height: 180px;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.index-preview-bar {
+  display: none;
+}
+
+.index-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.5rem;
+  border: 0;
+}
+
+.index-head-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.index-head-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-top: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.index-row.is-active,
+.index-row:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: none;
+}
+
+.index-year {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+.index-title {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.index-row.is-active .index-title {
+  color: var(--ink);
+}
+
+.index-stack {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.index-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.125rem 1.5rem;
+  border: 0;
+  border-top: var(--rule-w) solid var(--rule);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.index-more svg {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .hero-name {
+    font-size: 4.75rem;
+  }
+
+  .hero-lede {
+    font-size: 1.0625rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .hero-stats {
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 1rem;
+  }
+
+  .hero-stat dd {
+    font-size: 2rem;
+  }
+
+  .index-preview-frame {
+    height: 110px;
+  }
+}
+
+.hero-index {
+  padding: 0;
+}
+
+.index-row,
+.index-row.is-active {
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.index-preview-frame {
+  padding: 0;
+}
+
+.index-row::before {
+  content: none;
+}
+
+.index-row:hover .index-title,
+.index-row.is-active .index-title {
+  color: var(--ink);
+}
+
+@media (max-width: 780px) {
+  .hero-stats {
+    flex-wrap: nowrap;
+  }
+
+  .hero-stat dt {
+    font-size: 0.625rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .hero-stats {
+    flex-wrap: wrap;
+  }
+
+  .hero-name {
+    font-size: 4rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-stats {
+    padding-block: 12px;
+  }
+}

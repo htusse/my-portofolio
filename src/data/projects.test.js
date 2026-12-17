@@ -42,15 +42,16 @@ describe('periodEnd', () => {
 });
 
 describe('selectProjects', () => {
-  test('hides featured work only while no filter is applied', () => {
+  test('leaves out the featured-spread project only while no filter is applied', () => {
+    const spotlight = projects.find((p) => p.featured);
     const unfiltered = selectProjects();
-    expect(unfiltered.every((p) => !p.featured)).toBe(true);
+    expect(unfiltered).toHaveLength(projects.length - 1);
+    expect(unfiltered.some((p) => p.id === spotlight.id)).toBe(false);
 
-    // Once the reader asks for something specific, featured work is fair game —
-    // omitting the flagship project because it sits in the carousel above would
-    // read as a bug.
+    // Once the reader asks for something specific, the flagship is fair game —
+    // omitting it because it sits in the spread above would read as a bug.
     const searched = selectProjects({ query: 'secret sale' });
-    expect(searched.some((p) => p.featured)).toBe(true);
+    expect(searched.some((p) => p.id === spotlight.id)).toBe(true);
   });
 
   test('combines category and stack as AND', () => {

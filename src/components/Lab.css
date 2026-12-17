@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Lab — apps shown while they are still being built.
+
+   Sits on the inverted band. Colour comes from tokens only; the status pill
+   takes a category hue so "in progress" and "live" read apart at a glance.
+   ========================================================================== */
+
+.lab {
+  padding: var(--section-y) 0;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.lab-cover {
+  display: block;
+  height: 200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lab-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--c-green);
+}
+
+.lab-status-live {
+  color: var(--accent);
+}
+
+.lab-status-prototype {
+  color: var(--c-blue);
+}
+
+.lab-index {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink);
+}
+
+.lab-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.lab-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.53;
+  color: var(--ink);
+}
+
+.lab-stack {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.lab-links .card-link {
+  padding: 0.375rem 0;
+}
+
+/* --- Detail view: the build log. ------------------------------------------ */
+.build-log {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-entry {
+  display: flex;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.log-date {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 1080px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-card {
+    border-radius: 16px;
+  }
+
+  .lab-cover {
+    height: 160px;
+  }
+}
+
+/* Status pills follow the theme: work in progress takes the forest tile,
+   a live demo the brand colour. */
+.lab-status-inProgress {
+  color: var(--tile-forest, var(--cover-forest));
+}
+
+.lab-status-live {
+  color: var(--brand);
+}

@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
@@ -45,10 +45,28 @@ test('the CV the links point at actually exists and is a PDF', () => {
   expect(head).toBe('%PDF-');
 });
 
+// Scoped to the projects section on purpose: shipped work carries no status,
+// but the Lab below it exists to show status, so "In progress" is expected there.
 test('does not label any project with a status badge', () => {
   render(<App />);
-  expect(screen.queryByText(/^completed$/i)).not.toBeInTheDocument();
-  expect(screen.queryByText(/^in progress$/i)).not.toBeInTheDocument();
+  const projects = within(document.getElementById('projects'));
+  expect(projects.queryByText(/^completed$/i)).not.toBeInTheDocument();
+  expect(projects.queryByText(/^in progress$/i)).not.toBeInTheDocument();
+});
+
+test('the lab shows each app with its status', () => {
+  render(<App />);
+  const lab = within(document.getElementById('lab'));
+  expect(lab.getByRole('heading', { name: 'EventApp' })).toBeInTheDocument();
+  expect(lab.getByText(/^in progress$/i)).toBeInTheDocument();
+  expect(lab.getByText(/^live demo$/i)).toBeInTheDocument();
+});
+
+test('the designs section lists each design', () => {
+  render(<App />);
+  const designs = within(document.getElementById('designs'));
+  expect(designs.getByRole('heading', { name: /african redesign/i })).toBeInTheDocument();
+  expect(designs.getByRole('heading', { name: /eventapp/i })).toBeInTheDocument();
 });
 
 describe('theme switching', () => {
@@ -59,9 +77,9 @@ describe('theme switching', () => {
     return screen.getByRole('textbox', { name: /search projects, workflows/i });
   };
 
-  test('starts on Blueprint', () => {
+  test('starts on Ember', () => {
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('offers the switcher in the header', () => {
@@ -70,19 +88,19 @@ describe('theme switching', () => {
   });
 
   test('honours ?theme= on load', () => {
-    window.history.replaceState(null, '', '/?theme=solar');
+    window.history.replaceState(null, '', '/?theme=kente');
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
   });
 
   test('Shift+T cycles to the next theme', () => {
     render(<App />);
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
   });
 
   test('Shift+T does not fire while typing', () => {
@@ -90,7 +108,7 @@ describe('theme switching', () => {
     const input = openPalette();
 
     fireEvent.keyDown(input, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('Shift+T does not fire while the palette is open', () => {
@@ -99,13 +117,13 @@ describe('theme switching', () => {
 
     // Not the input this time — the palette still owns the keyboard.
     fireEvent.keyDown(document.body, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('a modified Shift+T is left to the browser', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: 'T', shiftKey: true, metaKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 });
 
@@ -123,7 +141,7 @@ describe('theme commands in the palette', () => {
     render(<App />);
     openPaletteAndType('theme');
 
-    ['Paper', 'Ink', 'Midnight', 'Blueprint', 'Terminal', 'Solar'].forEach((label) => {
+    ['Savanna', 'Baobab', 'Indigo', 'Ember', 'Clay', 'Kente'].forEach((label) => {
       expect(screen.getByText(`Theme: ${label}`)).toBeInTheDocument();
     });
   });
@@ -139,9 +157,9 @@ describe('theme commands in the palette', () => {
 
   test('running a theme command applies it', () => {
     render(<App />);
-    openPaletteAndType('terminal');
-    userEvent.click(screen.getByText('Theme: Terminal'));
+    openPaletteAndType('clay');
+    userEvent.click(screen.getByText('Theme: Clay'));
 
-    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
   });
 });

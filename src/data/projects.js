@@ -733,10 +733,13 @@ export const selectProjects = (
   const hasFilters = query.trim() !== "" || category !== "all" || techs.length > 0;
   const needle = query.trim().toLowerCase();
 
+  // The featured spread shows one project: the first one flagged featured.
+  const spotlight = list.find((project) => project.featured);
+
   const result = list.filter((project) => {
     // With nothing selected the grid is the catalogue of everything that isn't
     // already on display in the featured spread above it.
-    if (!hasFilters && project.featured) return false;
+    if (!hasFilters && project === spotlight) return false;
     if (category !== "all" && project.category !== category) return false;
     if (!techs.every((tech) => projectMatchesTech(project, tech))) return false;
     if (needle && !searchCorpus(project).includes(needle)) return false;
