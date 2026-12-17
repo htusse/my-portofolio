@@ -39,3 +39,16 @@
     transform-origin: 0 0;
   }
 }
+
+/* The foot band is a slimmer 40px strip on every screen. */
+@media (min-width: 780.02px) {
+  .pattern-band-foot {
+    height: 40px;
+  }
+
+  .pattern-band-foot .pattern-band-scale {
+    width: 140%;
+    transform: scale(0.7143);
+    transform-origin: 0 0;
+  }
+}

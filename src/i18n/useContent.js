@@ -39,8 +39,8 @@ function overlayFields(base, overlay, keys) {
 
 const PROJECT_FIELDS = ['title', 'type', 'description', 'benefits'];
 const WORKFLOW_FIELDS = ['name', 'type', 'cadence', 'problem', 'notes'];
-const DESIGN_FIELDS = ['title', 'kind', 'summary', 'scope'];
-const LAB_FIELDS = ['name', 'summary'];
+const DESIGN_FIELDS = ['title', 'kind', 'summary', 'scope', 'surfaces', 'inside'];
+const LAB_FIELDS = ['name', 'summary', 'description', 'features'];
 
 function mergeWorkflow(base, overlay) {
   if (!overlay) return base;

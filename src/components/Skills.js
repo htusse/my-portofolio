@@ -29,10 +29,9 @@ const Skills = () => {
         <header className="masthead reveal">
           <div className="masthead-rule">
             <span className="masthead-label">{t('skills.label')}</span>
-            <span className="masthead-note">{t('skills.count', { count: totalSkills })}</span>
+            <span className="masthead-note">{t('skills.note', { count: totalSkills })}</span>
           </div>
           <h2 className="masthead-title">{t('skills.title')}</h2>
-          <p className="masthead-lede">{t('skills.lede')}</p>
         </header>
 
         <div className="skills-matrix">

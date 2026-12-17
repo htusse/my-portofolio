@@ -1,32 +1,38 @@
 /* ==========================================================================
    Designs — interface work, one card per file.
 
-   Colour comes from tokens only. Each card sets --tone inline (the same
-   mechanism the workflows use), and the cover is a woven tile in that tone:
-   two diagonal hairlines crossing into diamonds over the tone itself.
+   Colour comes from tokens only. A card is a drawn cover over a short body:
+   kind, title, what it covers, one link into the detail view.
    ========================================================================== */
 
 .designs {
   padding: var(--section-y) 0;
+  background: var(--paper);
 }
 
 .design-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
+  align-items: start;
 }
 
 .design-card {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   border: var(--rule-w) solid var(--rule);
   border-radius: 20px;
   background: var(--card);
-  overflow: hidden;
 }
 
 .design-cover {
+  display: block;
   height: 240px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .design-body {
@@ -37,56 +43,124 @@
 }
 
 .design-kind {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
   font-weight: 500;
   letter-spacing: 0.1em;
+  line-height: 1.3;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .design-title {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 1.625rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
   color: var(--ink);
-}
-
-.design-summary {
-  color: var(--ink-2);
-  line-height: 1.55;
 }
 
 .design-scope {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  padding: 0;
-  list-style: none;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--t-2xs);
+  font-size: var(--t-xs);
+  line-height: 1.3;
   color: var(--ink-3);
 }
 
-.design-chips {
+/* --- Detail view: the frames strip and the system tab. -------------------- */
+.frame-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frame-strip li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: flex-end;
+  height: 64px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--cover-cream);
 }
 
-.design-link {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  font-weight: 600;
+.design-system {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.swatch-chip {
+  height: 48px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 8px;
+}
+
+.swatch-name {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--tone, var(--accent));
-  text-underline-offset: 0.3em;
 }
 
-.design-link:hover {
-  color: var(--tone, var(--accent));
+.type-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.type-samples p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.type-body {
+  font-size: 1.125rem;
+}
+
+.type-samples .type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 @media (max-width: 1080px) {
@@ -100,7 +174,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .design-card {
+    border-radius: 16px;
+  }
+
   .design-cover {
-    height: 190px;
+    height: 200px;
+  }
+
+  .frame-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
