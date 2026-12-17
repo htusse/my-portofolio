@@ -43,9 +43,13 @@ describe('theme descriptors', () => {
     });
   });
 
-  test('labels and swatches are unique, so two rows never look alike', () => {
+  // Layouts all wear Ember's palette, so they share a swatch; they sit under
+  // their own heading in the menu and are told apart by label and hint.
+  test('labels are unique, and colour-theme swatches never look alike', () => {
     expect(new Set(THEMES.map((t) => t.label)).size).toBe(10);
-    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(10);
+    const colours = THEMES.filter((t) => t.group === 'colour');
+    expect(new Set(colours.map((t) => t.swatch[0])).size).toBe(colours.length);
+    expect(new Set(THEMES.map((t) => t.hint)).size).toBe(10);
   });
 
   test('isThemeId rejects anything that is not one of the ten', () => {
