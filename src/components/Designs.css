@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Designs — interface work, one card per file.
+
+   Colour comes from tokens only. A card is a drawn cover over a short body:
+   kind, title, what it covers, one link into the detail view.
+   ========================================================================== */
+
+.designs {
+  padding: var(--section-y) 0;
+  background: var(--paper);
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.design-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.design-cover {
+  display: block;
+  height: 240px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.design-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.design-kind {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.design-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.design-scope {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+/* --- Detail view: the frames strip and the system tab. -------------------- */
+.frame-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frame-strip li {
+  display: flex;
+  align-items: flex-end;
+  height: 64px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--cover-cream);
+}
+
+.design-system {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.swatch-chip {
+  height: 48px;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 8px;
+}
+
+.swatch-name {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.type-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.type-samples p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.type-body {
+  font-size: 1.125rem;
+}
+
+.type-samples .type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1080px) {
+  .design-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .design-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .design-card {
+    border-radius: 16px;
+  }
+
+  .design-cover {
+    height: 200px;
+  }
+
+  .frame-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

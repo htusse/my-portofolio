@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import {
   FaGithub,
@@ -9,6 +9,7 @@ import {
   FaGlobe,
   FaTimes,
   FaArrowRight,
+  FaArrowLeft,
   FaSearch,
   FaPlus,
   FaCheck,
@@ -18,15 +19,18 @@ import {
   toneStyle,
   selectProjects,
   techIndex,
+  periodEnd,
 } from "../data/projects";
 import { useSite, SORTS, scrollToSection } from "../SiteContext";
 import { useI18n } from "../i18n";
 import { useContent } from "../i18n/useContent";
 import { formatPeriod } from "../i18n/format";
 import Architecture from "./Architecture";
+import Cover from "./Cover";
 import "./Projects.css";
 
 const ALL_TECHS = techIndex();
+const HOME_LIMIT = 6;
 
 // Helper function to get initials from project title
 const getInitials = (title) => {
@@ -48,31 +52,6 @@ const ProjectPlaceholder = ({ title, className = "" }) => (
   </div>
 );
 
-// Project image that falls back to the initials placeholder when the file
-// is missing or fails to load
-const ProjectImage = ({ src, alt, title }) => {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
-  if (!src || failed) {
-    return <ProjectPlaceholder title={title} />;
-  }
-
-  return (
-    <img
-      className="project-img"
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-    />
-  );
-};
-
 // Full-size image inside the detail modal, with the same placeholder fallback
 const ModalImage = ({ src, alt, title }) => {
   const [failed, setFailed] = useState(false);
@@ -88,22 +67,6 @@ const ModalImage = ({ src, alt, title }) => {
   return (
     <img src={src} alt={alt} className="modal-main-image" onError={() => setFailed(true)} />
   );
-};
-
-// Grid layout class for the featured collage, keyed on how many images exist
-const getGridClass = (count) => {
-  switch (count) {
-    case 1:
-      return "grid-single";
-    case 2:
-      return "grid-double";
-    case 3:
-      return "grid-triple";
-    case 4:
-      return "grid-quad";
-    default:
-      return "grid-multiple";
-  }
 };
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -143,9 +106,14 @@ const Projects = () => {
   const { lang, t } = useI18n();
   const { projects, architectures } = useContent();
 
-  const [currentProject, setCurrentProject] = useState(0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [stackOpen, setStackOpen] = useState(false);
+  // The landing view shows six cards; "See all" opens the full catalogue with
+  // its search, sort and stack controls. Searching or picking a technology
+  // from anywhere else on the site opens it too, so a filter set elsewhere
+  // never lands on a grid that hides its results.
+  const [showAll, setShowAll] = useState(false);
+  const expanded = showAll || query.trim() !== "" || techFilters.length > 0;
 
   // The record for whatever is open, and the tab it should be showing. A
   // project with no architecture can never land on the diagram tab. The tab
@@ -173,18 +141,19 @@ const Projects = () => {
     return acc;
   }, {});
 
-  const featuredProjects = projects.filter((project) => project.featured);
-  const featured = featuredProjects[currentProject];
+  const visibleProjects = expanded ? filteredProjects : filteredProjects.slice(0, HOME_LIMIT);
+  const hiddenCount = filteredProjects.length - visibleProjects.length;
 
-  const navigateToProject = useCallback(
-    (direction) => {
-      setCurrentProject((prev) => {
-        if (direction === "next") return prev === featuredProjects.length - 1 ? 0 : prev + 1;
-        return prev === 0 ? featuredProjects.length - 1 : prev - 1;
-      });
-    },
-    [featuredProjects.length]
-  );
+  // Previous / next in the modal walk everything, newest first, and wrap.
+  const ordered = [...projects].sort((a, b) => periodEnd(b) - periodEnd(a));
+  const selectedIndex = selectedProject
+    ? ordered.findIndex((project) => project.id === selectedProject.id)
+    : -1;
+  const neighbour = (step) =>
+    selectedIndex < 0 ? null : ordered[(selectedIndex + step + ordered.length) % ordered.length];
+
+  const featuredProjects = projects.filter((project) => project.featured);
+  const featured = featuredProjects[0];
 
   const openProjectModal = (project) => {
     setCurrentImageIndex(0);
@@ -230,39 +199,6 @@ const Projects = () => {
     requestAnimationFrame(() => scrollToSection("projects-filter"));
   };
 
-  // Swipe on the featured spread. Pointer events cover touch and trackpad drag
-  // without a library; a 48px threshold keeps a tap from registering as a flick.
-  const swipeStart = useRef(null);
-
-  const onPointerDown = (e) => {
-    swipeStart.current = { x: e.clientX, y: e.clientY };
-  };
-
-  const onPointerUp = (e) => {
-    if (!swipeStart.current) return;
-    const dx = e.clientX - swipeStart.current.x;
-    const dy = e.clientY - swipeStart.current.y;
-    swipeStart.current = null;
-    // A pointer event without real coordinates (some environments never fill
-    // in clientX/clientY) turns dx into NaN. Every comparison with NaN is
-    // false, so both the distance and the vertical-swipe checks below would
-    // fall through instead of guarding, and a plain tap would register as a
-    // swipe to the previous project.
-    if (!Number.isFinite(dx) || !Number.isFinite(dy) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy))
-      return;
-    navigateToProject(dx < 0 ? "next" : "prev");
-  };
-
-  const onCarouselKeyDown = (e) => {
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      navigateToProject("prev");
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      navigateToProject("next");
-    }
-  };
-
   const renderProjectLinks = (links) => {
     if (!links) return null;
 
@@ -293,98 +229,24 @@ const Projects = () => {
     );
   };
 
-  const renderCollage = (project) => {
-    const images = project?.images || [];
-    const visible = images.slice(0, 4);
-    const hidden = images.length - visible.length;
-
-    if (visible.length === 0) {
-      return (
-        <div className="images-grid grid-single">
-          <div className="image-item">
-            <ProjectPlaceholder title={project?.title} />
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className={`images-grid ${getGridClass(visible.length)}`}>
-        {visible.map((image, index) => (
-          <div key={image} className={`image-item item-${index + 1}`}>
-            <ProjectImage
-              src={image}
-              alt={t('a11y.screenshotAltNumbered', { title: project?.title, index: index + 1 })}
-              title={project?.title}
-            />
-            {hidden > 0 && index === visible.length - 1 && (
-              <span className="overlay-count">+{hidden}</span>
-            )}
-          </div>
-        ))}
-      </div>
-    );
-  };
-
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="projects band-inv">
       <div className="container">
-        <header className="masthead reveal">
-          <div className="masthead-rule">
-            <span className="masthead-label">{t('projects.label')}</span>
-            <span className="masthead-note">{t('projects.count', { count: projects.length })}</span>
-          </div>
-          <h2 className="masthead-title">{t('projects.title')}</h2>
-          <p className="masthead-lede">{t('projects.lede')}</p>
-        </header>
-
         {/* Featured spread */}
         {featured && (
-          <div
-            className="featured reveal"
-            role="group"
-            aria-roledescription="carousel"
-            aria-label={t('a11y.featuredCarousel')}
-            tabIndex={0}
-            onKeyDown={onCarouselKeyDown}
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-          >
-            <div className="featured-bar">
-              <span className="featured-label">{t('projects.featured')}</span>
-              <div className="featured-nav">
-                <button
-                  className="step-btn"
-                  onClick={() => navigateToProject("prev")}
-                  aria-label={t('a11y.prevFeatured')}
-                >
-                  <FaChevronLeft />
-                </button>
-                <span className="featured-count">
-                  {pad(currentProject + 1)} <span aria-hidden="true">/</span>{" "}
-                  {pad(featuredProjects.length)}
-                </span>
-                <button
-                  className="step-btn"
-                  onClick={() => navigateToProject("next")}
-                  aria-label={t('a11y.nextFeatured')}
-                >
-                  <FaChevronRight />
-                </button>
-              </div>
-            </div>
-
+          <div className="featured reveal">
             <article className="featured-spread" style={toneStyle(featured.category)}>
               <button
                 className="featured-media"
                 onClick={() => openProjectModal(featured)}
                 aria-label={t('projects.viewDetails', { title: featured.title })}
               >
-                {renderCollage(featured)}
+                <Cover id={featured.id} />
               </button>
 
               <div className="featured-body">
                 <p className="featured-type">
+                  <span className="featured-flag">{t('projects.featured')}</span>
                   {featured.type}
                   {architectures[featured.id] && (
                     <span className="card-arch-flag">{t('projects.architecture')}</span>
@@ -423,9 +285,18 @@ const Projects = () => {
                 </div>
 
                 <div className="featured-footer">
-                  {renderProjectLinks(featured.links)}
+                  {featured.links?.website && (
+                    <a
+                      href={featured.links.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-solid"
+                    >
+                      {t('projects.visitLive')}
+                    </a>
+                  )}
                   <button
-                    className="link-quiet"
+                    className="btn btn-ghost"
                     onClick={() => openProjectModal(featured)}
                   >
                     {t('projects.fullDetails')}
@@ -437,8 +308,17 @@ const Projects = () => {
           </div>
         )}
 
+        <header className="masthead reveal">
+          <div className="masthead-rule">
+            <span className="masthead-label">{t('projects.label')}</span>
+            <span className="masthead-note">{t('projects.count', { count: projects.length })}</span>
+          </div>
+          <h2 className="masthead-title">{t('projects.title')}</h2>
+        </header>
+
         {/* Filter panel */}
-        <div className="filters reveal" id="projects-filter">
+        <div className={`filters reveal ${expanded ? "is-open" : ""}`} id="projects-filter">
+          {expanded && (
           <div className="filters-top">
             <div className="search-field">
               <FaSearch aria-hidden="true" />
@@ -479,6 +359,7 @@ const Projects = () => {
               </div>
             </div>
           </div>
+          )}
 
           <div className="filters-row">
             <span className="filters-label">{t('projects.type')}</span>
@@ -501,6 +382,7 @@ const Projects = () => {
             </div>
           </div>
 
+          {expanded && (
           <div className="filters-row">
             <span className="filters-label">{t('projects.stack')}</span>
             <div className="stack-area">
@@ -558,6 +440,7 @@ const Projects = () => {
               )}
             </div>
           </div>
+          )}
 
           <div className="filters-foot">
             <span className="filters-count" aria-live="polite">
@@ -591,7 +474,7 @@ const Projects = () => {
         )}
 
         <div className="projects-grid">
-          {filteredProjects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <article
               key={project.id}
               className="project-card reveal"
@@ -602,16 +485,12 @@ const Projects = () => {
                 onClick={() => openProjectModal(project)}
                 aria-label={t('projects.viewDetails', { title: project.title })}
               >
-                <ProjectImage
-                  src={project.images?.[0]}
-                  alt={t('a11y.screenshotAlt', { title: project.title })}
-                  title={project.title}
-                />
+                <Cover id={project.id} />
               </button>
 
               <div className="card-body">
                 <p className="card-type">
-                  {project.type}
+                  {t(`projects.kind.${project.category}`)}
                   {architectures[project.id] && (
                     <span className="card-arch-flag">{t('projects.architecture')}</span>
                   )}
@@ -620,6 +499,8 @@ const Projects = () => {
                 <p className="card-period">{formatPeriod(project, lang, t)}</p>
 
                 <p className="card-description">{project.description}</p>
+
+                <p className="card-stack">{project.technologies.slice(0, 3).join(' · ')}</p>
 
                 <div className="chip-row card-chips">
                   {project.technologies.slice(0, 3).map((tech) => (
@@ -644,7 +525,7 @@ const Projects = () => {
                     className="card-details"
                     onClick={() => openProjectModal(project)}
                   >
-                    {t('projects.details')}
+                    {t('projects.caseStudy')}
                     <FaArrowRight />
                   </button>
                 </div>
@@ -652,6 +533,24 @@ const Projects = () => {
             </article>
           ))}
         </div>
+
+        {(hiddenCount > 0 || showAll) && (
+          <div className="projects-more">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setShowAll((open) => !open)}
+              aria-expanded={expanded}
+            >
+              {expanded
+                ? t('projects.showFewer')
+                : t('projects.seeAll', {
+                    count: hasFilters ? filteredProjects.length : projects.length,
+                  })}
+              {!expanded && <FaArrowRight />}
+            </button>
+          </div>
+        )}
 
         {/* Project detail modal.
             Rendered through a portal: the enclosing .container establishes a
@@ -806,6 +705,17 @@ const Projects = () => {
                     </div>
 
                     {renderProjectLinks(selectedProject.links)}
+
+                    <div className="modal-pager">
+                      <button type="button" onClick={() => openProjectModal(neighbour(-1))}>
+                        <FaArrowLeft aria-hidden="true" />
+                        {neighbour(-1)?.title}
+                      </button>
+                      <button type="button" onClick={() => openProjectModal(neighbour(1))}>
+                        {neighbour(1)?.title}
+                        <FaArrowRight aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

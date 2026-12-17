@@ -1303,3 +1303,823 @@
   border-left: var(--rule-w) solid var(--rule);
   color: var(--tone, var(--ink-3));
 }
+
+/* ==========================================================================
+   African redesign — work
+
+   The section sits on the inverted band. A featured spread (drawn cover left,
+   story right), the filters, then a three-column grid of cards: cover, kind,
+   title, stack, one link. Descriptions and dates stay in the detail modal.
+   ========================================================================== */
+
+.projects {
+  padding: var(--section-y) 0;
+}
+
+/* --- Featured ------------------------------------------------------------ */
+.featured {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  border: 0;
+  background: none;
+}
+
+.featured-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.featured-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.featured-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: clamp(2rem, 4.4vw, 4rem);
+  align-items: center;
+  border: 0;
+  background: none;
+}
+
+.featured-media {
+  display: block;
+  height: 400px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.featured-type {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.featured-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.3rem + 2.3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.featured-period {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.featured-description {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.featured-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-benefits li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.featured-benefits li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.featured-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  border: 0;
+}
+
+.featured-footer .project-link,
+.featured-footer .link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 10px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.featured-footer .project-link {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- Filters ------------------------------------------------------------- */
+.filters {
+  margin-bottom: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.search-field {
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.filter-btn,
+.sort-btn,
+.stack-toggle {
+  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+}
+
+.filter-btn.active,
+.sort-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --- Grid ---------------------------------------------------------------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
+  gap: var(--grid-gap);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.project-card:hover {
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.card-media {
+  display: block;
+  height: 200px;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 0;
+}
+
+.card-type {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.card-period,
+.card-description {
+  display: none;
+}
+
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  margin: 0;
+}
+
+.card-chips .chip {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.card-chips .chip:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.5rem;
+}
+
+.card-footer {
+  margin: 0;
+  padding: 0.5rem 0 0;
+  border: 0;
+}
+
+.card-details {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-media {
+    height: 220px;
+    border-radius: 16px;
+  }
+
+  .card-media {
+    height: 160px;
+  }
+
+  .project-card {
+    border-radius: 16px;
+  }
+}
+
+/* Cards carry one action. The architecture flag and the live/source links are
+   in the detail modal the card opens. */
+.project-card .card-arch-flag,
+.project-card .project-links {
+  display: none;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   African redesign — work, second pass
+
+   Featured spread first, then the section heading, the type pills and six
+   cards with a "See all" button. Search, sort and the stack picker belong to
+   the full catalogue and only show once it is open (.filters.is-open).
+   ========================================================================== */
+
+.featured {
+  margin-bottom: 4.5rem;
+}
+
+.featured-spread {
+  gap: 4rem;
+}
+
+.featured-flag::after {
+  content: "·";
+  margin: 0 0.75em;
+}
+
+.featured-type .card-arch-flag {
+  display: none;
+}
+
+.featured-title {
+  font-size: clamp(2rem, 1.3rem + 2.3vw, 3rem);
+  line-height: 1.04;
+}
+
+.featured-period {
+  color: var(--ink);
+}
+
+.featured-description {
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.featured-benefits {
+  gap: 1.25rem;
+}
+
+.featured-benefits li {
+  padding-left: 1.375rem;
+}
+
+.featured .chip-row {
+  gap: 0.5rem;
+}
+
+.featured .chip,
+.filters .filter-btn {
+  min-height: 32px;
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.featured-footer {
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.filters {
+  margin-bottom: 2.25rem;
+}
+
+.filters:not(.is-open) .filters-label,
+.filters:not(.is-open) .filters-foot,
+.filters .filter-count {
+  display: none;
+}
+
+.filters:not(.is-open) .filters-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-list {
+  gap: 0.5rem;
+}
+
+.filters .filter-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.card-type {
+  line-height: 1.3;
+}
+
+.card-title {
+  line-height: 1.16;
+}
+
+.card-stack {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.project-card .card-chips {
+  display: none;
+}
+
+.card-footer {
+  padding: 0;
+}
+
+.card-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  line-height: 1.3;
+}
+
+.card-details svg {
+  font-size: 0.7em;
+}
+
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+  padding: 0.5rem 0;
+}
+
+.projects-more .btn svg {
+  font-size: 0.75em;
+}
+
+/* --- Detail modal: media left behind tabs, write-up right, pager below. --- */
+.project-modal-overlay {
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.project-modal {
+  width: min(1240px, 100%);
+  max-height: min(912px, 92vh);
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.modal-content,
+.modal-content.is-arch {
+  grid-template-columns: minmax(0, 640fr) minmax(0, 598fr);
+}
+
+.modal-image-section,
+.modal-content.is-arch .modal-image-section {
+  gap: 1.25rem;
+  padding: 1.75rem;
+  overflow-y: auto;
+  border-right: var(--rule-w) solid var(--rule);
+  background: var(--paper);
+}
+
+.media-tabs {
+  gap: 6px;
+  padding: 0;
+}
+
+.media-tab {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.media-tab.is-active {
+  border-color: var(--accent);
+  background: var(--rule);
+  color: var(--ink);
+}
+
+.modal-stage,
+.modal-cover,
+.flow-cover {
+  flex: 0 0 auto;
+  height: 400px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.modal-stage {
+  background: var(--card);
+}
+
+.modal-thumbnails {
+  padding: 0;
+  border: 0;
+}
+
+.arch-frame {
+  padding: 0;
+}
+
+.media-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2.25rem;
+}
+
+.modal-details-section > * {
+  margin-top: 0;
+  flex: 0 0 auto;
+}
+
+.modal-close-btn {
+  top: 2.25rem;
+  right: 2.25rem;
+  border-color: var(--ink);
+  border-radius: 8px;
+  background: none;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 3.125rem;
+}
+
+.modal-type {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.modal-period {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.modal-description {
+  font-size: 1rem;
+  line-height: 1.56;
+  color: var(--ink);
+}
+
+.modal-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.modal-block-title {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.modal-benefits,
+.modal-block .chip-row {
+  margin: 0;
+}
+
+.modal-benefits {
+  gap: 0.625rem;
+}
+
+.modal-benefits li {
+  padding-left: 1.5625rem;
+  line-height: 1.53;
+  color: var(--ink);
+}
+
+.modal-benefits li::before {
+  content: "—";
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: 0.875rem;
+  color: var(--brand);
+}
+
+.modal-block .chip-row {
+  gap: 0.5rem;
+}
+
+.modal-block .chip {
+  min-height: 32px;
+  padding: 0 0.8125rem;
+  border: var(--rule-w) solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.modal-actions,
+.modal-details-section .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0.375rem 0;
+}
+
+.modal-actions .btn,
+.modal-details-section .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.375rem;
+  border: var(--rule-w) solid var(--ink);
+  border-radius: 10px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.modal-actions .btn-primary,
+.modal-details-section .project-link:first-child {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.modal-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 0.875rem 0;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.modal-pager button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.modal-pager button:last-child {
+  text-align: right;
+}
+
+.modal-pager svg {
+  flex: 0 0 auto;
+  font-size: 0.75em;
+}
+
+.modal-pager button:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .project-modal {
+    max-height: 94vh;
+    border-radius: 16px;
+    overflow-y: auto;
+  }
+
+  .modal-content,
+  .modal-content.is-arch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-image-section,
+  .modal-content.is-arch .modal-image-section {
+    padding: 1.25rem;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+
+  .modal-stage,
+  .modal-cover,
+  .flow-cover {
+    height: 220px;
+  }
+
+  .modal-details-section {
+    padding: 1.5rem 1.25rem;
+    overflow: visible;
+  }
+
+  .modal-header {
+    padding-top: 0;
+  }
+
+  .modal-title {
+    font-size: 1.75rem;
+  }
+
+  .modal-close-btn {
+    top: 1.25rem;
+    right: 1.25rem;
+    background: var(--card);
+  }
+}
+
+.projects-grid {
+  align-items: start;
+}
+
+.card-details {
+  margin: 0;
+}
+
+.featured-spread {
+  padding: 0;
+}

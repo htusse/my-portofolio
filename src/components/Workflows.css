@@ -7,53 +7,16 @@
    source count, state store — is mono, same rule as the rest of the site.
    ========================================================================== */
 
-/* An inverted band, not another sheet of the same paper.
-
-   Everything below is written against the site's semantic tokens, so the whole
-   section flips by redefining those tokens here rather than by restating a
-   dark variant of every rule. The page then reads light → light → DARK →
-   light → dark footer, and the seams above and below become visible edges
-   instead of more empty page. */
+/* The section sits on the page ground, between two inverted bands (the lab
+   above, the skills below). It used to be the inverted band itself and
+   re-pointed every base token at its --inv-* twin; that job now belongs to
+   .band-inv in App.css, so the rules below simply read the base tokens. */
 .workflows {
-  /* The band redefines the site's semantic tokens in terms of the theme's
-     inverted surface, so every rule below — and every component inside — keeps
-     using --ink / --paper / --c-* and lands in the right register.
-
-     Safe because --inv-* is *not* redefined in this block. Never point one of
-     these at a token the same block also redefines: a custom property resolves
-     against the element's own value, so `--ink: var(--paper)` would pick up the
-     near-transparent --paper below and render every heading invisible. */
-  --ink: var(--inv-ink);
-  --ink-2: var(--inv-ink-2);
-  --ink-3: var(--inv-ink-3);
-  --ink-4: var(--inv-ink-4);
-  --rule: var(--inv-rule);
-  --rule-strong: var(--inv-rule-strong);
-  --paper: var(--inv-paper);
-  --card: var(--inv-card);
-
-  /* Workflows set --tone inline via var(--c-<tone>), and that resolves against
-     these values rather than the root ones — so every tone the data uses lands
-     in the inverted register instead of going muddy. */
-  --c-green: var(--inv-c-green);
-  --c-blue: var(--inv-c-blue);
-  --c-amber: var(--inv-c-amber);
-  --c-plum: var(--inv-c-plum);
-  --c-teal: var(--inv-c-teal);
-  --c-rose: var(--inv-c-rose);
-
-  --c-green-tint: var(--inv-c-green-tint);
-  --c-blue-tint: var(--inv-c-blue-tint);
-  --c-amber-tint: var(--inv-c-amber-tint);
-  --c-plum-tint: var(--inv-c-plum-tint);
-  --c-teal-tint: var(--inv-c-teal-tint);
-  --c-rose-tint: var(--inv-c-rose-tint);
-
   --tone: var(--c-teal);
   --tone-tint: var(--c-teal-tint);
 
   padding: var(--section-y) 0;
-  background: var(--inv-ground);
+  background: var(--paper);
   color: var(--ink-2);
 }
 
@@ -335,5 +298,394 @@
     grid-column: 2;
     justify-self: start;
     margin-top: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   African redesign — workflows
+
+   Each workflow is a card: number, cadence, name, the problem, the pipeline
+   as a row of pills, and four facts. Stage details, notes, the full fact
+   table and the stack are in the detail view the name opens.
+   ========================================================================== */
+
+.workflows {
+  padding: var(--section-y) 0;
+  background: var(--paper);
+}
+
+.workflows .masthead-title {
+  white-space: pre-line;
+}
+
+.workflow-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.workflow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 2rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.workflow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.workflow-index {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.workflow-cadence {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid var(--accent);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.workflow-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.workflow-problem {
+  display: -webkit-box;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 1rem;
+  line-height: 1.56;
+  color: var(--ink);
+}
+
+.workflow .pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.workflow .stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.workflow .stage::before,
+.workflow .stage::after {
+  content: none;
+}
+
+.workflow .stage-num,
+.workflow .stage-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.workflow .workflow-facts {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.workflow .workflow-fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.workflow .workflow-fact dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.workflow .workflow-fact dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  text-align: right;
+  color: var(--ink);
+}
+
+/* --- Detail view ---------------------------------------------------------- */
+.flow-cover {
+  display: grid;
+  place-items: center;
+  height: 240px;
+  padding: 1.25rem;
+  background: var(--cover-forest);
+}
+
+.flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: var(--cover-cream);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--cover-ink);
+}
+
+.flow-steps li span {
+  color: var(--cover-terracotta);
+}
+
+.note-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.note-cards ol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.note-num,
+.detail-step-num {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.detail-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-steps li {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.25rem 0;
+}
+
+.detail-step-num {
+  min-width: 1.6rem;
+  font-size: 1.25rem;
+}
+
+.detail-step-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.detail-step-text {
+  margin: 3px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.detail-facts {
+  margin: 0;
+}
+
+.detail-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 32px;
+}
+
+.detail-facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.detail-facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-align: right;
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .workflow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .workflow {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .workflow-name {
+    font-size: 1.5rem;
+  }
+}
+
+/* --- More workflows: the next slot and the full list ---------------------- */
+.workflow-more {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.workflow-more .btn {
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.workflow-more .btn svg {
+  font-size: 0.75em;
+}
+
+.workflow-index-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-index-list button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 0;
+  border: 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.workflow-index-name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.workflow-index-cadence {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.workflow-index-list button:hover .workflow-index-name {
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .workflow-more {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

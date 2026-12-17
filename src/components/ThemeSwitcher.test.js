@@ -36,8 +36,8 @@ describe('ThemeSwitcher', () => {
 
     expect(trigger()).toHaveAttribute('aria-expanded', 'true');
     expect(options()).toHaveLength(10);
-    expect(option(/blueprint/i)).toHaveAttribute('aria-checked', 'true');
-    expect(option(/terminal/i)).toHaveAttribute('aria-checked', 'false');
+    expect(option(/ember/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/clay/i)).toHaveAttribute('aria-checked', 'false');
   });
 
   test('splits the list into Colour and Layout', () => {
@@ -61,7 +61,7 @@ describe('ThemeSwitcher', () => {
     // Force Paper (0) active so the walk below is independent of whichever
     // theme is the current default.
     userEvent.click(trigger());
-    userEvent.click(option(/paper/i));
+    userEvent.click(option(/savanna/i));
     userEvent.click(trigger());
     const items = options();
 
@@ -94,16 +94,16 @@ describe('ThemeSwitcher', () => {
   test('every row shows its name and its hint', () => {
     setup();
     userEvent.click(trigger());
-    expect(option(/paper/i)).toHaveTextContent('Ink on warm paper');
-    expect(option(/terminal/i)).toHaveTextContent('Phosphor on black');
+    expect(option(/savanna/i)).toHaveTextContent('Ink on warm sand');
+    expect(option(/clay/i)).toHaveTextContent('Terracotta ground, pale gold');
   });
 
   test('choosing a theme applies it and closes the popover', () => {
     setup();
     userEvent.click(trigger());
-    userEvent.click(option(/blueprint/i));
+    userEvent.click(option(/ember/i));
 
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
     expect(menu()).not.toBeInTheDocument();
     expect(trigger()).toHaveFocus();
   });
@@ -129,7 +129,7 @@ describe('ThemeSwitcher', () => {
     // Force Paper (0) active so the wrap below is independent of whichever
     // theme is the current default.
     userEvent.click(trigger());
-    userEvent.click(option(/paper/i));
+    userEvent.click(option(/savanna/i));
     userEvent.click(trigger());
     const items = options();
 
@@ -146,7 +146,7 @@ describe('ThemeSwitcher', () => {
     // Prove focus follows the active theme, not row 0, by picking a theme
     // that is neither the default nor the first row.
     userEvent.click(trigger());
-    userEvent.click(option(/terminal/i));
+    userEvent.click(option(/clay/i));
     userEvent.click(trigger());
 
     expect(options()[4]).toHaveFocus();
@@ -154,10 +154,10 @@ describe('ThemeSwitcher', () => {
 
   test('names the current theme for screen readers', () => {
     setup();
-    expect(trigger()).toHaveAccessibleName(/blueprint/i);
+    expect(trigger()).toHaveAccessibleName(/ember/i);
 
     userEvent.click(trigger());
-    userEvent.click(option(/solar/i));
-    expect(trigger()).toHaveAccessibleName(/solar/i);
+    userEvent.click(option(/kente/i));
+    expect(trigger()).toHaveAccessibleName(/kente/i);
   });
 });

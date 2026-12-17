@@ -1,7 +1,7 @@
 /* ==========================================================================
    Theme modes.
 
-   Six palettes, selected by `data-theme` on <html>. Tokens only — nothing in
+   Six earth palettes, selected by `data-theme` on <html>. Tokens only — nothing in
    this file may select a component.
 
    Selectors are `:root[data-theme=...]`, not the bare attribute. A bare
@@ -31,478 +31,554 @@
    ========================================================================== */
 
 
-/* --- Paper — Ink on warm paper. The default and the original design. */
-:root[data-theme="paper"] {
-  --ink: #12140f;
-  --ink-2: #3b3f36;
-  --ink-3: #6b6e66;
-  --ink-4: #9a9c93;
+/* --- Savanna — Ink on warm sand. The light reading of the earth palette. */
+:root[data-theme="savanna"] {
+  --ink: #2a1d14;
+  --ink-2: #2a1d14;
+  --ink-3: #7a6654;
+  --ink-4: #9f8e7c;
 
-  --paper: #fbfaf7;
-  --paper-2: #f4f2ec;
-  --card: #ffffff;
+  --paper: #f4e9d8;
+  --paper-2: #f8efe1;
+  --card: #fbf5ea;
 
-  --rule: #e4e2da;
-  --rule-strong: #cbc8bd;
+  --rule: #e2cfb3;
+  --rule-strong: #b4a28b;
 
-  --accent: #0e6e4e;
-  --accent-deep: #0a5239;
-  --accent-tint: #e9f2ed;
+  --accent: #2e7d5b;
+  --accent-deep: #2e7d5b;
+  --accent-tint: rgba(168, 67, 31, 0.14);
 
-  --c-green: #0e6e4e;
-  --c-blue: #1f5aa8;
-  --c-amber: #8f5410;
-  --c-plum: #74357f;
-  --c-teal: #0f666e;
-  --c-rose: #a1364f;
+  --c-green: #196b42;
+  --c-blue: #25579d;
+  --c-amber: #80571e;
+  --c-plum: #7f259d;
+  --c-teal: #1a6870;
+  --c-rose: #9d2543;
 
-  --c-green-tint: #e9f2ed;
-  --c-blue-tint: #e8eef8;
-  --c-amber-tint: #f6efe4;
-  --c-plum-tint: #f2eaf4;
-  --c-teal-tint: #e6f0f1;
-  --c-rose-tint: #f8eaee;
+  --c-green-tint: rgba(25, 107, 66, 0.14);
+  --c-blue-tint: rgba(37, 87, 157, 0.14);
+  --c-amber-tint: rgba(128, 87, 30, 0.14);
+  --c-plum-tint: rgba(127, 37, 157, 0.14);
+  --c-teal-tint: rgba(26, 104, 112, 0.14);
+  --c-rose-tint: rgba(157, 37, 67, 0.14);
 
-  --radius: 4px;
-  --radius-lg: 6px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
-  --shadow-card: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
-  --shadow-modal: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+  --shadow-card: 0 10px 24px -20px rgba(42, 29, 20, 0.45);
+  --shadow-modal: 0 32px 64px -28px rgba(42, 29, 20, 0.5);
 
-  --scrim: rgba(18, 20, 15, 0.34);
-  --scrim-strong: rgba(18, 20, 15, 0.55);
-  --media-badge: rgba(18, 20, 15, 0.82);
-  --glass: rgba(251, 250, 247, 0.9);
-  --on-accent: #ffffff;
+  --scrim: rgba(42, 29, 20, 0.34);
+  --scrim-strong: rgba(42, 29, 20, 0.55);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(244, 233, 216, 0.92);
+  --on-accent: #fbf5ea;
 
-  --inv-ground: #12140f;
-  --inv-paper: rgba(251, 250, 247, 0.04);
-  --inv-card: rgba(251, 250, 247, 0.06);
-  --inv-ink: #fbfaf7;
-  --inv-ink-2: #bebebb;
-  --inv-ink-3: #949591;
-  --inv-ink-4: #6f706c;
-  --inv-rule: rgba(251, 250, 247, 0.14);
-  --inv-rule-strong: rgba(251, 250, 247, 0.28);
-  --inv-hairline: rgba(251, 250, 247, 0.22);
-  --inv-wash: rgba(251, 250, 247, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #7fb3f5;
-  --inv-c-amber: #e6b566;
-  --inv-c-plum: #c9a2e0;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f0929f;
+  --inv-ground: #eadbc2;
+  --inv-paper: rgba(251, 245, 234, 0.04);
+  --inv-card: rgba(251, 245, 234, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #6b5e4f;
+  --inv-ink-4: #726c65;
+  --inv-rule: #d6bf9c;
+  --inv-rule-strong: #ab967a;
+  --inv-hairline: rgba(251, 245, 234, 0.22);
+  --inv-wash: rgba(251, 245, 234, 0.1);
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
-  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
-  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+  --inv-c-green: #196b42;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #80571e;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1a6870;
+  --inv-c-rose: #9d2543;
+
+  --inv-c-green-tint: rgba(25, 107, 66, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(128, 87, 30, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(26, 104, 112, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #e5a823;
+  --tile-ochre: #2e7d5b;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #e2cfb3;
 }
 
-/* --- Ink — The same page, at night. Warm greys, same green, same radius. */
-:root[data-theme="ink"] {
-  --ink: #f2f1ea;
-  --ink-2: #c6c5bb;
-  --ink-3: #9d9c93;
-  --ink-4: #74736c;
+/* --- Baobab — Deep forest green under soft gold. */
+:root[data-theme="baobab"] {
+  --ink: #f1f5e9;
+  --ink-2: #f1f5e9;
+  --ink-3: #a3bbae;
+  --ink-4: #70867b;
 
-  --paper: #101210;
-  --paper-2: #171a17;
-  --card: #1b1e1b;
+  --paper: #10231b;
+  --paper-2: #142b22;
+  --card: #18332a;
 
-  --rule: #2b2f2b;
-  --rule-strong: #3f443f;
+  --rule: #27493c;
+  --rule-strong: #5a7467;
 
-  --accent: #5fd39b;
-  --accent-deep: #86e4b5;
-  --accent-tint: rgba(95, 211, 155, 0.14);
+  --accent: #6fcf97;
+  --accent-deep: #6fcf97;
+  --accent-tint: rgba(229, 168, 35, 0.14);
 
-  --c-green: #5fd39b;
-  --c-blue: #7fb3f5;
-  --c-amber: #e6b566;
-  --c-plum: #c9a2e0;
-  --c-teal: #58cfc4;
-  --c-rose: #f0929f;
+  --c-green: #62da9e;
+  --c-blue: #6a9adc;
+  --c-amber: #daa862;
+  --c-plum: #c77be0;
+  --c-teal: #62d0da;
+  --c-rose: #df7791;
 
-  --c-green-tint: rgba(95, 211, 155, 0.14);
-  --c-blue-tint: rgba(127, 179, 245, 0.14);
-  --c-amber-tint: rgba(230, 181, 102, 0.14);
-  --c-plum-tint: rgba(201, 162, 224, 0.14);
-  --c-teal-tint: rgba(88, 207, 196, 0.14);
-  --c-rose-tint: rgba(240, 146, 159, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(106, 154, 220, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(199, 123, 224, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(223, 119, 145, 0.14);
 
-  --radius: 4px;
-  --radius-lg: 6px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
   --scrim: rgba(0, 0, 0, 0.5);
   --scrim-strong: rgba(0, 0, 0, 0.7);
-  --media-badge: rgba(8, 10, 8, 0.86);
-  --glass: rgba(27, 30, 27, 0.92);
-  --on-accent: #0a120d;
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(24, 51, 42, 0.92);
+  --on-accent: #10231b;
 
-  --inv-ground: #f4f2ec;
-  --inv-paper: rgba(18, 20, 15, 0.04);
-  --inv-card: rgba(18, 20, 15, 0.06);
-  --inv-ink: #12140f;
-  --inv-ink-2: #4d4e48;
-  --inv-ink-3: #6f6f6a;
-  --inv-ink-4: #9a9994;
-  --inv-rule: rgba(18, 20, 15, 0.14);
-  --inv-rule-strong: rgba(18, 20, 15, 0.28);
-  --inv-hairline: rgba(18, 20, 15, 0.22);
-  --inv-wash: rgba(18, 20, 15, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #e5a823;
+  --on-brand: #10231b;
+  --inv-accent: #2e7d5b;
+  --inv-surface: #ffffff;
 
-  --inv-c-green: #0e6e4e;
-  --inv-c-blue: #1f5aa8;
-  --inv-c-amber: #8f5410;
-  --inv-c-plum: #74357f;
-  --inv-c-teal: #0f666e;
-  --inv-c-rose: #a1364f;
+  --inv-ground: #f1f5e9;
+  --inv-paper: rgba(16, 35, 27, 0.04);
+  --inv-card: rgba(16, 35, 27, 0.06);
+  --inv-ink: #10231b;
+  --inv-ink-2: #10231b;
+  --inv-ink-3: #616f65;
+  --inv-ink-4: #929d92;
+  --inv-rule: #cfdcc8;
+  --inv-rule-strong: #9fae9d;
+  --inv-hairline: rgba(16, 35, 27, 0.22);
+  --inv-wash: rgba(16, 35, 27, 0.1);
 
-  --inv-c-green-tint: rgba(14, 110, 78, 0.12);
-  --inv-c-blue-tint: rgba(31, 90, 168, 0.12);
-  --inv-c-amber-tint: rgba(143, 84, 16, 0.12);
-  --inv-c-plum-tint: rgba(116, 53, 127, 0.12);
-  --inv-c-teal-tint: rgba(15, 102, 110, 0.12);
-  --inv-c-rose-tint: rgba(161, 54, 79, 0.12);
+  --inv-c-green: #1d7c4d;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #916222;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1e7880;
+  --inv-c-rose: #9d2543;
+
+  --inv-c-green-tint: rgba(29, 124, 77, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(145, 98, 34, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(30, 120, 128, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #e5a823;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #6fcf97;
+  --tile-indigo: #c8552b;
+  --tile-clay: #27493c;
 }
 
-/* --- Midnight — The conventional app dark. Neutral greys, and the one theme where
-     radius goes up rather than down. */
-:root[data-theme="midnight"] {
-  --ink: #e8eaed;
-  --ink-2: #bcc0c7;
-  --ink-3: #93989f;
-  --ink-4: #6b7078;
+/* --- Indigo — Adire-dyed blues with a gold thread. */
+:root[data-theme="indigo"] {
+  --ink: #eef1fb;
+  --ink-2: #eef1fb;
+  --ink-3: #a3add6;
+  --ink-4: #717aa0;
 
-  --paper: #0e0f11;
-  --paper-2: #16181c;
-  --card: #1a1d21;
+  --paper: #141b3d;
+  --paper-2: #19224a;
+  --card: #1e2857;
 
-  --rule: #292d33;
-  --rule-strong: #3b4048;
+  --rule: #2c3870;
+  --rule-strong: #5c6693;
 
-  --accent: #8ab4ff;
-  --accent-deep: #a9c8ff;
-  --accent-tint: rgba(138, 180, 255, 0.14);
+  --accent: #9db4ff;
+  --accent-deep: #9db4ff;
+  --accent-tint: rgba(240, 182, 56, 0.14);
 
-  --c-green: #5ddba0;
-  --c-blue: #8ab4ff;
-  --c-amber: #e8b569;
-  --c-plum: #c4a5f0;
-  --c-teal: #4fd4d4;
-  --c-rose: #f4909f;
+  --c-green: #62da9e;
+  --c-blue: #6697db;
+  --c-amber: #daa862;
+  --c-plum: #c577df;
+  --c-teal: #62d0da;
+  --c-rose: #de738d;
 
-  --c-green-tint: rgba(93, 219, 160, 0.14);
-  --c-blue-tint: rgba(138, 180, 255, 0.14);
-  --c-amber-tint: rgba(232, 181, 105, 0.14);
-  --c-plum-tint: rgba(196, 165, 240, 0.14);
-  --c-teal-tint: rgba(79, 212, 212, 0.14);
-  --c-rose-tint: rgba(244, 144, 159, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(102, 151, 219, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(197, 119, 223, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(222, 115, 141, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
-  --shadow-card: 0 14px 34px -20px rgba(0, 0, 0, 0.85);
-  --shadow-modal: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
   --scrim: rgba(0, 0, 0, 0.5);
-  --scrim-strong: rgba(0, 0, 0, 0.72);
-  --media-badge: rgba(6, 7, 9, 0.86);
-  --glass: rgba(26, 29, 33, 0.92);
-  --on-accent: #0b1220;
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(30, 40, 87, 0.92);
+  --on-accent: #141b3d;
 
-  --inv-ground: #eceef1;
-  --inv-paper: rgba(20, 22, 26, 0.04);
-  --inv-card: rgba(20, 22, 26, 0.06);
-  --inv-ink: #14161a;
-  --inv-ink-2: #4c4e52;
-  --inv-ink-3: #6a6c70;
-  --inv-ink-4: #96989b;
-  --inv-rule: rgba(20, 22, 26, 0.14);
-  --inv-rule-strong: rgba(20, 22, 26, 0.28);
-  --inv-hairline: rgba(20, 22, 26, 0.22);
-  --inv-wash: rgba(20, 22, 26, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #e5a823;
+  --on-brand: #141b3d;
+  --inv-accent: #3550b8;
+  --inv-surface: #ffffff;
 
-  --inv-c-green: #0f7146;
-  --inv-c-blue: #1f52c4;
-  --inv-c-amber: #8c5210;
-  --inv-c-plum: #6d33a8;
-  --inv-c-teal: #0d6a72;
-  --inv-c-rose: #b52a4d;
+  --inv-ground: #eef1fb;
+  --inv-paper: rgba(20, 27, 61, 0.04);
+  --inv-card: rgba(20, 27, 61, 0.06);
+  --inv-ink: #141b3d;
+  --inv-ink-2: #141b3d;
+  --inv-ink-3: #626881;
+  --inv-ink-4: #9297ab;
+  --inv-rule: #cdd5f2;
+  --inv-rule-strong: #9fa6c5;
+  --inv-hairline: rgba(20, 27, 61, 0.22);
+  --inv-wash: rgba(20, 27, 61, 0.1);
 
-  --inv-c-green-tint: rgba(15, 113, 70, 0.12);
-  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
-  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
-  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
-  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
-  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+  --inv-c-green: #1d7c4d;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #916222;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1d747c;
+  --inv-c-rose: #9d2543;
+
+  --inv-c-green-tint: rgba(29, 124, 77, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(145, 98, 34, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(29, 116, 124, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #e5a823;
+  --tile-forest: #3550b8;
+  --tile-ochre: #9db4ff;
+  --tile-indigo: #c8552b;
+  --tile-clay: #2c3870;
 }
 
-/* --- Blueprint — Drafting cyan on navy, square corners, hairline grid. */
-:root[data-theme="blueprint"] {
-  --ink: #e4eefc;
-  --ink-2: #b6cde8;
-  --ink-3: #8ba7c8;
-  --ink-4: #65809f;
+/* --- Ember — Earth at night, ochre light. The default; its inverted band is the sand of Savanna. */
+:root[data-theme="ember"] {
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
-  --paper: #0b1a2e;
-  --paper-2: #0f2038;
-  --card: #12263f;
+  --paper: #17110d;
+  --paper-2: #1e1610;
+  --card: #241a14;
 
-  --rule: #1e3a5c;
-  --rule-strong: #2d5480;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #7cc4ff;
-  --accent-deep: #a3d6ff;
-  --accent-tint: rgba(124, 196, 255, 0.14);
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #6ee7a8;
-  --c-blue: #7cc4ff;
-  --c-amber: #f0c274;
-  --c-plum: #cbaaf0;
-  --c-teal: #4fd8d0;
-  --c-rose: #ff9ab0;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(110, 231, 168, 0.14);
-  --c-blue-tint: rgba(124, 196, 255, 0.14);
-  --c-amber-tint: rgba(240, 194, 116, 0.14);
-  --c-plum-tint: rgba(203, 170, 240, 0.14);
-  --c-teal-tint: rgba(79, 216, 208, 0.14);
-  --c-rose-tint: rgba(255, 154, 176, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
-  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.75);
-  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(4, 12, 22, 0.55);
-  --scrim-strong: rgba(4, 12, 22, 0.75);
-  --media-badge: rgba(4, 12, 22, 0.86);
-  --glass: rgba(18, 38, 63, 0.92);
-  --on-accent: #06182b;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #2a1d14;
 
-  --inv-ground: #dde8f5;
-  --inv-paper: rgba(8, 19, 31, 0.04);
-  --inv-card: rgba(8, 19, 31, 0.06);
-  --inv-ink: #08131f;
-  --inv-ink-2: #3f4a57;
-  --inv-ink-3: #5d6875;
-  --inv-ink-4: #88939f;
-  --inv-rule: rgba(8, 19, 31, 0.14);
-  --inv-rule-strong: rgba(8, 19, 31, 0.28);
-  --inv-hairline: rgba(8, 19, 31, 0.22);
-  --inv-wash: rgba(8, 19, 31, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
-  --inv-c-green: #0d6b46;
-  --inv-c-blue: #14509e;
-  --inv-c-amber: #8a5310;
-  --inv-c-plum: #6d3383;
-  --inv-c-teal: #0d626c;
-  --inv-c-rose: #a82f4e;
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
-  --inv-c-blue-tint: rgba(20, 80, 158, 0.12);
-  --inv-c-amber-tint: rgba(138, 83, 16, 0.12);
-  --inv-c-plum-tint: rgba(109, 51, 131, 0.12);
-  --inv-c-teal-tint: rgba(13, 98, 108, 0.12);
-  --inv-c-rose-tint: rgba(168, 47, 78, 0.12);
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
+
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
-/* --- Terminal — Phosphor on black. Heavy rules, no shadow, no radius.
-     Six hues that survive on near-black: a green-phosphor mode still has to
-     encode six categories, so these separate by hue, not by brightness. */
-:root[data-theme="terminal"] {
-  --ink: #c8f5d2;
-  --ink-2: #94d6a4;
-  --ink-3: #71ab7f;
-  --ink-4: #527d5d;
+/* --- Clay — A terracotta ground. Every ink is pale because the page itself is the colour. */
+:root[data-theme="clay"] {
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #fbf5ea;
+  --ink-4: #e0af98;
 
-  --paper: #080a08;
-  --paper-2: #0d100d;
-  --card: #0f130f;
+  --paper: #a8431f;
+  --paper-2: #b04a26;
+  --card: #b8512b;
 
-  --rule: #1d2a1f;
-  --rule-strong: #2f4433;
+  --rule: #c96a45;
+  --rule-strong: #d68d6e;
 
-  --accent: #4ade80;
-  --accent-deep: #7af0a4;
-  --accent-tint: rgba(74, 222, 128, 0.14);
+  --accent: #17110d;
+  --accent-deep: #17110d;
+  --accent-tint: rgba(244, 213, 138, 0.14);
 
-  --c-green: #4ade80;
-  --c-blue: #7aa2ff;
-  --c-amber: #ffc857;
-  --c-plum: #d0a2ff;
-  --c-teal: #2dd4bf;
-  --c-rose: #ff8fa3;
+  --c-green: #eefbf5;
+  --c-blue: #f7f9fd;
+  --c-amber: #fcf8f3;
+  --c-plum: #fbf7fd;
+  --c-teal: #eefafb;
+  --c-rose: #fdf7f8;
 
-  --c-green-tint: rgba(74, 222, 128, 0.14);
-  --c-blue-tint: rgba(122, 162, 255, 0.14);
-  --c-amber-tint: rgba(255, 200, 87, 0.14);
-  --c-plum-tint: rgba(208, 162, 255, 0.14);
-  --c-teal-tint: rgba(45, 212, 191, 0.14);
-  --c-rose-tint: rgba(255, 143, 163, 0.14);
+  --c-green-tint: rgba(238, 251, 245, 0.14);
+  --c-blue-tint: rgba(247, 249, 253, 0.14);
+  --c-amber-tint: rgba(252, 248, 243, 0.14);
+  --c-plum-tint: rgba(251, 247, 253, 0.14);
+  --c-teal-tint: rgba(238, 250, 251, 0.14);
+  --c-rose-tint: rgba(253, 247, 248, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
-  --rule-w: 2px;
-  --shadow-card: none;
-  --shadow-modal: none;
+  --radius: 10px;
+  --radius-lg: 20px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(0, 0, 0, 0.6);
-  --scrim-strong: rgba(0, 0, 0, 0.82);
-  --media-badge: rgba(0, 0, 0, 0.88);
-  --glass: rgba(15, 19, 15, 0.94);
-  --on-accent: #04180b;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(122, 43, 18, 0.92);
+  --on-accent: #f4d58a;
 
-  --inv-ground: #c8f5d2;
-  --inv-paper: rgba(5, 10, 6, 0.04);
-  --inv-card: rgba(5, 10, 6, 0.06);
-  --inv-ink: #050a06;
-  --inv-ink-2: #38473b;
-  --inv-ink-3: #596f5e;
-  --inv-ink-4: #7a9780;
-  --inv-rule: rgba(5, 10, 6, 0.14);
-  --inv-rule-strong: rgba(5, 10, 6, 0.28);
-  --inv-hairline: rgba(5, 10, 6, 0.22);
-  --inv-wash: rgba(5, 10, 6, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #f4d58a;
+  --on-brand: #a8431f;
+  --inv-accent: #a8431f;
+  --inv-surface: #fbf5ea;
 
-  --inv-c-green: #0b6b34;
-  --inv-c-blue: #1e40af;
-  --inv-c-amber: #7c4a06;
-  --inv-c-plum: #6b21a8;
-  --inv-c-teal: #0d6d63;
-  --inv-c-rose: #a3123a;
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green-tint: rgba(11, 107, 52, 0.12);
-  --inv-c-blue-tint: rgba(30, 64, 175, 0.12);
-  --inv-c-amber-tint: rgba(124, 74, 6, 0.12);
-  --inv-c-plum-tint: rgba(107, 33, 168, 0.12);
-  --inv-c-teal-tint: rgba(13, 109, 99, 0.12);
-  --inv-c-rose-tint: rgba(163, 18, 58, 0.12);
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
+
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #f4d58a;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #17110d;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #c96a45;
 }
 
-/* --- Solar — Warm light, thick rules, hard offset shadows. */
-:root[data-theme="solar"] {
-  --ink: #1c1408;
-  --ink-2: #3d2f18;
-  --ink-3: #645032;
-  --ink-4: #8a7350;
+/* --- Kente — Bold gold with hard contrast; inks go very dark to hold 4.5:1 on gold. */
+:root[data-theme="kente"] {
+  --ink: #17110d;
+  --ink-2: #17110d;
+  --ink-3: #594010;
+  --ink-4: #8c6617;
 
-  --paper: #fff6e6;
-  --paper-2: #ffedd0;
-  --card: #fffdf8;
+  --paper: #e5a823;
+  --paper-2: #ecb336;
+  --card: #f2be4a;
 
-  --rule: #e8d2a8;
-  --rule-strong: #d4b273;
+  --rule: #c98f14;
+  --rule-strong: #9c7012;
 
-  --accent: #a8500a;
-  --accent-deep: #7d3a06;
-  --accent-tint: #ffe9c9;
+  --accent: #17110d;
+  --accent-deep: #17110d;
+  --accent-tint: rgba(107, 37, 12, 0.14);
 
-  --c-green: #126b33;
-  --c-blue: #1d4ed8;
-  --c-amber: #a8500a;
-  --c-plum: #7e22ce;
-  --c-teal: #0f766e;
-  --c-rose: #be123c;
+  --c-green: #084526;
+  --c-blue: #0d3977;
+  --c-amber: #533409;
+  --c-plum: #640e81;
+  --c-teal: #084449;
+  --c-rose: #770d28;
 
-  --c-green-tint: rgba(18, 107, 51, 0.14);
-  --c-blue-tint: rgba(29, 78, 216, 0.14);
-  --c-amber-tint: rgba(168, 80, 10, 0.14);
-  --c-plum-tint: rgba(126, 34, 206, 0.14);
-  --c-teal-tint: rgba(15, 118, 110, 0.14);
-  --c-rose-tint: rgba(190, 18, 60, 0.14);
+  --c-green-tint: rgba(8, 69, 38, 0.14);
+  --c-blue-tint: rgba(13, 57, 119, 0.14);
+  --c-amber-tint: rgba(83, 52, 9, 0.14);
+  --c-plum-tint: rgba(100, 14, 129, 0.14);
+  --c-teal-tint: rgba(8, 68, 73, 0.14);
+  --c-rose-tint: rgba(119, 13, 40, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
-  --rule-w: 2px;
-  --shadow-card: 3px 3px 0 var(--ink);
-  --shadow-modal: 6px 6px 0 var(--ink);
+  --radius: 10px;
+  --radius-lg: 20px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(23, 17, 13, 0.45);
+  --shadow-modal: 0 32px 64px -28px rgba(23, 17, 13, 0.5);
 
-  --scrim: rgba(28, 20, 8, 0.4);
-  --scrim-strong: rgba(28, 20, 8, 0.6);
-  --media-badge: rgba(28, 20, 8, 0.85);
-  --glass: rgba(255, 253, 248, 0.93);
-  --on-accent: #fff6e6;
+  --scrim: rgba(23, 17, 13, 0.34);
+  --scrim-strong: rgba(23, 17, 13, 0.55);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(229, 168, 35, 0.92);
+  --on-accent: #e5a823;
 
-  --inv-ground: #1c1408;
-  --inv-paper: rgba(255, 246, 230, 0.04);
-  --inv-card: rgba(255, 246, 230, 0.06);
-  --inv-ink: #fff6e6;
-  --inv-ink-2: #c4bbac;
-  --inv-ink-3: #9b9384;
-  --inv-ink-4: #776e61;
-  --inv-rule: rgba(255, 246, 230, 0.14);
-  --inv-rule-strong: rgba(255, 246, 230, 0.28);
-  --inv-hairline: rgba(255, 246, 230, 0.22);
-  --inv-wash: rgba(255, 246, 230, 0.1);
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #7a2e12;
+  --on-brand: #fbf5ea;
+  --inv-accent: #e5a823;
+  --inv-surface: #241a14;
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #9ab8f7;
-  --inv-c-amber: #f0bd6a;
-  --inv-c-plum: #d4aae8;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f79aa6;
+  --inv-ground: #17110d;
+  --inv-paper: rgba(251, 245, 234, 0.04);
+  --inv-card: rgba(251, 245, 234, 0.06);
+  --inv-ink: #fbf5ea;
+  --inv-ink-2: #fbf5ea;
+  --inv-ink-3: #979189;
+  --inv-ink-4: #726c65;
+  --inv-rule: #3a2a1f;
+  --inv-rule-strong: #6a5d52;
+  --inv-hairline: rgba(251, 245, 234, 0.22);
+  --inv-wash: rgba(251, 245, 234, 0.1);
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
-  --inv-c-amber-tint: rgba(240, 189, 106, 0.14);
-  --inv-c-plum-tint: rgba(212, 170, 232, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+  --inv-c-green: #62da9e;
+  --inv-c-blue: #6294da;
+  --inv-c-amber: #daa862;
+  --inv-c-plum: #bc62da;
+  --inv-c-teal: #62d0da;
+  --inv-c-rose: #da6280;
+
+  --inv-c-green-tint: rgba(98, 218, 158, 0.14);
+  --inv-c-blue-tint: rgba(98, 148, 218, 0.14);
+  --inv-c-amber-tint: rgba(218, 168, 98, 0.14);
+  --inv-c-plum-tint: rgba(188, 98, 218, 0.14);
+  --inv-c-teal-tint: rgba(98, 208, 218, 0.14);
+  --inv-c-rose-tint: rgba(218, 98, 128, 0.14);
+  --tile-terracotta: #7a2e12;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #17110d;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #c98f14;
 }
 
 /* --- Index — a printed directory. Achromatic, one red accent. ------------ */
 :root[data-theme="index"] {
-  --ink: #0a0a0a;
-  --ink-2: #333333;
-  --ink-3: #5c5c5c;
-  --ink-4: #8a8a8a;
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
-  --paper: #ffffff;
-  --paper-2: #f2f2f3;
-  --card: #ffffff;
+  --paper: #17110d;
+  --paper-2: #1e1610;
+  --card: #241a14;
 
-  --rule: #e0e0e0;
-  --rule-strong: #c4c4c4;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #c8102e;
-  --accent-deep: #9b0c23;
-  --accent-tint: #fdeaed;
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #0b6b3a;
-  --c-blue: #1a4fb0;
-  --c-amber: #8a5000;
-  --c-plum: #6f2f86;
-  --c-teal: #0e6570;
-  --c-rose: #b3123a;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(11, 107, 58, 0.1);
-  --c-blue-tint: rgba(26, 79, 176, 0.1);
-  --c-amber-tint: rgba(138, 80, 0, 0.1);
-  --c-plum-tint: rgba(111, 47, 134, 0.1);
-  --c-teal-tint: rgba(14, 101, 112, 0.1);
-  --c-rose-tint: rgba(179, 18, 58, 0.1);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
   --radius: 0;
   --radius-lg: 0;
   --rule-w: 1px;
-  --shadow-card: none;
-  --shadow-modal: 0 32px 64px -32px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(10, 10, 10, 0.34);
-  --scrim-strong: rgba(10, 10, 10, 0.55);
-  --media-badge: rgba(10, 10, 10, 0.82);
-  --glass: rgba(255, 255, 255, 0.92);
-  --on-accent: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #2a1d14;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
   --container-w: 900px;
   --grid-min: 100%;
@@ -510,76 +586,88 @@
   --hero-cols: 1fr;
   --card-media: none;
 
-  --inv-ground: #0a0a0a;
-  --inv-paper: rgba(255, 255, 255, 0.04);
-  --inv-card: rgba(255, 255, 255, 0.06);
-  --inv-ink: #ffffff;
-  --inv-ink-2: #bfbfbf;
-  --inv-ink-3: #939393;
-  --inv-ink-4: #6c6c6c;
-  --inv-rule: rgba(255, 255, 255, 0.14);
-  --inv-rule-strong: rgba(255, 255, 255, 0.28);
-  --inv-hairline: rgba(255, 255, 255, 0.22);
-  --inv-wash: rgba(255, 255, 255, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #7fb3f5;
-  --inv-c-amber: #e6b566;
-  --inv-c-plum: #c9a2e0;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f0929f;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
-  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
-  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
 /* --- Gallery — a quiet grey so the screenshots carry the page. ----------- */
 :root[data-theme="gallery"] {
-  --ink: #1a1a18;
-  --ink-2: #3c3c39;
-  --ink-3: #5f5f5b;
-  --ink-4: #8a8a85;
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
-  --paper: #efeeec;
-  --paper-2: #e7e6e3;
-  --card: #f8f7f6;
+  --paper: #17110d;
+  --paper-2: #1e1610;
+  --card: #241a14;
 
-  --rule: #d8d7d3;
-  --rule-strong: #bebdb8;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #2f5d50;
-  --accent-deep: #23473d;
-  --accent-tint: #e3ebe8;
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #16624a;
-  --c-blue: #22528f;
-  --c-amber: #7d4a0e;
-  --c-plum: #6b3277;
-  --c-teal: #12626a;
-  --c-rose: #9c3149;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(22, 98, 74, 0.1);
-  --c-blue-tint: rgba(34, 82, 143, 0.1);
-  --c-amber-tint: rgba(125, 74, 14, 0.1);
-  --c-plum-tint: rgba(107, 50, 119, 0.1);
-  --c-teal-tint: rgba(18, 98, 106, 0.1);
-  --c-rose-tint: rgba(156, 49, 73, 0.1);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
   --radius: 2px;
   --radius-lg: 2px;
   --rule-w: 1px;
-  --shadow-card: 0 18px 40px -28px rgba(26, 26, 24, 0.55);
-  --shadow-modal: 0 32px 64px -32px rgba(26, 26, 24, 0.5);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(26, 26, 24, 0.34);
-  --scrim-strong: rgba(26, 26, 24, 0.55);
-  --media-badge: rgba(26, 26, 24, 0.82);
-  --glass: rgba(248, 247, 246, 0.92);
-  --on-accent: #f2f1ef;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #2a1d14;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
   --container-w: 1320px;
   --grid-min: 460px;
@@ -587,31 +675,36 @@
   --hero-cols: 1fr;
   --card-media: block;
 
-  --inv-ground: #1a1a18;
-  --inv-paper: rgba(242, 241, 239, 0.04);
-  --inv-card: rgba(242, 241, 239, 0.06);
-  --inv-ink: #f2f1ef;
-  --inv-ink-2: #bab9b7;
-  --inv-ink-3: #939290;
-  --inv-ink-4: #70706e;
-  --inv-rule: rgba(242, 241, 239, 0.14);
-  --inv-rule-strong: rgba(242, 241, 239, 0.28);
-  --inv-hairline: rgba(242, 241, 239, 0.22);
-  --inv-wash: rgba(242, 241, 239, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #8fbcf7;
-  --inv-c-amber: #e6b566;
-  --inv-c-plum: #c9a2e0;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f0929f;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(143, 188, 247, 0.14);
-  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
-  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
 /* --- Zine — warm cream, plum accent, one narrow column. ------------------
@@ -619,47 +712,54 @@
    17deg from --c-rose, under the 18deg separation floor. The accent carries no
    categorical meaning, so it keeps the rose-plum. */
 :root[data-theme="zine"] {
-  --ink: #1a1512;
-  --ink-2: #3f3730;
-  --ink-3: #645a50;
-  --ink-4: #8d8276;
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
-  --paper: #faf6f0;
-  --paper-2: #f2ece2;
-  --card: #fffdfa;
+  --paper: #17110d;
+  --paper-2: #1e1610;
+  --card: #241a14;
 
-  --rule: #e5dbcd;
-  --rule-strong: #cdbfa9;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #7a2f52;
-  --accent-deep: #5c2340;
-  --accent-tint: #f5e8ee;
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #14663f;
-  --c-blue: #1e4f9c;
-  --c-amber: #87500f;
-  --c-plum: #6e2f80;
-  --c-teal: #10646c;
-  --c-rose: #a8283f;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(20, 102, 63, 0.1);
-  --c-blue-tint: rgba(30, 79, 156, 0.1);
-  --c-amber-tint: rgba(135, 80, 15, 0.1);
-  --c-plum-tint: rgba(110, 47, 128, 0.1);
-  --c-teal-tint: rgba(16, 100, 108, 0.1);
-  --c-rose-tint: rgba(168, 40, 63, 0.1);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
   --radius: 0;
   --radius-lg: 0;
   --rule-w: 1px;
-  --shadow-card: none;
-  --shadow-modal: 0 32px 64px -32px rgba(26, 21, 18, 0.4);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(26, 21, 18, 0.34);
-  --scrim-strong: rgba(26, 21, 18, 0.55);
-  --media-badge: rgba(26, 21, 18, 0.82);
-  --glass: rgba(255, 253, 250, 0.92);
-  --on-accent: #faf6f0;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #2a1d14;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
   --container-w: 720px;
   --grid-min: 100%;
@@ -670,66 +770,71 @@
   --measure: 60ch;
   --header-h: 132px;
 
-  --inv-ground: #1a1512;
-  --inv-paper: rgba(250, 246, 240, 0.04);
-  --inv-card: rgba(250, 246, 240, 0.06);
-  --inv-ink: #faf6f0;
-  --inv-ink-2: #c0bcb6;
-  --inv-ink-3: #97938e;
-  --inv-ink-4: #746f6b;
-  --inv-rule: rgba(250, 246, 240, 0.14);
-  --inv-rule-strong: rgba(250, 246, 240, 0.28);
-  --inv-hairline: rgba(250, 246, 240, 0.22);
-  --inv-wash: rgba(250, 246, 240, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #9ab8f7;
-  --inv-c-amber: #e8bd72;
-  --inv-c-plum: #e2a3c2;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f79aa6;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
-  --inv-c-amber-tint: rgba(232, 189, 114, 0.14);
-  --inv-c-plum-tint: rgba(226, 163, 194, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
 /* --- Console — dark slate, amber, four dense columns, mono throughout. ---
    The mono switch is a token change, not a rule: --font-body and --font-display
    both point at the mono stack, so every element follows without a selector. */
 :root[data-theme="console"] {
-  --ink: #dfe5ec;
-  --ink-2: #b3bcc7;
-  --ink-3: #8b95a1;
-  --ink-4: #646d78;
+  --ink: #fbf5ea;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
-  --paper: #12161a;
-  --paper-2: #191e24;
-  --card: #1d2329;
+  --paper: #17110d;
+  --paper-2: #1e1610;
+  --card: #241a14;
 
-  --rule: #2a313a;
-  --rule-strong: #3c454f;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #ffb340;
-  --accent-deep: #ffc76b;
-  --accent-tint: rgba(255, 179, 64, 0.14);
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #4fd18a;
-  --c-blue: #6fb2ff;
-  --c-amber: #ffb340;
-  --c-plum: #c39aff;
-  --c-teal: #3fd0cc;
-  --c-rose: #ff8b9e;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(79, 209, 138, 0.14);
-  --c-blue-tint: rgba(111, 178, 255, 0.14);
-  --c-amber-tint: rgba(255, 179, 64, 0.14);
-  --c-plum-tint: rgba(195, 154, 255, 0.14);
-  --c-teal-tint: rgba(63, 208, 204, 0.14);
-  --c-rose-tint: rgba(255, 139, 158, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
   /* Same non-Latin fallbacks as the base stack in App.css (see comment
      there) — Console overrides these to the mono family, but a CJK,
@@ -744,14 +849,21 @@
   --radius: 0;
   --radius-lg: 0;
   --rule-w: 1px;
-  --shadow-card: none;
-  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(0, 0, 0, 0.55);
-  --scrim-strong: rgba(0, 0, 0, 0.75);
-  --media-badge: rgba(0, 0, 0, 0.86);
-  --glass: rgba(29, 35, 41, 0.93);
-  --on-accent: #12161a;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #2a1d14;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
   --container-w: 100%;
   --grid-min: 240px;
@@ -762,44 +874,38 @@
   --header-h: 0px;
   --rail-w: 216px;
 
-  --inv-ground: #e8ecf1;
-  --inv-paper: rgba(18, 22, 26, 0.04);
-  --inv-card: rgba(18, 22, 26, 0.06);
-  --inv-ink: #12161a;
-  --inv-ink-2: #4a4e52;
-  --inv-ink-3: #65696e;
-  --inv-ink-4: #92969b;
-  --inv-rule: rgba(18, 22, 26, 0.14);
-  --inv-rule-strong: rgba(18, 22, 26, 0.28);
-  --inv-hairline: rgba(18, 22, 26, 0.22);
-  --inv-wash: rgba(18, 22, 26, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #0d6b46;
-  --inv-c-blue: #1f52c4;
-  --inv-c-amber: #8c5210;
-  --inv-c-plum: #6d33a8;
-  --inv-c-teal: #0d6a72;
-  --inv-c-rose: #b52a4d;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
-  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
-  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
-  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
-  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
-  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
-/* Blueprint's drafting grid — pure decoration, not a layout rule, and nothing
-   else depends on it: delete it outright if it ever fights the content.
-   It is deliberately coupled to --accent via color-mix() rather than a
-   literal, so retuning Blueprint's --accent also retunes the grid's tint —
-   that follow-the-accent behaviour is intended, not accidental. */
-:root[data-theme="blueprint"] body {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
 
 /* ==========================================================================
    Layout rules.
@@ -969,6 +1075,15 @@
     display: none;
   }
 
+  /* Six nav items in a 900px bar: the buttons give up most of their inline
+     padding here so the row still fits in English. (French already overran
+     this bar before the two new items; it is no wider than it was.) */
+  :root[data-theme="index"] .nav-btn {
+    padding-inline: 0.2rem;
+    font-size: var(--t-2xs);
+    letter-spacing: 0.04em;
+  }
+
   /* Index's 900px --container-w squeezes the header enough that "Herve
      Tusse" wraps across two lines inside the 68px bar. white-space is a
      deliberate addition to the allowlist here — it's a typographic layout
@@ -1038,4 +1153,334 @@
   :root[data-theme="console"] .scroll-progress {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Layouts × redesign — how each layout arranges the four lists (work,
+   designs, lab, workflows), per the Figma layout boards:
+
+     Index    a dense directory: one row per item, no images
+     Gallery  images first, text as the caption, two columns
+     Zine     big editorial titles in a narrow column, no images
+     Console  compact mono cards, four to a row, no images
+   ========================================================================== */
+
+/* --- Shared: the layouts with no images ---------------------------------- */
+:root[data-theme="index"] .featured-media,
+:root[data-theme="index"] .design-cover,
+:root[data-theme="index"] .lab-cover,
+:root[data-theme="zine"] .card-media,
+:root[data-theme="zine"] .featured-media,
+:root[data-theme="zine"] .design-cover,
+:root[data-theme="zine"] .lab-cover,
+:root[data-theme="console"] .card-media,
+:root[data-theme="console"] .featured-media,
+:root[data-theme="console"] .design-cover,
+:root[data-theme="console"] .lab-cover {
+  display: none;
+}
+
+:root[data-theme="index"] .featured-spread,
+:root[data-theme="zine"] .featured-spread,
+:root[data-theme="console"] .featured-spread {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* --- Index ---------------------------------------------------------------- */
+:root[data-theme="index"] .design-grid,
+:root[data-theme="index"] .lab-grid,
+:root[data-theme="index"] .workflow-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+:root[data-theme="index"] .design-card,
+:root[data-theme="index"] .lab-card,
+:root[data-theme="index"] .workflow {
+  border: 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+}
+
+:root[data-theme="index"] .design-body,
+:root[data-theme="index"] .lab-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.9rem 0;
+  row-gap: 0;
+}
+
+:root[data-theme="index"] .design-kind,
+:root[data-theme="index"] .lab-head {
+  grid-column: 2;
+  order: 2;
+}
+
+:root[data-theme="index"] .design-title,
+:root[data-theme="index"] .lab-name {
+  grid-column: 1;
+  order: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root[data-theme="index"] .design-scope,
+:root[data-theme="index"] .design-body .card-link,
+:root[data-theme="index"] .lab-summary,
+:root[data-theme="index"] .lab-stack,
+:root[data-theme="index"] .lab-links,
+:root[data-theme="index"] .lab-index,
+:root[data-theme="index"] .workflow-problem,
+:root[data-theme="index"] .workflow .pipeline,
+:root[data-theme="index"] .workflow .workflow-facts,
+:root[data-theme="index"] .workflow-index {
+  display: none;
+}
+
+:root[data-theme="index"] .workflow {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+:root[data-theme="index"] .workflow-name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root[data-theme="index"] .skills-matrix {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --- Gallery -------------------------------------------------------------- */
+:root[data-theme="gallery"] .featured-spread {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+:root[data-theme="gallery"] .featured-media {
+  height: 460px;
+}
+
+:root[data-theme="gallery"] .card-media,
+:root[data-theme="gallery"] .lab-cover {
+  height: 300px;
+}
+
+:root[data-theme="gallery"] .design-cover {
+  height: 340px;
+}
+
+:root[data-theme="gallery"] .project-card,
+:root[data-theme="gallery"] .design-card,
+:root[data-theme="gallery"] .lab-card {
+  border: 0;
+  border-radius: 14px;
+}
+
+:root[data-theme="gallery"] .card-body,
+:root[data-theme="gallery"] .design-body,
+:root[data-theme="gallery"] .lab-body {
+  padding: 1rem 0.25rem 0.5rem;
+}
+
+:root[data-theme="gallery"] .card-type,
+:root[data-theme="gallery"] .card-footer,
+:root[data-theme="gallery"] .design-kind,
+:root[data-theme="gallery"] .design-body .card-link,
+:root[data-theme="gallery"] .lab-head,
+:root[data-theme="gallery"] .lab-summary,
+:root[data-theme="gallery"] .lab-links {
+  display: none;
+}
+
+:root[data-theme="gallery"] .card-title,
+:root[data-theme="gallery"] .design-title,
+:root[data-theme="gallery"] .lab-name {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+:root[data-theme="gallery"] .skills-matrix {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* --- Zine ----------------------------------------------------------------- */
+:root[data-theme="zine"] .design-grid,
+:root[data-theme="zine"] .lab-grid,
+:root[data-theme="zine"] .workflow-list,
+:root[data-theme="zine"] .skills-matrix {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-theme="zine"] .project-card,
+:root[data-theme="zine"] .design-card,
+:root[data-theme="zine"] .lab-card,
+:root[data-theme="zine"] .workflow {
+  border: 0;
+  border-radius: 0;
+}
+
+:root[data-theme="zine"] .card-body,
+:root[data-theme="zine"] .design-body,
+:root[data-theme="zine"] .lab-body {
+  padding: 0;
+}
+
+:root[data-theme="zine"] .workflow {
+  padding: 0;
+}
+
+:root[data-theme="zine"] .card-title,
+:root[data-theme="zine"] .design-title,
+:root[data-theme="zine"] .lab-name,
+:root[data-theme="zine"] .workflow-name {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+:root[data-theme="zine"] .workflow .pipeline,
+:root[data-theme="zine"] .workflow .workflow-facts,
+:root[data-theme="zine"] .workflow-index,
+:root[data-theme="zine"] .lab-index {
+  display: none;
+}
+
+/* --- Console -------------------------------------------------------------- */
+:root[data-theme="console"] .projects-grid,
+:root[data-theme="console"] .design-grid,
+:root[data-theme="console"] .lab-grid,
+:root[data-theme="console"] .workflow-list,
+:root[data-theme="console"] .skills-matrix {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+:root[data-theme="console"] .project-card,
+:root[data-theme="console"] .design-card,
+:root[data-theme="console"] .lab-card,
+:root[data-theme="console"] .workflow,
+:root[data-theme="console"] .skill-row {
+  border-radius: 6px;
+}
+
+:root[data-theme="console"] .card-body,
+:root[data-theme="console"] .design-body,
+:root[data-theme="console"] .lab-body,
+:root[data-theme="console"] .workflow {
+  padding: 1rem;
+  gap: 0.4rem;
+}
+
+:root[data-theme="console"] .card-title,
+:root[data-theme="console"] .design-title,
+:root[data-theme="console"] .lab-name,
+:root[data-theme="console"] .workflow-name,
+:root[data-theme="console"] .masthead-title,
+:root[data-theme="console"] .featured-title,
+:root[data-theme="console"] .hero-name {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="console"] .card-title,
+:root[data-theme="console"] .design-title,
+:root[data-theme="console"] .lab-name,
+:root[data-theme="console"] .workflow-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+:root[data-theme="console"] .lab-summary,
+:root[data-theme="console"] .workflow-problem,
+:root[data-theme="console"] .workflow .pipeline,
+:root[data-theme="console"] .workflow .workflow-facts {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  :root[data-theme="index"] .skills-matrix,
+  :root[data-theme="gallery"] .skills-matrix,
+  :root[data-theme="gallery"] .featured-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-theme="gallery"] .featured-media,
+  :root[data-theme="gallery"] .card-media,
+  :root[data-theme="gallery"] .lab-cover,
+  :root[data-theme="gallery"] .design-cover {
+    height: 220px;
+  }
+}
+
+:root[data-theme="index"] .card-media {
+  display: none;
+}
+
+:root[data-theme="zine"] .card-body,
+:root[data-theme="zine"] .card-footer {
+  text-align: left;
+  align-items: flex-start;
+}
+
+:root[data-theme="index"] .masthead-note,
+:root[data-theme="zine"] .masthead-note {
+  position: static;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Console's side rail: the redesign's spaced top-bar rules do not apply. */
+@media (min-width: 1200px) {
+  :root[data-theme="console"] .navigation {
+    gap: 0.15rem;
+  }
+
+  :root[data-theme="console"] .navigation .nav-btn {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 36px;
+    padding-inline: 0.75rem;
+    text-align: left;
+  }
+
+  :root[data-theme="console"] .wordmark-name {
+    font-size: 0.8rem;
+  }
+
+  :root[data-theme="console"] .contact-links {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+
+  :root[data-theme="console"] .wordmark {
+    gap: 0.5rem;
+  }
+
+  :root[data-theme="console"] .contact-info {
+    gap: 0.5rem;
+  }
+
+  :root[data-theme="console"] .btn.header-cv {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
+:root[data-theme="index"] .slot-card,
+:root[data-theme="console"] .slot-card {
+  display: none;
+}
+
+:root[data-theme="zine"] .slot-card {
+  min-height: 0;
+  padding: 1.5rem;
 }

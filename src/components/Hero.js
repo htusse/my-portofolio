@@ -6,14 +6,8 @@ import { useI18n, useT } from '../i18n';
 import { useContent } from '../i18n/useContent';
 import { endYear } from '../i18n/format';
 import CopyEmail from './CopyEmail';
+import Cover from './Cover';
 import './Hero.css';
-
-const getInitials = (title = '') => {
-  const words = title.split(' ').map((w) => w.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean);
-  if (words.length === 0) return 'HT';
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[1][0]).toUpperCase();
-};
 
 /**
  * Local time where I am — useful context for anyone hiring across timezones.
@@ -50,10 +44,10 @@ const useLocalTime = (locale) => {
 const Hero = () => {
   const { openProject } = useSite();
   const { lang } = useI18n();
-  const { projects } = useContent();
+  const { projects, skillCategories } = useContent();
+  const techCount = skillCategories.reduce((sum, group) => sum + group.skills.length, 0);
   const t = useT();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [failed, setFailed] = useState({});
   const time = useLocalTime(lang);
 
   // Five rows plus the preview: enough to show range without the panel
@@ -64,8 +58,6 @@ const Hero = () => {
   );
 
   const active = indexEntries[activeIndex];
-  const image = active?.images?.[0];
-  const showImage = image && !failed[image];
 
   return (
     <section className="hero">
@@ -80,7 +72,9 @@ const Hero = () => {
               </span>
             </p>
 
-            <h1 className="hero-name">Herve Tusse</h1>
+            <h1 className="hero-name">
+              Herve <span className="hero-name-line">Tusse</span>
+            </h1>
 
             <p className="hero-lede">
               {t('hero.lede')}
@@ -95,6 +89,21 @@ const Hero = () => {
                 {t('hero.downloadCv')}
               </a>
             </div>
+
+            <dl className="hero-stats">
+              <div className="hero-stat">
+                <dt>{t('hero.statYears')}</dt>
+                <dd>4+</dd>
+              </div>
+              <div className="hero-stat">
+                <dt>{t('hero.statProjects')}</dt>
+                <dd>{projects.length}</dd>
+              </div>
+              <div className="hero-stat">
+                <dt>{t('hero.statTech')}</dt>
+                <dd>{techCount}</dd>
+              </div>
+            </dl>
 
             <div className="hero-contact">
               <span className="hero-contact-pair">
@@ -136,17 +145,7 @@ const Hero = () => {
               aria-label={t('a11y.openProject', { title: active?.title || '' })}
             >
               <span className="index-preview-frame">
-                {showImage ? (
-                  <img
-                    key={image}
-                    src={image}
-                    alt=""
-                    className="index-preview-img"
-                    onError={() => setFailed((f) => ({ ...f, [image]: true }))}
-                  />
-                ) : (
-                  <span className="index-preview-fallback">{getInitials(active?.title)}</span>
-                )}
+                <Cover art="none" tile="brand" />
               </span>
 
               <span className="index-preview-bar">

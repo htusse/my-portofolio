@@ -10,10 +10,10 @@ import {
 describe('theme descriptors', () => {
   test('there are ten, in cycle order; the default is one of them', () => {
     expect(THEME_IDS).toEqual([
-      'paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar',
+      'savanna', 'baobab', 'indigo', 'ember', 'clay', 'kente',
       'index', 'gallery', 'zine', 'console',
     ]);
-    expect(DEFAULT_THEME).toBe('blueprint');
+    expect(DEFAULT_THEME).toBe('ember');
     expect(THEMES).toHaveLength(10);
   });
 
@@ -43,13 +43,17 @@ describe('theme descriptors', () => {
     });
   });
 
-  test('labels and swatches are unique, so two rows never look alike', () => {
+  // Layouts all wear Ember's palette, so they share a swatch; they sit under
+  // their own heading in the menu and are told apart by label and hint.
+  test('labels are unique, and colour-theme swatches never look alike', () => {
     expect(new Set(THEMES.map((t) => t.label)).size).toBe(10);
-    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(10);
+    const colours = THEMES.filter((t) => t.group === 'colour');
+    expect(new Set(colours.map((t) => t.swatch[0])).size).toBe(colours.length);
+    expect(new Set(THEMES.map((t) => t.hint)).size).toBe(10);
   });
 
   test('isThemeId rejects anything that is not one of the ten', () => {
-    expect(isThemeId('terminal')).toBe(true);
+    expect(isThemeId('clay')).toBe(true);
     expect(isThemeId('Terminal')).toBe(false);
     expect(isThemeId('dracula')).toBe(false);
     expect(isThemeId(null)).toBe(false);
@@ -58,13 +62,13 @@ describe('theme descriptors', () => {
   });
 
   test('themeById falls back to the default rather than returning undefined', () => {
-    expect(themeById('solar').id).toBe('solar');
+    expect(themeById('kente').id).toBe('kente');
     expect(themeById('nonsense').id).toBe(DEFAULT_THEME);
   });
 
   test('nextThemeId cycles and wraps', () => {
-    expect(nextThemeId('paper')).toBe('ink');
-    expect(nextThemeId('console')).toBe('paper');
+    expect(nextThemeId('savanna')).toBe('baobab');
+    expect(nextThemeId('console')).toBe('savanna');
   });
 
   test('nextThemeId lands on the default when the current id is unknown', () => {

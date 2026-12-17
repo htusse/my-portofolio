@@ -95,7 +95,7 @@
     <!-- Typography: Geist for everything, Geist Mono for data -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
     
     <title>Herve Tusse - Full Stack Software Engineer</title>
 
@@ -110,8 +110,8 @@
     -->
     <script>
       (function () {
-        var ids = ['paper', 'ink', 'midnight', 'blueprint', 'terminal', 'solar', 'index', 'gallery', 'zine', 'console'];
-        var dark = { ink: 1, midnight: 1, blueprint: 1, terminal: 1, console: 1 };
+        var ids = ['savanna', 'baobab', 'indigo', 'ember', 'clay', 'kente', 'index', 'gallery', 'zine', 'console'];
+        var dark = { baobab: 1, indigo: 1, ember: 1, clay: 1, index: 1, gallery: 1, zine: 1, console: 1 };
         var chosen = null;
         try {
           var fromUrl = new URLSearchParams(window.location.search).get('theme');
@@ -123,7 +123,7 @@
         } catch (e) {
           /* private mode; fall through to the default */
         }
-        chosen = chosen || 'blueprint';
+        chosen = chosen || 'ember';
         document.documentElement.setAttribute('data-theme', chosen);
         document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';
 

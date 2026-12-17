@@ -14,7 +14,7 @@ import { readStored, writeStored } from './storage';
  *
  * Kept apart from SiteContext on purpose: that one owns filtering, this one owns
  * appearance, and they never talk to each other. The choice round-trips through
- * the URL the same way filters do, so `?theme=terminal` is a link you can send.
+ * the URL the same way filters do, so `?theme=clay` is a link you can send.
  */
 
 const ThemeContext = createContext(null);

@@ -4,6 +4,8 @@ import en from './locales/en.json';
 import { LANGUAGES, SHIPPED_LANGUAGES, DEFAULT_LANGUAGE } from './languages';
 import { projects } from '../data/projects';
 import { workflows } from '../data/workflows';
+import { designs } from '../data/designs';
+import { labApps } from '../data/lab';
 import { skillCategories } from '../data/skills';
 import { THEMES } from '../data/themes';
 import { architectures } from '../data/architectures';
@@ -22,6 +24,8 @@ const written = LANGUAGES
 const ids = {
   projects: new Set(projects.map((p) => p.id)),
   workflows: new Set(workflows.map((w) => w.id)),
+  designs: new Set(designs.map((d) => d.id)),
+  lab: new Set(labApps.map((a) => a.id)),
   skills: new Set(skillCategories.map((s) => s.id)),
   themes: new Set(THEMES.map((t) => t.id)),
   architectures: new Set(Object.keys(architectures)),
@@ -245,6 +249,26 @@ describe.each(written)('%s.json', (code, locale) => {
         project.benefits.forEach((_benefit, i) => {
           missing(`${code}: project ${project.id}.benefits[${i}]`, entry.benefits?.[i]);
         });
+      });
+    }
+
+    if (locale.designs !== undefined) {
+      designs.forEach((design) => {
+        const entry = locale.designs[design.id] || {};
+        missing(`${code}: design ${design.id}.title`, entry.title);
+        missing(`${code}: design ${design.id}.kind`, entry.kind);
+        missing(`${code}: design ${design.id}.summary`, entry.summary);
+        design.scope.forEach((_item, i) => {
+          missing(`${code}: design ${design.id}.scope[${i}]`, entry.scope?.[i]);
+        });
+      });
+    }
+
+    if (locale.lab !== undefined) {
+      labApps.forEach((app) => {
+        const entry = locale.lab[app.id] || {};
+        missing(`${code}: lab ${app.id}.name`, entry.name);
+        missing(`${code}: lab ${app.id}.summary`, entry.summary);
       });
     }
 

@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Cover — drawn project art on a woven tile.
+
+   The tile is one --cover-* colour with a diamond lattice over it (two
+   diagonal hairlines crossing); the drawing sits centred on top. Colours come
+   from the fixed --cover-* palette so a project keeps its face in every theme.
+   ========================================================================== */
+
+.cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cover-tile, var(--cover-terracotta));
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--cover-cream) 30%, transparent) 0 2px, transparent 2px 20px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--cover-cream) 30%, transparent) 0 2px, transparent 2px 20px);
+}
+
+.cover-art {
+  display: block;
+  width: 86%;
+  height: 88%;
+}

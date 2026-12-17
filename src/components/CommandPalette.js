@@ -103,6 +103,8 @@ const CommandPalette = ({ open, onClose }) => {
     const sections = [
       { id: "go-home", group: "goto", label: t("nav.home"), icon: <FaArrowRight />, run: go("home") },
       { id: "go-work", group: "goto", label: t("nav.work"), icon: <FaArrowRight />, run: go("projects") },
+      { id: "go-designs", group: "goto", label: t("nav.designs"), icon: <FaArrowRight />, run: go("designs") },
+      { id: "go-lab", group: "goto", label: t("nav.lab"), icon: <FaArrowRight />, run: go("lab") },
       {
         id: "go-workflows",
         group: "goto",

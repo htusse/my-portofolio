@@ -134,3 +134,142 @@
     gap: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   African redesign — skills
+
+   On the inverted band: six cards in a three-column grid, each capped with a
+   bar in its category hue, listing its tools as ruled rows with the years on
+   the right.
+   ========================================================================== */
+
+.skills {
+  padding: var(--section-y) 0;
+}
+
+.skills-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  border: 0;
+}
+
+.skill-row {
+  display: block;
+  overflow: hidden;
+  padding: 0 1.5rem 1.25rem;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-top: 8px solid var(--tone);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.skill-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0 1rem;
+  border: 0;
+}
+
+.skill-row-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.skill-row-count {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+}
+
+.skill-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0;
+  border: 0;
+  border-top: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.skill-chip.is-linkable:hover {
+  border-color: var(--rule);
+  background: none;
+}
+
+.skill-chip.is-linkable:hover .skill-chip-name {
+  color: var(--accent);
+}
+
+.skill-chip-icon {
+  display: none;
+}
+
+.skill-chip-name {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.skill-chip-years {
+  order: 3;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--accent);
+}
+
+.skill-chip-cert {
+  order: 2;
+}
+
+@media (max-width: 1080px) {
+  .skills-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .skills-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.skill-row-name {
+  position: static;
+  padding-left: 0;
+  text-transform: none;
+}
+
+.skill-row-name::before {
+  content: none;
+}
+
+/* The top bars run through the theme's tile colours in a fixed order. */
+.skills-matrix .skill-row:nth-child(6n + 1),
+.skills-matrix .skill-row:nth-child(6n + 5) { border-top-color: var(--tile-terracotta, var(--cover-terracotta)); }
+.skills-matrix .skill-row:nth-child(6n + 2),
+.skills-matrix .skill-row:nth-child(6n + 6) { border-top-color: var(--tile-indigo, var(--cover-indigo)); }
+.skills-matrix .skill-row:nth-child(6n + 3) { border-top-color: var(--tile-forest, var(--cover-forest)); }
+.skills-matrix .skill-row:nth-child(6n + 4) { border-top-color: var(--tile-ochre, var(--cover-ochre)); }
+
+.skill-row {
+  border-color: var(--rule);
+}
