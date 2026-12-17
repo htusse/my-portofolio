@@ -34,19 +34,19 @@
 /* --- Savanna — Ink on warm sand. The light reading of the earth palette. */
 :root[data-theme="savanna"] {
   --ink: #2a1d14;
-  --ink-2: #564a3f;
-  --ink-3: #675a4f;
-  --ink-4: #93877a;
+  --ink-2: #2a1d14;
+  --ink-3: #7a6654;
+  --ink-4: #9f8e7c;
 
   --paper: #f4e9d8;
-  --paper-2: #eadbc2;
+  --paper-2: #f8efe1;
   --card: #fbf5ea;
 
-  --rule: #dacebf;
-  --rule-strong: #bfb4a5;
+  --rule: #e2cfb3;
+  --rule-strong: #b4a28b;
 
-  --accent: #a8431f;
-  --accent-deep: #883a1c;
+  --accent: #2e7d5b;
+  --accent-deep: #2e7d5b;
   --accent-tint: rgba(168, 67, 31, 0.14);
 
   --c-green: #196b42;
@@ -79,52 +79,57 @@
      accent and card surface used on the inverted band. */
   --brand: #c8552b;
   --on-brand: #fbf5ea;
-  --inv-accent: #e5a823;
-  --inv-surface: #241a14;
+  --inv-accent: #c8552b;
+  --inv-surface: #fbf5ea;
 
-  --inv-ground: #17110d;
+  --inv-ground: #eadbc2;
   --inv-paper: rgba(251, 245, 234, 0.04);
   --inv-card: rgba(251, 245, 234, 0.06);
-  --inv-ink: #fbf5ea;
-  --inv-ink-2: #c0bab1;
-  --inv-ink-3: #979189;
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #2a1d14;
+  --inv-ink-3: #6b5e4f;
   --inv-ink-4: #726c65;
-  --inv-rule: rgba(251, 245, 234, 0.14);
-  --inv-rule-strong: rgba(251, 245, 234, 0.28);
+  --inv-rule: #d6bf9c;
+  --inv-rule-strong: #ab967a;
   --inv-hairline: rgba(251, 245, 234, 0.22);
   --inv-wash: rgba(251, 245, 234, 0.1);
 
-  --inv-c-green: #62da9e;
-  --inv-c-blue: #6294da;
-  --inv-c-amber: #daa862;
-  --inv-c-plum: #bc62da;
-  --inv-c-teal: #62d0da;
-  --inv-c-rose: #da6280;
+  --inv-c-green: #196b42;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #80571e;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1a6870;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(98, 218, 158, 0.14);
-  --inv-c-blue-tint: rgba(98, 148, 218, 0.14);
-  --inv-c-amber-tint: rgba(218, 168, 98, 0.14);
-  --inv-c-plum-tint: rgba(188, 98, 218, 0.14);
-  --inv-c-teal-tint: rgba(98, 208, 218, 0.14);
-  --inv-c-rose-tint: rgba(218, 98, 128, 0.14);
+  --inv-c-green-tint: rgba(25, 107, 66, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(128, 87, 30, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(26, 104, 112, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #e5a823;
+  --tile-ochre: #2e7d5b;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #e2cfb3;
 }
 
 /* --- Baobab — Deep forest green under soft gold. */
 :root[data-theme="baobab"] {
   --ink: #f1f5e9;
-  --ink-2: #c0c7bc;
-  --ink-3: #939d92;
-  --ink-4: #667369;
+  --ink-2: #f1f5e9;
+  --ink-3: #a3bbae;
+  --ink-4: #70867b;
 
   --paper: #10231b;
-  --paper-2: #152c22;
+  --paper-2: #142b22;
   --card: #18332a;
 
-  --rule: #2d3e36;
-  --rule-strong: #4a5a51;
+  --rule: #27493c;
+  --rule-strong: #5a7467;
 
-  --accent: #e5a823;
-  --accent-deep: #e8bb54;
+  --accent: #6fcf97;
+  --accent-deep: #6fcf97;
   --accent-tint: rgba(229, 168, 35, 0.14);
 
   --c-green: #62da9e;
@@ -151,7 +156,7 @@
   --scrim-strong: rgba(0, 0, 0, 0.7);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(24, 51, 42, 0.92);
-  --on-accent: #17110d;
+  --on-accent: #10231b;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
@@ -164,11 +169,11 @@
   --inv-paper: rgba(16, 35, 27, 0.04);
   --inv-card: rgba(16, 35, 27, 0.06);
   --inv-ink: #10231b;
-  --inv-ink-2: #4a5a51;
+  --inv-ink-2: #10231b;
   --inv-ink-3: #616f65;
   --inv-ink-4: #929d92;
-  --inv-rule: rgba(16, 35, 27, 0.14);
-  --inv-rule-strong: rgba(16, 35, 27, 0.28);
+  --inv-rule: #cfdcc8;
+  --inv-rule-strong: #9fae9d;
   --inv-hairline: rgba(16, 35, 27, 0.22);
   --inv-wash: rgba(16, 35, 27, 0.1);
 
@@ -185,24 +190,29 @@
   --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
   --inv-c-teal-tint: rgba(30, 120, 128, 0.14);
   --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #e5a823;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #6fcf97;
+  --tile-indigo: #c8552b;
+  --tile-clay: #27493c;
 }
 
 /* --- Indigo — Adire-dyed blues with a gold thread. */
 :root[data-theme="indigo"] {
   --ink: #eef1fb;
-  --ink-2: #bec2d1;
-  --ink-3: #9297ab;
-  --ink-4: #676c85;
+  --ink-2: #eef1fb;
+  --ink-3: #a3add6;
+  --ink-4: #717aa0;
 
   --paper: #141b3d;
   --paper-2: #19224a;
   --card: #1e2857;
 
-  --rule: #303756;
-  --rule-strong: #4d536e;
+  --rule: #2c3870;
+  --rule-strong: #5c6693;
 
-  --accent: #f0b638;
-  --accent-deep: #f0c569;
+  --accent: #9db4ff;
+  --accent-deep: #9db4ff;
   --accent-tint: rgba(240, 182, 56, 0.14);
 
   --c-green: #62da9e;
@@ -229,7 +239,7 @@
   --scrim-strong: rgba(0, 0, 0, 0.7);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(30, 40, 87, 0.92);
-  --on-accent: #17110d;
+  --on-accent: #141b3d;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
@@ -242,11 +252,11 @@
   --inv-paper: rgba(20, 27, 61, 0.04);
   --inv-card: rgba(20, 27, 61, 0.06);
   --inv-ink: #141b3d;
-  --inv-ink-2: #4d536e;
+  --inv-ink-2: #141b3d;
   --inv-ink-3: #626881;
   --inv-ink-4: #9297ab;
-  --inv-rule: rgba(20, 27, 61, 0.14);
-  --inv-rule-strong: rgba(20, 27, 61, 0.28);
+  --inv-rule: #cdd5f2;
+  --inv-rule-strong: #9fa6c5;
   --inv-hairline: rgba(20, 27, 61, 0.22);
   --inv-wash: rgba(20, 27, 61, 0.1);
 
@@ -263,24 +273,29 @@
   --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
   --inv-c-teal-tint: rgba(29, 116, 124, 0.14);
   --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #e5a823;
+  --tile-forest: #3550b8;
+  --tile-ochre: #9db4ff;
+  --tile-indigo: #c8552b;
+  --tile-clay: #2c3870;
 }
 
 /* --- Ember — Earth at night, ochre light. The default; its inverted band is the sand of Savanna. */
 :root[data-theme="ember"] {
   --ink: #fbf5ea;
-  --ink-2: #c9c3b9;
-  --ink-3: #9b958d;
-  --ink-4: #6e6861;
+  --ink-2: #fbf5ea;
+  --ink-3: #b8a48e;
+  --ink-4: #807161;
 
   --paper: #17110d;
-  --paper-2: #1e1611;
+  --paper-2: #1e1610;
   --card: #241a14;
 
-  --rule: #352f2a;
-  --rule-strong: #524c46;
+  --rule: #3a2a1f;
+  --rule-strong: #6a5d52;
 
-  --accent: #e9ad2c;
-  --accent-deep: #eebf5b;
+  --accent: #e5a823;
+  --accent-deep: #e5a823;
   --accent-tint: rgba(233, 173, 44, 0.14);
 
   --c-green: #62da9e;
@@ -307,24 +322,24 @@
   --scrim-strong: rgba(0, 0, 0, 0.7);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(36, 26, 20, 0.92);
-  --on-accent: #17110d;
+  --on-accent: #2a1d14;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
   --brand: #c8552b;
   --on-brand: #fbf5ea;
-  --inv-accent: #a8431f;
+  --inv-accent: #c8552b;
   --inv-surface: #fbf5ea;
 
   --inv-ground: #f4e9d8;
   --inv-paper: rgba(42, 29, 20, 0.04);
   --inv-card: rgba(42, 29, 20, 0.06);
   --inv-ink: #2a1d14;
-  --inv-ink-2: #5f5247;
+  --inv-ink-2: #2a1d14;
   --inv-ink-3: #73665b;
   --inv-ink-4: #9f9386;
-  --inv-rule: rgba(42, 29, 20, 0.14);
-  --inv-rule-strong: rgba(42, 29, 20, 0.28);
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
   --inv-hairline: rgba(42, 29, 20, 0.22);
   --inv-wash: rgba(42, 29, 20, 0.1);
 
@@ -341,39 +356,44 @@
   --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
   --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
   --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #c8552b;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #e5a823;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #3a2a1f;
 }
 
 /* --- Clay — A terracotta ground. Every ink is pale because the page itself is the colour. */
 :root[data-theme="clay"] {
   --ink: #fbf5ea;
-  --ink-2: #e3cbbc;
-  --ink-3: #dfc3b4;
-  --ink-4: #bc8671;
+  --ink-2: #fbf5ea;
+  --ink-3: #fbf5ea;
+  --ink-4: #e0af98;
 
-  --paper: #8f3519;
-  --paper-2: #86300f;
-  --card: #7a2b12;
+  --paper: #a8431f;
+  --paper-2: #b04a26;
+  --card: #b8512b;
 
-  --rule: #9d4e34;
-  --rule-strong: #ab674f;
+  --rule: #c96a45;
+  --rule-strong: #d68d6e;
 
-  --accent: #f4d58a;
-  --accent-deep: #f6dda2;
+  --accent: #17110d;
+  --accent-deep: #17110d;
   --accent-tint: rgba(244, 213, 138, 0.14);
 
-  --c-green: #55e79e;
-  --c-blue: #afcbf4;
-  --c-amber: #edc182;
-  --c-plum: #e6b8f5;
-  --c-teal: #55dbe7;
-  --c-rose: #f5b8c7;
+  --c-green: #eefbf5;
+  --c-blue: #f7f9fd;
+  --c-amber: #fcf8f3;
+  --c-plum: #fbf7fd;
+  --c-teal: #eefafb;
+  --c-rose: #fdf7f8;
 
-  --c-green-tint: rgba(85, 231, 158, 0.14);
-  --c-blue-tint: rgba(175, 203, 244, 0.14);
-  --c-amber-tint: rgba(237, 193, 130, 0.14);
-  --c-plum-tint: rgba(230, 184, 245, 0.14);
-  --c-teal-tint: rgba(85, 219, 231, 0.14);
-  --c-rose-tint: rgba(245, 184, 199, 0.14);
+  --c-green-tint: rgba(238, 251, 245, 0.14);
+  --c-blue-tint: rgba(247, 249, 253, 0.14);
+  --c-amber-tint: rgba(252, 248, 243, 0.14);
+  --c-plum-tint: rgba(251, 247, 253, 0.14);
+  --c-teal-tint: rgba(238, 250, 251, 0.14);
+  --c-rose-tint: rgba(253, 247, 248, 0.14);
 
   --radius: 10px;
   --radius-lg: 20px;
@@ -385,12 +405,12 @@
   --scrim-strong: rgba(0, 0, 0, 0.7);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(122, 43, 18, 0.92);
-  --on-accent: #17110d;
+  --on-accent: #f4d58a;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
   --brand: #f4d58a;
-  --on-brand: #8f3519;
+  --on-brand: #a8431f;
   --inv-accent: #a8431f;
   --inv-surface: #fbf5ea;
 
@@ -398,11 +418,11 @@
   --inv-paper: rgba(42, 29, 20, 0.04);
   --inv-card: rgba(42, 29, 20, 0.06);
   --inv-ink: #2a1d14;
-  --inv-ink-2: #5f5247;
+  --inv-ink-2: #2a1d14;
   --inv-ink-3: #73665b;
   --inv-ink-4: #9f9386;
-  --inv-rule: rgba(42, 29, 20, 0.14);
-  --inv-rule-strong: rgba(42, 29, 20, 0.28);
+  --inv-rule: #e2cfb3;
+  --inv-rule-strong: #b4a28b;
   --inv-hairline: rgba(42, 29, 20, 0.22);
   --inv-wash: rgba(42, 29, 20, 0.1);
 
@@ -419,24 +439,29 @@
   --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
   --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
   --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
+  --tile-terracotta: #f4d58a;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #17110d;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #c96a45;
 }
 
 /* --- Kente — Bold gold with hard contrast; inks go very dark to hold 4.5:1 on gold. */
 :root[data-theme="kente"] {
   --ink: #17110d;
-  --ink-2: #443212;
-  --ink-3: #4d3813;
-  --ink-4: #7e5c18;
+  --ink-2: #17110d;
+  --ink-3: #594010;
+  --ink-4: #8c6617;
 
   --paper: #e5a823;
-  --paper-2: #dc9e1c;
+  --paper-2: #ecb336;
   --card: #f2be4a;
 
-  --rule: #ca9420;
-  --rule-strong: #af811d;
+  --rule: #c98f14;
+  --rule-strong: #9c7012;
 
-  --accent: #6b250c;
-  --accent-deep: #56200c;
+  --accent: #17110d;
+  --accent-deep: #17110d;
   --accent-tint: rgba(107, 37, 12, 0.14);
 
   --c-green: #084526;
@@ -463,7 +488,7 @@
   --scrim-strong: rgba(23, 17, 13, 0.55);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(229, 168, 35, 0.92);
-  --on-accent: #fbf5ea;
+  --on-accent: #e5a823;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
@@ -476,11 +501,11 @@
   --inv-paper: rgba(251, 245, 234, 0.04);
   --inv-card: rgba(251, 245, 234, 0.06);
   --inv-ink: #fbf5ea;
-  --inv-ink-2: #c0bab1;
+  --inv-ink-2: #fbf5ea;
   --inv-ink-3: #979189;
   --inv-ink-4: #726c65;
-  --inv-rule: rgba(251, 245, 234, 0.14);
-  --inv-rule-strong: rgba(251, 245, 234, 0.28);
+  --inv-rule: #3a2a1f;
+  --inv-rule-strong: #6a5d52;
   --inv-hairline: rgba(251, 245, 234, 0.22);
   --inv-wash: rgba(251, 245, 234, 0.1);
 
@@ -497,6 +522,11 @@
   --inv-c-plum-tint: rgba(188, 98, 218, 0.14);
   --inv-c-teal-tint: rgba(98, 208, 218, 0.14);
   --inv-c-rose-tint: rgba(218, 98, 128, 0.14);
+  --tile-terracotta: #7a2e12;
+  --tile-forest: #2e7d5b;
+  --tile-ochre: #17110d;
+  --tile-indigo: #2b3f8c;
+  --tile-clay: #c98f14;
 }
 
 /* --- Index — a printed directory. Achromatic, one red accent. ------------ */

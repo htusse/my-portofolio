@@ -13,7 +13,7 @@ const Cover = ({ id, art, tile, className = "" }) => {
   return (
     <span
       className={`cover ${className}`}
-      style={{ "--cover-tile": `var(--cover-${ground})` }}
+      style={{ "--cover-tile": `var(--tile-${ground}, var(--cover-${ground}))` }}
       aria-hidden="true"
     >
       <svg viewBox="0 0 300 170" className="cover-art" focusable="false">

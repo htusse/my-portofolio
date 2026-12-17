@@ -145,7 +145,7 @@ const Hero = () => {
               aria-label={t('a11y.openProject', { title: active?.title || '' })}
             >
               <span className="index-preview-frame">
-                <Cover art="none" tile="terracotta" />
+                <Cover art="none" tile="brand" />
               </span>
 
               <span className="index-preview-bar">

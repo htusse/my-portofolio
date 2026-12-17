@@ -127,6 +127,7 @@
   --cover-sand: #f4e9d8;
   --cover-muted: #b8a48e;
   --cover-dune: #e2cfb3;
+  --cover-brand: #c8552b;
 
   /* The bed a screenshot sits on. White in every theme, on purpose: the
      screenshots are themselves on white, so a tinted or dark bed frames them
@@ -1400,4 +1401,10 @@ p {
   .header-content .wordmark {
     margin: 0;
   }
+}
+
+/* Each theme recolours the cover tiles through --tile-* (theme.css); the hero
+   card's tile is always the theme's brand colour. */
+:root {
+  --tile-brand: var(--brand);
 }

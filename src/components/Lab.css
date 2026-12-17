@@ -164,3 +164,13 @@
     height: 160px;
   }
 }
+
+/* Status pills follow the theme: work in progress takes the forest tile,
+   a live demo the brand colour. */
+.lab-status-inProgress {
+  color: var(--tile-forest, var(--cover-forest));
+}
+
+.lab-status-live {
+  color: var(--brand);
+}
