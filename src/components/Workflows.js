@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from "react";
+import { FaArrowRight } from "react-icons/fa";
 import DetailModal, { DetailBlock, neighbours } from "./DetailModal";
 import { useT } from "../i18n";
 import { useContent } from "../i18n/useContent";
@@ -11,6 +12,8 @@ const Workflows = () => {
   const { workflows } = useContent();
   const [openId, setOpenId] = useState(null);
   const [tab, setTab] = useState("pipeline");
+  const [listOpen, setListOpen] = useState(false);
+  const closeList = useCallback(() => setListOpen(false), []);
 
   const open = useCallback((workflow) => {
     setOpenId(workflow.id);
@@ -71,7 +74,60 @@ const Workflows = () => {
           </article>
         ))}
       </div>
+
+      <div className="workflow-more">
+        <div className="slot-card slot-row" aria-hidden="true">
+          <span className="slot-num">{pad(workflows.length + 1)}</span>
+          <span className="slot-text">
+            <span className="slot-title">{t('workflows.nextTitle')}</span>
+            <span className="slot-note">{t('workflows.nextNote')}</span>
+          </span>
+        </div>
+        <button type="button" className="btn btn-ghost" onClick={() => setListOpen(true)}>
+          {t('workflows.all')}
+          <FaArrowRight aria-hidden="true" />
+        </button>
+      </div>
     </div>
+
+    {listOpen && (
+      <DetailModal
+        title={t('workflows.allTitle')}
+        eyebrow={t('workflows.label')}
+        meta={t('workflows.count', { count: workflows.length })}
+        onClose={closeList}
+        media={
+          <div className="flow-cover">
+            <ol className="flow-steps">
+              {workflows.map((workflow, i) => (
+                <li key={workflow.id}>
+                  <span aria-hidden="true">{pad(i + 1)}</span>
+                  {workflow.cadence}
+                </li>
+              ))}
+            </ol>
+          </div>
+        }
+      >
+        <ol className="workflow-index-list">
+          {workflows.map((workflow, i) => (
+            <li key={workflow.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setListOpen(false);
+                  open(workflow);
+                }}
+              >
+                <span className="detail-step-num" aria-hidden="true">{pad(i + 1)}</span>
+                <span className="workflow-index-name">{workflow.name}</span>
+                <span className="workflow-index-cadence">{workflow.cadence}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </DetailModal>
+    )}
 
     {selected && (
       <DetailModal

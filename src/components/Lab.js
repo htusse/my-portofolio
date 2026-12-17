@@ -92,6 +92,11 @@ const Lab = () => {
               </div>
             </article>
           ))}
+          <div className="slot-card" aria-hidden="true">
+            <span className="slot-plus">+</span>
+            <span className="slot-title">{t('lab.nextTitle')}</span>
+            <span className="slot-note">{t('lab.nextNote')}</span>
+          </div>
         </div>
       </div>
 
