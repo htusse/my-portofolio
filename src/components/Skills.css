@@ -261,3 +261,15 @@
 .skill-row-name::before {
   content: none;
 }
+
+/* The top bars run through the theme's tile colours in a fixed order. */
+.skills-matrix .skill-row:nth-child(6n + 1),
+.skills-matrix .skill-row:nth-child(6n + 5) { border-top-color: var(--tile-terracotta, var(--cover-terracotta)); }
+.skills-matrix .skill-row:nth-child(6n + 2),
+.skills-matrix .skill-row:nth-child(6n + 6) { border-top-color: var(--tile-indigo, var(--cover-indigo)); }
+.skills-matrix .skill-row:nth-child(6n + 3) { border-top-color: var(--tile-forest, var(--cover-forest)); }
+.skills-matrix .skill-row:nth-child(6n + 4) { border-top-color: var(--tile-ochre, var(--cover-ochre)); }
+
+.skill-row {
+  border-color: var(--rule);
+}

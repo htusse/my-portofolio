@@ -17,7 +17,7 @@ export const THEMES = [
     hint: 'Ink on warm sand',
     scheme: 'light',
     group: 'colour',
-    swatch: ['#f4e9d8', '#a8431f', '#2a1d14'],
+    swatch: ['#f4e9d8', '#2e7d5b', '#2a1d14'],
   },
   {
     id: 'baobab',
@@ -25,7 +25,7 @@ export const THEMES = [
     hint: 'Deep forest, soft gold',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#10231b', '#e5a823', '#f1f5e9'],
+    swatch: ['#10231b', '#6fcf97', '#f1f5e9'],
   },
   {
     id: 'indigo',
@@ -33,7 +33,7 @@ export const THEMES = [
     hint: 'Adire-dyed blues, gold thread',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#141b3d', '#f0b638', '#eef1fb'],
+    swatch: ['#141b3d', '#9db4ff', '#eef1fb'],
   },
   {
     id: 'ember',
@@ -41,7 +41,7 @@ export const THEMES = [
     hint: 'Earth at night, ochre light',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#17110d', '#e9ad2c', '#fbf5ea'],
+    swatch: ['#17110d', '#e5a823', '#fbf5ea'],
   },
   {
     id: 'clay',
@@ -49,7 +49,7 @@ export const THEMES = [
     hint: 'Terracotta ground, pale gold',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#8f3519', '#f4d58a', '#fbf5ea'],
+    swatch: ['#a8431f', '#17110d', '#fbf5ea'],
   },
   {
     id: 'kente',
@@ -57,7 +57,7 @@ export const THEMES = [
     hint: 'Bold gold, hard contrast',
     scheme: 'light',
     group: 'colour',
-    swatch: ['#e5a823', '#6b250c', '#17110d'],
+    swatch: ['#e5a823', '#17110d', '#17110d'],
   },
   {
     id: 'index',
