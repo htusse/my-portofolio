@@ -8,25 +8,32 @@
 
 .lab {
   padding: var(--section-y) 0;
-  background: var(--paper-2);
 }
 
 .lab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
 .lab-card {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.4rem;
-  border: var(--rule-w) solid var(--rule);
-  border-top: 4px solid var(--tone, var(--accent));
-  border-radius: var(--radius-lg);
+  gap: 0.75rem;
+  overflow: hidden;
+  padding-bottom: 1.5rem;
+  border: var(--rule-w) solid var(--rule-strong);
+  border-radius: 20px;
   background: var(--card);
-  box-shadow: var(--shadow-card);
+}
+
+.lab-card > :not(.lab-cover) {
+  margin-inline: 1.5rem;
+}
+
+.lab-cover {
+  height: 200px;
+  margin-bottom: 0.75rem;
 }
 
 .lab-head {
@@ -56,7 +63,8 @@
 
 .lab-name {
   font-family: var(--font-display);
-  font-size: var(--t-lg, 1.35rem);
+  font-size: 1.625rem;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--ink);
 }
@@ -89,4 +97,20 @@
 
 .lab-links a:hover {
   color: var(--tone, var(--accent));
+}
+
+@media (max-width: 1080px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-cover {
+    height: 170px;
+  }
 }

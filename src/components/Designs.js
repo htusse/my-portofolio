@@ -2,6 +2,7 @@ import React from "react";
 import { workflowToneStyle } from "../data/workflows";
 import { useT } from "../i18n";
 import { useContent } from "../i18n/useContent";
+import Cover from "./Cover";
 import "./Designs.css";
 
 const Designs = () => {
@@ -27,9 +28,9 @@ const Designs = () => {
               className="design-card reveal"
               style={workflowToneStyle(design.tone)}
             >
-              {/* A woven tile in the record's tone stands in for a cover image,
-                  so a design with no export yet still has a face. */}
-              <div className="design-cover" aria-hidden="true" />
+              <div className="design-cover">
+                <Cover id={design.id} />
+              </div>
               <div className="design-body">
                 <p className="design-kind">{design.kind}</p>
                 <h3 className="design-title">{design.title}</h3>

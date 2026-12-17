@@ -24,7 +24,7 @@ const Skills = () => {
   const totalSkills = skillCategories.reduce((sum, cat) => sum + cat.skills.length, 0);
 
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="skills band-inv">
       <div className="container">
         <header className="masthead reveal">
           <div className="masthead-rule">

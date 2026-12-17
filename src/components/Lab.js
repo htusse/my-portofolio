@@ -2,6 +2,7 @@ import React from "react";
 import { workflowToneStyle } from "../data/workflows";
 import { useT } from "../i18n";
 import { useContent } from "../i18n/useContent";
+import Cover from "./Cover";
 import "./Lab.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -17,7 +18,7 @@ const Lab = () => {
   const { labApps } = useContent();
 
   return (
-    <section id="lab" className="lab">
+    <section id="lab" className="lab band-inv">
       <div className="container">
         <header className="masthead reveal">
           <div className="masthead-rule">
@@ -35,6 +36,9 @@ const Lab = () => {
               className="lab-card reveal"
               style={workflowToneStyle(app.tone)}
             >
+              <div className="lab-cover">
+                <Cover id={app.id} tile={app.id === 'vaya-x' ? 'ochre' : undefined} />
+              </div>
               <div className="lab-head">
                 <span className={`lab-status lab-status-${app.status}`}>
                   {t(STATUS_KEYS[app.status])}

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Pattern band — the woven strip between sections. Three variants, each a
+   different pairing of the theme's brand, accent and ink.
+   ========================================================================== */
+
+.pattern-band {
+  height: 56px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.pattern-band svg {
+  display: block;
+}
+
+.pattern-band-hero .pattern-band-peak { fill: var(--brand); }
+.pattern-band-hero .pattern-band-ground { fill: var(--accent); }
+.pattern-band-hero .pattern-band-gem { fill: var(--on-brand); }
+
+.pattern-band-mid .pattern-band-peak { fill: var(--accent); }
+.pattern-band-mid .pattern-band-ground { fill: var(--brand); }
+.pattern-band-mid .pattern-band-gem { fill: var(--paper); }
+
+.pattern-band-foot .pattern-band-peak { fill: var(--paper-2); }
+.pattern-band-foot .pattern-band-ground { fill: var(--accent); }
+.pattern-band-foot .pattern-band-gem { fill: var(--ink); }
+
+/* On phones the band is 36px: the 56px tile is drawn at full size in a wider
+   inner strip, then scaled down from its top-left corner. */
+@media (max-width: 780px) {
+  .pattern-band {
+    height: 36px;
+  }
+
+  .pattern-band-scale {
+    width: 155.6%;
+    height: 56px;
+    transform: scale(0.643);
+    transform-origin: 0 0;
+  }
+}

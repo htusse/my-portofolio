@@ -5,6 +5,7 @@ import Projects from './components/Projects';
 import Designs from './components/Designs';
 import Lab from './components/Lab';
 import Workflows from './components/Workflows';
+import PatternBand from './components/PatternBand';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
@@ -254,13 +255,13 @@ function SiteShell() {
         <section id="home">
           <Hero />
         </section>
-        {/* A woven band closing the hero — the same triangles as the theme
-            swatches, drawn from tokens so it follows every palette. */}
-        <div className="pattern-band" aria-hidden="true" />
+{/* Woven bands mark the joins: under the hero, under the workflows. */}
+        <PatternBand variant="hero" />
         <Projects />
         <Designs />
         <Lab />
         <Workflows />
+        <PatternBand variant="mid" />
         <Skills />
       </main>
 

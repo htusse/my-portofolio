@@ -12,7 +12,7 @@
 
 .design-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -20,39 +20,35 @@
   display: flex;
   flex-direction: column;
   border: var(--rule-w) solid var(--rule);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   background: var(--card);
-  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
 .design-cover {
-  aspect-ratio: 16 / 9;
-  background-color: var(--tone, var(--accent));
-  background-image:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 34%, transparent) 0 2px, transparent 2px 22px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--paper) 34%, transparent) 0 2px, transparent 2px 22px);
-  border-bottom: var(--rule-w) solid var(--rule);
+  height: 240px;
 }
 
 .design-body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1.25rem 1.4rem 1.4rem;
+  padding: 1.5rem;
 }
 
 .design-kind {
   font-family: var(--font-mono);
-  font-size: var(--t-2xs);
+  font-size: var(--t-xs);
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--tone, var(--accent));
+  color: var(--accent);
 }
 
 .design-title {
   font-family: var(--font-display);
-  font-size: var(--t-lg, 1.35rem);
+  font-size: 1.625rem;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--ink);
 }
@@ -91,4 +87,20 @@
 
 .design-link:hover {
   color: var(--tone, var(--accent));
+}
+
+@media (max-width: 1080px) {
+  .design-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .design-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .design-cover {
+    height: 190px;
+  }
 }

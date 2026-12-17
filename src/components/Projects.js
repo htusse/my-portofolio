@@ -24,6 +24,7 @@ import { useI18n } from "../i18n";
 import { useContent } from "../i18n/useContent";
 import { formatPeriod } from "../i18n/format";
 import Architecture from "./Architecture";
+import Cover from "./Cover";
 import "./Projects.css";
 
 const ALL_TECHS = techIndex();
@@ -48,31 +49,6 @@ const ProjectPlaceholder = ({ title, className = "" }) => (
   </div>
 );
 
-// Project image that falls back to the initials placeholder when the file
-// is missing or fails to load
-const ProjectImage = ({ src, alt, title }) => {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
-  if (!src || failed) {
-    return <ProjectPlaceholder title={title} />;
-  }
-
-  return (
-    <img
-      className="project-img"
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-    />
-  );
-};
-
 // Full-size image inside the detail modal, with the same placeholder fallback
 const ModalImage = ({ src, alt, title }) => {
   const [failed, setFailed] = useState(false);
@@ -88,22 +64,6 @@ const ModalImage = ({ src, alt, title }) => {
   return (
     <img src={src} alt={alt} className="modal-main-image" onError={() => setFailed(true)} />
   );
-};
-
-// Grid layout class for the featured collage, keyed on how many images exist
-const getGridClass = (count) => {
-  switch (count) {
-    case 1:
-      return "grid-single";
-    case 2:
-      return "grid-double";
-    case 3:
-      return "grid-triple";
-    case 4:
-      return "grid-quad";
-    default:
-      return "grid-multiple";
-  }
 };
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -293,41 +253,8 @@ const Projects = () => {
     );
   };
 
-  const renderCollage = (project) => {
-    const images = project?.images || [];
-    const visible = images.slice(0, 4);
-    const hidden = images.length - visible.length;
-
-    if (visible.length === 0) {
-      return (
-        <div className="images-grid grid-single">
-          <div className="image-item">
-            <ProjectPlaceholder title={project?.title} />
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className={`images-grid ${getGridClass(visible.length)}`}>
-        {visible.map((image, index) => (
-          <div key={image} className={`image-item item-${index + 1}`}>
-            <ProjectImage
-              src={image}
-              alt={t('a11y.screenshotAltNumbered', { title: project?.title, index: index + 1 })}
-              title={project?.title}
-            />
-            {hidden > 0 && index === visible.length - 1 && (
-              <span className="overlay-count">+{hidden}</span>
-            )}
-          </div>
-        ))}
-      </div>
-    );
-  };
-
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="projects band-inv">
       <div className="container">
         <header className="masthead reveal">
           <div className="masthead-rule">
@@ -380,7 +307,7 @@ const Projects = () => {
                 onClick={() => openProjectModal(featured)}
                 aria-label={t('projects.viewDetails', { title: featured.title })}
               >
-                {renderCollage(featured)}
+                <Cover id={featured.id} />
               </button>
 
               <div className="featured-body">
@@ -602,11 +529,7 @@ const Projects = () => {
                 onClick={() => openProjectModal(project)}
                 aria-label={t('projects.viewDetails', { title: project.title })}
               >
-                <ProjectImage
-                  src={project.images?.[0]}
-                  alt={t('a11y.screenshotAlt', { title: project.title })}
-                  title={project.title}
-                />
+                <Cover id={project.id} />
               </button>
 
               <div className="card-body">
