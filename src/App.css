@@ -1049,6 +1049,9 @@ p {
 :root {
   --container-w: 1200px;
   --section-y: clamp(3.5rem, 7.8vw, 7rem);
+  --hero-cols: minmax(0, 1fr) minmax(0, 480px);
+  --grid-min: 340px;
+  --grid-gap: 1.5rem;
 }
 
 /* --- The inverted band ----------------------------------------------------
@@ -1407,4 +1410,65 @@ p {
    card's tile is always the theme's brand colour. */
 :root {
   --tile-brand: var(--brand);
+}
+
+/* Longer languages: the same bar with tighter spacing so every label fits. */
+@media (min-width: 1200px) {
+  :root:not([lang="en"]) .navigation {
+    gap: 14px;
+  }
+
+  :root:not([lang="en"]) .contact-info {
+    gap: 8px;
+  }
+
+  :root:not([lang="en"]) .btn.header-cv {
+    padding: 0 1.1rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1365.98px) {
+  :root:not([lang="en"]) .header-search {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root[data-theme="index"]:not([lang="en"]) .header-search {
+    display: none;
+  }
+}
+
+/* Header controls are outlined pills in the ink colour, as in the design. */
+.contact-info .language-trigger,
+.contact-info .theme-trigger {
+  min-height: 32px;
+  border-color: var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+}
+
+@media (max-width: 1199.98px) {
+  .header-search svg {
+    display: block;
+  }
+
+  .header-search {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1200px) {
+  .main-header .contact-info {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.contact-info .language-trigger svg,
+.contact-info .theme-trigger {
+  color: var(--ink);
 }

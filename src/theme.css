@@ -1134,3 +1134,323 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   Layouts × redesign — how each layout arranges the four lists (work,
+   designs, lab, workflows), per the Figma layout boards:
+
+     Index    a dense directory: one row per item, no images
+     Gallery  images first, text as the caption, two columns
+     Zine     big editorial titles in a narrow column, no images
+     Console  compact mono cards, four to a row, no images
+   ========================================================================== */
+
+/* --- Shared: the layouts with no images ---------------------------------- */
+:root[data-theme="index"] .featured-media,
+:root[data-theme="index"] .design-cover,
+:root[data-theme="index"] .lab-cover,
+:root[data-theme="zine"] .card-media,
+:root[data-theme="zine"] .featured-media,
+:root[data-theme="zine"] .design-cover,
+:root[data-theme="zine"] .lab-cover,
+:root[data-theme="console"] .card-media,
+:root[data-theme="console"] .featured-media,
+:root[data-theme="console"] .design-cover,
+:root[data-theme="console"] .lab-cover {
+  display: none;
+}
+
+:root[data-theme="index"] .featured-spread,
+:root[data-theme="zine"] .featured-spread,
+:root[data-theme="console"] .featured-spread {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* --- Index ---------------------------------------------------------------- */
+:root[data-theme="index"] .design-grid,
+:root[data-theme="index"] .lab-grid,
+:root[data-theme="index"] .workflow-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+:root[data-theme="index"] .design-card,
+:root[data-theme="index"] .lab-card,
+:root[data-theme="index"] .workflow {
+  border: 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  border-radius: 0;
+}
+
+:root[data-theme="index"] .design-body,
+:root[data-theme="index"] .lab-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.9rem 0;
+  row-gap: 0;
+}
+
+:root[data-theme="index"] .design-kind,
+:root[data-theme="index"] .lab-head {
+  grid-column: 2;
+  order: 2;
+}
+
+:root[data-theme="index"] .design-title,
+:root[data-theme="index"] .lab-name {
+  grid-column: 1;
+  order: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root[data-theme="index"] .design-scope,
+:root[data-theme="index"] .design-body .card-link,
+:root[data-theme="index"] .lab-summary,
+:root[data-theme="index"] .lab-stack,
+:root[data-theme="index"] .lab-links,
+:root[data-theme="index"] .lab-index,
+:root[data-theme="index"] .workflow-problem,
+:root[data-theme="index"] .workflow .pipeline,
+:root[data-theme="index"] .workflow .workflow-facts,
+:root[data-theme="index"] .workflow-index {
+  display: none;
+}
+
+:root[data-theme="index"] .workflow {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+:root[data-theme="index"] .workflow-name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root[data-theme="index"] .skills-matrix {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --- Gallery -------------------------------------------------------------- */
+:root[data-theme="gallery"] .featured-spread {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+:root[data-theme="gallery"] .featured-media {
+  height: 460px;
+}
+
+:root[data-theme="gallery"] .card-media,
+:root[data-theme="gallery"] .lab-cover {
+  height: 300px;
+}
+
+:root[data-theme="gallery"] .design-cover {
+  height: 340px;
+}
+
+:root[data-theme="gallery"] .project-card,
+:root[data-theme="gallery"] .design-card,
+:root[data-theme="gallery"] .lab-card {
+  border: 0;
+  border-radius: 14px;
+}
+
+:root[data-theme="gallery"] .card-body,
+:root[data-theme="gallery"] .design-body,
+:root[data-theme="gallery"] .lab-body {
+  padding: 1rem 0.25rem 0.5rem;
+}
+
+:root[data-theme="gallery"] .card-type,
+:root[data-theme="gallery"] .card-footer,
+:root[data-theme="gallery"] .design-kind,
+:root[data-theme="gallery"] .design-body .card-link,
+:root[data-theme="gallery"] .lab-head,
+:root[data-theme="gallery"] .lab-summary,
+:root[data-theme="gallery"] .lab-links {
+  display: none;
+}
+
+:root[data-theme="gallery"] .card-title,
+:root[data-theme="gallery"] .design-title,
+:root[data-theme="gallery"] .lab-name {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+:root[data-theme="gallery"] .skills-matrix {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* --- Zine ----------------------------------------------------------------- */
+:root[data-theme="zine"] .design-grid,
+:root[data-theme="zine"] .lab-grid,
+:root[data-theme="zine"] .workflow-list,
+:root[data-theme="zine"] .skills-matrix {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-theme="zine"] .project-card,
+:root[data-theme="zine"] .design-card,
+:root[data-theme="zine"] .lab-card,
+:root[data-theme="zine"] .workflow {
+  border: 0;
+  border-radius: 0;
+}
+
+:root[data-theme="zine"] .card-body,
+:root[data-theme="zine"] .design-body,
+:root[data-theme="zine"] .lab-body {
+  padding: 0;
+}
+
+:root[data-theme="zine"] .workflow {
+  padding: 0;
+}
+
+:root[data-theme="zine"] .card-title,
+:root[data-theme="zine"] .design-title,
+:root[data-theme="zine"] .lab-name,
+:root[data-theme="zine"] .workflow-name {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+:root[data-theme="zine"] .workflow .pipeline,
+:root[data-theme="zine"] .workflow .workflow-facts,
+:root[data-theme="zine"] .workflow-index,
+:root[data-theme="zine"] .lab-index {
+  display: none;
+}
+
+/* --- Console -------------------------------------------------------------- */
+:root[data-theme="console"] .projects-grid,
+:root[data-theme="console"] .design-grid,
+:root[data-theme="console"] .lab-grid,
+:root[data-theme="console"] .workflow-list,
+:root[data-theme="console"] .skills-matrix {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+:root[data-theme="console"] .project-card,
+:root[data-theme="console"] .design-card,
+:root[data-theme="console"] .lab-card,
+:root[data-theme="console"] .workflow,
+:root[data-theme="console"] .skill-row {
+  border-radius: 6px;
+}
+
+:root[data-theme="console"] .card-body,
+:root[data-theme="console"] .design-body,
+:root[data-theme="console"] .lab-body,
+:root[data-theme="console"] .workflow {
+  padding: 1rem;
+  gap: 0.4rem;
+}
+
+:root[data-theme="console"] .card-title,
+:root[data-theme="console"] .design-title,
+:root[data-theme="console"] .lab-name,
+:root[data-theme="console"] .workflow-name,
+:root[data-theme="console"] .masthead-title,
+:root[data-theme="console"] .featured-title,
+:root[data-theme="console"] .hero-name {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="console"] .card-title,
+:root[data-theme="console"] .design-title,
+:root[data-theme="console"] .lab-name,
+:root[data-theme="console"] .workflow-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+:root[data-theme="console"] .lab-summary,
+:root[data-theme="console"] .workflow-problem,
+:root[data-theme="console"] .workflow .pipeline,
+:root[data-theme="console"] .workflow .workflow-facts {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  :root[data-theme="index"] .skills-matrix,
+  :root[data-theme="gallery"] .skills-matrix,
+  :root[data-theme="gallery"] .featured-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-theme="gallery"] .featured-media,
+  :root[data-theme="gallery"] .card-media,
+  :root[data-theme="gallery"] .lab-cover,
+  :root[data-theme="gallery"] .design-cover {
+    height: 220px;
+  }
+}
+
+:root[data-theme="index"] .card-media {
+  display: none;
+}
+
+:root[data-theme="zine"] .card-body,
+:root[data-theme="zine"] .card-footer {
+  text-align: left;
+  align-items: flex-start;
+}
+
+:root[data-theme="index"] .masthead-note,
+:root[data-theme="zine"] .masthead-note {
+  position: static;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Console's side rail: the redesign's spaced top-bar rules do not apply. */
+@media (min-width: 1200px) {
+  :root[data-theme="console"] .navigation {
+    gap: 0.15rem;
+  }
+
+  :root[data-theme="console"] .navigation .nav-btn {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 36px;
+    padding-inline: 0.75rem;
+    text-align: left;
+  }
+
+  :root[data-theme="console"] .wordmark-name {
+    font-size: 0.8rem;
+  }
+
+  :root[data-theme="console"] .contact-links {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+
+  :root[data-theme="console"] .wordmark {
+    gap: 0.5rem;
+  }
+
+  :root[data-theme="console"] .contact-info {
+    gap: 0.5rem;
+  }
+
+  :root[data-theme="console"] .btn.header-cv {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

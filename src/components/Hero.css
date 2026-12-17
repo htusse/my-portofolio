@@ -452,7 +452,7 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  grid-template-columns: var(--hero-cols);
   gap: clamp(2rem, 5.5vw, 5rem);
   align-items: center;
 }
