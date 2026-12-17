@@ -256,3 +256,151 @@ a.footer-contact-item:hover svg {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   African redesign — contact and footer
+
+   The call to action is a full-width band in the brand colour; the small
+   print sits on the page ground underneath it.
+   ========================================================================== */
+
+.site-footer {
+  padding: 0;
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 4.4vw, 4rem);
+  align-items: center;
+  padding: clamp(3.5rem, 7.2vw, 6.5rem) 0;
+  border: 0;
+}
+
+.footer-cta-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--on-brand) 70%, var(--brand));
+}
+
+.footer-cta-title {
+  max-width: 9.6em;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.6rem + 3.9vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--on-brand);
+}
+
+.footer-cta-text {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--on-brand) 90%, transparent);
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--on-brand) 40%, transparent);
+  border-radius: 10px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--on-brand);
+}
+
+.footer-btn-primary {
+  border-color: var(--on-brand);
+  background: var(--on-brand);
+  color: var(--brand);
+}
+
+.footer-reach {
+  padding: 0;
+  border: 0;
+  color: var(--on-brand);
+}
+
+.footer-reach-label {
+  color: color-mix(in srgb, var(--on-brand) 70%, var(--brand));
+}
+
+.footer-contact-item,
+.footer-social-link {
+  color: var(--on-brand);
+}
+
+.footer-social-link {
+  border-color: color-mix(in srgb, var(--on-brand) 40%, transparent);
+}
+
+.footer-languages,
+.footer-bottom {
+  position: relative;
+  margin: 0;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  color: var(--ink-3);
+}
+
+.footer-languages {
+  padding: 1.5rem 0 0;
+}
+
+.footer-bottom {
+  padding: 1.5rem 0 1.75rem;
+}
+
+.footer-copyright,
+.footer-top-btn,
+.footer-language {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 780px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The woven band between the call to action and the small print runs the
+   full width of the window, out of the container it is written in. */
+.footer-band {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+}
+
+.footer-cta {
+  max-width: none;
+}

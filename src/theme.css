@@ -63,8 +63,8 @@
   --c-teal-tint: rgba(26, 104, 112, 0.14);
   --c-rose-tint: rgba(157, 37, 67, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(42, 29, 20, 0.45);
   --shadow-modal: 0 32px 64px -28px rgba(42, 29, 20, 0.5);
@@ -74,6 +74,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(244, 233, 216, 0.92);
   --on-accent: #fbf5ea;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #e5a823;
+  --inv-surface: #241a14;
 
   --inv-ground: #17110d;
   --inv-paper: rgba(251, 245, 234, 0.04);
@@ -134,8 +141,8 @@
   --c-teal-tint: rgba(98, 208, 218, 0.14);
   --c-rose-tint: rgba(223, 119, 145, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
@@ -145,6 +152,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(24, 51, 42, 0.92);
   --on-accent: #17110d;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #e5a823;
+  --on-brand: #10231b;
+  --inv-accent: #2e7d5b;
+  --inv-surface: #ffffff;
 
   --inv-ground: #f1f5e9;
   --inv-paper: rgba(16, 35, 27, 0.04);
@@ -205,8 +219,8 @@
   --c-teal-tint: rgba(98, 208, 218, 0.14);
   --c-rose-tint: rgba(222, 115, 141, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
@@ -216,6 +230,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(30, 40, 87, 0.92);
   --on-accent: #17110d;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #e5a823;
+  --on-brand: #141b3d;
+  --inv-accent: #3550b8;
+  --inv-surface: #ffffff;
 
   --inv-ground: #eef1fb;
   --inv-paper: rgba(20, 27, 61, 0.04);
@@ -276,8 +297,8 @@
   --c-teal-tint: rgba(98, 208, 218, 0.14);
   --c-rose-tint: rgba(218, 98, 128, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
@@ -287,6 +308,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(36, 26, 20, 0.92);
   --on-accent: #17110d;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8552b;
+  --on-brand: #fbf5ea;
+  --inv-accent: #a8431f;
+  --inv-surface: #fbf5ea;
 
   --inv-ground: #f4e9d8;
   --inv-paper: rgba(42, 29, 20, 0.04);
@@ -347,8 +375,8 @@
   --c-teal-tint: rgba(85, 219, 231, 0.14);
   --c-rose-tint: rgba(245, 184, 199, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
@@ -358,6 +386,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(122, 43, 18, 0.92);
   --on-accent: #17110d;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #f4d58a;
+  --on-brand: #8f3519;
+  --inv-accent: #a8431f;
+  --inv-surface: #fbf5ea;
 
   --inv-ground: #f4e9d8;
   --inv-paper: rgba(42, 29, 20, 0.04);
@@ -418,8 +453,8 @@
   --c-teal-tint: rgba(8, 68, 73, 0.14);
   --c-rose-tint: rgba(119, 13, 40, 0.14);
 
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-lg: 20px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(23, 17, 13, 0.45);
   --shadow-modal: 0 32px 64px -28px rgba(23, 17, 13, 0.5);
@@ -429,6 +464,13 @@
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(229, 168, 35, 0.92);
   --on-accent: #fbf5ea;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #7a2e12;
+  --on-brand: #fbf5ea;
+  --inv-accent: #e5a823;
+  --inv-surface: #241a14;
 
   --inv-ground: #17110d;
   --inv-paper: rgba(251, 245, 234, 0.04);
@@ -500,6 +542,13 @@
   --media-badge: rgba(10, 10, 10, 0.82);
   --glass: rgba(255, 255, 255, 0.92);
   --on-accent: #ffffff;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #c8102e;
+  --on-brand: #ffffff;
+  --inv-accent: #5fd39b;
+  --inv-surface: #1b1b1b;
 
   --container-w: 900px;
   --grid-min: 100%;
@@ -577,6 +626,13 @@
   --media-badge: rgba(26, 26, 24, 0.82);
   --glass: rgba(248, 247, 246, 0.92);
   --on-accent: #f2f1ef;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #2f5d50;
+  --on-brand: #f2f1ef;
+  --inv-accent: #5fd39b;
+  --inv-surface: #292927;
 
   --container-w: 1320px;
   --grid-min: 460px;
@@ -657,6 +713,13 @@
   --media-badge: rgba(26, 21, 18, 0.82);
   --glass: rgba(255, 253, 250, 0.92);
   --on-accent: #faf6f0;
+
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #7a2f52;
+  --on-brand: #faf6f0;
+  --inv-accent: #5fd39b;
+  --inv-surface: #2a2522;
 
   --container-w: 720px;
   --grid-min: 100%;
@@ -750,6 +813,13 @@
   --glass: rgba(29, 35, 41, 0.93);
   --on-accent: #12161a;
 
+  /* Brand fill (primary buttons, the wordmark, the contact band) and the
+     accent and card surface used on the inverted band. */
+  --brand: #ffb340;
+  --on-brand: #12161a;
+  --inv-accent: #0d6b46;
+  --inv-surface: #d9dde2;
+
   --container-w: 100%;
   --grid-min: 240px;
   --grid-gap: 0.75rem;
@@ -786,16 +856,6 @@
   --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
 }
 
-/* Ember's woven lattice — pure decoration, not a layout rule, and nothing
-   else depends on it: delete it outright if it ever fights the content.
-   Two diagonal hairlines cross into diamonds, the same geometry as the
-   pattern bands. It is coupled to --accent via color-mix() rather than a
-   literal, so retuning Ember's --accent also retunes the lattice. */
-:root[data-theme="ember"] body {
-  background-image:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 4%, transparent) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 4%, transparent) 0 1px, transparent 1px 28px);
-}
 
 /* ==========================================================================
    Layout rules.
@@ -970,6 +1030,8 @@
      this bar before the two new items; it is no wider than it was.) */
   :root[data-theme="index"] .nav-btn {
     padding-inline: 0.2rem;
+    font-size: var(--t-2xs);
+    letter-spacing: 0.04em;
   }
 
   /* Index's 900px --container-w squeezes the header enough that "Herve

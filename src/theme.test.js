@@ -18,6 +18,8 @@ const TOKEN_ONLY = [
   'components/Footer.css',
   'components/Architecture.css',
   'components/ThemeSwitcher.css',
+  'components/Cover.css',
+  'components/PatternBand.css',
   'components/Designs.css',
   'components/Lab.css',
 ];

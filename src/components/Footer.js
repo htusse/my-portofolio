@@ -10,6 +10,7 @@ import {
 } from 'react-icons/fa';
 import { useI18n, useT } from '../i18n';
 import CopyEmail from './CopyEmail';
+import PatternBand from './PatternBand';
 import './Footer.css';
 
 const Footer = () => {
@@ -96,6 +97,10 @@ const Footer = () => {
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="footer-band">
+          <PatternBand variant="foot" />
         </div>
 
         <nav className="footer-languages" aria-label={t('language.label')}>
