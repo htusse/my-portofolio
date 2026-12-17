@@ -61,7 +61,7 @@ describe('theme switching', () => {
 
   test('starts on Blueprint', () => {
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('offers the switcher in the header', () => {
@@ -70,19 +70,19 @@ describe('theme switching', () => {
   });
 
   test('honours ?theme= on load', () => {
-    window.history.replaceState(null, '', '/?theme=solar');
+    window.history.replaceState(null, '', '/?theme=kente');
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
   });
 
   test('Shift+T cycles to the next theme', () => {
     render(<App />);
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'solar');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
   });
 
   test('Shift+T does not fire while typing', () => {
@@ -90,7 +90,7 @@ describe('theme switching', () => {
     const input = openPalette();
 
     fireEvent.keyDown(input, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('Shift+T does not fire while the palette is open', () => {
@@ -99,13 +99,13 @@ describe('theme switching', () => {
 
     // Not the input this time — the palette still owns the keyboard.
     fireEvent.keyDown(document.body, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 
   test('a modified Shift+T is left to the browser', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: 'T', shiftKey: true, metaKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'blueprint');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 });
 
@@ -123,7 +123,7 @@ describe('theme commands in the palette', () => {
     render(<App />);
     openPaletteAndType('theme');
 
-    ['Paper', 'Ink', 'Midnight', 'Blueprint', 'Terminal', 'Solar'].forEach((label) => {
+    ['Savanna', 'Baobab', 'Indigo', 'Ember', 'Clay', 'Kente'].forEach((label) => {
       expect(screen.getByText(`Theme: ${label}`)).toBeInTheDocument();
     });
   });
@@ -139,9 +139,9 @@ describe('theme commands in the palette', () => {
 
   test('running a theme command applies it', () => {
     render(<App />);
-    openPaletteAndType('terminal');
-    userEvent.click(screen.getByText('Theme: Terminal'));
+    openPaletteAndType('clay');
+    userEvent.click(screen.getByText('Theme: Clay'));
 
-    expect(document.documentElement).toHaveAttribute('data-theme', 'terminal');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
   });
 });

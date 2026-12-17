@@ -1,7 +1,7 @@
 /* ==========================================================================
    Theme modes.
 
-   Six palettes, selected by `data-theme` on <html>. Tokens only — nothing in
+   Six earth palettes, selected by `data-theme` on <html>. Tokens only — nothing in
    this file may select a component.
 
    Selectors are `:root[data-theme=...]`, not the bare attribute. A bare
@@ -31,433 +31,430 @@
    ========================================================================== */
 
 
-/* --- Paper — Ink on warm paper. The default and the original design. */
-:root[data-theme="paper"] {
-  --ink: #12140f;
-  --ink-2: #3b3f36;
-  --ink-3: #6b6e66;
-  --ink-4: #9a9c93;
+/* --- Savanna — Ink on warm sand. The light reading of the earth palette. */
+:root[data-theme="savanna"] {
+  --ink: #2a1d14;
+  --ink-2: #564a3f;
+  --ink-3: #675a4f;
+  --ink-4: #93877a;
 
-  --paper: #fbfaf7;
-  --paper-2: #f4f2ec;
-  --card: #ffffff;
+  --paper: #f4e9d8;
+  --paper-2: #eadbc2;
+  --card: #fbf5ea;
 
-  --rule: #e4e2da;
-  --rule-strong: #cbc8bd;
+  --rule: #dacebf;
+  --rule-strong: #bfb4a5;
 
-  --accent: #0e6e4e;
-  --accent-deep: #0a5239;
-  --accent-tint: #e9f2ed;
+  --accent: #a8431f;
+  --accent-deep: #883a1c;
+  --accent-tint: rgba(168, 67, 31, 0.14);
 
-  --c-green: #0e6e4e;
-  --c-blue: #1f5aa8;
-  --c-amber: #8f5410;
-  --c-plum: #74357f;
-  --c-teal: #0f666e;
-  --c-rose: #a1364f;
+  --c-green: #196b42;
+  --c-blue: #25579d;
+  --c-amber: #80571e;
+  --c-plum: #7f259d;
+  --c-teal: #1a6870;
+  --c-rose: #9d2543;
 
-  --c-green-tint: #e9f2ed;
-  --c-blue-tint: #e8eef8;
-  --c-amber-tint: #f6efe4;
-  --c-plum-tint: #f2eaf4;
-  --c-teal-tint: #e6f0f1;
-  --c-rose-tint: #f8eaee;
+  --c-green-tint: rgba(25, 107, 66, 0.14);
+  --c-blue-tint: rgba(37, 87, 157, 0.14);
+  --c-amber-tint: rgba(128, 87, 30, 0.14);
+  --c-plum-tint: rgba(127, 37, 157, 0.14);
+  --c-teal-tint: rgba(26, 104, 112, 0.14);
+  --c-rose-tint: rgba(157, 37, 67, 0.14);
 
-  --radius: 4px;
-  --radius-lg: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --rule-w: 1px;
-  --shadow-card: 0 10px 24px -22px rgba(18, 20, 15, 0.5);
-  --shadow-modal: 0 32px 64px -32px rgba(18, 20, 15, 0.5);
+  --shadow-card: 0 10px 24px -20px rgba(42, 29, 20, 0.45);
+  --shadow-modal: 0 32px 64px -28px rgba(42, 29, 20, 0.5);
 
-  --scrim: rgba(18, 20, 15, 0.34);
-  --scrim-strong: rgba(18, 20, 15, 0.55);
-  --media-badge: rgba(18, 20, 15, 0.82);
-  --glass: rgba(251, 250, 247, 0.9);
-  --on-accent: #ffffff;
+  --scrim: rgba(42, 29, 20, 0.34);
+  --scrim-strong: rgba(42, 29, 20, 0.55);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(244, 233, 216, 0.92);
+  --on-accent: #fbf5ea;
 
-  --inv-ground: #12140f;
-  --inv-paper: rgba(251, 250, 247, 0.04);
-  --inv-card: rgba(251, 250, 247, 0.06);
-  --inv-ink: #fbfaf7;
-  --inv-ink-2: #bebebb;
-  --inv-ink-3: #949591;
-  --inv-ink-4: #6f706c;
-  --inv-rule: rgba(251, 250, 247, 0.14);
-  --inv-rule-strong: rgba(251, 250, 247, 0.28);
-  --inv-hairline: rgba(251, 250, 247, 0.22);
-  --inv-wash: rgba(251, 250, 247, 0.1);
+  --inv-ground: #17110d;
+  --inv-paper: rgba(251, 245, 234, 0.04);
+  --inv-card: rgba(251, 245, 234, 0.06);
+  --inv-ink: #fbf5ea;
+  --inv-ink-2: #c0bab1;
+  --inv-ink-3: #979189;
+  --inv-ink-4: #726c65;
+  --inv-rule: rgba(251, 245, 234, 0.14);
+  --inv-rule-strong: rgba(251, 245, 234, 0.28);
+  --inv-hairline: rgba(251, 245, 234, 0.22);
+  --inv-wash: rgba(251, 245, 234, 0.1);
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #7fb3f5;
-  --inv-c-amber: #e6b566;
-  --inv-c-plum: #c9a2e0;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f0929f;
+  --inv-c-green: #62da9e;
+  --inv-c-blue: #6294da;
+  --inv-c-amber: #daa862;
+  --inv-c-plum: #bc62da;
+  --inv-c-teal: #62d0da;
+  --inv-c-rose: #da6280;
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(127, 179, 245, 0.14);
-  --inv-c-amber-tint: rgba(230, 181, 102, 0.14);
-  --inv-c-plum-tint: rgba(201, 162, 224, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(240, 146, 159, 0.14);
+  --inv-c-green-tint: rgba(98, 218, 158, 0.14);
+  --inv-c-blue-tint: rgba(98, 148, 218, 0.14);
+  --inv-c-amber-tint: rgba(218, 168, 98, 0.14);
+  --inv-c-plum-tint: rgba(188, 98, 218, 0.14);
+  --inv-c-teal-tint: rgba(98, 208, 218, 0.14);
+  --inv-c-rose-tint: rgba(218, 98, 128, 0.14);
 }
 
-/* --- Ink — The same page, at night. Warm greys, same green, same radius. */
-:root[data-theme="ink"] {
-  --ink: #f2f1ea;
-  --ink-2: #c6c5bb;
-  --ink-3: #9d9c93;
-  --ink-4: #74736c;
+/* --- Baobab — Deep forest green under soft gold. */
+:root[data-theme="baobab"] {
+  --ink: #f1f5e9;
+  --ink-2: #c0c7bc;
+  --ink-3: #939d92;
+  --ink-4: #667369;
 
-  --paper: #101210;
-  --paper-2: #171a17;
-  --card: #1b1e1b;
+  --paper: #10231b;
+  --paper-2: #152c22;
+  --card: #18332a;
 
-  --rule: #2b2f2b;
-  --rule-strong: #3f443f;
+  --rule: #2d3e36;
+  --rule-strong: #4a5a51;
 
-  --accent: #5fd39b;
-  --accent-deep: #86e4b5;
-  --accent-tint: rgba(95, 211, 155, 0.14);
+  --accent: #e5a823;
+  --accent-deep: #e8bb54;
+  --accent-tint: rgba(229, 168, 35, 0.14);
 
-  --c-green: #5fd39b;
-  --c-blue: #7fb3f5;
-  --c-amber: #e6b566;
-  --c-plum: #c9a2e0;
-  --c-teal: #58cfc4;
-  --c-rose: #f0929f;
+  --c-green: #62da9e;
+  --c-blue: #6a9adc;
+  --c-amber: #daa862;
+  --c-plum: #c77be0;
+  --c-teal: #62d0da;
+  --c-rose: #df7791;
 
-  --c-green-tint: rgba(95, 211, 155, 0.14);
-  --c-blue-tint: rgba(127, 179, 245, 0.14);
-  --c-amber-tint: rgba(230, 181, 102, 0.14);
-  --c-plum-tint: rgba(201, 162, 224, 0.14);
-  --c-teal-tint: rgba(88, 207, 196, 0.14);
-  --c-rose-tint: rgba(240, 146, 159, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(106, 154, 220, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(199, 123, 224, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(223, 119, 145, 0.14);
 
-  --radius: 4px;
-  --radius-lg: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --rule-w: 1px;
   --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
   --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
   --scrim: rgba(0, 0, 0, 0.5);
   --scrim-strong: rgba(0, 0, 0, 0.7);
-  --media-badge: rgba(8, 10, 8, 0.86);
-  --glass: rgba(27, 30, 27, 0.92);
-  --on-accent: #0a120d;
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(24, 51, 42, 0.92);
+  --on-accent: #17110d;
 
-  --inv-ground: #f4f2ec;
-  --inv-paper: rgba(18, 20, 15, 0.04);
-  --inv-card: rgba(18, 20, 15, 0.06);
-  --inv-ink: #12140f;
-  --inv-ink-2: #4d4e48;
-  --inv-ink-3: #6f6f6a;
-  --inv-ink-4: #9a9994;
-  --inv-rule: rgba(18, 20, 15, 0.14);
-  --inv-rule-strong: rgba(18, 20, 15, 0.28);
-  --inv-hairline: rgba(18, 20, 15, 0.22);
-  --inv-wash: rgba(18, 20, 15, 0.1);
+  --inv-ground: #f1f5e9;
+  --inv-paper: rgba(16, 35, 27, 0.04);
+  --inv-card: rgba(16, 35, 27, 0.06);
+  --inv-ink: #10231b;
+  --inv-ink-2: #4a5a51;
+  --inv-ink-3: #616f65;
+  --inv-ink-4: #929d92;
+  --inv-rule: rgba(16, 35, 27, 0.14);
+  --inv-rule-strong: rgba(16, 35, 27, 0.28);
+  --inv-hairline: rgba(16, 35, 27, 0.22);
+  --inv-wash: rgba(16, 35, 27, 0.1);
 
-  --inv-c-green: #0e6e4e;
-  --inv-c-blue: #1f5aa8;
-  --inv-c-amber: #8f5410;
-  --inv-c-plum: #74357f;
-  --inv-c-teal: #0f666e;
-  --inv-c-rose: #a1364f;
+  --inv-c-green: #1d7c4d;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #916222;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1e7880;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(14, 110, 78, 0.12);
-  --inv-c-blue-tint: rgba(31, 90, 168, 0.12);
-  --inv-c-amber-tint: rgba(143, 84, 16, 0.12);
-  --inv-c-plum-tint: rgba(116, 53, 127, 0.12);
-  --inv-c-teal-tint: rgba(15, 102, 110, 0.12);
-  --inv-c-rose-tint: rgba(161, 54, 79, 0.12);
+  --inv-c-green-tint: rgba(29, 124, 77, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(145, 98, 34, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(30, 120, 128, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
 }
 
-/* --- Midnight — The conventional app dark. Neutral greys, and the one theme where
-     radius goes up rather than down. */
-:root[data-theme="midnight"] {
-  --ink: #e8eaed;
-  --ink-2: #bcc0c7;
-  --ink-3: #93989f;
-  --ink-4: #6b7078;
+/* --- Indigo — Adire-dyed blues with a gold thread. */
+:root[data-theme="indigo"] {
+  --ink: #eef1fb;
+  --ink-2: #bec2d1;
+  --ink-3: #9297ab;
+  --ink-4: #676c85;
 
-  --paper: #0e0f11;
-  --paper-2: #16181c;
-  --card: #1a1d21;
+  --paper: #141b3d;
+  --paper-2: #19224a;
+  --card: #1e2857;
 
-  --rule: #292d33;
-  --rule-strong: #3b4048;
+  --rule: #303756;
+  --rule-strong: #4d536e;
 
-  --accent: #8ab4ff;
-  --accent-deep: #a9c8ff;
-  --accent-tint: rgba(138, 180, 255, 0.14);
+  --accent: #f0b638;
+  --accent-deep: #f0c569;
+  --accent-tint: rgba(240, 182, 56, 0.14);
 
-  --c-green: #5ddba0;
-  --c-blue: #8ab4ff;
-  --c-amber: #e8b569;
-  --c-plum: #c4a5f0;
-  --c-teal: #4fd4d4;
-  --c-rose: #f4909f;
+  --c-green: #62da9e;
+  --c-blue: #6697db;
+  --c-amber: #daa862;
+  --c-plum: #c577df;
+  --c-teal: #62d0da;
+  --c-rose: #de738d;
 
-  --c-green-tint: rgba(93, 219, 160, 0.14);
-  --c-blue-tint: rgba(138, 180, 255, 0.14);
-  --c-amber-tint: rgba(232, 181, 105, 0.14);
-  --c-plum-tint: rgba(196, 165, 240, 0.14);
-  --c-teal-tint: rgba(79, 212, 212, 0.14);
-  --c-rose-tint: rgba(244, 144, 159, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(102, 151, 219, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(197, 119, 223, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(222, 115, 141, 0.14);
 
   --radius: 8px;
   --radius-lg: 12px;
   --rule-w: 1px;
-  --shadow-card: 0 14px 34px -20px rgba(0, 0, 0, 0.85);
-  --shadow-modal: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
   --scrim: rgba(0, 0, 0, 0.5);
-  --scrim-strong: rgba(0, 0, 0, 0.72);
-  --media-badge: rgba(6, 7, 9, 0.86);
-  --glass: rgba(26, 29, 33, 0.92);
-  --on-accent: #0b1220;
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(30, 40, 87, 0.92);
+  --on-accent: #17110d;
 
-  --inv-ground: #eceef1;
-  --inv-paper: rgba(20, 22, 26, 0.04);
-  --inv-card: rgba(20, 22, 26, 0.06);
-  --inv-ink: #14161a;
-  --inv-ink-2: #4c4e52;
-  --inv-ink-3: #6a6c70;
-  --inv-ink-4: #96989b;
-  --inv-rule: rgba(20, 22, 26, 0.14);
-  --inv-rule-strong: rgba(20, 22, 26, 0.28);
-  --inv-hairline: rgba(20, 22, 26, 0.22);
-  --inv-wash: rgba(20, 22, 26, 0.1);
+  --inv-ground: #eef1fb;
+  --inv-paper: rgba(20, 27, 61, 0.04);
+  --inv-card: rgba(20, 27, 61, 0.06);
+  --inv-ink: #141b3d;
+  --inv-ink-2: #4d536e;
+  --inv-ink-3: #626881;
+  --inv-ink-4: #9297ab;
+  --inv-rule: rgba(20, 27, 61, 0.14);
+  --inv-rule-strong: rgba(20, 27, 61, 0.28);
+  --inv-hairline: rgba(20, 27, 61, 0.22);
+  --inv-wash: rgba(20, 27, 61, 0.1);
 
-  --inv-c-green: #0f7146;
-  --inv-c-blue: #1f52c4;
-  --inv-c-amber: #8c5210;
-  --inv-c-plum: #6d33a8;
-  --inv-c-teal: #0d6a72;
-  --inv-c-rose: #b52a4d;
+  --inv-c-green: #1d7c4d;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #916222;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1d747c;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(15, 113, 70, 0.12);
-  --inv-c-blue-tint: rgba(31, 82, 196, 0.12);
-  --inv-c-amber-tint: rgba(140, 82, 16, 0.12);
-  --inv-c-plum-tint: rgba(109, 51, 168, 0.12);
-  --inv-c-teal-tint: rgba(13, 106, 114, 0.12);
-  --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
+  --inv-c-green-tint: rgba(29, 124, 77, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(145, 98, 34, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(29, 116, 124, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
 }
 
-/* --- Blueprint — Drafting cyan on navy, square corners, hairline grid. */
-:root[data-theme="blueprint"] {
-  --ink: #e4eefc;
-  --ink-2: #b6cde8;
-  --ink-3: #8ba7c8;
-  --ink-4: #65809f;
+/* --- Ember — Earth at night, ochre light. The default; its inverted band is the sand of Savanna. */
+:root[data-theme="ember"] {
+  --ink: #fbf5ea;
+  --ink-2: #c9c3b9;
+  --ink-3: #9b958d;
+  --ink-4: #6e6861;
 
-  --paper: #0b1a2e;
-  --paper-2: #0f2038;
-  --card: #12263f;
+  --paper: #17110d;
+  --paper-2: #1e1611;
+  --card: #241a14;
 
-  --rule: #1e3a5c;
-  --rule-strong: #2d5480;
+  --rule: #352f2a;
+  --rule-strong: #524c46;
 
-  --accent: #7cc4ff;
-  --accent-deep: #a3d6ff;
-  --accent-tint: rgba(124, 196, 255, 0.14);
+  --accent: #e9ad2c;
+  --accent-deep: #eebf5b;
+  --accent-tint: rgba(233, 173, 44, 0.14);
 
-  --c-green: #6ee7a8;
-  --c-blue: #7cc4ff;
-  --c-amber: #f0c274;
-  --c-plum: #cbaaf0;
-  --c-teal: #4fd8d0;
-  --c-rose: #ff9ab0;
+  --c-green: #62da9e;
+  --c-blue: #6294da;
+  --c-amber: #daa862;
+  --c-plum: #bc62da;
+  --c-teal: #62d0da;
+  --c-rose: #da6280;
 
-  --c-green-tint: rgba(110, 231, 168, 0.14);
-  --c-blue-tint: rgba(124, 196, 255, 0.14);
-  --c-amber-tint: rgba(240, 194, 116, 0.14);
-  --c-plum-tint: rgba(203, 170, 240, 0.14);
-  --c-teal-tint: rgba(79, 216, 208, 0.14);
-  --c-rose-tint: rgba(255, 154, 176, 0.14);
+  --c-green-tint: rgba(98, 218, 158, 0.14);
+  --c-blue-tint: rgba(98, 148, 218, 0.14);
+  --c-amber-tint: rgba(218, 168, 98, 0.14);
+  --c-plum-tint: rgba(188, 98, 218, 0.14);
+  --c-teal-tint: rgba(98, 208, 218, 0.14);
+  --c-rose-tint: rgba(218, 98, 128, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
+  --radius: 8px;
+  --radius-lg: 12px;
   --rule-w: 1px;
-  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.75);
-  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(4, 12, 22, 0.55);
-  --scrim-strong: rgba(4, 12, 22, 0.75);
-  --media-badge: rgba(4, 12, 22, 0.86);
-  --glass: rgba(18, 38, 63, 0.92);
-  --on-accent: #06182b;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(36, 26, 20, 0.92);
+  --on-accent: #17110d;
 
-  --inv-ground: #dde8f5;
-  --inv-paper: rgba(8, 19, 31, 0.04);
-  --inv-card: rgba(8, 19, 31, 0.06);
-  --inv-ink: #08131f;
-  --inv-ink-2: #3f4a57;
-  --inv-ink-3: #5d6875;
-  --inv-ink-4: #88939f;
-  --inv-rule: rgba(8, 19, 31, 0.14);
-  --inv-rule-strong: rgba(8, 19, 31, 0.28);
-  --inv-hairline: rgba(8, 19, 31, 0.22);
-  --inv-wash: rgba(8, 19, 31, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #5f5247;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: rgba(42, 29, 20, 0.14);
+  --inv-rule-strong: rgba(42, 29, 20, 0.28);
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #0d6b46;
-  --inv-c-blue: #14509e;
-  --inv-c-amber: #8a5310;
-  --inv-c-plum: #6d3383;
-  --inv-c-teal: #0d626c;
-  --inv-c-rose: #a82f4e;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(13, 107, 70, 0.12);
-  --inv-c-blue-tint: rgba(20, 80, 158, 0.12);
-  --inv-c-amber-tint: rgba(138, 83, 16, 0.12);
-  --inv-c-plum-tint: rgba(109, 51, 131, 0.12);
-  --inv-c-teal-tint: rgba(13, 98, 108, 0.12);
-  --inv-c-rose-tint: rgba(168, 47, 78, 0.12);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
 }
 
-/* --- Terminal — Phosphor on black. Heavy rules, no shadow, no radius.
-     Six hues that survive on near-black: a green-phosphor mode still has to
-     encode six categories, so these separate by hue, not by brightness. */
-:root[data-theme="terminal"] {
-  --ink: #c8f5d2;
-  --ink-2: #94d6a4;
-  --ink-3: #71ab7f;
-  --ink-4: #527d5d;
+/* --- Clay — A terracotta ground. Every ink is pale because the page itself is the colour. */
+:root[data-theme="clay"] {
+  --ink: #fbf5ea;
+  --ink-2: #e3cbbc;
+  --ink-3: #dfc3b4;
+  --ink-4: #bc8671;
 
-  --paper: #080a08;
-  --paper-2: #0d100d;
-  --card: #0f130f;
+  --paper: #8f3519;
+  --paper-2: #86300f;
+  --card: #7a2b12;
 
-  --rule: #1d2a1f;
-  --rule-strong: #2f4433;
+  --rule: #9d4e34;
+  --rule-strong: #ab674f;
 
-  --accent: #4ade80;
-  --accent-deep: #7af0a4;
-  --accent-tint: rgba(74, 222, 128, 0.14);
+  --accent: #f4d58a;
+  --accent-deep: #f6dda2;
+  --accent-tint: rgba(244, 213, 138, 0.14);
 
-  --c-green: #4ade80;
-  --c-blue: #7aa2ff;
-  --c-amber: #ffc857;
-  --c-plum: #d0a2ff;
-  --c-teal: #2dd4bf;
-  --c-rose: #ff8fa3;
+  --c-green: #55e79e;
+  --c-blue: #afcbf4;
+  --c-amber: #edc182;
+  --c-plum: #e6b8f5;
+  --c-teal: #55dbe7;
+  --c-rose: #f5b8c7;
 
-  --c-green-tint: rgba(74, 222, 128, 0.14);
-  --c-blue-tint: rgba(122, 162, 255, 0.14);
-  --c-amber-tint: rgba(255, 200, 87, 0.14);
-  --c-plum-tint: rgba(208, 162, 255, 0.14);
-  --c-teal-tint: rgba(45, 212, 191, 0.14);
-  --c-rose-tint: rgba(255, 143, 163, 0.14);
+  --c-green-tint: rgba(85, 231, 158, 0.14);
+  --c-blue-tint: rgba(175, 203, 244, 0.14);
+  --c-amber-tint: rgba(237, 193, 130, 0.14);
+  --c-plum-tint: rgba(230, 184, 245, 0.14);
+  --c-teal-tint: rgba(85, 219, 231, 0.14);
+  --c-rose-tint: rgba(245, 184, 199, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
-  --rule-w: 2px;
-  --shadow-card: none;
-  --shadow-modal: none;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  --shadow-modal: 0 32px 64px -28px rgba(0, 0, 0, 0.85);
 
-  --scrim: rgba(0, 0, 0, 0.6);
-  --scrim-strong: rgba(0, 0, 0, 0.82);
-  --media-badge: rgba(0, 0, 0, 0.88);
-  --glass: rgba(15, 19, 15, 0.94);
-  --on-accent: #04180b;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --scrim-strong: rgba(0, 0, 0, 0.7);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(122, 43, 18, 0.92);
+  --on-accent: #17110d;
 
-  --inv-ground: #c8f5d2;
-  --inv-paper: rgba(5, 10, 6, 0.04);
-  --inv-card: rgba(5, 10, 6, 0.06);
-  --inv-ink: #050a06;
-  --inv-ink-2: #38473b;
-  --inv-ink-3: #596f5e;
-  --inv-ink-4: #7a9780;
-  --inv-rule: rgba(5, 10, 6, 0.14);
-  --inv-rule-strong: rgba(5, 10, 6, 0.28);
-  --inv-hairline: rgba(5, 10, 6, 0.22);
-  --inv-wash: rgba(5, 10, 6, 0.1);
+  --inv-ground: #f4e9d8;
+  --inv-paper: rgba(42, 29, 20, 0.04);
+  --inv-card: rgba(42, 29, 20, 0.06);
+  --inv-ink: #2a1d14;
+  --inv-ink-2: #5f5247;
+  --inv-ink-3: #73665b;
+  --inv-ink-4: #9f9386;
+  --inv-rule: rgba(42, 29, 20, 0.14);
+  --inv-rule-strong: rgba(42, 29, 20, 0.28);
+  --inv-hairline: rgba(42, 29, 20, 0.22);
+  --inv-wash: rgba(42, 29, 20, 0.1);
 
-  --inv-c-green: #0b6b34;
-  --inv-c-blue: #1e40af;
-  --inv-c-amber: #7c4a06;
-  --inv-c-plum: #6b21a8;
-  --inv-c-teal: #0d6d63;
-  --inv-c-rose: #a3123a;
+  --inv-c-green: #1b7447;
+  --inv-c-blue: #25579d;
+  --inv-c-amber: #885d20;
+  --inv-c-plum: #7f259d;
+  --inv-c-teal: #1c7078;
+  --inv-c-rose: #9d2543;
 
-  --inv-c-green-tint: rgba(11, 107, 52, 0.12);
-  --inv-c-blue-tint: rgba(30, 64, 175, 0.12);
-  --inv-c-amber-tint: rgba(124, 74, 6, 0.12);
-  --inv-c-plum-tint: rgba(107, 33, 168, 0.12);
-  --inv-c-teal-tint: rgba(13, 109, 99, 0.12);
-  --inv-c-rose-tint: rgba(163, 18, 58, 0.12);
+  --inv-c-green-tint: rgba(27, 116, 71, 0.14);
+  --inv-c-blue-tint: rgba(37, 87, 157, 0.14);
+  --inv-c-amber-tint: rgba(136, 93, 32, 0.14);
+  --inv-c-plum-tint: rgba(127, 37, 157, 0.14);
+  --inv-c-teal-tint: rgba(28, 112, 120, 0.14);
+  --inv-c-rose-tint: rgba(157, 37, 67, 0.14);
 }
 
-/* --- Solar — Warm light, thick rules, hard offset shadows. */
-:root[data-theme="solar"] {
-  --ink: #1c1408;
-  --ink-2: #3d2f18;
-  --ink-3: #645032;
-  --ink-4: #8a7350;
+/* --- Kente — Bold gold with hard contrast; inks go very dark to hold 4.5:1 on gold. */
+:root[data-theme="kente"] {
+  --ink: #17110d;
+  --ink-2: #443212;
+  --ink-3: #4d3813;
+  --ink-4: #7e5c18;
 
-  --paper: #fff6e6;
-  --paper-2: #ffedd0;
-  --card: #fffdf8;
+  --paper: #e5a823;
+  --paper-2: #dc9e1c;
+  --card: #f2be4a;
 
-  --rule: #e8d2a8;
-  --rule-strong: #d4b273;
+  --rule: #ca9420;
+  --rule-strong: #af811d;
 
-  --accent: #a8500a;
-  --accent-deep: #7d3a06;
-  --accent-tint: #ffe9c9;
+  --accent: #6b250c;
+  --accent-deep: #56200c;
+  --accent-tint: rgba(107, 37, 12, 0.14);
 
-  --c-green: #126b33;
-  --c-blue: #1d4ed8;
-  --c-amber: #a8500a;
-  --c-plum: #7e22ce;
-  --c-teal: #0f766e;
-  --c-rose: #be123c;
+  --c-green: #084526;
+  --c-blue: #0d3977;
+  --c-amber: #533409;
+  --c-plum: #640e81;
+  --c-teal: #084449;
+  --c-rose: #770d28;
 
-  --c-green-tint: rgba(18, 107, 51, 0.14);
-  --c-blue-tint: rgba(29, 78, 216, 0.14);
-  --c-amber-tint: rgba(168, 80, 10, 0.14);
-  --c-plum-tint: rgba(126, 34, 206, 0.14);
-  --c-teal-tint: rgba(15, 118, 110, 0.14);
-  --c-rose-tint: rgba(190, 18, 60, 0.14);
+  --c-green-tint: rgba(8, 69, 38, 0.14);
+  --c-blue-tint: rgba(13, 57, 119, 0.14);
+  --c-amber-tint: rgba(83, 52, 9, 0.14);
+  --c-plum-tint: rgba(100, 14, 129, 0.14);
+  --c-teal-tint: rgba(8, 68, 73, 0.14);
+  --c-rose-tint: rgba(119, 13, 40, 0.14);
 
-  --radius: 0;
-  --radius-lg: 0;
-  --rule-w: 2px;
-  --shadow-card: 3px 3px 0 var(--ink);
-  --shadow-modal: 6px 6px 0 var(--ink);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --rule-w: 1px;
+  --shadow-card: 0 10px 24px -20px rgba(23, 17, 13, 0.45);
+  --shadow-modal: 0 32px 64px -28px rgba(23, 17, 13, 0.5);
 
-  --scrim: rgba(28, 20, 8, 0.4);
-  --scrim-strong: rgba(28, 20, 8, 0.6);
-  --media-badge: rgba(28, 20, 8, 0.85);
-  --glass: rgba(255, 253, 248, 0.93);
-  --on-accent: #fff6e6;
+  --scrim: rgba(23, 17, 13, 0.34);
+  --scrim-strong: rgba(23, 17, 13, 0.55);
+  --media-badge: rgba(23, 17, 13, 0.86);
+  --glass: rgba(229, 168, 35, 0.92);
+  --on-accent: #fbf5ea;
 
-  --inv-ground: #1c1408;
-  --inv-paper: rgba(255, 246, 230, 0.04);
-  --inv-card: rgba(255, 246, 230, 0.06);
-  --inv-ink: #fff6e6;
-  --inv-ink-2: #c4bbac;
-  --inv-ink-3: #9b9384;
-  --inv-ink-4: #776e61;
-  --inv-rule: rgba(255, 246, 230, 0.14);
-  --inv-rule-strong: rgba(255, 246, 230, 0.28);
-  --inv-hairline: rgba(255, 246, 230, 0.22);
-  --inv-wash: rgba(255, 246, 230, 0.1);
+  --inv-ground: #17110d;
+  --inv-paper: rgba(251, 245, 234, 0.04);
+  --inv-card: rgba(251, 245, 234, 0.06);
+  --inv-ink: #fbf5ea;
+  --inv-ink-2: #c0bab1;
+  --inv-ink-3: #979189;
+  --inv-ink-4: #726c65;
+  --inv-rule: rgba(251, 245, 234, 0.14);
+  --inv-rule-strong: rgba(251, 245, 234, 0.28);
+  --inv-hairline: rgba(251, 245, 234, 0.22);
+  --inv-wash: rgba(251, 245, 234, 0.1);
 
-  --inv-c-green: #5fd39b;
-  --inv-c-blue: #9ab8f7;
-  --inv-c-amber: #f0bd6a;
-  --inv-c-plum: #d4aae8;
-  --inv-c-teal: #58cfc4;
-  --inv-c-rose: #f79aa6;
+  --inv-c-green: #62da9e;
+  --inv-c-blue: #6294da;
+  --inv-c-amber: #daa862;
+  --inv-c-plum: #bc62da;
+  --inv-c-teal: #62d0da;
+  --inv-c-rose: #da6280;
 
-  --inv-c-green-tint: rgba(95, 211, 155, 0.14);
-  --inv-c-blue-tint: rgba(154, 184, 247, 0.14);
-  --inv-c-amber-tint: rgba(240, 189, 106, 0.14);
-  --inv-c-plum-tint: rgba(212, 170, 232, 0.14);
-  --inv-c-teal-tint: rgba(88, 207, 196, 0.14);
-  --inv-c-rose-tint: rgba(247, 154, 166, 0.14);
+  --inv-c-green-tint: rgba(98, 218, 158, 0.14);
+  --inv-c-blue-tint: rgba(98, 148, 218, 0.14);
+  --inv-c-amber-tint: rgba(218, 168, 98, 0.14);
+  --inv-c-plum-tint: rgba(188, 98, 218, 0.14);
+  --inv-c-teal-tint: rgba(98, 208, 218, 0.14);
+  --inv-c-rose-tint: rgba(218, 98, 128, 0.14);
 }
 
 /* --- Index — a printed directory. Achromatic, one red accent. ------------ */
@@ -789,16 +786,15 @@
   --inv-c-rose-tint: rgba(181, 42, 77, 0.12);
 }
 
-/* Blueprint's drafting grid — pure decoration, not a layout rule, and nothing
+/* Ember's woven lattice — pure decoration, not a layout rule, and nothing
    else depends on it: delete it outright if it ever fights the content.
-   It is deliberately coupled to --accent via color-mix() rather than a
-   literal, so retuning Blueprint's --accent also retunes the grid's tint —
-   that follow-the-accent behaviour is intended, not accidental. */
-:root[data-theme="blueprint"] body {
+   Two diagonal hairlines cross into diamonds, the same geometry as the
+   pattern bands. It is coupled to --accent via color-mix() rather than a
+   literal, so retuning Ember's --accent also retunes the lattice. */
+:root[data-theme="ember"] body {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 4%, transparent) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 4%, transparent) 0 1px, transparent 1px 28px);
 }
 
 /* ==========================================================================

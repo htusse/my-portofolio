@@ -64,7 +64,7 @@
      Devanagari and Arabic faces macOS/iOS, Windows and Android already ship,
      so a reader in one of those scripts gets a real face instead of tofu, at
      no network cost. */
-  --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+  --font-display: 'Bricolage Grotesque', 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
     'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP',
     'Noto Sans Devanagari', 'Geeza Pro', 'Noto Sans Arabic', sans-serif;
   --font-body: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI',
