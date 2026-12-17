@@ -305,9 +305,18 @@
    African redesign — workflows
 
    Each workflow is a card: number, cadence, name, the problem, the pipeline
-   as a row of pills, and the facts. Stage details, notes and the stack list
-   are held back for a workflow detail view.
+   as a row of pills, and four facts. Stage details, notes, the full fact
+   table and the stack are in the detail view the name opens.
    ========================================================================== */
+
+.workflows {
+  padding: var(--section-y) 0;
+  background: var(--paper);
+}
+
+.workflows .masthead-title {
+  white-space: pre-line;
+}
 
 .workflow-list {
   display: grid;
@@ -328,47 +337,36 @@
 }
 
 .workflow-head {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem 1.5rem;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .workflow-index {
-  grid-column: 1;
-  grid-row: 1;
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2;
   color: var(--brand);
 }
 
 .workflow-cadence {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  padding: 0.4rem 0.85rem;
-  border: var(--rule-w) solid color-mix(in srgb, var(--accent) 60%, transparent);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid var(--accent);
   border-radius: 999px;
   background: none;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.workflow-heading {
-  grid-column: 1 / -1;
-  grid-row: 2;
-}
-
-.workflow-type {
-  display: none;
 }
 
 .workflow-name {
@@ -376,36 +374,24 @@
   font-family: var(--font-display);
   font-size: 1.875rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .workflow-problem {
+  display: -webkit-box;
   max-width: none;
   margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   font-size: 1rem;
-  line-height: 1.58;
-  color: var(--ink-2);
+  line-height: 1.56;
+  color: var(--ink);
 }
 
-.workflow-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.workflow-block-title,
-.workflow-notes,
-.workflow-chips,
-.stage-detail {
-  display: none;
-}
-
-.pipeline {
+.workflow .pipeline {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -415,77 +401,70 @@
   list-style: none;
 }
 
-.pipeline::before,
-.stage::before,
-.stage::after {
-  content: none;
-}
-
-.stage {
+.workflow .stage {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5em;
+  min-height: 32px;
   margin: 0;
-  padding: 0.4rem 0.85rem;
-  border: var(--rule-w) solid color-mix(in srgb, var(--ink) 25%, transparent);
+  padding: 0 0.875rem;
+  border: var(--rule-w) solid var(--ink);
   border-radius: 999px;
-  background: none;
-}
-
-.stage-num,
-.stage-label {
-  margin: 0;
-  padding: 0;
-  border: 0;
   background: none;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
-  font-weight: 400;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-.stage-num {
+.workflow .stage::before,
+.workflow .stage::after {
+  content: none;
+}
+
+.workflow .stage-num,
+.workflow .stage-label {
+  position: static;
   width: auto;
   height: auto;
-}
-
-.stage-body {
-  display: contents;
-}
-
-.workflow-side {
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
+  font: inherit;
+  letter-spacing: 0;
+  color: inherit;
 }
 
-.workflow-facts {
+.workflow .workflow-facts {
   display: block;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.workflow-fact {
+.workflow .workflow-fact {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-top: var(--rule-w) solid var(--rule);
 }
 
-.workflow-fact dt {
+.workflow .workflow-fact dt {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
-.workflow-fact dd {
+.workflow .workflow-fact dd {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--t-sm);
@@ -493,7 +472,145 @@
   color: var(--ink);
 }
 
-@media (max-width: 960px) {
+/* --- Detail view ---------------------------------------------------------- */
+.flow-cover {
+  display: grid;
+  place-items: center;
+  height: 240px;
+  padding: 1.25rem;
+  background: var(--cover-forest);
+}
+
+.flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: var(--cover-cream);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--cover-ink);
+}
+
+.flow-steps li span {
+  color: var(--cover-terracotta);
+}
+
+.note-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.note-cards ol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.note-num,
+.detail-step-num {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.detail-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-steps li {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.25rem 0;
+}
+
+.detail-step-num {
+  min-width: 1.6rem;
+  font-size: 1.25rem;
+}
+
+.detail-step-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.detail-step-text {
+  margin: 3px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.detail-facts {
+  margin: 0;
+}
+
+.detail-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 32px;
+}
+
+.detail-facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.detail-facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-align: right;
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
   .workflow-list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -501,7 +618,7 @@
 
 @media (max-width: 780px) {
   .workflow {
-    padding: 1.4rem 1.25rem;
+    padding: 1.5rem;
     border-radius: 16px;
   }
 

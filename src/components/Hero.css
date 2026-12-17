@@ -740,3 +740,9 @@
     font-size: 4rem;
   }
 }
+
+@media (min-width: 1200px) {
+  .hero-stats {
+    padding-block: 12px;
+  }
+}
