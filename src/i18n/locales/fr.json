@@ -2,7 +2,9 @@
   "ui": {
     "nav.home": "Accueil",
     "nav.work": "Travaux",
-    "nav.automation": "Automatisation",
+    "nav.automation": "Workflows",
+    "nav.designs": "Designs",
+    "nav.lab": "Labo",
     "nav.skills": "Compétences",
 
     "header.search": "Rechercher",
@@ -95,6 +97,20 @@
     "workflows.count": "{count} flux de travail",
     "workflows.lede": "Des pipelines n8n programmés, construits avec des outils gratuits — chacun prend une tâche répétitive que je remettais sans cesse à plus tard et la transforme en quelque chose qui arrive tout seul.",
 
+    "designs.label": "Designs",
+    "designs.title": "Mes designs Figma",
+    "designs.count": "{count} designs",
+    "designs.lede": "Des interfaces que j’ai conçues, du premier écran au design system qui les porte.",
+    "designs.open": "Ouvrir dans Figma",
+    "lab.label": "Labo",
+    "lab.title": "Applications en cours",
+    "lab.count": "{count} applications",
+    "lab.lede": "Petites applications et expériences. Les nouvelles arrivent ici pendant qu’elles sont encore en construction.",
+    "lab.try": "Essayer",
+    "lab.source": "Code",
+    "lab.statusInProgress": "En cours",
+    "lab.statusPrototype": "Prototype",
+    "lab.statusLive": "Démo en ligne",
     "skills.label": "Compétences",
     "skills.title": "Avec quoi je travaille",
     "skills.certified": "Certifié",
@@ -443,6 +459,32 @@
     "gallery": { "label": "Galerie", "hint": "Images d’abord, texte en légende" },
     "zine": { "label": "Zine", "hint": "Une colonne étroite, grands caractères" },
     "console": { "label": "Console", "hint": "Quatre colonnes, mono, dense" }
+  },
+
+  "designs": {
+    "portfolio-redesign": {
+      "title": "Portfolio — Refonte africaine",
+      "kind": "Portfolio · 2026",
+      "summary": "Une refonte complète de ce site : une palette de terres chaudes, une géométrie inspirée des textiles, et un système qui tient à travers les langues, les thèmes et les dispositions.",
+      "scope": ["Desktop et mobile", "Six thèmes de couleur", "Quatre dispositions", "Kit UI"]
+    },
+    "eventapp-redesign": {
+      "title": "EventApp — Refonte",
+      "kind": "Produit · Refonte d’application",
+      "summary": "Écrans et parcours d’une plateforme événementielle : découverte, billetterie, enregistrement et outils organisateur.",
+      "scope": ["Application web", "Écrans et parcours"]
+    }
+  },
+
+  "lab": {
+    "eventapp": {
+      "name": "EventApp",
+      "summary": "Découverte d’événements, billetterie, enregistrement et outils organisateur pour les événements d’entreprise et la formation."
+    },
+    "vaya-x": {
+      "name": "Vaya X",
+      "summary": "VTC pensé pour l’Afrique du Sud — paiements en espèces et mobiles, langues locales, faible consommation de données."
+    }
   },
 
   "architectures": {

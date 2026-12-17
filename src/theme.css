@@ -965,6 +965,13 @@
     display: none;
   }
 
+  /* Six nav items in a 900px bar: the buttons give up most of their inline
+     padding here so the row still fits in English. (French already overran
+     this bar before the two new items; it is no wider than it was.) */
+  :root[data-theme="index"] .nav-btn {
+    padding-inline: 0.2rem;
+  }
+
   /* Index's 900px --container-w squeezes the header enough that "Herve
      Tusse" wraps across two lines inside the 68px bar. white-space is a
      deliberate addition to the allowlist here — it's a typographic layout

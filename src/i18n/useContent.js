@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useI18n } from './index';
 import { projects } from '../data/projects';
 import { workflows } from '../data/workflows';
+import { designs } from '../data/designs';
+import { labApps } from '../data/lab';
 import { skillCategories } from '../data/skills';
 import { THEMES } from '../data/themes';
 import { architectures } from '../data/architectures';
@@ -37,6 +39,8 @@ function overlayFields(base, overlay, keys) {
 
 const PROJECT_FIELDS = ['title', 'type', 'description', 'benefits'];
 const WORKFLOW_FIELDS = ['name', 'type', 'cadence', 'problem', 'notes'];
+const DESIGN_FIELDS = ['title', 'kind', 'summary', 'scope'];
+const LAB_FIELDS = ['name', 'summary'];
 
 function mergeWorkflow(base, overlay) {
   if (!overlay) return base;
@@ -83,7 +87,7 @@ function mergeArchitecture(base, overlay) {
 
 export function mergeContent(dict) {
   if (!dict) {
-    return { projects, workflows, skillCategories, themes: THEMES, architectures };
+    return { projects, workflows, designs, labApps, skillCategories, themes: THEMES, architectures };
   }
 
   return {
@@ -92,6 +96,12 @@ export function mergeContent(dict) {
     ),
 
     workflows: workflows.map((workflow) => mergeWorkflow(workflow, dict.workflows?.[workflow.id])),
+
+    designs: designs.map((design) =>
+      overlayFields(design, dict.designs?.[design.id], DESIGN_FIELDS)
+    ),
+
+    labApps: labApps.map((app) => overlayFields(app, dict.lab?.[app.id], LAB_FIELDS)),
 
     skillCategories: skillCategories.map((group) =>
       present(dict.skills?.[group.id]) ? { ...group, name: dict.skills[group.id] } : group
