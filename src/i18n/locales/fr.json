@@ -189,7 +189,15 @@
     "lab.stack": "Stack",
     "lab.eyebrow": "Labo",
     "workflows.howItWorks": "Comment ça marche",
-    "skills.note": "{count} technologies · Années en production"
+    "skills.note": "{count} technologies · Années en production",
+    "designs.nextTitle": "Prochain design",
+    "designs.nextNote": "Image de couverture · titre · lien Figma",
+    "lab.nextTitle": "Prochaine application",
+    "lab.nextNote": "À ajouter dès le début du travail",
+    "workflows.nextTitle": "Prochain workflow",
+    "workflows.nextNote": "Déclencheur · étapes · faits — même carte que ci-dessus",
+    "workflows.all": "Tous les workflows",
+    "workflows.allTitle": "Tous les workflows"
   },
   "projects": {
     "secret-sale": {

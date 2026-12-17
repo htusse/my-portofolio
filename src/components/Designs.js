@@ -56,6 +56,11 @@ const Designs = () => {
               </div>
             </article>
           ))}
+          <div className="slot-card" aria-hidden="true">
+            <span className="slot-plus">+</span>
+            <span className="slot-title">{t('designs.nextTitle')}</span>
+            <span className="slot-note">{t('designs.nextNote')}</span>
+          </div>
         </div>
       </div>
 

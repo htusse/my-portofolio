@@ -1474,3 +1474,13 @@
     white-space: normal;
   }
 }
+
+:root[data-theme="index"] .slot-card,
+:root[data-theme="console"] .slot-card {
+  display: none;
+}
+
+:root[data-theme="zine"] .slot-card {
+  min-height: 0;
+  padding: 1.5rem;
+}

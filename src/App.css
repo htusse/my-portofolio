@@ -1472,3 +1472,76 @@ p {
 .contact-info .theme-trigger {
   color: var(--ink);
 }
+
+/* --- Placeholder slot: where the next item will land ---------------------- */
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 420px;
+  padding: 1.5rem;
+  border: var(--rule-w) dashed var(--ink);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.slot-plus {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.slot-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.slot-note {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.slot-row {
+  flex: 1 1 auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  min-height: 0;
+  padding: 1.75rem 2rem;
+  text-align: left;
+}
+
+.slot-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.slot-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (max-width: 780px) {
+  .slot-card {
+    min-height: 220px;
+    border-radius: 16px;
+  }
+
+  .slot-row {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+}

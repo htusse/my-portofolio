@@ -189,6 +189,14 @@
     "lab.stack": "Stack",
     "lab.eyebrow": "Lab",
     "workflows.howItWorks": "How it works",
-    "skills.note": "{count} technologies · Years in production"
+    "skills.note": "{count} technologies · Years in production",
+    "designs.nextTitle": "Next design",
+    "designs.nextNote": "Cover image · title · Figma link",
+    "lab.nextTitle": "Next app",
+    "lab.nextNote": "Add it when work starts",
+    "workflows.nextTitle": "Next workflow",
+    "workflows.nextNote": "Trigger · pipeline steps · facts — same card as above",
+    "workflows.all": "All workflows",
+    "workflows.allTitle": "All workflows"
   }
 }
