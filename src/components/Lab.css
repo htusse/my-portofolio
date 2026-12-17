@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Lab — apps shown while they are still being built.
+
+   Sits on --paper-2 so it reads as a different shelf from the projects above
+   it without becoming another inverted band. Colour comes from tokens only;
+   the status pill takes the card's --tone.
+   ========================================================================== */
+
+.lab {
+  padding: var(--section-y) 0;
+  background: var(--paper-2);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.4rem;
+  border: var(--rule-w) solid var(--rule);
+  border-top: 4px solid var(--tone, var(--accent));
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lab-status {
+  padding: 0.25rem 0.6rem;
+  border: var(--rule-w) solid var(--tone, var(--accent));
+  border-radius: 999px;
+  background: var(--tone-tint, var(--accent-tint));
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone, var(--accent));
+}
+
+.lab-index {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-4);
+}
+
+.lab-name {
+  font-family: var(--font-display);
+  font-size: var(--t-lg, 1.35rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.lab-summary {
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.lab-links a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tone, var(--accent));
+  text-underline-offset: 0.3em;
+}
+
+.lab-links a:hover {
+  color: var(--tone, var(--accent));
+}

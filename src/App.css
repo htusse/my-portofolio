@@ -540,7 +540,10 @@ p {
 
 .nav-btn {
   position: relative;
-  padding: 0.5rem 0.85rem;
+  /* Six items now (Designs and Lab joined the row), so the inline padding is
+     tighter than it was at four — otherwise the header overruns its container
+     between 1200px and 1500px. */
+  padding: 0.5rem 0.55rem;
   font-family: var(--font-mono);
   font-size: var(--t-xs);
   letter-spacing: 0.08em;
@@ -873,6 +876,33 @@ p {
   }
 }
 
+/* Six nav items (Designs and Lab joined the row) need more room than four did.
+   Three small concessions keep the row header inside its container:
+
+   - 780–1199px: tighter inline padding on the nav buttons.
+   - 780–959px: the wordmark drops to its mark; the name returns at 960px.
+   - Any language whose labels run longer than English (French today) gives up
+     the four contact icons in the row header. They duplicate the hero and the
+     footer, and without this French overran the container by ~70px even
+     before the two new items. */
+@media (min-width: 780.02px) and (max-width: 1199.98px) {
+  .nav-btn {
+    padding-inline: 0.3rem;
+  }
+}
+
+@media (min-width: 780.02px) and (max-width: 959.98px) {
+  .wordmark-name {
+    display: none;
+  }
+}
+
+@media (min-width: 780.02px) {
+  :root:not([lang="en"]) .contact-links {
+    display: none;
+  }
+}
+
 /* 780px, not 720px: same reason and same fix-round as the 960px cliff above —
    the mobile header's own weight (hamburger toggle appears, wordmark name and
    header-cv/kbd margins change) used to resume right at 721px with just
@@ -990,4 +1020,17 @@ p {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Pattern band — a row of triangles between the hero and the work.
+   Decoration only, built from two gradients over the amber category hue so it
+   needs no image and retunes itself with the theme.
+   ========================================================================== */
+.pattern-band {
+  height: 28px;
+  background:
+    linear-gradient(135deg, var(--accent) 25%, transparent 25%) -14px 0 / 28px 28px,
+    linear-gradient(225deg, var(--accent) 25%, transparent 25%) -14px 0 / 28px 28px,
+    var(--c-rose);
 }

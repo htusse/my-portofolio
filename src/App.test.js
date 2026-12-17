@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
@@ -45,10 +45,28 @@ test('the CV the links point at actually exists and is a PDF', () => {
   expect(head).toBe('%PDF-');
 });
 
+// Scoped to the projects section on purpose: shipped work carries no status,
+// but the Lab below it exists to show status, so "In progress" is expected there.
 test('does not label any project with a status badge', () => {
   render(<App />);
-  expect(screen.queryByText(/^completed$/i)).not.toBeInTheDocument();
-  expect(screen.queryByText(/^in progress$/i)).not.toBeInTheDocument();
+  const projects = within(document.getElementById('projects'));
+  expect(projects.queryByText(/^completed$/i)).not.toBeInTheDocument();
+  expect(projects.queryByText(/^in progress$/i)).not.toBeInTheDocument();
+});
+
+test('the lab shows each app with its status', () => {
+  render(<App />);
+  const lab = within(document.getElementById('lab'));
+  expect(lab.getByRole('heading', { name: 'EventApp' })).toBeInTheDocument();
+  expect(lab.getByText(/^in progress$/i)).toBeInTheDocument();
+  expect(lab.getByText(/^live demo$/i)).toBeInTheDocument();
+});
+
+test('the designs section lists each design', () => {
+  render(<App />);
+  const designs = within(document.getElementById('designs'));
+  expect(designs.getByRole('heading', { name: /african redesign/i })).toBeInTheDocument();
+  expect(designs.getByRole('heading', { name: /eventapp/i })).toBeInTheDocument();
 });
 
 describe('theme switching', () => {
@@ -59,7 +77,7 @@ describe('theme switching', () => {
     return screen.getByRole('textbox', { name: /search projects, workflows/i });
   };
 
-  test('starts on Blueprint', () => {
+  test('starts on Ember', () => {
     render(<App />);
     expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
