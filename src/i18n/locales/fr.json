@@ -197,7 +197,10 @@
     "workflows.nextTitle": "Prochain workflow",
     "workflows.nextNote": "Déclencheur · étapes · faits — même carte que ci-dessus",
     "workflows.all": "Tous les workflows",
-    "workflows.allTitle": "Tous les workflows"
+    "workflows.allTitle": "Tous les workflows",
+    "detail.back": "Retour",
+    "detail.previous": "Précédent",
+    "detail.next": "Suivant"
   },
   "projects": {
     "secret-sale": {

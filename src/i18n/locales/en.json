@@ -197,6 +197,9 @@
     "workflows.nextTitle": "Next workflow",
     "workflows.nextNote": "Trigger · pipeline steps · facts — same card as above",
     "workflows.all": "All workflows",
-    "workflows.allTitle": "All workflows"
+    "workflows.allTitle": "All workflows",
+    "detail.back": "Back",
+    "detail.previous": "Previous",
+    "detail.next": "Next"
   }
 }

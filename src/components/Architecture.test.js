@@ -240,7 +240,7 @@ test('a legend appears only when the record has an external node', () => {
 
 describe('clampScale', () => {
   test('floors below the legibility limit', () => {
-    expect(clampScale(0.3)).toBe(0.85);
+    expect(clampScale(0.3)).toBe(0.6);
   });
 
   test('ceils above the cartoonish limit', () => {
@@ -252,7 +252,7 @@ describe('clampScale', () => {
   });
 
   test('the boundaries themselves are untouched', () => {
-    expect(clampScale(0.85)).toBe(0.85);
+    expect(clampScale(0.6)).toBe(0.6);
     expect(clampScale(1.4)).toBe(1.4);
   });
 });
@@ -268,7 +268,7 @@ describe('fitScale', () => {
   });
 
   test('clamps a tiny frame relative to a huge diagram to the floor', () => {
-    expect(fitScale(100, 100, 2000, 2000)).toBe(0.85);
+    expect(fitScale(100, 100, 2000, 2000)).toBe(0.6);
   });
 
   test('falls back to 1 when any dimension is unmeasured (jsdom before layout, or no frame at all)', () => {
@@ -331,7 +331,7 @@ describe('scale-to-fit rendering', () => {
     expect(container.querySelector('.arch-stage').style.transform).toContain('scale(1.4)');
   });
 
-  test('the scaled wrapper is still sized to overflow at the 0.85 floor, so the frame can scroll to it', () => {
+  test('the scaled wrapper is still sized to overflow at the 0.6 floor, so the frame can scroll to it', () => {
     const { width, height } = architectureLayout(RECORD);
 
     class FakeResizeObserver {
@@ -345,7 +345,7 @@ describe('scale-to-fit rendering', () => {
     }
     global.ResizeObserver = FakeResizeObserver;
 
-    // A frame reported as far smaller than the diagram forces the 0.85
+    // A frame reported as far smaller than the diagram forces the 0.6
     // floor — the diagram still overflows the frame at that floor, and the
     // wrapper must be sized to the (still oversized) scaled dimensions for
     // the frame's overflow:auto to have something correctly-sized to scroll.
@@ -361,11 +361,11 @@ describe('scale-to-fit rendering', () => {
     );
 
     const box = container.querySelector('.arch-scale-box');
-    expect(box.style.width).toBe(`${width * 0.85}px`);
-    expect(box.style.height).toBe(`${height * 0.85}px`);
+    expect(box.style.width).toBe(`${width * 0.6}px`);
+    expect(box.style.height).toBe(`${height * 0.6}px`);
     // Still bigger than the 10x10 frame that was measured, i.e. genuinely
     // overflowing and in need of the scrolling the wrapper's real size buys.
-    expect(width * 0.85).toBeGreaterThan(10);
-    expect(height * 0.85).toBeGreaterThan(10);
+    expect(width * 0.6).toBeGreaterThan(10);
+    expect(height * 0.6).toBeGreaterThan(10);
   });
 });
