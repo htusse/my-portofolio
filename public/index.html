@@ -95,24 +95,26 @@
     <!-- Typography: Geist for everything, Geist Mono for data -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
     
     <title>Herve Tusse - Full Stack Software Engineer</title>
 
     <!--
-      Applies the stored theme and language before the bundle loads. Without
+      Applies the stored colour, layout and language before the bundle loads. Without
       this, a visitor who chose Terminal sees a flash of Paper on every page
       load, and an Arabic reader watches the layout flip after hydration.
 
-      KEEP IN SYNC with resolveTheme() in src/ThemeContext.js and
+      KEEP IN SYNC with resolveTheme() and resolveLayout() in src/ThemeContext.js and
       resolveLanguage() in src/i18n/resolve.js. src/prepaint.test.js fails if
       the lists, storage keys or defaults drift apart.
     -->
     <script>
       (function () {
-        var ids = ['savanna', 'baobab', 'indigo', 'ember', 'clay', 'kente', 'index', 'gallery', 'zine', 'console'];
-        var dark = { baobab: 1, indigo: 1, ember: 1, clay: 1, index: 1, gallery: 1, zine: 1, console: 1 };
+        var ids = ['savanna', 'baobab', 'indigo', 'ember'];
+        var dark = { baobab: 1, indigo: 1, ember: 1 };
+        var layouts = ['classic', 'bento', 'split', 'cinematic', 'editorial'];
         var chosen = null;
+        var layout = null;
         try {
           var fromUrl = new URLSearchParams(window.location.search).get('theme');
           if (ids.indexOf(fromUrl) > -1) chosen = fromUrl;
@@ -120,11 +122,19 @@
             var stored = localStorage.getItem('ht-theme');
             if (ids.indexOf(stored) > -1) chosen = stored;
           }
+          var layoutFromUrl = new URLSearchParams(window.location.search).get('layout');
+          if (layouts.indexOf(layoutFromUrl) > -1) layout = layoutFromUrl;
+          if (!layout) {
+            var storedLayout = localStorage.getItem('ht-layout');
+            if (layouts.indexOf(storedLayout) > -1) layout = storedLayout;
+          }
         } catch (e) {
           /* private mode; fall through to the default */
         }
         chosen = chosen || 'ember';
+        layout = layout || 'classic';
         document.documentElement.setAttribute('data-theme', chosen);
+        document.documentElement.setAttribute('data-layout', layout);
         document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';
 
         // Language. Only lang and dir — the locale file itself is loaded by

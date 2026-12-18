@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { architectureLayout } from '../architectureLayout';
+import React, { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { architectureLayout, GEOMETRY } from '../architectureLayout';
 import { useT } from '../i18n';
 import './Architecture.css';
 
@@ -78,7 +78,30 @@ export const describeArchitecture = (architecture, t) => {
   return t('arch.caption', { layers, edges });
 };
 
-const Architecture = ({ architecture }) => {
+// The figures for the strip above the diagram.
+export const architectureStats = (architecture) => {
+  const nodes = architecture.layers.flatMap((layer) => layer.nodes);
+  return {
+    layers: architecture.layers.length,
+    parts: nodes.length,
+    links: architecture.edges.length,
+    external: nodes.filter((node) => node.kind === 'external').length,
+  };
+};
+
+// Everything that flows into and out of one part, for the inspector.
+export const connectionsOf = (id, edges) => ({
+  incoming: edges.filter((edge) => edge.to === id),
+  outgoing: edges.filter((edge) => edge.from === id),
+});
+
+/**
+ * `compact` swaps the drawn diagram for stacked lanes: on a phone a scaled
+ * drawing ends up with 7px type, while lanes keep every label at full size
+ * and still show which way the data runs.
+ */
+const Architecture = ({ architecture, compact = false }) => {
+
   const t = useT();
   // useId produces ":r1:", which is a legal id but breaks url(#…) parsing.
   const markerId = `arch-arrow-${useId().replace(/:/g, '')}`;
@@ -104,7 +127,12 @@ const Architecture = ({ architecture }) => {
     const measure = () => {
       const rect = frame.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      setScale(fitScale(rect.width, rect.height, width, height));
+      // The figures and the inspector share the frame, so the drawing gets
+      // what is left of its height.
+      const figure = stageRef.current?.closest('.arch');
+      const box = figure?.querySelector('.arch-scale-box');
+      const extra = figure && box ? Math.max(0, figure.offsetHeight - box.offsetHeight) : 0;
+      setScale(fitScale(rect.width, rect.height - extra, width, height));
     };
 
     measure();
@@ -168,8 +196,117 @@ const Architecture = ({ architecture }) => {
     return edge.from === engaged || edge.to === engaged ? 'is-lit' : 'is-dimmed';
   };
 
+  const stats = architectureStats(architecture);
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
+  const engagedNode = engaged ? nodeById.get(engaged) : null;
+  const flows = engagedNode ? connectionsOf(engagedNode.id, edges) : null;
+  const describeLink = (id, label) => {
+    const node = nodeById.get(id);
+    const name = node ? node.label : id;
+    return label ? `${name} (${label})` : name;
+  };
+
+  const nodeClass = (node, base) =>
+    [base, node.kind === 'external' ? 'is-external' : '', state(node.id)].filter(Boolean).join(' ');
+
+  const pin = (id) => setPinned((current) => (current === id ? null : id));
+
+  const summary = (
+    <ul className="arch-summary">
+      {[
+        ['layers', stats.layers],
+        ['parts', stats.parts],
+        ['links', stats.links],
+        ['external', stats.external],
+      ].map(([key, value]) => (
+        <li key={key} className="arch-stat">
+          <span className="arch-stat-value">{value}</span>
+          <span className="arch-stat-label">{t(`arch.stat.${key}`)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const inspector = (
+    <div className="arch-inspector" aria-live="polite">
+      {engagedNode ? (
+        <>
+          <p className="arch-inspector-kicker" style={layerHueVars(engagedNode.layer)}>
+            {architecture.layers[engagedNode.layer]?.label}
+            {engagedNode.kind === 'external' ? ` · ${t('arch.stat.external')}` : ''}
+          </p>
+          <p className="arch-inspector-name">{engagedNode.label}</p>
+          <dl className="arch-inspector-flows">
+            {flows.incoming.length > 0 && (
+              <div>
+                <dt>{t('arch.from')}</dt>
+                <dd>{flows.incoming.map((edge) => describeLink(edge.from, edge.label)).join(', ')}</dd>
+              </div>
+            )}
+            {flows.outgoing.length > 0 && (
+              <div>
+                <dt>{t('arch.to')}</dt>
+                <dd>{flows.outgoing.map((edge) => describeLink(edge.to, edge.label)).join(', ')}</dd>
+              </div>
+            )}
+          </dl>
+        </>
+      ) : (
+        <p className="arch-inspector-hint">{t(compact ? 'arch.hintTap' : 'arch.hint')}</p>
+      )}
+    </div>
+  );
+
+  if (compact) {
+    return (
+      <figure className="arch is-compact">
+        {summary}
+        <div className="arch-lanes">
+          {architecture.layers.map((layer, layerIndex) => {
+            const via = edges.filter((edge) => edge.sourceLayer === layerIndex - 1 && edge.label);
+            return (
+              <Fragment key={`lane-${layerIndex}`}>
+                {layerIndex > 0 && (
+                  <div className="arch-lane-link" aria-hidden="true" style={layerHueVars(layerIndex - 1)}>
+                    <span className="arch-lane-arrow">↓</span>
+                    {via.length > 0 && (
+                      <span className="arch-lane-via">{via.map((edge) => edge.label).join(' · ')}</span>
+                    )}
+                  </div>
+                )}
+                <div className="arch-lane" style={layerHueVars(layerIndex)}>
+                  <span className="arch-lane-label">{layer.label}</span>
+                  <div className="arch-lane-nodes">
+                    {layer.nodes.map((node) => (
+                      <button
+                        key={node.id}
+                        type="button"
+                        data-node={node.id}
+                        className={nodeClass(nodeById.get(node.id), 'arch-chip')}
+                        onClick={() => pin(node.id)}
+                        aria-pressed={pinned === node.id}
+                      >
+                        {node.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </Fragment>
+            );
+          })}
+        </div>
+        {inspector}
+        {nodes.some((node) => node.kind === 'external') && (
+          <p className="arch-legend">{t('arch.legend')}</p>
+        )}
+        <figcaption className="arch-caption">{describeArchitecture(architecture, t)}</figcaption>
+      </figure>
+    );
+  }
+
   return (
     <figure className="arch" style={{ width: width * scale }}>
+      {summary}
       <div className="arch-scale-box" style={{ width: width * scale, height: height * scale }}>
         <div
           ref={stageRef}
@@ -196,6 +333,18 @@ const Architecture = ({ architecture }) => {
                 <path className="arch-head" d="M0,0 L7,3.5 L0,7 z" />
               </marker>
             </defs>
+            {labels.map((label, index) => (
+              <rect
+                key={`lane-${index}`}
+                className="arch-lane-band"
+                x={GEOMETRY.PAD / 2}
+                y={label.y - GEOMETRY.NODE_H / 2 - 10}
+                width={width - GEOMETRY.PAD}
+                height={GEOMETRY.NODE_H + 20}
+                rx="12"
+                style={layerHueVars(index)}
+              />
+            ))}
             {edges.map((edge, index) => (
               <path
                 key={`${index}-${edge.from}-${edge.to}`}
@@ -282,6 +431,8 @@ const Architecture = ({ architecture }) => {
           ))}
         </div>
       </div>
+
+      {inspector}
 
       {nodes.some((node) => node.kind === 'external') && (
         <p className="arch-legend">{t('arch.legend')}</p>

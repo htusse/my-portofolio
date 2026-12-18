@@ -27,6 +27,7 @@ import { useI18n } from "../i18n";
 import { useContent } from "../i18n/useContent";
 import { formatPeriod } from "../i18n/format";
 import Architecture from "./Architecture";
+import useMediaQuery from "../useMediaQuery";
 import Cover from "./Cover";
 import "./Projects.css";
 
@@ -125,7 +126,10 @@ const Projects = () => {
   const selectedArchitecture = selectedProject
     ? architectures[selectedProject.id]
     : undefined;
-  const activeTab = selectedArchitecture ? projectTab : "shots";
+  // Phones show the cover and the architecture one after the other instead
+  // of behind tabs. Same breakpoint as the full-screen project view.
+  const compactView = useMediaQuery("(max-width: 780px)");
+  const activeTab = selectedArchitecture && !compactView ? projectTab : "shots";
 
   const filteredProjects = selectProjects(
     { query, category: categoryFilter, techs: techFilters, sort },
@@ -591,7 +595,7 @@ const Projects = () => {
 
                 <div className={`modal-content ${activeTab === "arch" ? "is-arch" : ""}`}>
                   <div className="modal-image-section">
-                    {selectedArchitecture && (
+                    {selectedArchitecture && !compactView && (
                       <div className="media-tabs" aria-label={t('a11y.projectMedia')}>
                         <button
                           type="button"
@@ -682,15 +686,13 @@ const Projects = () => {
                           </div>
                         )}
 
-                        {/* On phones the diagram follows the cover instead of
-                            hiding behind the second tab. */}
-                        {selectedArchitecture && (
-                          <div className="modal-arch-inline" aria-hidden="true">
+                        {/* On phones the architecture follows the cover as
+                            stacked lanes instead of hiding behind a tab. */}
+                        {selectedArchitecture && compactView && (
+                          <section className="modal-arch-inline" aria-label={t('projects.architecture')}>
                             <p className="media-label">{t('projects.architecture')}</p>
-                            <div className="arch-frame">
-                              <Architecture architecture={selectedArchitecture} />
-                            </div>
-                          </div>
+                            <Architecture architecture={selectedArchitecture} compact />
+                          </section>
                         )}
                       </>
                     )}

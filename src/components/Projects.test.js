@@ -251,3 +251,30 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'true'
   );
 });
+
+describe('the project view on a phone', () => {
+  const realMatchMedia = window.matchMedia;
+  beforeEach(() => {
+    window.matchMedia = (query) => ({
+      matches: query.includes('max-width: 780px'),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+    });
+  });
+  afterEach(() => {
+    window.matchMedia = realMatchMedia;
+  });
+
+  test('drops the tabs and shows the architecture as lanes under the cover', async () => {
+    render(<App />);
+    const record = projects.find((project) => architectureFor(project.id));
+    const modal = await openModalFor(record.title);
+    expect(within(modal).queryByRole('button', { name: /^architecture$/i })).toBeNull();
+    const section = within(modal).getByRole('region', { name: /architecture/i });
+    expect(section.querySelectorAll('.arch-lane').length).toBeGreaterThan(1);
+    expect(section).not.toHaveAttribute('aria-hidden');
+  });
+});

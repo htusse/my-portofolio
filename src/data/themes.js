@@ -1,13 +1,13 @@
 /**
- * The ten visual modes.
+ * Appearance is two independent choices: a colour and a layout.
  *
- * This file is metadata only — labels, and the three chips the switcher paints.
- * The actual palettes live in `src/theme.css`, keyed by the same ids. If you add
- * a theme here you must add a matching `[data-theme="<id>"]` block there, and
- * `src/theme.test.js` will fail until you do.
+ * Colours (THEMES) set `data-theme` on <html>; their palettes live in
+ * `src/theme.css`, keyed by the same ids, and `src/theme.test.js` fails if the
+ * two drift. Layouts (LAYOUTS) set `data-layout`; their arrangements live in
+ * `src/layouts.css`. Any colour works with any layout.
  *
- * `group` splits the switcher menu. The first six vary colour and texture over
- * one shared arrangement; the last four also change layout.
+ * This file is metadata only — labels, hints, and the chips or glyph the
+ * switcher paints.
  */
 
 export const THEMES = [
@@ -43,57 +43,33 @@ export const THEMES = [
     group: 'colour',
     swatch: ['#17110d', '#e5a823', '#fbf5ea'],
   },
-  {
-    id: 'clay',
-    label: 'Clay',
-    hint: 'Terracotta ground, pale gold',
-    scheme: 'dark',
-    group: 'colour',
-    swatch: ['#8b381a', '#f4d58a', '#fbf5ea'],
-  },
-  {
-    id: 'kente',
-    label: 'Kente',
-    hint: 'Bold gold, hard contrast',
-    scheme: 'light',
-    group: 'colour',
-    swatch: ['#e5a823', '#17110d', '#17110d'],
-  },
-  {
-    id: 'index',
-    label: 'Index',
-    hint: 'A dense directory, no images',
-    scheme: 'dark',
-    group: 'layout',
-    swatch: ['#17110d', '#e5a823', '#fbf5ea'],
-  },
-  {
-    id: 'gallery',
-    label: 'Gallery',
-    hint: 'Images first, text as caption',
-    scheme: 'dark',
-    group: 'layout',
-    swatch: ['#17110d', '#e5a823', '#fbf5ea'],
-  },
-  {
-    id: 'zine',
-    label: 'Zine',
-    hint: 'One narrow column, big type',
-    scheme: 'dark',
-    group: 'layout',
-    swatch: ['#17110d', '#e5a823', '#fbf5ea'],
-  },
-  {
-    id: 'console',
-    label: 'Console',
-    hint: 'Four columns, mono, dense',
-    scheme: 'dark',
-    group: 'layout',
-    swatch: ['#17110d', '#e5a823', '#fbf5ea'],
-  },
 ];
 
 export const THEME_IDS = THEMES.map((theme) => theme.id);
+
+// Layouts. `classic` is the arrangement the site was designed around; the
+// others rearrange the same sections. `glyph` names the little diagram the
+// switcher draws for each (see ThemeSwitcher.js).
+export const LAYOUTS = [
+  { id: 'classic', label: 'Classic', hint: 'Sections stacked, cards in rows', glyph: 'classic' },
+  { id: 'bento', label: 'Bento', hint: 'Everything on one grid of tiles', glyph: 'bento' },
+  { id: 'split', label: 'Split screen', hint: 'You on the left, the work scrolls right', glyph: 'split' },
+  { id: 'cinematic', label: 'Cinematic', hint: 'Full-screen chapters, work on a reel', glyph: 'cinematic' },
+  { id: 'editorial', label: 'Editorial', hint: 'Magazine pages, big type, numbered', glyph: 'editorial' },
+];
+
+export const LAYOUT_IDS = LAYOUTS.map((layout) => layout.id);
+
+export const DEFAULT_LAYOUT = 'classic';
+
+export function isLayoutId(value) {
+  return typeof value === 'string' && LAYOUT_IDS.includes(value);
+}
+
+export function layoutById(id) {
+  return LAYOUTS.find((layout) => layout.id === id)
+    || LAYOUTS.find((layout) => layout.id === DEFAULT_LAYOUT);
+}
 
 export const DEFAULT_THEME = 'ember';
 

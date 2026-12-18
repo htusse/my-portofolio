@@ -13,6 +13,7 @@ const setup = () => {
   window.history.replaceState(null, '', '/');
   localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
+  document.documentElement.removeAttribute('data-layout');
   // ThemeSwitcher now reads labels through useContent(), which needs
   // I18nProvider even though every assertion here stays on English.
   return render(<I18nProvider><ThemeProvider><ThemeSwitcher /></ThemeProvider></I18nProvider>);
@@ -30,14 +31,30 @@ describe('ThemeSwitcher', () => {
     expect(menu()).not.toBeInTheDocument();
   });
 
-  test('opens to all ten themes, with the active one checked', () => {
+  test('opens to four colours and five layouts, the active one of each checked', () => {
     setup();
     userEvent.click(trigger());
 
     expect(trigger()).toHaveAttribute('aria-expanded', 'true');
-    expect(options()).toHaveLength(10);
+    expect(options()).toHaveLength(9);
     expect(option(/ember/i)).toHaveAttribute('aria-checked', 'true');
-    expect(option(/clay/i)).toHaveAttribute('aria-checked', 'false');
+    expect(option(/indigo/i)).toHaveAttribute('aria-checked', 'false');
+    expect(option(/classic/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/bento/i)).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test('a colour and a layout can be chosen together', () => {
+    setup();
+    userEvent.click(trigger());
+    userEvent.click(option(/indigo/i));
+    userEvent.click(trigger());
+    userEvent.click(option(/split screen/i));
+
+    expect(document.documentElement).toHaveAttribute('data-theme', 'indigo');
+    expect(document.documentElement).toHaveAttribute('data-layout', 'split');
+    userEvent.click(trigger());
+    expect(option(/indigo/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/split screen/i)).toHaveAttribute('aria-checked', 'true');
   });
 
   test('splits the list into Colour and Layout', () => {
@@ -50,9 +67,9 @@ describe('ThemeSwitcher', () => {
   test('the headings are decoration, not menu items', () => {
     setup();
     userEvent.click(trigger());
-    // Ten radios and nothing else: a heading must not be focusable or
+    // Nine radios and nothing else: a heading must not be focusable or
     // announced as a choice.
-    expect(options()).toHaveLength(10);
+    expect(options()).toHaveLength(9);
     expect(screen.getByText('Colour')).toHaveAttribute('aria-hidden', 'true');
   });
 
@@ -65,10 +82,10 @@ describe('ThemeSwitcher', () => {
     userEvent.click(trigger());
     const items = options();
 
-    // Paper (0) is active; five ArrowDowns lands on Solar (5), the last of the
-    // colour group. One more must reach Index (6), the first layout mode.
-    for (let i = 0; i < 6; i += 1) fireEvent.keyDown(menu(), { key: 'ArrowDown' });
-    expect(items[6]).toHaveFocus();
+    // Savanna (0) is active; three ArrowDowns lands on Ember (3), the last
+    // colour. One more must reach Classic (4), the first layout.
+    for (let i = 0; i < 4; i += 1) fireEvent.keyDown(menu(), { key: 'ArrowDown' });
+    expect(items[4]).toHaveFocus();
   });
 
   test('renders the class name and grouping the scroll-cap CSS depends on', () => {
@@ -95,7 +112,7 @@ describe('ThemeSwitcher', () => {
     setup();
     userEvent.click(trigger());
     expect(option(/savanna/i)).toHaveTextContent('Ink on warm sand');
-    expect(option(/clay/i)).toHaveTextContent('Terracotta ground, pale gold');
+    expect(option(/bento/i)).toHaveTextContent('Everything on one grid of tiles');
   });
 
   test('choosing a theme applies it and closes the popover', () => {
@@ -138,7 +155,7 @@ describe('ThemeSwitcher', () => {
 
     fireEvent.keyDown(menu(), { key: 'ArrowUp' });
     fireEvent.keyDown(menu(), { key: 'ArrowUp' });
-    expect(items[9]).toHaveFocus();
+    expect(items[8]).toHaveFocus();
   });
 
   test('opens with focus on the active row, not always the first', () => {
@@ -146,10 +163,10 @@ describe('ThemeSwitcher', () => {
     // Prove focus follows the active theme, not row 0, by picking a theme
     // that is neither the default nor the first row.
     userEvent.click(trigger());
-    userEvent.click(option(/clay/i));
+    userEvent.click(option(/indigo/i));
     userEvent.click(trigger());
 
-    expect(options()[4]).toHaveFocus();
+    expect(options()[2]).toHaveFocus();
   });
 
   test('names the current theme for screen readers', () => {
@@ -157,7 +174,11 @@ describe('ThemeSwitcher', () => {
     expect(trigger()).toHaveAccessibleName(/ember/i);
 
     userEvent.click(trigger());
-    userEvent.click(option(/kente/i));
-    expect(trigger()).toHaveAccessibleName(/kente/i);
+    userEvent.click(option(/baobab/i));
+    expect(trigger()).toHaveAccessibleName(/baobab/i);
+
+    userEvent.click(trigger());
+    userEvent.click(option(/editorial/i));
+    expect(trigger()).toHaveAccessibleName(/baobab.*editorial/i);
   });
 });

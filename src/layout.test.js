@@ -31,72 +31,29 @@ describe('layout tokens', () => {
   });
 
   test('--rail-w is consumed by both elements it needs to push past a rail', () => {
-    // Console's rail (theme.css) shifts the page right purely by setting
-    // --rail-w: 216px — nothing re-states the padding there. If either
-    // consumer below were ever deleted, Console's page would silently slide
-    // under its own rail with an otherwise-green suite.
+    // A layout that adds a side rail only has to set --rail-w; both of these
+    // consumers then push the page past it.
     expect(readCss('App.css')).toContain('padding-left: var(--rail-w)');
     expect(readCss('components/Footer.css')).toContain('padding-left: var(--rail-w)');
   });
 });
 
 const { colourLiterals } = require('./testUtils/css');
-const { THEME_IDS } = require('./data/themes');
+const { LAYOUT_IDS, DEFAULT_LAYOUT } = require('./data/themes');
 
-// Properties a layout rule may set. Deliberately narrow: theme.css must not
-// become a second component stylesheet. Adding one is a real decision, made in
-// the same commit as the rule that needs it.
-const ALLOWED_PROPERTIES = new Set([
-  'display', 'flex-direction', 'flex-wrap', 'align-items', 'justify-content',
-  'order', 'grid-template-columns', 'grid-column', 'gap',
-  'margin', 'margin-inline', 'margin-top', 'margin-bottom', 'margin-left',
-  'padding', 'padding-block', 'padding-inline', 'padding-left',
-  'max-width', 'width', 'min-width', 'aspect-ratio', 'overflow',
-  'text-align', 'font-family', 'font-size', 'font-weight',
-  'letter-spacing', 'line-height', 'text-transform',
-  'border', 'border-top', 'border-bottom', 'border-radius',
-  'background-image', 'background-size',
-  'align-self', 'justify-self', 'row-gap',
-  'position', 'inset', 'top', 'right', 'bottom', 'left', 'height', 'min-height',
-  'border-right', 'border-left', 'flex', 'writing-mode',
-  // Deliberate: a typographic layout property, not a colour or font choice —
-  // needed to stop a name wrapping inside a mode's narrowed header.
-  'white-space',
-]);
-
-// Every rule in theme.css, as { selector, declarations: [[prop, value]] }.
-const rules = (() => {
-  const css = readCss('theme.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  const out = [];
+// Every rule in layouts.css, with any @media wrapper stripped: the innermost
+// `selector { declarations }` pairs are what can actually restyle the page.
+const layoutsCss = readCss('layouts.css');
+const layoutRules = [];
+{
+  const clean = layoutsCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const re = /([^{}]+)\{([^{}]*)\}/g;
-  let m;
-  while ((m = re.exec(css)) !== null) {
-    const declarations = m[2]
-      .split(';')
-      .map((d) => d.trim())
-      .filter(Boolean)
-      .map((d) => {
-        const i = d.indexOf(':');
-        return [d.slice(0, i).trim(), d.slice(i + 1).trim()];
-      });
-    out.push({ selector: m[1].trim().replace(/\s+/g, ' '), declarations });
+  let match;
+  while ((match = re.exec(clean)) !== null) {
+    layoutRules.push({ selector: match[1].trim().replace(/\s+/g, ' '), body: match[2] });
   }
-  return out;
-})();
+}
 
-const isTokenBlock = (r) =>
-  THEME_IDS.some((id) => r.selector === `:root[data-theme="${id}"]`);
-const layoutRules = rules.filter((r) => !isTokenBlock(r));
-
-// A rule's selector can be a comma-separated list, and every comma group
-// gets the same declarations — so each one has to clear the scoping checks
-// on its own; checking only the first would let `:root[data-theme="x"] .a,
-// .bogus` or `:root[data-theme="x"] .a, :root[data-theme="fake"] .b` slip
-// through untouched. Split on top-level commas only (depth-tracked), so a
-// comma inside a functional pseudo-class like :is(a, b) or :not(.x, .y)
-// stays part of one selector instead of being cut in half. Nothing in
-// theme.css uses those today, but a naive `split(',')` would silently
-// mis-parse the day something does.
 const splitSelectorParts = (selector) => {
   const parts = [];
   let depth = 0;
@@ -115,78 +72,41 @@ const splitSelectorParts = (selector) => {
   return parts;
 };
 
-// Every comma-separated selector part in every layout rule, paired with the
-// full rule it came from so a failure can report both.
-const layoutRuleParts = layoutRules.flatMap((r) =>
-  splitSelectorParts(r.selector).map((part) => ({ rule: r.selector, part }))
+const parts = layoutRules.flatMap((rule) =>
+  splitSelectorParts(rule.selector).map((part) => ({ rule: rule.selector, part }))
 );
 
-describe('layout rules in theme.css', () => {
-  test('every one is scoped to a single theme', () => {
-    const unscoped = layoutRuleParts
-      .filter(({ part }) => !/^:root\[data-theme="[a-z]+"\]\s+\S/.test(part))
-      .map(({ rule, part }) => `${part}  (in "${rule}")`);
+describe('layouts.css', () => {
+  test('is loaded by the app, after the component sheets', () => {
+    const app = require('fs').readFileSync(require('path').resolve(__dirname, 'App.js'), 'utf8');
+    const at = app.indexOf("import './layouts.css'");
+    expect(at).toBeGreaterThan(-1);
+    expect(at).toBeGreaterThan(app.lastIndexOf("from './components/"));
+  });
+
+  test('has rules', () => {
+    expect(layoutRules.length).toBeGreaterThan(40);
+  });
+
+  test('every selector is scoped to exactly one layout', () => {
+    const unscoped = parts
+      .filter(({ part }) => !/^:root\[data-layout="[a-z]+"\]/.test(part))
+      .map(({ part }) => part);
     expect(unscoped).toEqual([]);
   });
 
-  test('every one names a real theme', () => {
-    const unknown = layoutRuleParts
-      .map(({ rule, part }) => ({
-        rule,
-        part,
-        id: /^:root\[data-theme="([a-z]+)"\]/.exec(part)?.[1],
-      }))
-      .filter(({ id }) => id && !THEME_IDS.includes(id))
-      .map(({ rule, part }) => `${part}  (in "${rule}")`);
-    expect(unknown).toEqual([]);
+  test('every scope names a real layout, and never Classic', () => {
+    const named = new Set(parts.map(({ part }) => /data-layout="([a-z]+)"/.exec(part)[1]));
+    named.forEach((id) => expect(LAYOUT_IDS).toContain(id));
+    expect(named.has(DEFAULT_LAYOUT)).toBe(false);
+    LAYOUT_IDS.filter((id) => id !== DEFAULT_LAYOUT).forEach((id) => expect(named.has(id)).toBe(true));
   });
 
-  test('every one sets only allowlisted properties', () => {
-    const offenders = layoutRules.flatMap((r) =>
-      r.declarations
-        .filter(([prop]) => !prop.startsWith('--') && !ALLOWED_PROPERTIES.has(prop))
-        .map(([prop]) => `${r.selector} { ${prop} }`));
-    expect(offenders).toEqual([]);
+  test('paints only with theme tokens, so every layout works in every colour', () => {
+    expect(colourLiterals(layoutsCss)).toEqual([]);
   });
 
-  test('none of them hardcodes a colour', () => {
-    // Colour is the token layer's job. A layout rule may reference var(--rule),
-    // never a literal.
-    const offenders = layoutRules.flatMap((r) =>
-      r.declarations
-        .filter(([, value]) => colourLiterals(value).length > 0)
-        .map(([prop, value]) => `${r.selector} { ${prop}: ${value} }`));
-    expect(offenders).toEqual([]);
-  });
-
-  test('header rearrangement is confined to desktop widths', () => {
-    // Below 721px the header becomes a hamburger + slide-in drawer. Rearranging
-    // it there breaks the drawer, so every rule touching header internals must
-    // sit inside a min-width media query.
-    const css = readCss('theme.css').replace(/\/\*[\s\S]*?\*\//g, '');
-    const HEADER_TARGETS = /\.header-content|\.navigation|\.wordmark|\.contact-info|\.main-header/;
-
-    // Split the file into top-level chunks and remember which are inside @media.
-    const desktopGuarded = [];
-    const bare = [];
-    let depth = 0;
-    let inMedia = false;
-    let buf = '';
-    for (const line of css.split('\n')) {
-      if (/@media[^{]*min-width/.test(line)) inMedia = true;
-      buf += line + '\n';
-      depth += (line.match(/\{/g) || []).length;
-      depth -= (line.match(/\}/g) || []).length;
-      if (depth === 0 && buf.trim()) {
-        (inMedia ? desktopGuarded : bare).push(buf.trim());
-        buf = '';
-        inMedia = false;
-      }
-    }
-
-    const offenders = bare
-      .filter((chunk) => /:root\[data-theme=/.test(chunk) && HEADER_TARGETS.test(chunk))
-      .map((chunk) => chunk.split('\n')[0]);
-    expect(offenders).toEqual([]);
+  test('never touches the colour attribute', () => {
+    expect(layoutsCss).not.toMatch(/data-theme=/);
   });
 });

@@ -384,3 +384,273 @@ button.arch-node:focus-visible {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Project view additions: lanes, figures, inspector, and the phone lanes.
+   Every layer wears its own hue (--layer-tone / --layer-tint, set inline),
+   so the eye can follow a row and the wires that leave it.
+   ========================================================================== */
+
+.arch-lane-band {
+  fill: color-mix(in srgb, var(--layer-tone) 9%, transparent);
+  stroke: color-mix(in srgb, var(--layer-tone) 22%, transparent);
+  stroke-width: 1;
+}
+
+.arch-layer {
+  color: var(--layer-tone);
+  font-weight: 600;
+}
+
+.arch-node {
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-color: color-mix(in srgb, var(--layer-tone) 55%, var(--rule-strong));
+  border-top: 3px solid var(--layer-tone);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.arch-node.is-external {
+  border-top-style: dashed;
+  border-top-width: 1px;
+  color: var(--ink-2);
+}
+
+.arch-wire {
+  stroke: color-mix(in srgb, var(--layer-tone) 70%, var(--rule-strong));
+  stroke-width: 1.25;
+}
+
+.arch-head {
+  fill: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* --- Figures ------------------------------------------------------------ */
+.arch-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  min-width: min(100%, 360px);
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.arch-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.arch-stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* --- Inspector ------------------------------------------------------------ */
+.arch-inspector {
+  width: 100%;
+  min-width: min(100%, 360px);
+  min-height: 4.75rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: var(--rule-w) solid var(--rule);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.arch-inspector-hint {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+}
+
+.arch-inspector-kicker {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--layer-tone);
+}
+
+.arch-inspector-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.arch-inspector-flows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+}
+
+.arch-inspector-flows > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: var(--t-sm);
+}
+
+.arch-inspector-flows dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 0.15em;
+}
+
+.arch-inspector-flows dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.arch-legend {
+  margin-top: 0.75rem;
+}
+
+/* --- Phone lanes -------------------------------------------------------- */
+.arch.is-compact {
+  width: 100%;
+}
+
+.arch-lanes {
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--layer-tone) 30%, var(--rule));
+  border-left: 4px solid var(--layer-tone);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--layer-tone) 8%, var(--card));
+}
+
+.arch-lane-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.arch-lane-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.arch-chip {
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  border: var(--rule-w) solid color-mix(in srgb, var(--layer-tone) 50%, var(--rule-strong));
+  border-radius: 999px;
+  background: var(--card);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.arch-chip.is-external {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+
+.arch-chip.is-engaged {
+  border-color: var(--layer-tone);
+  box-shadow: inset 0 0 0 1px var(--layer-tone);
+}
+
+.arch-chip.is-lit {
+  border-color: var(--layer-tone);
+}
+
+.arch-chip.is-dimmed {
+  opacity: 0.4;
+}
+
+.arch-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.arch-lane-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0 0.3rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--ink-3);
+}
+
+.arch-lane-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--layer-tone);
+}
+
+.arch.is-compact .arch-summary,
+.arch.is-compact .arch-inspector {
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  .arch-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arch-inspector-flows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+/* The selected part: a solid box with a full ring in its layer's hue, so it
+   stays the clearest thing on the drawing rather than fading into its lane. */
+.arch-node.is-engaged,
+.arch-node.is-engaged:hover {
+  border: 2px solid var(--layer-tone);
+  background: color-mix(in srgb, var(--layer-tone) 16%, var(--card));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--layer-tone) 22%, transparent);
+  color: var(--ink);
+  animation: none;
+}
+
+/* Tall enough for a part with both directions filled in, so choosing one
+   never pushes the drawing around. */
+@media (min-width: 780.02px) {
+  .arch-inspector {
+    min-height: 9.75rem;
+  }
+}

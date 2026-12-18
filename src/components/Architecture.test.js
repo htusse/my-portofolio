@@ -1,6 +1,12 @@
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import Architecture, { describeArchitecture, clampScale, fitScale } from './Architecture';
+import Architecture, {
+  describeArchitecture,
+  clampScale,
+  fitScale,
+  architectureStats,
+  connectionsOf,
+} from './Architecture';
 import { architectureLayout } from '../architectureLayout';
 import { translate } from '../i18n/translate';
 import { I18nProvider } from '../i18n';
@@ -367,5 +373,50 @@ describe('scale-to-fit rendering', () => {
     // overflowing and in need of the scrolling the wrapper's real size buys.
     expect(width * 0.6).toBeGreaterThan(10);
     expect(height * 0.6).toBeGreaterThan(10);
+  });
+});
+
+describe('project view additions', () => {
+  test('architectureStats counts layers, parts, links and third parties', () => {
+    expect(architectureStats(RECORD)).toEqual({ layers: 2, parts: 3, links: 2, external: 1 });
+  });
+
+  test('connectionsOf splits a part\'s edges by direction', () => {
+    const { edges } = architectureLayout(RECORD);
+    const app = connectionsOf('app', edges);
+    expect(app.incoming).toHaveLength(0);
+    expect(app.outgoing.map((edge) => edge.to)).toEqual(['db', 'pay']);
+    expect(connectionsOf('pay', edges).incoming.map((edge) => edge.from)).toEqual(['app']);
+  });
+
+  test('the figures strip shows the counts', () => {
+    const { container } = renderArch(<Architecture architecture={RECORD} />);
+    const values = [...container.querySelectorAll('.arch-stat-value')].map((el) => el.textContent);
+    expect(values).toEqual(['2', '3', '2', '1']);
+  });
+
+  test('the inspector starts with a hint and fills in for a pinned part', async () => {
+    const { container } = renderArch(<Architecture architecture={RECORD} />);
+    const inspector = container.querySelector('.arch-inspector');
+    expect(inspector).toHaveTextContent(/hover or click a part/i);
+
+    await userEvent.click(container.querySelector('[data-node="app"]'));
+    expect(inspector).toHaveTextContent('Web App');
+    expect(inspector).toHaveTextContent(/sends to/i);
+    expect(inspector).toHaveTextContent('Stripe (checkout)');
+    expect(inspector).not.toHaveTextContent(/receives from/i);
+  });
+
+  test('compact mode draws lanes instead of the scaled drawing', async () => {
+    const { container } = renderArch(<Architecture architecture={RECORD} compact />);
+    expect(container.querySelector('.arch-scale-box')).toBeNull();
+    expect(container.querySelectorAll('.arch-lane')).toHaveLength(2);
+    expect(container.querySelector('.arch-lane-via')).toHaveTextContent('checkout');
+
+    const chip = container.querySelector('.arch-chip[data-node="db"]');
+    await userEvent.click(chip);
+    expect(chip).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('.arch-chip[data-node="pay"]')).toHaveClass('is-dimmed');
+    expect(container.querySelector('.arch-inspector')).toHaveTextContent(/receives from/i);
   });
 });

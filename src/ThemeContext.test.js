@@ -1,13 +1,23 @@
 import { render, screen, act } from '@testing-library/react';
-import { ThemeProvider, useTheme, resolveTheme, STORAGE_KEY } from './ThemeContext';
+import {
+  ThemeProvider,
+  useTheme,
+  resolveTheme,
+  resolveLayout,
+  STORAGE_KEY,
+  LAYOUT_STORAGE_KEY,
+} from './ThemeContext';
 import { THEME_IDS, DEFAULT_THEME } from './data/themes';
 
 function Probe() {
-  const { theme, setTheme, cycleTheme } = useTheme();
+  const { theme, setTheme, cycleTheme, layout, setLayout } = useTheme();
   return (
     <div>
       <span data-testid="theme">{theme}</span>
-      <button onClick={() => setTheme('kente')}>kente</button>
+      <span data-testid="layout">{layout}</span>
+      <button onClick={() => setTheme('savanna')}>savanna</button>
+      <button onClick={() => setLayout('bento')}>bento</button>
+      <button onClick={() => setLayout('classic')}>classic</button>
       <button onClick={cycleTheme}>cycle</button>
     </div>
   );
@@ -18,16 +28,17 @@ const renderWith = ({ search = '', stored = null } = {}) => {
   localStorage.clear();
   if (stored) localStorage.setItem(STORAGE_KEY, stored);
   document.documentElement.removeAttribute('data-theme');
+  document.documentElement.removeAttribute('data-layout');
   return render(<ThemeProvider><Probe /></ThemeProvider>);
 };
 
 describe('resolveTheme', () => {
   test('prefers the URL param', () => {
-    expect(resolveTheme({ search: '?theme=clay', stored: 'kente' })).toBe('clay');
+    expect(resolveTheme({ search: '?theme=indigo', stored: 'savanna' })).toBe('indigo');
   });
 
   test('falls back to storage', () => {
-    expect(resolveTheme({ search: '', stored: 'kente' })).toBe('kente');
+    expect(resolveTheme({ search: '', stored: 'savanna' })).toBe('savanna');
   });
 
   test('falls back to ember — the OS preference is never consulted', () => {
@@ -38,6 +49,20 @@ describe('resolveTheme', () => {
     expect(resolveTheme({ search: '?theme=dracula', stored: null })).toBe('ember');
     expect(resolveTheme({ search: '?theme=dracula', stored: 'baobab' })).toBe('baobab');
     expect(resolveTheme({ search: '', stored: 'nonsense' })).toBe('ember');
+    // Removed colours fall back too, so an old saved choice cannot wedge it.
+    expect(resolveTheme({ search: '?theme=clay', stored: 'kente' })).toBe('ember');
+  });
+});
+
+describe('resolveLayout', () => {
+  test('URL first, then storage, then Classic', () => {
+    expect(resolveLayout({ search: '?layout=split', stored: 'bento' })).toBe('split');
+    expect(resolveLayout({ search: '', stored: 'bento' })).toBe('bento');
+    expect(resolveLayout({ search: '', stored: null })).toBe('classic');
+  });
+
+  test('old layout themes and unknown values fall back to Classic', () => {
+    expect(resolveLayout({ search: '?layout=zine', stored: 'console' })).toBe('classic');
   });
 });
 
@@ -48,13 +73,13 @@ describe('ThemeProvider', () => {
   });
 
   test('stamps data-theme and color-scheme on <html>', () => {
-    renderWith({ stored: 'clay' });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
+    renderWith({ stored: 'indigo' });
+    expect(document.documentElement).toHaveAttribute('data-theme', 'indigo');
     expect(document.documentElement.style.colorScheme).toBe('dark');
   });
 
   test('a light theme declares a light color-scheme', () => {
-    renderWith({ stored: 'kente' });
+    renderWith({ stored: 'savanna' });
     expect(document.documentElement.style.colorScheme).toBe('light');
   });
 
@@ -62,11 +87,11 @@ describe('ThemeProvider', () => {
     renderWith();
     const before = window.history.length;
 
-    act(() => { screen.getByText('kente').click(); });
+    act(() => { screen.getByText('savanna').click(); });
 
-    expect(screen.getByTestId('theme')).toHaveTextContent('kente');
-    expect(localStorage.getItem(STORAGE_KEY)).toBe('kente');
-    expect(window.location.search).toBe('?theme=kente');
+    expect(screen.getByTestId('theme')).toHaveTextContent('savanna');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('savanna');
+    expect(window.location.search).toBe('?theme=savanna');
     expect(window.history.length).toBe(before);
   });
 
@@ -85,9 +110,28 @@ describe('ThemeProvider', () => {
 
   test('preserves other query params', () => {
     renderWith({ search: '?category=mobile' });
-    act(() => { screen.getByText('kente').click(); });
+    act(() => { screen.getByText('savanna').click(); });
     expect(window.location.search).toContain('category=mobile');
-    expect(window.location.search).toContain('theme=kente');
+    expect(window.location.search).toContain('theme=savanna');
+  });
+
+  test('colour and layout are independent and both persist', () => {
+    renderWith({ stored: 'indigo' });
+    expect(document.documentElement).toHaveAttribute('data-layout', 'classic');
+
+    act(() => { screen.getByText('bento').click(); });
+    expect(screen.getByTestId('layout')).toHaveTextContent('bento');
+    expect(screen.getByTestId('theme')).toHaveTextContent('indigo');
+    expect(document.documentElement).toHaveAttribute('data-layout', 'bento');
+    expect(localStorage.getItem(LAYOUT_STORAGE_KEY)).toBe('bento');
+    expect(window.location.search).toContain('layout=bento');
+    expect(window.location.search).toContain('theme=indigo');
+
+    act(() => { screen.getByText('savanna').click(); });
+    expect(screen.getByTestId('layout')).toHaveTextContent('bento');
+
+    act(() => { screen.getByText('classic').click(); });
+    expect(window.location.search).not.toContain('layout=');
   });
 
   test('updates the meta theme-color so mobile chrome matches', () => {
@@ -112,8 +156,8 @@ describe('ThemeProvider', () => {
     document.documentElement.removeAttribute('data-theme');
     expect(() => render(<ThemeProvider><Probe /></ThemeProvider>)).not.toThrow();
     expect(screen.getByTestId('theme')).toHaveTextContent('ember');
-    act(() => { screen.getByText('kente').click(); });
-    expect(screen.getByTestId('theme')).toHaveTextContent('kente');
+    act(() => { screen.getByText('savanna').click(); });
+    expect(screen.getByTestId('theme')).toHaveTextContent('savanna');
 
     getItem.mockRestore();
     setItem.mockRestore();

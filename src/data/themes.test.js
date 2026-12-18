@@ -5,33 +5,23 @@ import {
   isThemeId,
   themeById,
   nextThemeId,
+  LAYOUTS,
+  LAYOUT_IDS,
+  DEFAULT_LAYOUT,
+  isLayoutId,
+  layoutById,
 } from './themes';
 
-describe('theme descriptors', () => {
-  test('there are ten, in cycle order; the default is one of them', () => {
-    expect(THEME_IDS).toEqual([
-      'savanna', 'baobab', 'indigo', 'ember', 'clay', 'kente',
-      'index', 'gallery', 'zine', 'console',
-    ]);
+describe('colour descriptors', () => {
+  test('there are four, in cycle order; the default is one of them', () => {
+    expect(THEME_IDS).toEqual(['savanna', 'baobab', 'indigo', 'ember']);
     expect(DEFAULT_THEME).toBe('ember');
-    expect(THEMES).toHaveLength(10);
+    expect(THEMES).toHaveLength(4);
   });
 
-  test('every theme belongs to a group, and both groups are used', () => {
+  test('every colour is fully described', () => {
     THEMES.forEach((theme) => {
-      expect(['colour', 'layout']).toContain(theme.group);
-    });
-    const colour = THEMES.filter((t) => t.group === 'colour');
-    const layout = THEMES.filter((t) => t.group === 'layout');
-    expect(colour).toHaveLength(6);
-    expect(layout).toHaveLength(4);
-    // The six original modes share one arrangement; the four new ones are the
-    // whole point of the second group.
-    expect(layout.map((t) => t.id)).toEqual(['index', 'gallery', 'zine', 'console']);
-  });
-
-  test('every theme is fully described', () => {
-    THEMES.forEach((theme) => {
+      expect(theme.group).toBe('colour');
       expect(typeof theme.label).toBe('string');
       expect(theme.label.length).toBeGreaterThan(0);
       expect(typeof theme.hint).toBe('string');
@@ -43,37 +33,57 @@ describe('theme descriptors', () => {
     });
   });
 
-  // Layouts all wear Ember's palette, so they share a swatch; they sit under
-  // their own heading in the menu and are told apart by label and hint.
-  test('labels are unique, and colour-theme swatches never look alike', () => {
-    expect(new Set(THEMES.map((t) => t.label)).size).toBe(10);
-    const colours = THEMES.filter((t) => t.group === 'colour');
-    expect(new Set(colours.map((t) => t.swatch[0])).size).toBe(colours.length);
-    expect(new Set(THEMES.map((t) => t.hint)).size).toBe(10);
+  test('labels, hints and swatches are unique, so two rows never look alike', () => {
+    expect(new Set(THEMES.map((t) => t.label)).size).toBe(THEMES.length);
+    expect(new Set(THEMES.map((t) => t.hint)).size).toBe(THEMES.length);
+    expect(new Set(THEMES.map((t) => t.swatch[0])).size).toBe(THEMES.length);
   });
 
-  test('isThemeId rejects anything that is not one of the ten', () => {
-    expect(isThemeId('clay')).toBe(true);
-    expect(isThemeId('Terminal')).toBe(false);
-    expect(isThemeId('dracula')).toBe(false);
-    expect(isThemeId(null)).toBe(false);
-    expect(isThemeId(undefined)).toBe(false);
-    expect(isThemeId('')).toBe(false);
+  test('isThemeId accepts only the four colours', () => {
+    expect(isThemeId('indigo')).toBe(true);
+    ['clay', 'kente', 'index', 'console', 'Terminal', null, undefined, ''].forEach((value) =>
+      expect(isThemeId(value)).toBe(false)
+    );
   });
 
   test('themeById falls back to the default rather than returning undefined', () => {
-    expect(themeById('kente').id).toBe('kente');
-    expect(themeById('nonsense').id).toBe(DEFAULT_THEME);
+    expect(themeById('baobab').id).toBe('baobab');
+    expect(themeById('clay').id).toBe(DEFAULT_THEME);
   });
 
   test('nextThemeId cycles and wraps', () => {
     expect(nextThemeId('savanna')).toBe('baobab');
-    expect(nextThemeId('console')).toBe('savanna');
+    expect(nextThemeId('ember')).toBe('savanna');
   });
 
   test('nextThemeId lands on the default when the current id is unknown', () => {
     // A stale ?theme= value must not wedge the shortcut.
     expect(nextThemeId('nonsense')).toBe(DEFAULT_THEME);
     expect(nextThemeId(undefined)).toBe(DEFAULT_THEME);
+  });
+});
+
+describe('layout descriptors', () => {
+  test('five layouts; Classic is the default', () => {
+    expect(LAYOUT_IDS).toEqual(['classic', 'bento', 'split', 'cinematic', 'editorial']);
+    expect(DEFAULT_LAYOUT).toBe('classic');
+  });
+
+  test('every layout has a label, a hint and a glyph', () => {
+    LAYOUTS.forEach((layout) => {
+      expect(layout.label.length).toBeGreaterThan(0);
+      expect(layout.hint.length).toBeGreaterThan(0);
+      expect(typeof layout.glyph).toBe('string');
+    });
+  });
+
+  test('layout and colour ids never collide, so the URL can carry both', () => {
+    LAYOUT_IDS.forEach((id) => expect(isThemeId(id)).toBe(false));
+    THEME_IDS.forEach((id) => expect(isLayoutId(id)).toBe(false));
+  });
+
+  test('layoutById falls back to Classic', () => {
+    expect(layoutById('bento').id).toBe('bento');
+    expect(layoutById('zine').id).toBe('classic');
   });
 });

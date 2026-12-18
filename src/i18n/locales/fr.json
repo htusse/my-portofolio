@@ -113,6 +113,14 @@
     "skills.count": "{count} technologies",
     "skills.lede": "Les outils que j’utilise au quotidien, regroupés selon leur place dans la stack. Les années représentent le temps passé à les utiliser en production — choisissez-en un pour voir les projets sur lesquels il a servi.",
     "a11y.showProjectsWith": "Afficher les projets construits avec {skill}",
+    "arch.stat.layers": "Couches",
+    "arch.stat.parts": "Éléments",
+    "arch.stat.links": "Liens",
+    "arch.stat.external": "Tiers",
+    "arch.from": "Reçoit de",
+    "arch.to": "Envoie à",
+    "arch.hint": "Survolez ou cliquez un élément pour suivre ses échanges.",
+    "arch.hintTap": "Touchez un élément pour suivre ses échanges.",
     "arch.legend": "Pointillés — service tiers",
     "arch.external": "{label} (tiers)",
     "arch.caption": "Diagramme d’architecture. {layers}. Connexions : {edges}.",
@@ -152,6 +160,7 @@
     "theme.appearance": "Apparence",
     "theme.colour": "Couleur",
     "theme.layout": "Disposition",
+    "a11y.layout": "Disposition : {label}",
     "a11y.theme": "Thème : {label}",
     "language.label": "Langue",
     "a11y.language": "Langue : {label}",
@@ -203,7 +212,17 @@
     "detail.next": "Suivant",
     "category.automation": "Automatisation",
     "projects.kind.automation": "Automatisation",
-    "a11y.skip": "Aller au contenu"
+    "a11y.skip": "Aller au contenu",
+    "layout.classic.label": "Classique",
+    "layout.classic.hint": "Sections empilées, cartes en rangées",
+    "layout.bento.label": "Bento",
+    "layout.bento.hint": "Tout sur une seule grille de tuiles",
+    "layout.split.label": "Écran partagé",
+    "layout.split.hint": "Vous à gauche, le travail défile à droite",
+    "layout.cinematic.label": "Cinéma",
+    "layout.cinematic.hint": "Chapitres plein écran, travaux en bobine",
+    "layout.editorial.label": "Éditorial",
+    "layout.editorial.hint": "Pages de magazine, grands titres, numérotées"
   },
   "projects": {
     "secret-sale": {
@@ -570,30 +589,6 @@
     "ember": {
       "label": "Braise",
       "hint": "Terre de nuit, lumière ocre"
-    },
-    "clay": {
-      "label": "Argile",
-      "hint": "Fond terracotta, or pâle"
-    },
-    "kente": {
-      "label": "Kente",
-      "hint": "Or vif, contraste franc"
-    },
-    "index": {
-      "label": "Index",
-      "hint": "Un répertoire dense, sans images"
-    },
-    "gallery": {
-      "label": "Galerie",
-      "hint": "Images d’abord, texte en légende"
-    },
-    "zine": {
-      "label": "Zine",
-      "hint": "Une colonne étroite, grands caractères"
-    },
-    "console": {
-      "label": "Console",
-      "hint": "Quatre colonnes, mono, dense"
     }
   },
   "designs": {

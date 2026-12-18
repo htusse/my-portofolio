@@ -198,3 +198,40 @@ describe('pre-paint language script behaviour', () => {
     expect(attrs.dir).toBe(dirFor(expected));
   });
 });
+
+describe('pre-paint layout script', () => {
+  const { LAYOUT_IDS, DEFAULT_LAYOUT } = require('./data/themes');
+  const { LAYOUT_STORAGE_KEY, resolveLayout } = require('./ThemeContext');
+
+  const run = ({ search = '', stored = null } = {}) => {
+    const attrs = {};
+    const sandbox = {
+      window: { location: { search } },
+      document: { documentElement: { style: {}, setAttribute: (n, v) => { attrs[n] = v; } } },
+      navigator: { languages: [], language: '' },
+      localStorage: { getItem: (key) => (key === LAYOUT_STORAGE_KEY ? stored : null) },
+      URLSearchParams,
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(prepaintScriptBody, sandbox);
+    return attrs;
+  };
+
+  test('knows exactly the layout ids', () => {
+    const match = /var layouts = \[([^\]]*)\]/.exec(head);
+    expect(match).not.toBeNull();
+    const ids = match[1].split(',').map((e) => e.trim().replace(/['"]/g, '')).filter(Boolean);
+    expect(ids).toEqual(LAYOUT_IDS);
+    expect(head).toContain(`'${DEFAULT_LAYOUT}'`);
+  });
+
+  test.each([
+    ['?layout=bento', null],
+    ['', 'split'],
+    ['?layout=zine', 'cinematic'],
+    ['', 'console'],
+    ['', null],
+  ])('agrees with resolveLayout() for search %p, stored %p', (search, stored) => {
+    expect(run({ search, stored })['data-layout']).toBe(resolveLayout({ search, stored }));
+  });
+});

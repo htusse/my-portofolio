@@ -6,20 +6,31 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { THEMES, DEFAULT_THEME, isThemeId, themeById, nextThemeId } from './data/themes';
+import {
+  THEMES,
+  DEFAULT_THEME,
+  isThemeId,
+  themeById,
+  nextThemeId,
+  LAYOUTS,
+  DEFAULT_LAYOUT,
+  isLayoutId,
+} from './data/themes';
 import { readStored, writeStored } from './storage';
 
 /**
- * Which of the ten visual modes is showing.
+ * Which colour and which layout are showing — two independent choices.
  *
  * Kept apart from SiteContext on purpose: that one owns filtering, this one owns
- * appearance, and they never talk to each other. The choice round-trips through
- * the URL the same way filters do, so `?theme=clay` is a link you can send.
+ * appearance, and they never talk to each other. Both round-trip through the
+ * URL the same way filters do, so `?theme=indigo&layout=bento` is a link you
+ * can send.
  */
 
 const ThemeContext = createContext(null);
 
 export const STORAGE_KEY = 'ht-theme';
+export const LAYOUT_STORAGE_KEY = 'ht-layout';
 
 export const useTheme = () => {
   const value = useContext(ThemeContext);
@@ -40,6 +51,26 @@ export function resolveTheme({ search = '', stored = null } = {}) {
   if (isThemeId(fromUrl)) return fromUrl;
   if (isThemeId(stored)) return stored;
   return DEFAULT_THEME;
+}
+
+export function resolveLayout({ search = '', stored = null } = {}) {
+  const fromUrl = new URLSearchParams(search).get('layout');
+  if (isLayoutId(fromUrl)) return fromUrl;
+  if (isLayoutId(stored)) return stored;
+  return DEFAULT_LAYOUT;
+}
+
+// Writes both choices to the URL, leaving out whichever is at its default.
+function syncUrl(name, value, fallback) {
+  const params = new URLSearchParams(window.location.search);
+  if (value === fallback) params.delete(name);
+  else params.set(name, value);
+  const search = params.toString();
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`
+  );
 }
 
 export function ThemeProvider({ children }) {
@@ -66,17 +97,25 @@ export function ThemeProvider({ children }) {
 
     // replaceState, not pushState: switching themes is not navigation, and
     // stacking history entries would make the back button feel broken.
-    const params = new URLSearchParams(window.location.search);
-    if (theme === DEFAULT_THEME) params.delete('theme');
-    else params.set('theme', theme);
-
-    const search = params.toString();
-    window.history.replaceState(
-      null,
-      '',
-      `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`
-    );
+    syncUrl('theme', theme, DEFAULT_THEME);
   }, [theme]);
+
+  const [layout, setLayoutState] = useState(() =>
+    resolveLayout({
+      search: typeof window === 'undefined' ? '' : window.location.search,
+      stored: readStored(LAYOUT_STORAGE_KEY),
+    })
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-layout', layout);
+    writeStored(LAYOUT_STORAGE_KEY, layout);
+    syncUrl('layout', layout, DEFAULT_LAYOUT);
+  }, [layout]);
+
+  const setLayout = useCallback((id) => {
+    if (isLayoutId(id)) setLayoutState(id);
+  }, []);
 
   const setTheme = useCallback((id) => {
     if (isThemeId(id)) setThemeState(id);
@@ -87,8 +126,8 @@ export function ThemeProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ theme, setTheme, cycleTheme, themes: THEMES }),
-    [theme, setTheme, cycleTheme]
+    () => ({ theme, setTheme, cycleTheme, themes: THEMES, layout, setLayout, layouts: LAYOUTS }),
+    [theme, setTheme, cycleTheme, layout, setLayout]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -746,10 +746,3 @@
     padding-block: 12px;
   }
 }
-
-/* Clay's card is already close to the limit for its gold labels, so its
-   highlighted row darkens toward the page instead of lightening. */
-:root[data-theme="clay"] .index-row.is-active,
-:root[data-theme="clay"] .index-row:hover {
-  background: color-mix(in srgb, var(--paper) 50%, transparent);
-}

@@ -25,6 +25,8 @@ import {
   FaArrowDown,
   FaSearch,
 } from 'react-icons/fa';
+// Last, so a chosen layout restyles every component sheet above it.
+import './layouts.css';
 
 const NAV_ITEMS = [
   { id: 'home', key: 'nav.home' },

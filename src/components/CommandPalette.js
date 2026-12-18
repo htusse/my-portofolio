@@ -73,7 +73,7 @@ const fuzzyScore = (haystack, needle) => {
 
 const CommandPalette = ({ open, onClose }) => {
   const { openProject, filterByTech, clearFilters } = useSite();
-  const { setTheme } = useTheme();
+  const { setTheme, setLayout, layouts } = useTheme();
   const { languages, setLanguage } = useI18n();
   const t = useT();
   // Projects, workflows and themes come from useContent() rather than the raw
@@ -261,6 +261,18 @@ const CommandPalette = ({ open, onClose }) => {
       run: () => setTheme(theme.id),
     }));
 
+    // Layouts get the same treatment, and change only the arrangement, so a
+    // colour picked earlier stays.
+    const layoutItems = layouts.map((layout) => ({
+      id: `layout-${layout.id}`,
+      group: "appearance",
+      label: t("a11y.layout", { label: t(`layout.${layout.id}.label`) }),
+      hint: t(`layout.${layout.id}.hint`),
+      keywords: `layout arrangement ${layout.id} ${layout.label}`,
+      icon: <FaLayerGroup />,
+      run: () => setLayout(layout.id),
+    }));
+
     // One command per language, same "only on a query" treatment as themes.
     // Searchable on native name, English name and code, so "fr", "French"
     // and "Français" all find the same row.
@@ -281,6 +293,7 @@ const CommandPalette = ({ open, onClose }) => {
       ...workflowItems,
       ...techItems,
       ...themeItems,
+      ...layoutItems,
       ...languageItems,
       ...actions,
     ];
@@ -290,6 +303,8 @@ const CommandPalette = ({ open, onClose }) => {
     clearFilters,
     copyEmail,
     setTheme,
+    setLayout,
+    layouts,
     themes,
     languages,
     setLanguage,

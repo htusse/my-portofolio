@@ -1,0 +1,651 @@
+/* ==========================================================================
+   Layouts
+
+   Chosen independently of colour, through data-layout on <html>. Classic is
+   the base stylesheet and has no rules here. Every rule below is scoped to
+   one layout and paints only with theme tokens, so each layout works in all
+   four colours, and the markup stays the same for all of them.
+
+   Bento ...... every section is a rounded tile on one grid
+   Split ...... the intro stays pinned on the left, the work scrolls right
+   Cinematic .. full-screen chapters, big titles, the work on side reels
+   Editorial .. a magazine: serif titles, numbered sections, ruled columns
+   ========================================================================== */
+
+/* ==========================================================================
+   Bento
+   ========================================================================== */
+
+:root[data-layout="bento"] {
+  --container-w: 1320px;
+  --section-y: 0.5rem;
+  --grid-gap: clamp(0.75rem, 1.3vw, 1rem);
+  --bento-r: 22px;
+  --bento-pad: clamp(1.25rem, 3vw, 2.5rem);
+  --radius-lg: 16px;
+  --hero-cols: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+/* Hero: the intro and the recent-work card become two tiles. */
+:root[data-layout="bento"] .hero {
+  padding: 0.5rem 0;
+}
+
+:root[data-layout="bento"] .hero-grid {
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+:root[data-layout="bento"] .hero-lead {
+  justify-content: center;
+  padding: var(--bento-pad);
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--bento-r);
+  background: var(--card);
+}
+
+:root[data-layout="bento"] .hero-index {
+  border-radius: var(--bento-r);
+}
+
+:root[data-layout="bento"] .hero-name {
+  font-size: clamp(3.25rem, 1.5rem + 6vw, 6.5rem);
+}
+
+:root[data-layout="bento"] .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+}
+
+:root[data-layout="bento"] .hero-stat {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+
+:root[data-layout="bento"] .hero-stat dd {
+  font-size: 2rem;
+}
+
+/* The woven bands become thin rounded strips inside the column. */
+:root[data-layout="bento"] .pattern-band {
+  width: calc(min(var(--container-w), 100%) - 2 * var(--gutter));
+  margin: 0.5rem auto;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Every section is a tile: the inverted ones keep their dark ground, but
+   inside the tile instead of edge to edge. */
+:root[data-layout="bento"] .band-inv {
+  background: none;
+}
+
+:root[data-layout="bento"] .projects > .container,
+:root[data-layout="bento"] .designs > .container,
+:root[data-layout="bento"] .lab > .container,
+:root[data-layout="bento"] .workflows > .container,
+:root[data-layout="bento"] .skills > .container {
+  width: calc(100% - 2 * var(--gutter));
+  padding: var(--bento-pad);
+  border-radius: calc(var(--bento-r) + 6px);
+  background: var(--paper-2);
+}
+
+:root[data-layout="bento"] .band-inv > .container {
+  background: var(--paper);
+}
+
+:root[data-layout="bento"] .featured-spread {
+  border-radius: var(--bento-r);
+}
+
+/* Cards on a 4-column grid, every fifth one twice as wide. */
+:root[data-layout="bento"] .projects-grid,
+:root[data-layout="bento"] .design-grid,
+:root[data-layout="bento"] .lab-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: stretch;
+}
+
+:root[data-layout="bento"] .projects-grid > :nth-child(5n + 1),
+:root[data-layout="bento"] .design-grid > :first-child,
+:root[data-layout="bento"] .lab-grid > :first-child {
+  grid-column: span 2;
+}
+
+:root[data-layout="bento"] .project-card,
+:root[data-layout="bento"] .design-card,
+:root[data-layout="bento"] .lab-card,
+:root[data-layout="bento"] .slot-card {
+  border-radius: var(--bento-r);
+}
+
+:root[data-layout="bento"] .workflow-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+:root[data-layout="bento"] .workflow,
+:root[data-layout="bento"] .workflow-list > .slot-card {
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: var(--rule-w) solid var(--rule);
+  border-radius: var(--bento-r);
+  background: var(--card);
+}
+
+:root[data-layout="bento"] .skills-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  border: 0;
+}
+
+:root[data-layout="bento"] .skill-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: var(--rule-w) solid var(--rule);
+  border-top-width: 4px;
+  border-radius: var(--bento-r);
+  background: var(--card);
+}
+
+:root[data-layout="bento"] .footer-contact {
+  width: calc(min(var(--container-w), 100%) - 2 * var(--gutter));
+  margin: 0.5rem auto 0;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-radius: calc(var(--bento-r) + 6px);
+}
+
+@media (max-width: 1100px) {
+  :root[data-layout="bento"] .projects-grid,
+  :root[data-layout="bento"] .design-grid,
+  :root[data-layout="bento"] .lab-grid,
+  :root[data-layout="bento"] .skills-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  :root[data-layout="bento"] {
+    --hero-cols: minmax(0, 1fr);
+  }
+
+  :root[data-layout="bento"] .workflow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-layout="bento"] {
+    --gutter: 0.75rem;
+    --bento-r: 18px;
+  }
+
+  :root[data-layout="bento"] .projects-grid,
+  :root[data-layout="bento"] .design-grid,
+  :root[data-layout="bento"] .lab-grid,
+  :root[data-layout="bento"] .skills-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-layout="bento"] .projects-grid > :nth-child(5n + 1),
+  :root[data-layout="bento"] .design-grid > :first-child,
+  :root[data-layout="bento"] .lab-grid > :first-child {
+    grid-column: auto;
+  }
+
+  :root[data-layout="bento"] .projects > .container,
+  :root[data-layout="bento"] .designs > .container,
+  :root[data-layout="bento"] .lab > .container,
+  :root[data-layout="bento"] .workflows > .container,
+  :root[data-layout="bento"] .skills > .container {
+    padding: 1.25rem 1rem;
+  }
+
+  :root[data-layout="bento"] .hero-stat {
+    padding: 0.75rem;
+  }
+
+  :root[data-layout="bento"] .hero-stat dd {
+    font-size: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   Split screen
+   ========================================================================== */
+
+:root[data-layout="split"] {
+  --hero-cols: minmax(0, 1fr);
+}
+
+/* The intro panel: its own ground, so the two halves read as two sheets. */
+:root[data-layout="split"] #home {
+  background: var(--paper-2);
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+
+:root[data-layout="split"] .hero {
+  min-height: calc(100svh - var(--header-h));
+}
+
+:root[data-layout="split"] .hero-index {
+  display: none;
+}
+
+:root[data-layout="split"] .hero-name {
+  font-size: clamp(3.5rem, 1rem + 9vw, 6.25rem);
+}
+
+@media (min-width: 1024px) {
+  :root[data-layout="split"] {
+    --container-w: 100%;
+    --grid-min: 280px;
+    --split-left: clamp(380px, 40vw, 600px);
+  }
+
+  :root[data-layout="split"] .main-content {
+    display: grid;
+    grid-template-columns: var(--split-left) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  :root[data-layout="split"] .main-content > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  /* Pinned for the whole scroll: it spans every row the work creates. */
+  :root[data-layout="split"] .main-content > #home {
+    position: sticky;
+    top: var(--header-h);
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    border-right: var(--rule-w) solid var(--rule);
+    border-bottom: 0;
+    scrollbar-width: thin;
+  }
+
+  :root[data-layout="split"] .hero {
+    min-height: 100%;
+    padding: clamp(2rem, 4vh, 3.5rem) 0;
+  }
+
+  :root[data-layout="split"] .hero .container {
+    padding-inline: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  :root[data-layout="split"] .hero-name {
+    font-size: clamp(3.5rem, 0.5rem + 5.4vw, 6.25rem);
+  }
+
+  :root[data-layout="split"] .hero-lede {
+    font-size: 1.125rem;
+  }
+
+  :root[data-layout="split"] .hero-stats {
+    gap: 1rem 2rem;
+  }
+
+  :root[data-layout="split"] .main-content > :not(#home) > .container {
+    padding-inline: clamp(1.75rem, 3.5vw, 3.5rem);
+  }
+
+  :root[data-layout="split"] .featured-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The work column is too narrow to hang the note beside the title. */
+  :root[data-layout="split"] .masthead-note {
+    position: static;
+    display: block;
+    margin-top: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Cinematic
+   ========================================================================== */
+
+:root[data-layout="cinematic"] {
+  --container-w: 1440px;
+  --section-y: clamp(4rem, 10vh, 7rem);
+  --hero-cols: minmax(0, 1fr);
+  --reel-w: min(80vw, 420px);
+  scroll-snap-type: y proximity;
+}
+
+:root[data-layout="cinematic"] .main-content {
+  counter-reset: chapter;
+}
+
+/* Opening title: the name fills the screen. */
+:root[data-layout="cinematic"] .hero {
+  min-height: calc(100svh - var(--header-h));
+  text-align: center;
+}
+
+:root[data-layout="cinematic"] .hero-lead {
+  align-items: center;
+  gap: 2rem;
+}
+
+:root[data-layout="cinematic"] .hero-name {
+  font-size: clamp(3.75rem, 1rem + 12vw, 12rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+:root[data-layout="cinematic"] .hero-lede {
+  max-width: 34rem;
+}
+
+:root[data-layout="cinematic"] .hero-actions,
+:root[data-layout="cinematic"] .hero-stats {
+  justify-content: center;
+}
+
+:root[data-layout="cinematic"] .hero-stat {
+  align-items: center;
+}
+
+:root[data-layout="cinematic"] .hero-index {
+  display: none;
+}
+
+/* Every section is a chapter: at least a screen tall, snapped to its top. */
+:root[data-layout="cinematic"] #home,
+:root[data-layout="cinematic"] .projects,
+:root[data-layout="cinematic"] .designs,
+:root[data-layout="cinematic"] .lab,
+:root[data-layout="cinematic"] .workflows,
+:root[data-layout="cinematic"] .skills {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--header-h);
+}
+
+:root[data-layout="cinematic"] .projects,
+:root[data-layout="cinematic"] .designs,
+:root[data-layout="cinematic"] .lab,
+:root[data-layout="cinematic"] .workflows,
+:root[data-layout="cinematic"] .skills {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-h));
+}
+
+:root[data-layout="cinematic"] .masthead {
+  counter-increment: chapter;
+}
+
+:root[data-layout="cinematic"] .masthead-label::before {
+  content: counter(chapter, decimal-leading-zero) "  /  ";
+  white-space: pre;
+  color: var(--ink-3);
+}
+
+:root[data-layout="cinematic"] .masthead-title {
+  font-size: clamp(2.75rem, 1rem + 6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+/* The work runs on reels that scroll sideways and snap card by card. */
+:root[data-layout="cinematic"] .projects-grid,
+:root[data-layout="cinematic"] .design-grid,
+:root[data-layout="cinematic"] .lab-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--reel-w);
+  align-items: stretch;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding-bottom: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+:root[data-layout="cinematic"] .projects-grid > *,
+:root[data-layout="cinematic"] .design-grid > *,
+:root[data-layout="cinematic"] .lab-grid > * {
+  scroll-snap-align: start;
+}
+
+:root[data-layout="cinematic"] .workflow-name {
+  font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+}
+
+:root[data-layout="cinematic"] .skills-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 900px) {
+  :root[data-layout="cinematic"] .skills-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-layout="cinematic"] {
+    --reel-w: 84vw;
+  }
+
+  /* Phones keep the reels but drop the full-screen chapters: a long section
+     forced to a screen only adds dead space. */
+  :root[data-layout="cinematic"] .projects,
+  :root[data-layout="cinematic"] .designs,
+  :root[data-layout="cinematic"] .lab,
+  :root[data-layout="cinematic"] .workflows,
+  :root[data-layout="cinematic"] .skills {
+    min-height: 0;
+  }
+}
+
+/* ==========================================================================
+   Editorial
+   ========================================================================== */
+
+:root[data-layout="editorial"] {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --container-w: 1240px;
+  --radius-lg: 0px;
+}
+
+:root[data-layout="editorial"] .main-content {
+  counter-reset: chapter;
+}
+
+/* One paper all the way down: the inverted bands fold back into the page,
+   separated by heavy rules instead of a change of ground. */
+:root[data-layout="editorial"] .band-inv {
+  --paper: inherit;
+  --paper-2: inherit;
+  --card: inherit;
+  --ink: inherit;
+  --ink-2: inherit;
+  --ink-3: inherit;
+  --ink-4: inherit;
+  --rule: inherit;
+  --rule-strong: inherit;
+  --accent: inherit;
+  --accent-deep: inherit;
+  --accent-tint: inherit;
+  --c-green: inherit;
+  --c-blue: inherit;
+  --c-amber: inherit;
+  --c-plum: inherit;
+  --c-teal: inherit;
+  --c-rose: inherit;
+  --c-green-tint: inherit;
+  --c-blue-tint: inherit;
+  --c-amber-tint: inherit;
+  --c-plum-tint: inherit;
+  --c-teal-tint: inherit;
+  --c-rose-tint: inherit;
+  --tone: inherit;
+  background: none;
+  color: inherit;
+}
+
+:root[data-layout="editorial"] .projects,
+:root[data-layout="editorial"] .designs,
+:root[data-layout="editorial"] .lab,
+:root[data-layout="editorial"] .workflows,
+:root[data-layout="editorial"] .skills {
+  border-top: 6px double var(--ink);
+}
+
+:root[data-layout="editorial"] .pattern-band {
+  height: 14px;
+  overflow: hidden;
+}
+
+/* Cover: the name set like a magazine flag, with a drop cap on the lede. */
+:root[data-layout="editorial"] .hero-name {
+  font-size: clamp(3.75rem, 1rem + 8vw, 9rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+:root[data-layout="editorial"] .hero-lede {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+:root[data-layout="editorial"] .hero-lede::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--accent);
+}
+
+:root[data-layout="editorial"] .hero-stats {
+  padding-top: 1rem;
+  border-top: var(--rule-w) solid var(--ink);
+}
+
+:root[data-layout="editorial"] .hero-stat dd {
+  font-weight: 500;
+  font-style: italic;
+}
+
+:root[data-layout="editorial"] .hero-index {
+  border: 0;
+  border-radius: 0;
+  border-top: 3px solid var(--ink);
+  background: none;
+}
+
+/* Section heads: a big numeral over the title, a ruled standfirst. */
+:root[data-layout="editorial"] .masthead {
+  counter-increment: chapter;
+}
+
+:root[data-layout="editorial"] .masthead-title {
+  font-size: clamp(2.75rem, 1rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+:root[data-layout="editorial"] .masthead-title::before {
+  content: counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: 0.42em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+:root[data-layout="editorial"] .masthead-lede {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* Cards lose their boxes: each story hangs under a heavy rule. */
+:root[data-layout="editorial"] .project-card,
+:root[data-layout="editorial"] .design-card,
+:root[data-layout="editorial"] .lab-card,
+:root[data-layout="editorial"] .slot-card,
+:root[data-layout="editorial"] .featured-spread {
+  border: 0;
+  border-top: 3px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:root[data-layout="editorial"] .project-card:hover,
+:root[data-layout="editorial"] .design-card:hover,
+:root[data-layout="editorial"] .lab-card:hover {
+  transform: none;
+  border-top-color: var(--accent);
+}
+
+:root[data-layout="editorial"] .card-body,
+:root[data-layout="editorial"] .design-body,
+:root[data-layout="editorial"] .lab-body {
+  padding-inline: 0;
+}
+
+:root[data-layout="editorial"] .card-title,
+:root[data-layout="editorial"] .design-title,
+:root[data-layout="editorial"] .lab-name,
+:root[data-layout="editorial"] .featured-title,
+:root[data-layout="editorial"] .workflow-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+:root[data-layout="editorial"] .projects-grid,
+:root[data-layout="editorial"] .design-grid,
+:root[data-layout="editorial"] .lab-grid {
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  row-gap: clamp(2rem, 4vw, 3rem);
+}
+
+:root[data-layout="editorial"] .workflow {
+  border-top: 3px solid var(--ink);
+}
+
+:root[data-layout="editorial"] .skill-row-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 900px) {
+  :root[data-layout="editorial"] .workflow-problem {
+    columns: 2;
+    column-gap: 2.5rem;
+    column-rule: var(--rule-w) solid var(--rule);
+  }
+}
+
+/* The recent-work list sits on the page here, so the active row is marked
+   by a rule rather than a tint that the small print cannot clear. */
+:root[data-layout="editorial"] .index-row.is-active {
+  background: none;
+  box-shadow: inset 3px 0 0 var(--accent);
+}

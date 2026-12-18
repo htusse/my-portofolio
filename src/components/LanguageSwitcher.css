@@ -125,30 +125,6 @@
   }
 }
 
-/* Console's trigger lives in .contact-info, which theme.css pins to the foot
-   of a fixed, full-height 216px-wide left rail (min-width: 780.02px only —
-   below that Console has no rail and the header is a normal top bar; raised
-   from 720.02px in task 12 fix round 2 in lockstep with App.css's
-   mobile-header cliff, theme.css's per-mode header block, and
-   ThemeSwitcher.css's copy of this same rule — all four must move together).
-   LanguageSwitcher sits in that same rail, immediately before ThemeSwitcher,
-   so it inherits the identical overflow hazard ThemeSwitcher.css documents
-   above its own version of this rule: a popover anchored under a trigger
-   near the foot of a bottom-anchored rail runs off the left edge and past
-   the bottom of the viewport, with overflow-x: hidden on body leaving no way
-   to scroll it back into view. Anchor to the viewport instead, exactly as
-   ThemeSwitcher does, so the two menus fail the same way nowhere. */
-@media (min-width: 780.02px) {
-  :root[data-theme="console"] .language-menu {
-    position: fixed;
-    top: auto;
-    right: auto;
-    bottom: 1rem;
-    left: calc(var(--rail-w) + 0.5rem);
-    max-height: calc(100vh - 2rem);
-  }
-}
-
 /* On a narrow screen the trigger is no longer near the right edge — the
    mobile header puts the menu toggle and wordmark to its left — so anchoring
    the popover to the trigger pushes it off the left of the viewport. Pin it

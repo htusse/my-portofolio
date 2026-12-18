@@ -1,4 +1,4 @@
-/* The ten theme palettes. Must be first — @import has to precede every rule.
+/* The four colour palettes. Must be first — @import has to precede every rule.
    Its blocks are :root[data-theme=...] (0,2,0) precisely so they still beat the
    :root below despite coming earlier in the cascade. */
 @import './theme.css';
@@ -1429,12 +1429,6 @@ p {
 
 @media (min-width: 1200px) and (max-width: 1365.98px) {
   :root:not([lang="en"]) .header-search {
-    display: none;
-  }
-}
-
-@media (min-width: 1200px) {
-  :root[data-theme="index"]:not([lang="en"]) .header-search {
     display: none;
   }
 }

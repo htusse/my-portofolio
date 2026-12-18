@@ -139,41 +139,6 @@
   }
 }
 
-/* Console's trigger lives in .contact-info, which theme.css pins to the foot
-   of a fixed, full-height 216px-wide left rail (min-width: 780.02px only —
-   below that Console has no rail and the header is a normal top bar; raised
-   from 720.02px in task 12 fix round 2 along with App.css's mobile-header
-   cliff and theme.css's per-mode header block — all three must move
-   together, or this fix applies in a band where the rail it anchors to no
-   longer exists). The
-   default popover anchors under the trigger, which on a bottom-anchored rail
-   control sends it off the left edge and past the bottom of the viewport,
-   with overflow-x: hidden on body leaving no way to scroll it back into view.
-   Anchoring it to the trigger at all is the problem: the trigger sits near
-   the foot of the rail, so a popover that grows upward from the trigger's
-   bottom edge runs past the top of the viewport on any short-ish window
-   (1366×700, for instance) even with a height cap, because the cap alone
-   doesn't stop the box's own bottom edge from starting too close to the
-   viewport's bottom in the first place.
-   Anchor to the viewport instead, not the trigger: position: fixed makes
-   `bottom`/`left` relative to the viewport (nothing in the ancestor chain —
-   .main-header included — has a transform/filter/perspective that would
-   give descendants a different containing block for fixed positioning), so
-   `bottom: 1rem` combined with `max-height: calc(100vh - 2rem)` guarantees
-   the box's top can never go above `1rem` from the viewport's top, at any
-   window height. `left` is pinned just past the rail's own width rather than
-   the trigger's position, for the same reason. */
-@media (min-width: 780.02px) {
-  :root[data-theme="console"] .theme-menu {
-    position: fixed;
-    top: auto;
-    right: auto;
-    bottom: 1rem;
-    left: calc(var(--rail-w) + 0.5rem);
-    max-height: calc(100vh - 2rem);
-  }
-}
-
 /* On a narrow screen the trigger is no longer near the right edge — the mobile
    header puts the menu toggle and wordmark to its left — so anchoring the
    popover to the trigger pushes it off the left of the viewport. Pin it to the
@@ -186,4 +151,28 @@
     left: auto;
     width: min(16rem, calc(100vw - 2rem));
   }
+}
+
+/* Layout rows show a small diagram in place of colour chips. */
+.theme-option-glyph {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  color: var(--ink-2);
+}
+
+.theme-option.is-active .theme-option-glyph {
+  color: var(--accent);
+}
+
+.theme-trigger-layout {
+  display: inline-flex;
+  margin-left: 0.15rem;
+  color: var(--ink);
+}
+
+.layout-glyph {
+  display: block;
 }

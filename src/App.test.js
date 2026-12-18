@@ -8,6 +8,7 @@ beforeEach(() => {
   window.history.replaceState(null, '', '/');
   localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
+  document.documentElement.removeAttribute('data-layout');
 });
 
 test('renders the hero name', () => {
@@ -88,19 +89,26 @@ describe('theme switching', () => {
   });
 
   test('honours ?theme= on load', () => {
-    window.history.replaceState(null, '', '/?theme=kente');
+    window.history.replaceState(null, '', '/?theme=indigo');
     render(<App />);
-    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'indigo');
+  });
+
+  test('honours ?layout= on load, alongside a colour', () => {
+    window.history.replaceState(null, '', '/?theme=savanna&layout=editorial');
+    render(<App />);
+    expect(document.documentElement).toHaveAttribute('data-theme', 'savanna');
+    expect(document.documentElement).toHaveAttribute('data-layout', 'editorial');
   });
 
   test('Shift+T cycles to the next theme', () => {
     render(<App />);
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'savanna');
 
     fireEvent.keyDown(window, { key: 'T', shiftKey: true });
-    expect(document.documentElement).toHaveAttribute('data-theme', 'kente');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'baobab');
   });
 
   test('Shift+T does not fire while typing', () => {
@@ -141,9 +149,10 @@ describe('theme commands in the palette', () => {
     render(<App />);
     openPaletteAndType('theme');
 
-    ['Savanna', 'Baobab', 'Indigo', 'Ember', 'Clay', 'Kente'].forEach((label) => {
+    ['Savanna', 'Baobab', 'Indigo', 'Ember'].forEach((label) => {
       expect(screen.getByText(`Theme: ${label}`)).toBeInTheDocument();
     });
+    expect(screen.queryByText('Theme: Clay')).not.toBeInTheDocument();
   });
 
   test('does not crowd the resting list', () => {
@@ -157,9 +166,20 @@ describe('theme commands in the palette', () => {
 
   test('running a theme command applies it', () => {
     render(<App />);
-    openPaletteAndType('clay');
-    userEvent.click(screen.getByText('Theme: Clay'));
+    openPaletteAndType('indigo');
+    userEvent.click(screen.getByText('Theme: Indigo'));
 
-    expect(document.documentElement).toHaveAttribute('data-theme', 'clay');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'indigo');
+  });
+
+  test('layouts are commands too', () => {
+    render(<App />);
+    openPaletteAndType('layout');
+    ['Classic', 'Bento', 'Split screen', 'Cinematic', 'Editorial'].forEach((label) => {
+      expect(screen.getByText(`Layout: ${label}`)).toBeInTheDocument();
+    });
+    userEvent.click(screen.getByText('Layout: Bento'));
+    expect(document.documentElement).toHaveAttribute('data-layout', 'bento');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ember');
   });
 });
