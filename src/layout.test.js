@@ -95,11 +95,14 @@ describe('layouts.css', () => {
     expect(unscoped).toEqual([]);
   });
 
+  // Classic is the base stylesheet, so it never needs rules here; every other
+  // layout, including the default Split screen, must have some.
   test('every scope names a real layout, and never Classic', () => {
     const named = new Set(parts.map(({ part }) => /data-layout="([a-z]+)"/.exec(part)[1]));
     named.forEach((id) => expect(LAYOUT_IDS).toContain(id));
-    expect(named.has(DEFAULT_LAYOUT)).toBe(false);
-    LAYOUT_IDS.filter((id) => id !== DEFAULT_LAYOUT).forEach((id) => expect(named.has(id)).toBe(true));
+    expect(named.has('classic')).toBe(false);
+    expect(DEFAULT_LAYOUT).toBe('split');
+    LAYOUT_IDS.filter((id) => id !== 'classic').forEach((id) => expect(named.has(id)).toBe(true));
   });
 
   test('paints only with theme tokens, so every layout works in every colour', () => {

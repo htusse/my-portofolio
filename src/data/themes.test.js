@@ -64,9 +64,9 @@ describe('colour descriptors', () => {
 });
 
 describe('layout descriptors', () => {
-  test('five layouts; Classic is the default', () => {
+  test('five layouts; Split screen is the default', () => {
     expect(LAYOUT_IDS).toEqual(['classic', 'bento', 'split', 'cinematic', 'editorial']);
-    expect(DEFAULT_LAYOUT).toBe('classic');
+    expect(DEFAULT_LAYOUT).toBe('split');
   });
 
   test('every layout has a label, a hint and a glyph', () => {
@@ -82,8 +82,8 @@ describe('layout descriptors', () => {
     THEME_IDS.forEach((id) => expect(isLayoutId(id)).toBe(false));
   });
 
-  test('layoutById falls back to Classic', () => {
+  test('layoutById falls back to the default', () => {
     expect(layoutById('bento').id).toBe('bento');
-    expect(layoutById('zine').id).toBe('classic');
+    expect(layoutById('zine').id).toBe('split');
   });
 });

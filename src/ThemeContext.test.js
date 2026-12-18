@@ -55,14 +55,14 @@ describe('resolveTheme', () => {
 });
 
 describe('resolveLayout', () => {
-  test('URL first, then storage, then Classic', () => {
+  test('URL first, then storage, then Split screen', () => {
     expect(resolveLayout({ search: '?layout=split', stored: 'bento' })).toBe('split');
     expect(resolveLayout({ search: '', stored: 'bento' })).toBe('bento');
-    expect(resolveLayout({ search: '', stored: null })).toBe('classic');
+    expect(resolveLayout({ search: '', stored: null })).toBe('split');
   });
 
-  test('old layout themes and unknown values fall back to Classic', () => {
-    expect(resolveLayout({ search: '?layout=zine', stored: 'console' })).toBe('classic');
+  test('old layout themes and unknown values fall back to the default', () => {
+    expect(resolveLayout({ search: '?layout=zine', stored: 'console' })).toBe('split');
   });
 });
 
@@ -117,7 +117,8 @@ describe('ThemeProvider', () => {
 
   test('colour and layout are independent and both persist', () => {
     renderWith({ stored: 'indigo' });
-    expect(document.documentElement).toHaveAttribute('data-layout', 'classic');
+    expect(document.documentElement).toHaveAttribute('data-layout', 'split');
+    expect(localStorage.getItem(LAYOUT_STORAGE_KEY)).toBeNull();
 
     act(() => { screen.getByText('bento').click(); });
     expect(screen.getByTestId('layout')).toHaveTextContent('bento');
@@ -131,7 +132,7 @@ describe('ThemeProvider', () => {
     expect(screen.getByTestId('layout')).toHaveTextContent('bento');
 
     act(() => { screen.getByText('classic').click(); });
-    expect(window.location.search).not.toContain('layout=');
+    expect(window.location.search).toContain('layout=classic');
   });
 
   test('updates the meta theme-color so mobile chrome matches', () => {

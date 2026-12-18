@@ -39,8 +39,8 @@ describe('ThemeSwitcher', () => {
     expect(options()).toHaveLength(9);
     expect(option(/ember/i)).toHaveAttribute('aria-checked', 'true');
     expect(option(/indigo/i)).toHaveAttribute('aria-checked', 'false');
-    expect(option(/classic/i)).toHaveAttribute('aria-checked', 'true');
-    expect(option(/bento/i)).toHaveAttribute('aria-checked', 'false');
+    expect(option(/split screen/i)).toHaveAttribute('aria-checked', 'true');
+    expect(option(/classic/i)).toHaveAttribute('aria-checked', 'false');
   });
 
   test('a colour and a layout can be chosen together', () => {

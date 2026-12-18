@@ -125,14 +125,14 @@
           var layoutFromUrl = new URLSearchParams(window.location.search).get('layout');
           if (layouts.indexOf(layoutFromUrl) > -1) layout = layoutFromUrl;
           if (!layout) {
-            var storedLayout = localStorage.getItem('ht-layout');
+            var storedLayout = localStorage.getItem('ht-layout-choice');
             if (layouts.indexOf(storedLayout) > -1) layout = storedLayout;
           }
         } catch (e) {
           /* private mode; fall through to the default */
         }
         chosen = chosen || 'ember';
-        layout = layout || 'classic';
+        layout = layout || 'split';
         document.documentElement.setAttribute('data-theme', chosen);
         document.documentElement.setAttribute('data-layout', layout);
         document.documentElement.style.colorScheme = dark[chosen] ? 'dark' : 'light';

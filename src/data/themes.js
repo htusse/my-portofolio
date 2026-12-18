@@ -60,7 +60,7 @@ export const LAYOUTS = [
 
 export const LAYOUT_IDS = LAYOUTS.map((layout) => layout.id);
 
-export const DEFAULT_LAYOUT = 'classic';
+export const DEFAULT_LAYOUT = 'split';
 
 export function isLayoutId(value) {
   return typeof value === 'string' && LAYOUT_IDS.includes(value);

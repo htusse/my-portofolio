@@ -30,7 +30,9 @@ import { readStored, writeStored } from './storage';
 const ThemeContext = createContext(null);
 
 export const STORAGE_KEY = 'ht-theme';
-export const LAYOUT_STORAGE_KEY = 'ht-layout';
+// Only an explicit pick is saved. Renamed from 'ht-layout', which also held
+// the old default written on every visit.
+export const LAYOUT_STORAGE_KEY = 'ht-layout-choice';
 
 export const useTheme = () => {
   const value = useContext(ThemeContext);
@@ -109,12 +111,13 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-layout', layout);
-    writeStored(LAYOUT_STORAGE_KEY, layout);
     syncUrl('layout', layout, DEFAULT_LAYOUT);
   }, [layout]);
 
   const setLayout = useCallback((id) => {
-    if (isLayoutId(id)) setLayoutState(id);
+    if (!isLayoutId(id)) return;
+    writeStored(LAYOUT_STORAGE_KEY, id);
+    setLayoutState(id);
   }, []);
 
   const setTheme = useCallback((id) => {
