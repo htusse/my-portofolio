@@ -80,6 +80,8 @@ test('arrow keys still advance images on the Screenshots tab', async () => {
   await userEvent.type(screen.getByLabelText('Search projects'), 'Comic Con Africa');
   const modal = await openModalFor('Comic Con Africa');
 
+  // The drawn cover leads; the first arrow press moves onto screenshot 1.
+  await userEvent.keyboard('{ArrowRight}');
   expect(
     within(modal).getByRole('img', { name: /comic con africa — 1 of 11/i })
   ).toBeInTheDocument();

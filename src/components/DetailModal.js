@@ -47,6 +47,12 @@ const DetailModal = ({
         aria-modal="true"
         aria-label={label || title}
       >
+        <div className="modal-topbar">
+          <button type="button" className="modal-back" onClick={onClose}>
+            <FaArrowLeft aria-hidden="true" />
+            {t("detail.back")}
+          </button>
+        </div>
         <button className="modal-close-btn" onClick={onClose} aria-label={t("a11y.close")}>
           <FaTimes />
         </button>
@@ -89,14 +95,16 @@ const DetailModal = ({
                 {prev ? (
                   <button type="button" onClick={prev.onClick}>
                     <FaArrowLeft aria-hidden="true" />
-                    {prev.label}
+                    <span className="pager-name">{prev.label}</span>
+                    <span className="pager-generic">{t("detail.previous")}</span>
                   </button>
                 ) : (
                   <span />
                 )}
                 {next && (
                   <button type="button" onClick={next.onClick}>
-                    {next.label}
+                    <span className="pager-name">{next.label}</span>
+                    <span className="pager-generic">{t("detail.next")}</span>
                     <FaArrowRight aria-hidden="true" />
                   </button>
                 )}
