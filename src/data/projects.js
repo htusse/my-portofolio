@@ -4,7 +4,7 @@
 export const projects = [
     {
       id: "secret-sale",
-      title: "Secret Sale - E-commerce Platform",
+      title: "Secret Sale — E-commerce platform",
       start: "2025-08",
       end: "2025-09",
       category: "web",
@@ -38,7 +38,7 @@ export const projects = [
     },
     {
       id: "jaride",
-      title: "Jaride - Multi-Service Platform",
+      title: "Jaride — Multi-service platform",
       start: "2024-01",
       end: "2024-03",
       category: "web",
@@ -71,7 +71,7 @@ export const projects = [
     },
     {
       id: "jacasa",
-      title: "JaCASA - Accommodation Platform",
+      title: "JaCASA — Accommodation platform",
       start: "2024-06",
       end: "2024-11",
       category: "web",
@@ -99,7 +99,7 @@ export const projects = [
     },
     {
       id: "jaride-eat",
-      title: "Jaride Eat - Food Delivery Platform",
+      title: "Jaride Eat — Food delivery platform",
       start: "2024-04",
       end: "2024-10",
       category: "web",
@@ -127,7 +127,7 @@ export const projects = [
     },
     {
       id: "esorpa",
-      title: "Esorpa Inc Corporate Website",
+      title: "Esorpa Inc — Corporate website",
       start: "2024-03",
       end: "2024-04",
       category: "web",
@@ -235,7 +235,7 @@ export const projects = [
     },
     {
       id: "equity-bank-portal",
-      title: "Equity Bank Data Portal",
+      title: "Equity Bank — Data portal",
       start: "2021-01",
       end: "2022-01",
       category: "web",
@@ -265,7 +265,7 @@ export const projects = [
     },
     {
       id: "cricut-ambassador",
-      title: "Cricut Ambassador App",
+      title: "Cricut — Ambassador app",
       start: "2024-10",
       end: "2025-03",
       category: "mobile",
@@ -305,7 +305,7 @@ export const projects = [
     },
     {
       id: "cricut-wishlist",
-      title: "Cricut Wishlist Plugin",
+      title: "Cricut — Wishlist extension",
       start: "2025-02",
       end: "2025-03",
       category: "wordpress",
@@ -417,7 +417,7 @@ export const projects = [
     },
     {
       id: "poster-builder",
-      title: "AmissihArt - Poster Builder",
+      title: "AmissihArt — Poster maker",
       start: "2025-08",
       end: "2025-12",
       category: "web",
@@ -532,7 +532,7 @@ export const projects = [
     },
     {
       id: "strapi-excel-exporter",
-      title: "Strapi Excel Exporter Plugin",
+      title: "Strapi — Excel export extension",
       start: "2024",
       end: "2024",
       category: "strapi",
@@ -558,7 +558,7 @@ export const projects = [
     },
     {
       id: "strapi-ambassador-dashboard",
-      title: "Ambassador Overview Dashboard Plugin",
+      title: "Strapi — Ambassador overview dashboard",
       start: "2024",
       end: "2024",
       category: "strapi",
@@ -584,7 +584,7 @@ export const projects = [
     },
     {
       id: "strapi-email-plugin",
-      title: "Custom Email Plugin",
+      title: "Strapi — Custom email plugin",
       start: "2024",
       end: "2024",
       category: "strapi",

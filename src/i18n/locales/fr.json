@@ -220,7 +220,7 @@
       ]
     },
     "jaride": {
-      "title": "Jaride — Plateforme multiservices",
+      "title": "Jaride — Plateforme multi-service",
       "type": "Plateforme multiservices WordPress",
       "description": "Plateforme multiservices complète proposant la réservation de taxi, la livraison de repas, la réservation d’hébergement et des services de fret, avec des systèmes de paiement intégrés et des applications mobiles disponibles.",
       "benefits": [
@@ -256,7 +256,7 @@
       ]
     },
     "esorpa": {
-      "title": "Esorpa Inc — Site institutionnel",
+      "title": "Esorpa Inc — Site d’entreprise",
       "type": "Site institutionnel React",
       "description": "Site institutionnel moderne construit avec React, avec un design responsive et une présentation professionnelle des services et informations de l’entreprise.",
       "benefits": [
@@ -267,7 +267,7 @@
       ]
     },
     "rectron-summit": {
-      "title": "Rectron Summit — Application",
+      "title": "Rectron Summit App",
       "type": "Application de gestion d’événement",
       "description": "Application complète pour le Summit, développée en trois semaines, offrant l’engagement des participants, la mise en réseau et la navigation dans l’événement.",
       "benefits": [
@@ -327,7 +327,7 @@
       ]
     },
     "joj": {
-      "title": "JOJ — Application mobile",
+      "title": "JOJ Mobile App",
       "type": "Application de festival",
       "description": "Application mobile pour les festivaliers, offrant la programmation et les horaires à jour, disponible sur le Play Store et l’App Store.",
       "benefits": [
@@ -388,7 +388,7 @@
       ]
     },
     "strapi-ambassador-dashboard": {
-      "title": "Extension tableau de bord des ambassadeurs",
+      "title": "Strapi — Tableau de bord ambassadeurs",
       "type": "Extension Strapi CMS",
       "description": "Extension d’administration Strapi sur mesure fournissant un tableau de bord complet pour la gestion du programme d’ambassadeurs, avec des statistiques en temps réel, des indicateurs de performance et un suivi d’activité sur plusieurs régions.",
       "benefits": [
@@ -400,7 +400,7 @@
       ]
     },
     "strapi-email-plugin": {
-      "title": "Extension e-mail personnalisée",
+      "title": "Strapi — Extension d’e-mails personnalisés",
       "type": "Extension Strapi CMS",
       "description": "Extension Strapi sur mesure qui étend les fonctionnalités e-mail avec la gestion de modèles, l’envoi en masse et l’intégration SendGrid, pour les communications avec les ambassadeurs et les notifications automatiques.",
       "benefits": [

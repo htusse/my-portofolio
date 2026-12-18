@@ -51,7 +51,7 @@ test('the toggle swaps the stage for the diagram', async () => {
 
 test('a project without an architecture shows no toggle at all', async () => {
   render(<App />);
-  const modal = await openModalFor('Esorpa Inc Corporate Website');
+  const modal = await openModalFor('Esorpa Inc — Corporate website');
   expect(modal.querySelector('.media-tabs')).not.toBeInTheDocument();
 });
 
@@ -197,7 +197,7 @@ test('the palette can open a project straight onto its diagram', async () => {
 
   // Addressed by name: the palette is also a dialog.
   const modal = await screen.findByRole('dialog', {
-    name: 'Secret Sale - E-commerce Platform',
+    name: 'Secret Sale — E-commerce platform',
   });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
@@ -225,7 +225,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'Architecture'
   );
   await userEvent.keyboard('{Enter}');
-  modal = await screen.findByRole('dialog', { name: 'Secret Sale - E-commerce Platform' });
+  modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
     'true'
@@ -245,7 +245,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'Architecture'
   );
   await userEvent.keyboard('{Enter}');
-  modal = await screen.findByRole('dialog', { name: 'Secret Sale - E-commerce Platform' });
+  modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
     'true'
