@@ -194,6 +194,87 @@ export const COVER_ART = {
   ],
 
   // No drawing — the woven tile alone (the recent-work card's header).
+  // An invoicing dashboard: dark sidebar with a bright "new" button, a dark
+  // outstanding-balance card, two stat cards, and an invoice table with
+  // status pills.
+  invoices: [
+    ...browser('cream'),
+    ['r', 10, 16, 62, 154, 'night', 0],
+    ['r', 18, 24, 34, 6, 'cream', 2],
+    ['r', 18, 38, 46, 10, 'ochre', 5],
+    ...rows(4, (i) => [['r', 18, 58 + i * 12, 38, 4, 'cream', 2, i === 0 ? 0.9 : 0.4]]),
+    ['r', 82, 24, 60, 8, 'ink', 2],
+    ['r', 82, 40, 64, 34, 'night', 5],
+    ['r', 88, 48, 26, 3, 'cream', 1, 0.5],
+    ['r', 88, 56, 44, 8, 'cream', 2],
+    ['r', 152, 40, 60, 34, 'ink', 5, 0.06],
+    ['r', 158, 48, 16, 3, 'terracotta', 1],
+    ['r', 158, 56, 40, 7, 'ink', 2, 0.7],
+    ['r', 218, 40, 62, 34, 'ink', 5, 0.06],
+    ['r', 224, 48, 16, 3, 'forest', 1],
+    ['r', 224, 56, 40, 7, 'ink', 2, 0.7],
+    ...rows(5, (i) => [
+      ['r', 82, 84 + i * 16, 198, 13, 'ink', 3, 0.05],
+      ['r', 88, 89 + i * 16, 52, 3, 'ink', 1, 0.6],
+      ['r', 196, 87 + i * 16, 26, 7, ['muted', 'indigo', 'terracotta', 'forest', 'forest'][i], 4, 0.55],
+      ['r', 246, 89 + i * 16, 28, 3, 'ink', 1, 0.6],
+    ]),
+  ],
+
+  // A resume builder: section checklist, the form being filled in, and the
+  // live page preview beside it.
+  resume: [
+    ...browser('sand'),
+    ['r', 18, 24, 62, 138, 'cream', 5],
+    ['r', 24, 30, 40, 4, 'ink', 2],
+    ['r', 24, 39, 50, 3, 'indigo', 2],
+    ...rows(7, (i) => [
+      ['e', 24, 50 + i * 14, 7, i < 3 ? 'forest' : 'dune'],
+      ['r', 35, 52 + i * 14, 34, 3, 'ink', 1, i === 3 ? 0.9 : 0.4],
+    ]),
+    ['r', 88, 24, 96, 138, 'cream', 5],
+    ['r', 96, 32, 50, 7, 'ink', 2],
+    ['r', 96, 46, 80, 26, 'ink', 4, 0.06],
+    ['r', 96, 78, 38, 10, 'ink', 3, 0.08],
+    ['r', 138, 78, 38, 10, 'ink', 3, 0.08],
+    ['r', 96, 94, 80, 10, 'ink', 3, 0.08],
+    ['r', 96, 110, 80, 28, 'ink', 3, 0.08],
+    ['r', 140, 146, 36, 10, 'indigo', 4],
+    ['r', 192, 24, 90, 138, 'dune', 5, 0.6],
+    ['r', 200, 32, 74, 122, 'cream', 2],
+    ['r', 206, 39, 40, 5, 'indigo', 1],
+    ['r', 206, 48, 56, 2, 'ink', 1, 0.4],
+    ...rows(9, (i) => [['r', 206, 58 + i * 10, i % 3 === 0 ? 30 : 60, 2, 'ink', 1, i % 3 === 0 ? 0.75 : 0.3]]),
+  ],
+
+  // A studio website: dark hero with a serif headline, an amber call to
+  // action and a phone beside it, a client strip, then a light case-study
+  // card.
+  studio: [
+    ...browser('night'),
+    ['r', 18, 22, 40, 5, 'cream', 2],
+    ...rows(4, (i) => [['r', 150 + i * 20, 23, 14, 3, 'cream', 1, 0.5]]),
+    ['r', 246, 20, 36, 9, 'ochre', 4],
+    ['r', 22, 44, 34, 2, 'ochre', 1, 0.8],
+    ['r', 22, 52, 116, 10, 'cream', 2],
+    ['r', 22, 66, 98, 10, 'cream', 2],
+    ['r', 22, 80, 108, 10, 'cream', 2],
+    ['r', 22, 96, 110, 3, 'cream', 1, 0.4],
+    ['r', 22, 102, 96, 3, 'cream', 1, 0.4],
+    ['r', 22, 112, 34, 10, 'ochre', 4],
+    ['r', 62, 115, 26, 3, 'muted', 1],
+    ['r', 162, 40, 118, 86, 'bark', 6],
+    ['r', 178, 46, 34, 70, 'ink', 7],
+    ['r', 181, 51, 28, 60, 'muted', 4, 0.6],
+    ...rows(4, (i) => [['r', 184, 56 + i * 12, 22, 7, i === 1 ? 'ochre' : 'cream', 2, 0.8]]),
+    ['r', 222, 58, 48, 40, 'ink', 4],
+    ...rows(3, (i) => [['r', 228, 64 + i * 10, 36, 4, 'cream', 1, 0.6]]),
+    ['r', 10, 132, 280, 14, 'bark', 0],
+    ...rows(5, (i) => [['r', 52 + i * 44, 137, 30, 4, 'cream', 1, 0.7]]),
+    ['r', 10, 146, 280, 24, 'sand', 0],
+    ['r', 22, 152, 70, 6, 'ink', 2],
+  ],
+
   none: [],
 
   // Fallbacks by kind of product.
@@ -241,6 +322,9 @@ export const COVERS = {
   // designs
   'portfolio-redesign': { art: 'portfolio', tile: 'terracotta' },
   'eventapp-redesign': { art: 'event', tile: 'indigo' },
+  'xcelpay-redesign': { art: 'invoices', tile: 'forest' },
+  'xcelcv-redesign': { art: 'resume', tile: 'indigo' },
+  'xtech-website-redesign': { art: 'studio', tile: 'ochre' },
   // lab
   eventapp: { art: 'event', tile: 'indigo' },
 };

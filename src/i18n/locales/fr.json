@@ -630,6 +630,64 @@
         "Enregistrement pour les sessions sur place et virtuelles",
         "Outils organisateur et écrans d’administration"
       ]
+    },
+    "xcelpay-redesign": {
+      "title": "XcelPay — Refonte",
+      "kind": "Produit · Application de facturation",
+      "summary": "Une application de facturation pour les petites entreprises sud-africaines : un tableau de bord de ce qui est dû, un créateur de facture en quatre étapes, les clients et les paramètres de l’entreprise, en rands par défaut et TVA optionnelle.",
+      "scope": [
+        "Mobile",
+        "Desktop",
+        "Facture PDF"
+      ],
+      "surfaces": "Mobile · Desktop · PDF A4",
+      "inside": [
+        "Tableau de bord : impayés, en retard et payé ce mois-ci",
+        "Liste des factures, filtres et statuts — brouillon, envoyée, payée, en retard",
+        "Créateur de facture en quatre étapes — client, lignes, conditions, vérification",
+        "Aperçu de la facture et le PDF A4 qui en sort",
+        "Clients et paramètres de l’entreprise, avec ou sans TVA",
+        "États vides, d’erreur et de premier lancement"
+      ]
+    },
+    "xcelcv-redesign": {
+      "title": "XcelCV — Refonte",
+      "kind": "Produit · Créateur de CV",
+      "summary": "Un créateur de CV et de lettres de motivation gratuit : dix modèles, un vérificateur ATS intégré et un aperçu en direct à côté du formulaire, en clair et en sombre.",
+      "scope": [
+        "Mobile",
+        "Desktop",
+        "Clair",
+        "Sombre"
+      ],
+      "surfaces": "Mobile · Desktop · Clair et sombre",
+      "inside": [
+        "Accueil, connexion, inscription et réinitialisation du mot de passe",
+        "Tableau de bord pour reprendre là où l’on s’était arrêté",
+        "Créateur de CV — édition, aperçu en direct, design et ordre des sections",
+        "Galerie de dix modèles",
+        "Créateur et listes de lettres de motivation",
+        "Vérificateur ATS, paramètres et page 404"
+      ]
+    },
+    "xtech-website-redesign": {
+      "title": "Xcellence Tech — Refonte du site",
+      "kind": "Site web · Studio logiciel",
+      "summary": "Le site vitrine d’un studio logiciel de Pretoria : services et réalisations racontés à travers huit études de cas, plus un blog et une petite interface d’administration pour le publier.",
+      "scope": [
+        "Desktop",
+        "Mobile",
+        "8 études de cas"
+      ],
+      "surfaces": "Desktop · Mobile",
+      "inside": [
+        "Accueil, services, à propos, réalisations et contact",
+        "Huit études de cas — le problème, ce qui a été construit, la stack et le résultat",
+        "Blog et article",
+        "Administration — connexion, articles, modification et suppression",
+        "États du formulaire de contact — envoi, informations manquantes, échec, envoyé",
+        "Confidentialité, conditions et 404"
+      ]
     }
   },
   "lab": {
