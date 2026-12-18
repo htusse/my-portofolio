@@ -153,33 +153,16 @@
           if (langs.indexOf(langFromUrl) > -1) lang = langFromUrl;
           if (!lang) {
             // Storage gets its own try/catch (mirrors readStored() in
-            // src/storage.js): a throw here must only skip storage, not the
-            // negotiation below it, or private-mode readers who asked for
-            // 'ar' get 'en'/ltr instead of the rtl they're owed.
+            // src/storage.js): private mode must fall back to English.
             var storedLang = null;
             try {
-              storedLang = localStorage.getItem('ht-lang');
+              storedLang = localStorage.getItem('ht-language');
             } catch (storageError) {
-              /* private mode; storage unavailable, negotiation still runs */
+              /* private mode; storage unavailable */
             }
             if (langs.indexOf(storedLang) > -1) lang = storedLang;
           }
-          if (!lang) {
-            var preferred = navigator.languages || [navigator.language || ''];
-            for (var i = 0; i < preferred.length && !lang; i++) {
-              var tag = String(preferred[i]).toLowerCase();
-              // Only honor the zh->zh-Hans alias while zh-Hans is actually
-              // shipped — otherwise a Chinese browser would get stamped with
-              // a lang code that has no locale file behind it.
-              if (tag.indexOf('zh') === 0 && langs.indexOf('zh-Hans') > -1) { lang = 'zh-Hans'; break; }
-              for (var j = 0; j < langs.length; j++) {
-                if (langs[j].toLowerCase() === tag || langs[j].toLowerCase() === tag.split('-')[0]) {
-                  lang = langs[j];
-                  break;
-                }
-              }
-            }
-          }
+          // No browser-language detection: English unless asked otherwise.
         } catch (e) {
           /* private mode; fall through to the default */
         }

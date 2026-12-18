@@ -135,7 +135,7 @@ describe('pre-paint language script', () => {
   });
 
   test('reads the URL param before storage', () => {
-    // Anchored on the actual reads (`.get('lang')` / `.getItem('ht-lang')`),
+    // Anchored on the actual reads (`.get('lang')` / the storage getItem),
     // not the bare word "lang" — that also matches inside "langs" at the top
     // of the block and would pass regardless of the order below it.
     const urlRead = head.indexOf("get('lang')");
@@ -166,36 +166,26 @@ describe('pre-paint language script behaviour', () => {
   // read that silently skipped browser-language negotiation.
   const cases = [
     { name: '?lang=fr', search: '?lang=fr' },
-    { name: '?lang=zh-Hans', search: '?lang=zh-Hans' },
-    { name: "no param, stored 'ja'", storedLang: 'ja' },
-    { name: "no param, no storage, navigator.languages = ['fr-CA']", languages: ['fr-CA'] },
-    { name: "navigator.languages = ['zh-TW']", languages: ['zh-TW'] },
-    { name: "navigator.languages = ['FR-fr']", languages: ['FR-fr'] },
-    { name: "navigator.languages = ['kl','it']", languages: ['kl', 'it'] },
-    { name: "navigator.languages = ['en-ZA']", languages: ['en-ZA'] },
+    { name: '?lang=zh-Hans (unshipped)', search: '?lang=zh-Hans' },
+    { name: "stored 'fr'", storedLang: 'fr' },
+    { name: "stored 'ja' (unshipped)", storedLang: 'ja' },
+    { name: 'a French browser, nothing chosen', languages: ['fr-CA', 'fr'] },
     { name: 'nothing at all', languages: [] },
   ];
 
   test.each(cases)('agrees with resolveLanguage() when $name', ({ search = '', storedLang = null, languages = [] }) => {
-    const expected = resolveLanguage({ search, stored: storedLang, languages });
+    const expected = resolveLanguage({ search, stored: storedLang });
     const attrs = runPrepaintScript({ search, storedLang, languages });
     expect(attrs.lang).toBe(expected);
     expect(attrs.dir).toBe(dirFor(expected));
   });
 
-  // Finding 1 regression test: a storage read that throws (private-mode
-  // Safari) must only skip the storage step, not the negotiation after it.
-  // resolveLanguage() never sees this failure — readStored() (src/storage.js)
-  // swallows it and returns null, so negotiation always runs downstream.
-  // The inline script must behave the same way, or an Arabic reader in
-  // private mode gets 'en'/ltr instead of 'ar'/rtl: exactly the flash this
-  // task exists to prevent, for the one group the try/catch was meant to
-  // protect.
-  test('falls through to browser negotiation when storage throws', () => {
-    const expected = resolveLanguage({ search: '', stored: null, languages: ['ar'] });
-    const attrs = runPrepaintScript({ storageThrows: true, languages: ['ar'] });
-    expect(attrs.lang).toBe(expected);
-    expect(attrs.dir).toBe(dirFor(expected));
+  test('a French browser still opens in English', () => {
+    expect(runPrepaintScript({ languages: ['fr-FR', 'fr'] }).lang).toBe('en');
+  });
+
+  test('falls back to English when storage throws', () => {
+    expect(runPrepaintScript({ storageThrows: true, languages: ['fr'] }).lang).toBe('en');
   });
 });
 

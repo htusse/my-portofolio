@@ -27,6 +27,19 @@ const renderWith = ({ search = '', stored = null, languages = [] } = {}) => {
 afterEach(() => jest.restoreAllMocks());
 
 describe('I18nProvider', () => {
+  test('opens in English even when the browser prefers French', () => {
+    renderWith({ languages: ['fr-FR', 'fr'] });
+    expect(document.documentElement).toHaveAttribute('lang', 'en');
+  });
+
+  test('a choice saved under the old automatic key is ignored', () => {
+    window.history.replaceState(null, '', '/');
+    localStorage.clear();
+    localStorage.setItem('ht-lang', 'fr');
+    render(<I18nProvider><Probe /></I18nProvider>);
+    expect(document.documentElement).toHaveAttribute('lang', 'en');
+  });
+
   test('starts on the resolved language', () => {
     renderWith({ stored: 'fr' });
     expect(screen.getByTestId('lang')).toHaveTextContent('fr');

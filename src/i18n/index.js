@@ -26,7 +26,9 @@ import { DEFAULT_LANGUAGE, SHIPPED_LANGUAGES, dirFor, isShippedLanguageCode } fr
 
 const I18nContext = createContext(null);
 
-export const STORAGE_KEY = 'ht-lang';
+// Renamed from 'ht-lang': that key also held languages picked automatically
+// from the browser, which must no longer override the English default.
+export const STORAGE_KEY = 'ht-language';
 
 export const useI18n = () => {
   const value = useContext(I18nContext);
@@ -49,7 +51,6 @@ export function I18nProvider({ children }) {
     resolveLanguage({
       search: typeof window === 'undefined' ? '' : window.location.search,
       stored: readStored(STORAGE_KEY),
-      languages: typeof navigator === 'undefined' ? [] : navigator.languages || [],
     })
   );
 
