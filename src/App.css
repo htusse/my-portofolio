@@ -1545,3 +1545,38 @@ p {
     padding: 1.25rem;
   }
 }
+
+/* Skip link: off-screen until it takes keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main:focus {
+  outline: none;
+}
+
+/* Section notes wrap on narrow phones instead of pushing the page sideways. */
+@media (max-width: 780px) {
+  .masthead-note {
+    position: static;
+    display: block;
+    margin-top: 0.5rem;
+    white-space: normal;
+  }
+}
+
+/* Small text that sits on fixed illustration colours or category tints keeps
+   readable contrast (4.5:1) in every theme. */

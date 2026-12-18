@@ -190,3 +190,13 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Frame labels stay readable on every tile: dark on gold, and a slightly
+   deeper terracotta behind cream. */
+.frame-strip li.frame-ochre {
+  color: var(--cover-ink);
+}
+
+.frame-strip li.frame-terracotta {
+  background: color-mix(in srgb, var(--cover-terracotta) 86%, var(--cover-ink)) !important;
+}

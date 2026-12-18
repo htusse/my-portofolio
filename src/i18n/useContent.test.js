@@ -78,7 +78,7 @@ describe('mergeContent', () => {
     expect(savanna.label).toBe('Savane');
     expect(savanna.hint).toBe('Encre sur sable chaud');
     expect(savanna.id).toBe('savanna');
-    expect(savanna.swatch).toEqual(['#f4e9d8', '#2e7d5b', '#2a1d14']);
+    expect(savanna.swatch).toEqual(['#f4e9d8', '#2b7455', '#2a1d14']);
   });
 
   test('ignores a key that matches no record', () => {

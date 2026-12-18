@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { FaTimes, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { useT } from "../i18n";
 import { setScrollLock } from "../scrollLock";
+import useFocusTrap from "../useFocusTrap";
 
 // The detail view a design, lab app or workflow opens into. Same shell as the
 // project modal in Projects.js — media on the left behind a pair of tabs, the
@@ -25,6 +26,8 @@ const DetailModal = ({
   children,
 }) => {
   const t = useT();
+  const dialogRef = useRef(null);
+  useFocusTrap(dialogRef, true);
 
   useEffect(() => {
     setScrollLock("detail", true);
@@ -41,6 +44,7 @@ const DetailModal = ({
   return createPortal(
     <div className="project-modal-overlay" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="project-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"

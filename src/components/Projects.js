@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import {
   FaGithub,
@@ -22,6 +22,7 @@ import {
   periodEnd,
 } from "../data/projects";
 import { useSite, SORTS, scrollToSection } from "../SiteContext";
+import useFocusTrap from "../useFocusTrap";
 import { useI18n } from "../i18n";
 import { useContent } from "../i18n/useContent";
 import { formatPeriod } from "../i18n/format";
@@ -113,6 +114,8 @@ const Projects = () => {
   // from anywhere else on the site opens it too, so a filter set elsewhere
   // never lands on a grid that hides its results.
   const [showAll, setShowAll] = useState(false);
+  const modalRef = useRef(null);
+  useFocusTrap(modalRef, Boolean(selectedProject));
   const expanded = showAll || query.trim() !== "" || techFilters.length > 0;
 
   // The record for whatever is open, and the tab it should be showing. A
@@ -564,6 +567,7 @@ const Projects = () => {
           createPortal(
             <div className="project-modal-overlay" onClick={closeProjectModal}>
               <div
+                ref={modalRef}
                 className="project-modal"
                 style={toneStyle(selectedProject.category)}
                 onClick={(e) => e.stopPropagation()}

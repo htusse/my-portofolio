@@ -168,9 +168,9 @@
 /* Status pills follow the theme: work in progress takes the forest tile,
    a live demo the brand colour. */
 .lab-status-inProgress {
-  color: var(--tile-forest, var(--cover-forest));
+  color: var(--c-green);
 }
 
 .lab-status-live {
-  color: var(--brand);
+  color: var(--accent);
 }
