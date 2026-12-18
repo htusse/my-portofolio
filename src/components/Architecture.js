@@ -17,7 +17,9 @@ import './Architecture.css';
 // small diagram starts looking cartoonish rather than merely filling its
 // frame. Split out and exported so the clamp itself is unit-testable without
 // a DOM.
-export const clampScale = (value) => Math.min(1.4, Math.max(0.85, value));
+// The floor is low enough for a phone-width frame to show the whole diagram,
+// as the design does, rather than cropping its right-hand side.
+export const clampScale = (value) => Math.min(1.4, Math.max(0.6, value));
 
 // The six hues the design system allows, in the fixed order layers cycle
 // through — colour here encodes a layer's role in the system, never

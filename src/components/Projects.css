@@ -2123,3 +2123,208 @@
 .featured-spread {
   padding: 0;
 }
+
+/* ==========================================================================
+   Project view, to the design
+
+   Screenshots tab: the drawn cover leads, the real screenshots run as a strip
+   under it. The diagram is drawn in the accent: dark boxes, accent outlines,
+   accent wires. On phones the view is a full page: Back and close on top,
+   the diagram straight under the cover, a full-width primary action and a
+   plain Previous / Next pager.
+   ========================================================================== */
+
+.project-modal .modal-stage {
+  position: relative;
+  display: block;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.project-modal .modal-stage .cover {
+  height: 100%;
+}
+
+.project-modal .modal-stage .modal-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--media-bed);
+}
+
+.project-modal .modal-nav-btn {
+  border-color: var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.project-modal .modal-image-counter {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.project-modal .modal-thumbnails {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+
+.project-modal .modal-thumbnail {
+  width: 72px;
+  height: 52px;
+  border-radius: 8px;
+  border-color: var(--rule);
+}
+
+.project-modal .modal-thumbnail.active {
+  border-color: var(--accent);
+}
+
+.modal-arch-inline {
+  display: none;
+}
+
+/* Diagram in the accent. */
+.project-modal .arch-node {
+  border-color: var(--accent);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.project-modal .arch-node.is-external {
+  border-color: var(--ink-3);
+  color: var(--ink-3);
+}
+
+.project-modal .arch-wire {
+  stroke: var(--accent);
+}
+
+.project-modal .arch-head {
+  fill: var(--accent);
+}
+
+.project-modal .arch-layer {
+  color: var(--accent);
+}
+
+.project-modal .arch-wire-label {
+  color: var(--ink-3);
+}
+
+/* Desktop shows the names of the neighbours; phones a plain Previous/Next. */
+.pager-generic,
+.modal-topbar {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .project-modal-overlay {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .project-modal {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .modal-topbar {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 0 1.25rem;
+  }
+
+  .modal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .modal-back svg {
+    font-size: 0.75em;
+  }
+
+  .modal-close-btn {
+    top: 12px;
+    right: 1.25rem;
+  }
+
+  .modal-image-section,
+  .modal-content.is-arch .modal-image-section {
+    padding: 0 1.25rem 1.25rem;
+    border-bottom: 0;
+  }
+
+  .project-modal .modal-stage {
+    height: 220px;
+  }
+
+  .modal-arch-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .modal-arch-inline .arch-frame,
+  .modal-content.is-arch .arch-frame {
+    height: 260px;
+    overflow: hidden;
+  }
+
+  .modal-arch-inline .arch-legend,
+  .modal-arch-inline .arch-caption {
+    display: none;
+  }
+
+  .modal-details-section {
+    padding: 1.25rem;
+    border-top: var(--rule-w) solid var(--rule);
+  }
+
+  .modal-actions,
+  .modal-details-section .project-links {
+    flex-direction: column;
+  }
+
+  .modal-actions .btn,
+  .modal-details-section .project-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .pager-name {
+    display: none;
+  }
+
+  .pager-generic {
+    display: inline;
+  }
+}
+
+@media (min-width: 780.02px) {
+  .project-modal .modal-content.is-arch .arch-frame {
+    flex: 0 0 auto;
+    place-items: start center;
+    padding-top: 0.5rem;
+  }
+}

@@ -47,7 +47,11 @@ const Designs = () => {
               </button>
               <div className="design-body">
                 <p className="design-kind">{design.kind}</p>
-                <h3 className="design-title">{design.title}</h3>
+                <h3 className="design-title">
+                  <button type="button" className="title-link" onClick={() => open(design)}>
+                    {design.title}
+                  </button>
+                </h3>
                 <p className="design-scope">{design.scope.join(' · ')}</p>
                 <button type="button" className="card-link" onClick={() => open(design)}>
                   {t(design.link ? 'designs.open' : 'designs.view')}

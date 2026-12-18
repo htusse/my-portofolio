@@ -106,7 +106,7 @@ const Projects = () => {
   const { lang, t } = useI18n();
   const { projects, architectures } = useContent();
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(-1);
   const [stackOpen, setStackOpen] = useState(false);
   // The landing view shows six cards; "See all" opens the full catalogue with
   // its search, sort and stack controls. Searching or picking a technology
@@ -156,12 +156,12 @@ const Projects = () => {
   const featured = featuredProjects[0];
 
   const openProjectModal = (project) => {
-    setCurrentImageIndex(0);
+    setCurrentImageIndex(-1);
     openProject(project);
   };
 
   const closeProjectModal = useCallback(() => {
-    setCurrentImageIndex(0);
+    setCurrentImageIndex(-1);
     closeProject();
   }, [closeProject]);
 
@@ -169,9 +169,13 @@ const Projects = () => {
     (direction) => {
       const total = selectedProject?.images?.length;
       if (!total) return;
-      setCurrentImageIndex((prev) =>
-        direction === "next" ? (prev + 1) % total : (prev - 1 + total) % total
-      );
+      // The cover sits before the first screenshot in the cycle.
+      setCurrentImageIndex((prev) => {
+        const slots = total + 1;
+        const at = prev + 1;
+        const next = direction === "next" ? (at + 1) % slots : (at - 1 + slots) % slots;
+        return next - 1;
+      });
     },
     [selectedProject]
   );
@@ -567,6 +571,12 @@ const Projects = () => {
                 aria-modal="true"
                 aria-label={selectedProject.title}
               >
+                <div className="modal-topbar">
+                  <button type="button" className="modal-back" onClick={closeProjectModal}>
+                    <FaArrowLeft aria-hidden="true" />
+                    {t('detail.back')}
+                  </button>
+                </div>
                 <button
                   className="modal-close-btn"
                   onClick={closeProjectModal}
@@ -602,20 +612,27 @@ const Projects = () => {
                       <div className="arch-frame">
                         <Architecture architecture={selectedArchitecture} />
                       </div>
-                    ) : selectedProject.images && selectedProject.images.length > 0 ? (
+                    ) : (
                       <>
+                        {/* The drawn cover leads, as in the design; the real
+                            screenshots sit underneath as a strip and replace
+                            it when one is chosen. -1 means the cover. */}
                         <div className="modal-stage">
-                          <ModalImage
-                            src={selectedProject.images[currentImageIndex]}
-                            alt={t('a11y.imageAlt', {
-                              title: selectedProject.title,
-                              index: currentImageIndex + 1,
-                              total: selectedProject.images.length,
-                            })}
-                            title={selectedProject.title}
-                          />
+                          {currentImageIndex < 0 || !selectedProject.images?.length ? (
+                            <Cover id={selectedProject.id} />
+                          ) : (
+                            <ModalImage
+                              src={selectedProject.images[currentImageIndex]}
+                              alt={t('a11y.imageAlt', {
+                                title: selectedProject.title,
+                                index: currentImageIndex + 1,
+                                total: selectedProject.images.length,
+                              })}
+                              title={selectedProject.title}
+                            />
+                          )}
 
-                          {selectedProject.images.length > 1 && (
+                          {selectedProject.images?.length > 0 && (
                             <>
                               <button
                                 className="modal-nav-btn prev"
@@ -631,14 +648,16 @@ const Projects = () => {
                               >
                                 <FaChevronRight />
                               </button>
-                              <span className="modal-image-counter">
-                                {pad(currentImageIndex + 1)} / {pad(selectedProject.images.length)}
-                              </span>
+                              {currentImageIndex >= 0 && (
+                                <span className="modal-image-counter">
+                                  {pad(currentImageIndex + 1)} / {pad(selectedProject.images.length)}
+                                </span>
+                              )}
                             </>
                           )}
                         </div>
 
-                        {selectedProject.images.length > 1 && (
+                        {selectedProject.images?.length > 0 && (
                           <div className="modal-thumbnails">
                             {selectedProject.images.map((img, idx) => (
                               <button
@@ -658,14 +677,18 @@ const Projects = () => {
                             ))}
                           </div>
                         )}
+
+                        {/* On phones the diagram follows the cover instead of
+                            hiding behind the second tab. */}
+                        {selectedArchitecture && (
+                          <div className="modal-arch-inline" aria-hidden="true">
+                            <p className="media-label">{t('projects.architecture')}</p>
+                            <div className="arch-frame">
+                              <Architecture architecture={selectedArchitecture} />
+                            </div>
+                          </div>
+                        )}
                       </>
-                    ) : (
-                      <div className="modal-stage">
-                        <ProjectPlaceholder
-                          title={selectedProject.title}
-                          className="modal-placeholder"
-                        />
-                      </div>
                     )}
                   </div>
 
@@ -709,10 +732,12 @@ const Projects = () => {
                     <div className="modal-pager">
                       <button type="button" onClick={() => openProjectModal(neighbour(-1))}>
                         <FaArrowLeft aria-hidden="true" />
-                        {neighbour(-1)?.title}
+                        <span className="pager-name">{neighbour(-1)?.title}</span>
+                        <span className="pager-generic">{t('detail.previous')}</span>
                       </button>
                       <button type="button" onClick={() => openProjectModal(neighbour(1))}>
-                        {neighbour(1)?.title}
+                        <span className="pager-name">{neighbour(1)?.title}</span>
+                        <span className="pager-generic">{t('detail.next')}</span>
                         <FaArrowRight aria-hidden="true" />
                       </button>
                     </div>
