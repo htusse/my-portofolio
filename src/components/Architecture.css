@@ -529,6 +529,7 @@ button.arch-node:focus-visible {
 
 .arch-legend {
   margin-top: 0.75rem;
+  color: var(--ink-3);
 }
 
 /* --- Phone lanes -------------------------------------------------------- */
