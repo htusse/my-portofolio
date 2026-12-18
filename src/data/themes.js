@@ -17,7 +17,7 @@ export const THEMES = [
     hint: 'Ink on warm sand',
     scheme: 'light',
     group: 'colour',
-    swatch: ['#f4e9d8', '#2e7d5b', '#2a1d14'],
+    swatch: ['#f4e9d8', '#2b7455', '#2a1d14'],
   },
   {
     id: 'baobab',
@@ -49,7 +49,7 @@ export const THEMES = [
     hint: 'Terracotta ground, pale gold',
     scheme: 'dark',
     group: 'colour',
-    swatch: ['#a8431f', '#17110d', '#fbf5ea'],
+    swatch: ['#8b381a', '#f4d58a', '#fbf5ea'],
   },
   {
     id: 'kente',

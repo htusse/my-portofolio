@@ -95,9 +95,7 @@ export const projects = [
       ],
       images: ["/82.webp"],
       featured: false,
-      links: {
-        website: "https://accommodation.jaride.org",
-      },
+      links: {},
     },
     {
       id: "jaride-eat",
@@ -125,9 +123,7 @@ export const projects = [
       ],
       images: ["/84.webp"],
       featured: false,
-      links: {
-        website: "https://eat.jaride.org",
-      },
+      links: {},
     },
     {
       id: "esorpa",
@@ -153,9 +149,7 @@ export const projects = [
       ],
       images: ["/83.webp"],
       featured: false,
-      links: {
-        website: "https://esorpainc.com",
-      },
+      links: {},
     },
     {
       id: "rectron-summit",
@@ -192,7 +186,6 @@ export const projects = [
         appStore: "https://apps.apple.com/us/app/rectron-summit/id6503193353",
         playStore:
           "https://play.google.com/store/apps/details?id=com.nexus.rrsummit",
-        website: "https://rectronapp.co.za",
       },
     },
     {
@@ -236,7 +229,6 @@ export const projects = [
       ],
       featured: true,
       links: {
-        appStore: "https://apps.apple.com/us/app/comic-con-africa/id6447425714",
         playStore:
           "https://play.google.com/store/apps/details?id=com.nexus.comicconafrica",
       },
@@ -451,9 +443,7 @@ export const projects = [
       ],
       images: ["/poster-builder.webp"],
       featured: false,
-      links: {
-        github: "https://github.com/htusse/poster-builder-ui",
-      },
+      links: {},
     },
     // {
     //   title: "EventApp - Event Management Platform",
@@ -517,7 +507,7 @@ export const projects = [
       title: "WhatsApp Business Bot",
       start: "2025-12",
       end: "2026-01",
-      category: "web",
+      category: "automation",
       type: "Node.js Bot Application",
       description:
         "Automated WhatsApp bot using Meta's WhatsApp Business Platform API for business communication, featuring webhook integration, automated responses, and interactive messaging capabilities.",
@@ -538,9 +528,7 @@ export const projects = [
       ],
       images: ["/whatsapp-bot.webp"],
       featured: false,
-      links: {
-        github: "https://github.com/htusse/whatsappbot",
-      },
+      links: {},
     },
     {
       id: "strapi-excel-exporter",
@@ -627,7 +615,8 @@ export const categories = [
     { key: "mobile", labelKey: "category.mobile" },
     { key: "web", labelKey: "category.web" },
     { key: "wordpress", labelKey: "category.wordpress" },
-    { key: "strapi", labelKey: "category.strapi" }
+    { key: "strapi", labelKey: "category.strapi" },
+    { key: "automation", labelKey: "category.automation" }
 ];
 
 // Each kind of work gets its own hue, so the site can be scanned by colour.
@@ -637,6 +626,7 @@ export const categoryTone = {
   mobile: "blue",
   wordpress: "amber",
   strapi: "plum",
+  automation: "teal",
 };
 
 export const toneStyle = (category) => {

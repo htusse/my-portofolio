@@ -156,8 +156,8 @@
     "language.label": "Language",
     "a11y.language": "Language: {label}",
     "meta.title": "Herve Tusse - Full Stack Software Engineer",
-    "meta.description": "Herve Tusse - Full Stack Software Engineer Portfolio. Experienced developer with 5+ years in React, React Native, Angular, and cloud services.",
-    "meta.socialDescription": "Full Stack Software Engineer with 5+ years building web and mobile applications in React, React Native, Angular, Node.js and AWS.",
+    "meta.description": "Herve Tusse - Full Stack Software Engineer Portfolio. Experienced developer with 4+ years in React, React Native, Angular, and cloud services.",
+    "meta.socialDescription": "Full Stack Software Engineer with 4+ years building web and mobile applications in React, React Native, Angular, Node.js and AWS.",
     "projects.visitLive": "Visit live site",
     "projects.caseStudy": "View case study",
     "projects.seeAll": "See all {count} projects",
@@ -200,6 +200,9 @@
     "workflows.allTitle": "All workflows",
     "detail.back": "Back",
     "detail.previous": "Previous",
-    "detail.next": "Next"
+    "detail.next": "Next",
+    "category.automation": "Automation",
+    "projects.kind.automation": "Automation",
+    "a11y.skip": "Skip to content"
   }
 }

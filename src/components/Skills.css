@@ -120,7 +120,8 @@
   padding: 0.1rem 0.35rem;
   border-radius: 2px;
   background: var(--tone-tint);
-  color: var(--tone);
+  /* Pulled slightly toward the ink so the small label clears 4.5:1 on its tint. */
+  color: color-mix(in srgb, var(--tone) 78%, var(--ink));
   font-family: var(--font-mono);
   font-size: 0.625rem;
   font-weight: 500;

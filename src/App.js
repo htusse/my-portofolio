@@ -166,6 +166,7 @@ function SiteShell() {
 
   return (
     <div className="App">
+      <a className="skip-link" href="#main">{t('a11y.skip')}</a>
       <header className={`main-header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <div className="header-content">
@@ -251,7 +252,7 @@ function SiteShell() {
         aria-hidden="true"
       />
 
-      <main className="main-content">
+      <main className="main-content" id="main" tabIndex={-1}>
         <section id="home">
           <Hero />
         </section>

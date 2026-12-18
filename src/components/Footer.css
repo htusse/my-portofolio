@@ -302,7 +302,7 @@ a.footer-contact-item:hover svg {
   letter-spacing: 0.1em;
   line-height: 1.3;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--on-brand) 20%, var(--cover-ink));
+  color: var(--on-brand);
 }
 
 .footer-cta-title {

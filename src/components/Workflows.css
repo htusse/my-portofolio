@@ -506,7 +506,7 @@
 }
 
 .flow-steps li span {
-  color: var(--cover-terracotta);
+  color: color-mix(in srgb, var(--cover-terracotta) 78%, var(--cover-ink));
 }
 
 .note-cards {

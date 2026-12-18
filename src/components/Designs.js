@@ -116,6 +116,7 @@ const Designs = () => {
                   {selected.frames.map((frame) => (
                     <li
                       key={frame.label}
+                      className={`frame-${frame.tile}`}
                       style={{ background: `var(--cover-${frame.tile})` }}
                     >
                       {frame.label}

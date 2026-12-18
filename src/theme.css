@@ -45,8 +45,8 @@
   --rule: #e2cfb3;
   --rule-strong: #b4a28b;
 
-  --accent: #2e7d5b;
-  --accent-deep: #2e7d5b;
+  --accent: #2b7455;
+  --accent-deep: #2b7455;
   --accent-tint: rgba(168, 67, 31, 0.14);
 
   --c-green: #196b42;
@@ -77,9 +77,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #a04422;
   --inv-surface: #fbf5ea;
 
   --inv-ground: #eadbc2;
@@ -326,9 +326,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #ac4925;
   --inv-surface: #fbf5ea;
 
   --inv-ground: #f4e9d8;
@@ -367,18 +367,18 @@
 :root[data-theme="clay"] {
   --ink: #fbf5ea;
   --ink-2: #fbf5ea;
-  --ink-3: #fbf5ea;
+  --ink-3: #f6e3d6;
   --ink-4: #e0af98;
 
-  --paper: #a8431f;
-  --paper-2: #b04a26;
-  --card: #b8512b;
+  --paper: #8b381a;
+  --paper-2: #933e20;
+  --card: #9a4425;
 
-  --rule: #c96a45;
-  --rule-strong: #d68d6e;
+  --rule: #a75839;
+  --rule-strong: #b8735a;
 
-  --accent: #17110d;
-  --accent-deep: #17110d;
+  --accent: #f4d58a;
+  --accent-deep: #f4d58a;
   --accent-tint: rgba(244, 213, 138, 0.14);
 
   --c-green: #eefbf5;
@@ -405,12 +405,12 @@
   --scrim-strong: rgba(0, 0, 0, 0.7);
   --media-badge: rgba(23, 17, 13, 0.86);
   --glass: rgba(122, 43, 18, 0.92);
-  --on-accent: #f4d58a;
+  --on-accent: #8b381a;
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
   --brand: #f4d58a;
-  --on-brand: #a8431f;
+  --on-brand: #8f3519;
   --inv-accent: #a8431f;
   --inv-surface: #fbf5ea;
 
@@ -575,9 +575,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #ac4925;
   --inv-surface: #fbf5ea;
 
   --container-w: 900px;
@@ -664,9 +664,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #ac4925;
   --inv-surface: #fbf5ea;
 
   --container-w: 1320px;
@@ -756,9 +756,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #ac4925;
   --inv-surface: #fbf5ea;
 
   --container-w: 720px;
@@ -860,9 +860,9 @@
 
   /* Brand fill (primary buttons, the wordmark, the contact band) and the
      accent and card surface used on the inverted band. */
-  --brand: #c8552b;
+  --brand: #b84e28;
   --on-brand: #fbf5ea;
-  --inv-accent: #c8552b;
+  --inv-accent: #ac4925;
   --inv-surface: #fbf5ea;
 
   --container-w: 100%;
