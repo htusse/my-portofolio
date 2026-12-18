@@ -17,13 +17,13 @@ export const designs = [
     title: "Portfolio — African redesign",
     kind: "Portfolio · 2026",
     summary:
-      "A full redesign of this site: a warm earth palette, textile-inspired geometry, and a system that holds up across languages, themes and layouts.",
-    scope: ["Desktop", "Mobile", "6 themes", "4 layouts"],
+      "A full redesign of this site: a warm earth palette, textile-inspired geometry, and a system that holds up across languages, colours and layouts.",
+    scope: ["Desktop", "Mobile", "4 colours", "5 layouts"],
     surfaces: "Desktop · Mobile",
     inside: [
       "Desktop and mobile homepages",
-      "Six colour themes driven by variables",
-      "Four layouts — Index, Gallery, Zine, Console",
+      "Four colour palettes driven by variables",
+      "Five layouts — Classic, Bento, Split screen, Cinematic, Editorial",
       "English and French",
       "UI kit: modals, forms, feedback and graphs",
     ],

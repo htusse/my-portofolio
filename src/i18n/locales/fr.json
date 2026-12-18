@@ -595,18 +595,18 @@
     "portfolio-redesign": {
       "title": "Portfolio — Refonte africaine",
       "kind": "Portfolio · 2026",
-      "summary": "Une refonte complète de ce site : une palette de terres chaudes, une géométrie inspirée des textiles, et un système qui tient à travers les langues, les thèmes et les dispositions.",
+      "summary": "Une refonte complète de ce site : une palette de terres chaudes, une géométrie inspirée des textiles, et un système qui tient à travers les langues, les couleurs et les dispositions.",
       "scope": [
         "Desktop",
         "Mobile",
-        "6 thèmes",
-        "4 dispositions"
+        "4 couleurs",
+        "5 dispositions"
       ],
       "surfaces": "Desktop · Mobile",
       "inside": [
         "Pages d’accueil desktop et mobile",
-        "Six thèmes de couleur pilotés par des variables",
-        "Quatre dispositions — Index, Gallery, Zine, Console",
+        "Quatre palettes de couleur pilotées par des variables",
+        "Cinq dispositions — Classique, Bento, Écran partagé, Cinéma, Éditorial",
         "Anglais et français",
         "Kit UI : modales, formulaires, retours et graphiques"
       ]
