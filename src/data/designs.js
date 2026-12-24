@@ -35,7 +35,7 @@ export const designs = [
     ],
     system: true,
     tools: ["Figma", "Auto layout", "Variables", "Components"],
-    link: null,
+    link: "https://www.figma.com/design/L9aTQcgFsQ7dQ2agmsjAxY",
   },
   {
     id: "eventapp-redesign",
@@ -58,7 +58,7 @@ export const designs = [
       { label: "Organiser", tile: "ochre" },
     ],
     tools: ["Figma"],
-    link: null,
+    link: "https://www.figma.com/design/ozVMfjojgjzdr5ACmxcZzH",
   },
   {
     id: "xcelpay-redesign",
@@ -84,7 +84,7 @@ export const designs = [
       { label: "Settings", tile: "ochre" },
     ],
     tools: ["Figma", "Auto layout", "Variables", "Components"],
-    link: null,
+    link: "https://www.figma.com/design/RA3onyKXTkAq3CL6hGMUqZ",
   },
   {
     id: "xcelcv-redesign",
@@ -110,7 +110,7 @@ export const designs = [
       { label: "Dark", tile: "terracotta" },
     ],
     tools: ["Figma", "Auto layout", "Variables", "Light and dark modes"],
-    link: null,
+    link: "https://www.figma.com/design/FoFricLcz96dCAiXCXgDct",
   },
   {
     id: "xtech-website-redesign",
@@ -136,7 +136,7 @@ export const designs = [
       { label: "Admin", tile: "terracotta" },
     ],
     tools: ["Figma", "Auto layout", "Variables", "Components"],
-    link: null,
+    link: "https://www.figma.com/design/5FDNVGq95gq0BsmumV6XYj",
   },
 ];
 

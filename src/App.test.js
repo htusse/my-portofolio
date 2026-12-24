@@ -70,6 +70,17 @@ test('the designs section lists each design', () => {
   expect(designs.getByRole('heading', { name: /eventapp/i })).toBeInTheDocument();
 });
 
+test('a design opens to its details with an Open in Figma link', () => {
+  render(<App />);
+  const designs = within(document.getElementById('designs'));
+  userEvent.click(designs.getAllByRole('button', { name: /^view design$/i })[1]);
+  const dialog = screen.getByRole('dialog');
+  const figma = within(dialog).getByRole('link', { name: /open in figma/i });
+  expect(figma).toHaveAttribute('href', expect.stringMatching(/^https:\/\/www\.figma\.com\/design\//));
+  expect(figma).toHaveAttribute('target', '_blank');
+  expect(figma).toHaveAttribute('rel', expect.stringContaining('noopener'));
+});
+
 describe('theme switching', () => {
   const openPalette = () => {
     userEvent.click(

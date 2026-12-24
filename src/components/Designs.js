@@ -54,7 +54,7 @@ const Designs = () => {
                 </h3>
                 <p className="design-scope">{design.scope.join(' · ')}</p>
                 <button type="button" className="card-link" onClick={() => open(design)}>
-                  {t(design.link ? 'designs.open' : 'designs.view')}
+                  {t('designs.view')}
                   <FaArrowRight aria-hidden="true" />
                 </button>
               </div>
