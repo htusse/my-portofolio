@@ -25,3 +25,16 @@ yarn-error.log*
 # Superpowers agent scratch — task reports, review packages, execution ledger.
 # The git history is the record; these are working notes.
 .superpowers/
+
+# Playwright CLI snapshots
+.playwright-cli/
+
+# Impeccable downloads and local working files
+.claude/skills/impeccable/scripts/bin/
+**/.impeccable/hook.*.json
+.impeccable/live/*
+!.impeccable/live/config.json
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
+.impeccable/history/
+.impeccable/config.local.json
