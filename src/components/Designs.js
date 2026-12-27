@@ -140,8 +140,8 @@ const Designs = () => {
           }
           {...neighbours(designs, index, (design) => design.title, open)}
         >
-          <DetailBlock title={t('designs.inside')} items={selected.inside} />
-          <DetailBlock title={t('designs.tools')} chips={selected.tools} />
+          {selected.inside.length > 0 && <DetailBlock title={t('designs.inside')} items={selected.inside} />}
+          {selected.tools.length > 0 && <DetailBlock title={t('designs.tools')} chips={selected.tools} />}
         </DetailModal>
       )}
     </section>

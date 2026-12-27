@@ -10,7 +10,9 @@
 // cover, and `system: true` adds the colour-and-type tab for a design that
 // ships its own design system.
 
-export const designs = [
+import { pmFile, toDesign, withPm } from './fromPm';
+
+const ownDesigns = [
   {
     id: "portfolio-redesign",
     tone: "amber",
@@ -139,6 +141,8 @@ export const designs = [
     link: "https://www.figma.com/design/5FDNVGq95gq0BsmumV6XYj",
   },
 ];
+
+export const designs = withPm(ownDesigns, pmFile.designs, toDesign, (design) => design.link);
 
 // The palette and type the System tab shows. The hex values are the design
 // file's own swatches, printed as data — they are labels, not styling.

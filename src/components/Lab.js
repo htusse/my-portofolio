@@ -104,7 +104,7 @@ const Lab = () => {
         <DetailModal
           title={selected.name}
           eyebrow={`${t('lab.eyebrow')} · ${t(STATUS_KEYS[selected.status])}`}
-          meta={t('lab.started', { year: selected.started })}
+          meta={selected.started ? t('lab.started', { year: selected.started }) : ''}
           description={selected.description}
           tabs={
             hasLog
@@ -142,8 +142,8 @@ const Lab = () => {
           }
           {...neighbours(labApps, index, (app) => app.name, open)}
         >
-          <DetailBlock title={t('lab.features')} items={selected.features} />
-          <DetailBlock title={t('lab.stack')} chips={selected.fullStack} />
+          {selected.features.length > 0 && <DetailBlock title={t('lab.features')} items={selected.features} />}
+          {selected.fullStack.length > 0 && <DetailBlock title={t('lab.stack')} chips={selected.fullStack} />}
         </DetailModal>
       )}
     </section>
