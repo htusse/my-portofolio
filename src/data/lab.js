@@ -8,9 +8,11 @@
 // `log` is the build log — { date, text } entries, newest first. While it is
 // empty the detail view shows no Build log tab.
 
+import { pmFile, toApp, withPm } from './fromPm';
+
 export const LAB_STATUSES = ["inProgress", "prototype", "live"];
 
-export const labApps = [
+const ownApps = [
   {
     id: "eventapp",
     tone: "blue",
@@ -56,3 +58,5 @@ export const labApps = [
     links: { demo: "https://vayax-78d77.web.app/" },
   },
 ];
+
+export const labApps = withPm(ownApps, pmFile.apps, toApp, (app) => app.links?.demo?.replace(/\/$/, ''));

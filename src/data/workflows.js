@@ -3,7 +3,9 @@
 // its pipeline, not its screenshots, so each one carries an ordered `stages`
 // list and a small `facts` table instead of images.
 
-export const workflows = [
+import { pmFile, toWorkflow, withPm } from './fromPm';
+
+const ownWorkflows = [
   {
     id: "job-board-aggregator",
     tone: "teal",
@@ -134,6 +136,8 @@ export const workflows = [
     ],
   },
 ];
+
+export const workflows = withPm(ownWorkflows, pmFile.workflows, toWorkflow, (workflow) => workflow.name);
 
 export const workflowToneStyle = (tone) => ({
   "--tone": `var(--c-${tone})`,

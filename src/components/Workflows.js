@@ -137,7 +137,7 @@ const Workflows = () => {
         description={selected.problem}
         tabs={[
           { key: "pipeline", label: t('workflows.pipeline') },
-          { key: "notes", label: t('workflows.notes') },
+          ...(selected.notes.length ? [{ key: "notes", label: t('workflows.notes') }] : []),
         ]}
         activeTab={tab}
         onTab={setTab}
@@ -170,20 +170,20 @@ const Workflows = () => {
         }
         {...neighbours(workflows, index, (workflow) => workflow.name, open)}
       >
-        <DetailBlock title={t('workflows.pipeline')}>
+        {selected.stages.length > 0 && <DetailBlock title={t('workflows.pipeline')}>
           <ol className="detail-steps">
             {selected.stages.map((stage, i) => (
               <li key={stage.label}>
                 <span className="detail-step-num" aria-hidden="true">{pad(i + 1)}</span>
                 <div>
                   <p className="detail-step-label">{stage.label}</p>
-                  <p className="detail-step-text">{stage.detail}</p>
+                  {stage.detail && <p className="detail-step-text">{stage.detail}</p>}
                 </div>
               </li>
             ))}
           </ol>
-        </DetailBlock>
-        <DetailBlock title={t('workflows.notes')} items={selected.notes} />
+        </DetailBlock>}
+        {selected.notes.length > 0 && <DetailBlock title={t('workflows.notes')} items={selected.notes} />}
         <DetailBlock title={t('workflows.atAGlance')}>
           <dl className="detail-facts">
             {selected.facts.map((fact) => (
