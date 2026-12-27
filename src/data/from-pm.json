@@ -1,6 +1,115 @@
 {
   "format": 1,
-  "designs": [],
-  "apps": [],
-  "workflows": []
+  "designs": [
+    {
+      "id": "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473",
+      "title": "School management system: design",
+      "line": "Product · 2026",
+      "summary": "A school management system (school ERP)",
+      "points": [],
+      "stack": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/6H9CQ2AsOGZwdrIIB5tUJK"
+    },
+    {
+      "id": "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01",
+      "title": "Influencer helper: design",
+      "line": "Product · 2026",
+      "summary": "A back office and social media manager for solo South African creators",
+      "points": [],
+      "stack": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/fVCK3qrN7jZ7zxdrXj2fqC"
+    },
+    {
+      "id": "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228",
+      "title": "Site audit agent: design",
+      "line": "Product · 2026",
+      "summary": "A tool that audits websites",
+      "points": [],
+      "stack": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/9G8IyVQlTbpjIhx96Zjp81"
+    },
+    {
+      "id": "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16",
+      "title": "Africa ERP: design",
+      "line": "Product · 2026",
+      "summary": "An ERP built for African businesses, sharing Core with this app",
+      "points": [],
+      "stack": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/6A0LURjWeEAacDltpiszco"
+    },
+    {
+      "id": "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1",
+      "title": "DRC condo rentals app: design",
+      "line": "Product · 2026",
+      "summary": "Ndako (working name): an Airbnb-style app for verified apartments in Kinshasa, DRC",
+      "points": [],
+      "stack": [
+        "Figma"
+      ],
+      "link": "https://www.figma.com/design/7xwe3HzfKUKJIVE8BkvejU"
+    }
+  ],
+  "apps": [
+    {
+      "id": "pm-app-026cdb1e-d875-4521-9987-1c08225bf2b1",
+      "title": "xcelPay",
+      "line": "Product · 2025",
+      "summary": "An invoicing app: quotes, invoices, part-payments and reports, in rand by default",
+      "points": [],
+      "stack": [
+        "xcellence-tech",
+        "react",
+        "mui",
+        "pwa"
+      ],
+      "link": "https://xcelpay-nbb3.onrender.com"
+    },
+    {
+      "id": "pm-app-6c2a8930-f67e-480e-9881-66dac1c8877a",
+      "title": "Portfolio redesign",
+      "line": "Personal project · 2026",
+      "summary": "An African-inspired redesign of his portfolio site",
+      "points": [],
+      "stack": [
+        "portfolio",
+        "react"
+      ],
+      "link": "https://my-portofolio-5u1j.onrender.com"
+    },
+    {
+      "id": "pm-app-84fe9e9f-4fc0-4d8f-877f-43601f68359c",
+      "title": "xcelCV",
+      "line": "Product · 2025",
+      "summary": "A free resume and cover letter builder with an ATS checker, job tracker and share links",
+      "points": [],
+      "stack": [
+        "xcellence-tech",
+        "react",
+        "mui",
+        "firebase",
+        "vite"
+      ],
+      "link": "https://pharma-online-c3d0b.web.app"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "pm-workflow-76836295-490f-48a8-9606-a14f67661701",
+      "title": "Dependency watch",
+      "line": "Every Monday at 07:00",
+      "summary": "Checks your repos for security advisories and newer major versions, every Monday.",
+      "points": [],
+      "stack": [
+        "Xcellence PM"
+      ]
+    }
+  ]
 }
