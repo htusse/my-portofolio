@@ -3,10 +3,16 @@
   "designs": [
     {
       "id": "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473",
-      "title": "School management system: design",
+      "title": "School management system",
       "line": "Product · 2026",
-      "summary": "A school management system (school ERP)",
-      "points": [],
+      "summary": "Screens for a system that helps South African schools keep learner records, take attendance, write report cards and manage fees in one place.",
+      "points": [
+        "Learner records",
+        "Daily attendance",
+        "CAPS report cards",
+        "School fees",
+        "Notices to parents"
+      ],
       "stack": [
         "Figma"
       ],
@@ -14,10 +20,16 @@
     },
     {
       "id": "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01",
-      "title": "Influencer helper: design",
+      "title": "Influencer helper",
       "line": "Product · 2026",
-      "summary": "A back office and social media manager for solo South African creators",
-      "points": [],
+      "summary": "A back office for South African creators who run their own brand deals, from the first enquiry to the paid invoice.",
+      "points": [
+        "Content calendar",
+        "Brand deals board",
+        "Media kit and rate card",
+        "Invoices and reminders",
+        "Income and gifts log"
+      ],
       "stack": [
         "Figma"
       ],
@@ -25,10 +37,16 @@
     },
     {
       "id": "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228",
-      "title": "Site audit agent: design",
+      "title": "Site audit agent",
       "line": "Product · 2026",
-      "summary": "A tool that audits websites",
-      "points": [],
+      "summary": "An AI agent that checks a website for security, SEO and accessibility problems, then writes a report a business owner can understand, with a quote for the fixes.",
+      "points": [
+        "New audit",
+        "Live progress",
+        "Results, worst first",
+        "Client report",
+        "Monthly care"
+      ],
       "stack": [
         "Figma"
       ],
@@ -36,10 +54,16 @@
     },
     {
       "id": "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16",
-      "title": "Africa ERP: design",
+      "title": "Xcellence ERP",
       "line": "Product · 2026",
-      "summary": "An ERP built for African businesses, sharing Core with this app",
-      "points": [],
+      "summary": "A back office and till for African shops, restaurants and nightclubs, starting in South Africa. The till keeps selling when the internet is down.",
+      "points": [
+        "Offline till",
+        "Stock and purchasing",
+        "Tables, tabs and tips",
+        "Books and VAT",
+        "Owner’s daily view"
+      ],
       "stack": [
         "Figma"
       ],
@@ -47,10 +71,15 @@
     },
     {
       "id": "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1",
-      "title": "DRC condo rentals app: design",
+      "title": "Ndako",
       "line": "Product · 2026",
-      "summary": "Ndako (working name): an Airbnb-style app for verified apartments in Kinshasa, DRC",
-      "points": [],
+      "summary": "A short-stay rental platform for verified apartments in Kinshasa. The design covers guests, hosts, the admin team and field visits, on web and phone.",
+      "points": [
+        "Search and booking",
+        "Host tools",
+        "Admin back office",
+        "Field visits"
+      ],
       "stack": [
         "Figma"
       ],
@@ -60,52 +89,60 @@
   "apps": [
     {
       "id": "pm-app-026cdb1e-d875-4521-9987-1c08225bf2b1",
-      "title": "xcelPay",
+      "title": "PaidInRand",
       "line": "Product · 2025",
-      "summary": "An invoicing app: quotes, invoices, part-payments and reports, in rand by default",
-      "points": [],
+      "summary": "A free invoicing app for freelancers and small businesses in South Africa. Make a quote or invoice on your phone, send it as a PDF, and see who still owes you.",
+      "points": [
+        "Quotes and invoices in four short steps",
+        "Part-payments, discounts and repeating invoices",
+        "Clean A4 PDFs with your bank details",
+        "Reports by month and by client",
+        "Works offline once opened"
+      ],
       "stack": [
-        "xcellence-tech",
-        "react",
-        "mui",
-        "pwa"
+        "React",
+        "MUI",
+        "Vite",
+        "PWA"
       ],
       "link": "https://xcelpay-nbb3.onrender.com"
     },
     {
-      "id": "pm-app-6c2a8930-f67e-480e-9881-66dac1c8877a",
-      "title": "Portfolio redesign",
-      "line": "Personal project · 2026",
-      "summary": "An African-inspired redesign of his portfolio site",
-      "points": [],
-      "stack": [
-        "portfolio",
-        "react"
-      ],
-      "link": "https://my-portofolio-5u1j.onrender.com"
-    },
-    {
       "id": "pm-app-84fe9e9f-4fc0-4d8f-877f-43601f68359c",
-      "title": "xcelCV",
+      "title": "XcelCV",
       "line": "Product · 2025",
-      "summary": "A free resume and cover letter builder with an ATS checker, job tracker and share links",
-      "points": [],
+      "summary": "A free resume and cover letter builder with 10 templates, an ATS checker, a job tracker and links to share your resume.",
+      "points": [
+        "10 templates, switched in one click",
+        "ATS checker against a job description",
+        "Matching cover letters",
+        "Free PDF export"
+      ],
       "stack": [
-        "xcellence-tech",
-        "react",
-        "mui",
-        "firebase",
-        "vite"
+        "React",
+        "MUI",
+        "Firebase",
+        "Vite"
       ],
       "link": "https://pharma-online-c3d0b.web.app"
     }
   ],
   "workflows": [
     {
+      "id": "pm-workflow-d23243e8-a30d-4e77-ab5c-f5cf62abcfd6",
+      "title": "Site audit agent",
+      "line": "Runs on demand",
+      "summary": "Audits a website on request and files the result as a sales lead, with the score, the problems found and the hours needed to fix them.",
+      "points": [],
+      "stack": [
+        "Node.js agent"
+      ]
+    },
+    {
       "id": "pm-workflow-76836295-490f-48a8-9606-a14f67661701",
       "title": "Dependency watch",
       "line": "Every Monday at 07:00",
-      "summary": "Checks your repos for security advisories and newer major versions, every Monday.",
+      "summary": "Checks all my repositories every Monday for security advisories and for packages with a newer major version.",
       "points": [],
       "stack": [
         "Xcellence PM"
