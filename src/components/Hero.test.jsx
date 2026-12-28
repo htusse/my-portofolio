@@ -13,12 +13,12 @@ beforeEach(() => {
   // Legacy fake timers (this project's default) fake setInterval/setTimeout
   // but leave Date alone, so the clock read the real wall clock even with
   // timers faked. 'modern' plus setSystemTime pins Date too.
-  jest.useFakeTimers('modern');
-  jest.setSystemTime(FIXED_INSTANT);
+  vi.useFakeTimers();
+  vi.setSystemTime(FIXED_INSTANT);
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 // The clock is a readout of the time where I am, not of the reader's locale —

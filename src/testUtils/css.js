@@ -1,10 +1,10 @@
+import fs from 'fs';
+import path from 'path';
 // Test-only helpers for asserting on CSS files as text.
 //
 // jsdom does not resolve CSS custom properties, so getComputedStyle cannot tell
 // us what --ink is under [data-theme="terminal"]. Reading the stylesheet as text
 // and parsing it ourselves is the only way to test the token layer.
-const fs = require('fs');
-const path = require('path');
 
 const SRC = path.resolve(__dirname, '..');
 
@@ -148,7 +148,7 @@ function colourLiterals(css) {
   ];
 }
 
-module.exports = {
+export {
   readCss,
   parseBlocks,
   contrastRatio,

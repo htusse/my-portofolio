@@ -1,11 +1,11 @@
-const {
+import {
   readCss,
   colourLiterals,
   parseBlocks,
   contrastRatio,
   hueSeparation,
-} = require('./testUtils/css');
-const { THEMES, THEME_IDS } = require('./data/themes');
+} from './testUtils/css';
+import { THEMES, THEME_IDS } from './data/themes';
 
 // Files whose colour must come entirely from tokens. App.css is exempt only
 // because :root is where the tokens are defined.

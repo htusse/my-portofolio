@@ -1,6 +1,9 @@
+import fs from 'fs';
+import path from 'path';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { labApps } from './data/lab';
 
 // The theme provider persists to localStorage and rewrites the query string,
 // so each test starts from a clean slate rather than inheriting the last one.
@@ -37,8 +40,6 @@ test('offers the resume for download', () => {
 // somewhere exists — a renamed or missing CV would otherwise ship a dead
 // download with a green suite.
 test('the CV the links point at actually exists and is a PDF', () => {
-  const fs = require('fs');
-  const path = require('path');
   const cv = path.resolve(__dirname, '../public/Herve_Tusse_Resume.pdf');
 
   expect(fs.existsSync(cv)).toBe(true);
@@ -59,8 +60,11 @@ test('the lab shows each app with its status', () => {
   render(<App />);
   const lab = within(document.getElementById('lab'));
   expect(lab.getByRole('heading', { name: 'EventApp' })).toBeInTheDocument();
-  expect(lab.getByText(/^in progress$/i)).toBeInTheDocument();
-  expect(lab.getByText(/^live demo$/i)).toBeInTheDocument();
+  // Xcellence PM adds apps too, so any number of them can have the same status.
+  const count = (status) => labApps.filter((app) => app.status === status).length;
+  expect(count('live') + count('inProgress')).toBe(labApps.length);
+  expect(lab.getAllByText(/^in progress$/i)).toHaveLength(count('inProgress'));
+  expect(lab.getAllByText(/^live demo$/i)).toHaveLength(count('live'));
 });
 
 test('the designs section lists each design', () => {

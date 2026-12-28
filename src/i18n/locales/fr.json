@@ -563,6 +563,22 @@
         "Pensé pour POPIA dès la conception — uniquement des contacts professionnels et organisationnels, une ligne de désinscription dans chaque e-mail, et un faible volume hebdomadaire derrière une vérification humaine.",
         "Les parties fragiles, le scraping HTML et la composition des e-mails, sont extraites dans des modules testés unitairement plutôt que laissées en ligne."
       ]
+    },
+    "pm-workflow-76836295-490f-48a8-9606-a14f67661701": {
+      "name": "Dependency watch",
+      "type": "Workflow Xcellence PM",
+      "cadence": "Chaque lundi à 07:00",
+      "problem": "Vérifie chaque lundi les avis de sécurité et les nouvelles versions majeures de vos dépôts.",
+      "facts": [
+        {
+          "key": "Déclencheur",
+          "value": "Chaque lundi à 07:00"
+        },
+        {
+          "key": "Construit avec",
+          "value": "Xcellence PM"
+        }
+      ]
     }
   },
   "skills": {
@@ -683,6 +699,36 @@
         "États du formulaire de contact — envoi, informations manquantes, échec, envoyé",
         "Confidentialité, conditions et 404"
       ]
+    },
+    "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473": {
+      "title": "Système de gestion scolaire : design",
+      "kind": "Produit · 2026",
+      "summary": "Un système de gestion scolaire (ERP pour écoles)",
+      "surfaces": "Produit · 2026"
+    },
+    "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01": {
+      "title": "Influencer helper : design",
+      "kind": "Produit · 2026",
+      "summary": "Un back-office et gestionnaire de réseaux sociaux pour les créateurs indépendants sud-africains",
+      "surfaces": "Produit · 2026"
+    },
+    "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228": {
+      "title": "Site audit agent : design",
+      "kind": "Produit · 2026",
+      "summary": "Un outil qui audite les sites web",
+      "surfaces": "Produit · 2026"
+    },
+    "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16": {
+      "title": "Africa ERP : design",
+      "kind": "Produit · 2026",
+      "summary": "Un ERP conçu pour les entreprises africaines, qui partage son Core avec cette application",
+      "surfaces": "Produit · 2026"
+    },
+    "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1": {
+      "title": "Application de location d’appartements en RDC : design",
+      "kind": "Produit · 2026",
+      "summary": "Ndako (nom provisoire) : une application de type Airbnb pour des appartements vérifiés à Kinshasa, en RDC",
+      "surfaces": "Produit · 2026"
     }
   },
   "lab": {
@@ -709,6 +755,21 @@
         "Prise en charge de plusieurs pays et devises",
         "Tableau de bord de flotte pour administrateurs et opérateurs"
       ]
+    },
+    "pm-app-026cdb1e-d875-4521-9987-1c08225bf2b1": {
+      "name": "xcelPay",
+      "summary": "Une application de facturation : devis, factures, paiements partiels et rapports, en rands par défaut",
+      "description": "Une application de facturation : devis, factures, paiements partiels et rapports, en rands par défaut"
+    },
+    "pm-app-6c2a8930-f67e-480e-9881-66dac1c8877a": {
+      "name": "Refonte du portfolio",
+      "summary": "Une refonte de son site portfolio, d’inspiration africaine",
+      "description": "Une refonte de son site portfolio, d’inspiration africaine"
+    },
+    "pm-app-84fe9e9f-4fc0-4d8f-877f-43601f68359c": {
+      "name": "xcelCV",
+      "summary": "Un créateur gratuit de CV et de lettres de motivation, avec un vérificateur ATS, un suivi de candidatures et des liens de partage",
+      "description": "Un créateur gratuit de CV et de lettres de motivation, avec un vérificateur ATS, un suivi de candidatures et des liens de partage"
     }
   },
   "architectures": {

@@ -217,7 +217,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
   // Screenshots. Driving the tab from context alone (this fix) removes the
   // second source of truth entirely.
   render(<App />);
-  let modal = await openModalFor('Secret Sale');
+  await openModalFor('Secret Sale');
 
   await userEvent.keyboard('{Meta>}k{/Meta}');
   await userEvent.type(
@@ -225,7 +225,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'Architecture'
   );
   await userEvent.keyboard('{Enter}');
-  modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
+  let modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
     'true'
