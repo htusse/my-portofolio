@@ -568,7 +568,7 @@
       "name": "Dependency watch",
       "type": "Workflow Xcellence PM",
       "cadence": "Chaque lundi à 07:00",
-      "problem": "Vérifie chaque lundi les avis de sécurité et les nouvelles versions majeures de vos dépôts.",
+      "problem": "Vérifie chaque lundi tous mes dépôts : avis de sécurité et paquets dont une nouvelle version majeure est sortie.",
       "facts": [
         {
           "key": "Déclencheur",
@@ -577,6 +577,22 @@
         {
           "key": "Construit avec",
           "value": "Xcellence PM"
+        }
+      ]
+    },
+    "pm-workflow-d23243e8-a30d-4e77-ab5c-f5cf62abcfd6": {
+      "name": "Site audit agent",
+      "type": "Workflow agent Node.js",
+      "cadence": "À la demande",
+      "problem": "Audite un site web à la demande et enregistre le résultat comme prospect, avec le score, les problèmes trouvés et les heures nécessaires pour les corriger.",
+      "facts": [
+        {
+          "key": "Déclencheur",
+          "value": "À la demande"
+        },
+        {
+          "key": "Construit avec",
+          "value": "Agent Node.js"
         }
       ]
     }
@@ -701,34 +717,93 @@
       ]
     },
     "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473": {
-      "title": "Système de gestion scolaire : design",
+      "title": "Système de gestion scolaire",
       "kind": "Produit · 2026",
-      "summary": "Un système de gestion scolaire (ERP pour écoles)",
-      "surfaces": "Produit · 2026"
+      "summary": "Les écrans d’un système qui aide les écoles sud-africaines à tenir les dossiers des élèves, faire l’appel, rédiger les bulletins et gérer les frais de scolarité au même endroit.",
+      "scope": [
+        "Dossiers des élèves",
+        "Appel quotidien",
+        "Bulletins CAPS"
+      ],
+      "surfaces": "Produit · 2026",
+      "inside": [
+        "Dossiers des élèves",
+        "Appel quotidien",
+        "Bulletins CAPS",
+        "Frais de scolarité",
+        "Messages aux parents"
+      ]
     },
     "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01": {
-      "title": "Influencer helper : design",
+      "title": "Influencer helper",
       "kind": "Produit · 2026",
-      "summary": "Un back-office et gestionnaire de réseaux sociaux pour les créateurs indépendants sud-africains",
-      "surfaces": "Produit · 2026"
+      "summary": "Un back-office pour les créateurs sud-africains qui gèrent eux-mêmes leurs contrats avec les marques, de la première demande à la facture payée.",
+      "scope": [
+        "Calendrier de contenu",
+        "Tableau des contrats avec les marques",
+        "Kit média et tarifs"
+      ],
+      "surfaces": "Produit · 2026",
+      "inside": [
+        "Calendrier de contenu",
+        "Tableau des contrats avec les marques",
+        "Kit média et tarifs",
+        "Factures et relances",
+        "Journal des revenus et cadeaux"
+      ]
     },
     "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228": {
-      "title": "Site audit agent : design",
+      "title": "Site audit agent",
       "kind": "Produit · 2026",
-      "summary": "Un outil qui audite les sites web",
-      "surfaces": "Produit · 2026"
+      "summary": "Un agent IA qui cherche les problèmes de sécurité, de SEO et d’accessibilité d’un site web, puis rédige un rapport clair pour le propriétaire, avec un devis pour les corrections.",
+      "scope": [
+        "Nouvel audit",
+        "Suivi en direct",
+        "Résultats, les pires d’abord"
+      ],
+      "surfaces": "Produit · 2026",
+      "inside": [
+        "Nouvel audit",
+        "Suivi en direct",
+        "Résultats, les pires d’abord",
+        "Rapport client",
+        "Suivi mensuel"
+      ]
     },
     "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16": {
-      "title": "Africa ERP : design",
+      "title": "Xcellence ERP",
       "kind": "Produit · 2026",
-      "summary": "Un ERP conçu pour les entreprises africaines, qui partage son Core avec cette application",
-      "surfaces": "Produit · 2026"
+      "summary": "Un back-office et une caisse pour les commerces, restaurants et boîtes de nuit africains, en commençant par l’Afrique du Sud. La caisse continue de vendre quand internet est coupé.",
+      "scope": [
+        "Caisse hors ligne",
+        "Stock et achats",
+        "Tables, additions et pourboires"
+      ],
+      "surfaces": "Produit · 2026",
+      "inside": [
+        "Caisse hors ligne",
+        "Stock et achats",
+        "Tables, additions et pourboires",
+        "Comptabilité et TVA",
+        "Vue quotidienne du propriétaire"
+      ]
     },
     "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1": {
-      "title": "Application de location d’appartements en RDC : design",
+      "title": "Ndako",
       "kind": "Produit · 2026",
-      "summary": "Ndako (nom provisoire) : une application de type Airbnb pour des appartements vérifiés à Kinshasa, en RDC",
-      "surfaces": "Produit · 2026"
+      "summary": "Une plateforme de location de courte durée pour des appartements vérifiés à Kinshasa. Le design couvre les voyageurs, les hôtes, l’équipe d’administration et les visites sur place, sur le web et sur téléphone.",
+      "scope": [
+        "Recherche et réservation",
+        "Outils pour les hôtes",
+        "Back-office d’administration"
+      ],
+      "surfaces": "Produit · 2026",
+      "inside": [
+        "Recherche et réservation",
+        "Outils pour les hôtes",
+        "Back-office d’administration",
+        "Visites sur place"
+      ]
     }
   },
   "lab": {
@@ -757,19 +832,32 @@
       ]
     },
     "pm-app-026cdb1e-d875-4521-9987-1c08225bf2b1": {
-      "name": "xcelPay",
-      "summary": "Une application de facturation : devis, factures, paiements partiels et rapports, en rands par défaut",
-      "description": "Une application de facturation : devis, factures, paiements partiels et rapports, en rands par défaut"
+      "name": "PaidInRand",
+      "summary": "Une application de facturation gratuite pour les indépendants et les petites entreprises d’Afrique du Sud. Créez un devis ou une facture sur votre téléphone, envoyez-la en PDF et voyez qui vous doit encore de l’argent.",
+      "description": "Une application de facturation gratuite pour les indépendants et les petites entreprises d’Afrique du Sud. Créez un devis ou une facture sur votre téléphone, envoyez-la en PDF et voyez qui vous doit encore de l’argent.",
+      "features": [
+        "Devis et factures en quatre étapes courtes",
+        "Paiements partiels, remises et factures récurrentes",
+        "PDF A4 soignés avec vos coordonnées bancaires",
+        "Rapports par mois et par client",
+        "Fonctionne hors ligne après la première ouverture"
+      ]
     },
     "pm-app-6c2a8930-f67e-480e-9881-66dac1c8877a": {
-      "name": "Refonte du portfolio",
-      "summary": "Une refonte de son site portfolio, d’inspiration africaine",
-      "description": "Une refonte de son site portfolio, d’inspiration africaine"
+      "name": "Ce portfolio",
+      "summary": "Le site que vous consultez : une refonte d’inspiration africaine avec quatre couleurs, cinq dispositions, en anglais et en français.",
+      "description": "Le site que vous consultez : une refonte d’inspiration africaine avec quatre couleurs, cinq dispositions, en anglais et en français."
     },
     "pm-app-84fe9e9f-4fc0-4d8f-877f-43601f68359c": {
-      "name": "xcelCV",
-      "summary": "Un créateur gratuit de CV et de lettres de motivation, avec un vérificateur ATS, un suivi de candidatures et des liens de partage",
-      "description": "Un créateur gratuit de CV et de lettres de motivation, avec un vérificateur ATS, un suivi de candidatures et des liens de partage"
+      "name": "XcelCV",
+      "summary": "Un créateur gratuit de CV et de lettres de motivation, avec 10 modèles, un vérificateur ATS, un suivi de candidatures et des liens pour partager votre CV.",
+      "description": "Un créateur gratuit de CV et de lettres de motivation, avec 10 modèles, un vérificateur ATS, un suivi de candidatures et des liens pour partager votre CV.",
+      "features": [
+        "10 modèles, à changer en un clic",
+        "Vérificateur ATS à partir d’une offre d’emploi",
+        "Lettres de motivation assorties",
+        "Export PDF gratuit"
+      ]
     }
   },
   "architectures": {
