@@ -897,7 +897,6 @@
   padding: clamp(0.75rem, 3vw, 2rem);
   background: var(--scrim-strong);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   animation: modal-fade 0.24s var(--ease);
 }
 

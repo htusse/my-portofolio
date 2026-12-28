@@ -39,12 +39,16 @@ export const useI18n = () => {
 export const useT = () => useI18n().t;
 
 /**
- * One locale file. The template literal is what lets webpack split these into
- * a chunk each, so a reader downloads only the language they asked for.
+ * One locale file. Vite makes a separate file of each, so a reader downloads
+ * only the language they asked for. English is compiled in and not in this list.
  */
-const loadLocale = (code) =>
-  import(/* webpackChunkName: "locale-[request]" */ `./locales/${code}.json`)
-    .then((module) => module.default || module);
+const localeFiles = import.meta.glob(['./locales/*.json', '!./locales/en.json'], { import: 'default' });
+
+const loadLocale = async (code) => {
+  const load = localeFiles[`./locales/${code}.json`];
+  if (!load) throw new Error(`No locale file for "${code}"`);
+  return load();
+};
 
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(() =>
@@ -74,7 +78,6 @@ export function I18nProvider({ children }) {
         // A locale that will not load is a deployment problem, not a reason to
         // show the reader a blank page. English is always available.
         if (!cancelled) setDict(null);
-        // eslint-disable-next-line no-console
         console.warn(`[i18n] could not load "${lang}", staying on English`);
       });
 

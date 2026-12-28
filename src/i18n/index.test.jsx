@@ -20,11 +20,11 @@ const renderWith = ({ search = '', stored = null, languages = [] } = {}) => {
   if (stored) localStorage.setItem(STORAGE_KEY, stored);
   document.documentElement.removeAttribute('lang');
   document.documentElement.removeAttribute('dir');
-  jest.spyOn(window.navigator, 'languages', 'get').mockReturnValue(languages);
+  vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(languages);
   return render(<I18nProvider><Probe /></I18nProvider>);
 };
 
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
 describe('I18nProvider', () => {
   test('opens in English even when the browser prefers French', () => {
@@ -125,14 +125,14 @@ describe('I18nProvider', () => {
   });
 
   test('survives localStorage being unavailable', () => {
-    jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });
-    jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('denied'); });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('denied'); });
     window.history.replaceState(null, '', '/');
     expect(() => render(<I18nProvider><Probe /></I18nProvider>)).not.toThrow();
   });
 
   test('useI18n outside the provider is a clear error', () => {
-    const quiet = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Probe />)).toThrow(/I18nProvider/);
     quiet.mockRestore();
   });

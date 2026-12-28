@@ -148,9 +148,9 @@ describe('ThemeProvider', () => {
   });
 
   test('survives localStorage being unavailable', () => {
-    const getItem = jest.spyOn(Storage.prototype, 'getItem')
+    const getItem = vi.spyOn(Storage.prototype, 'getItem')
       .mockImplementation(() => { throw new Error('denied'); });
-    const setItem = jest.spyOn(Storage.prototype, 'setItem')
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
       .mockImplementation(() => { throw new Error('denied'); });
 
     window.history.replaceState(null, '', '/');
@@ -165,7 +165,7 @@ describe('ThemeProvider', () => {
   });
 
   test('useTheme outside the provider is a clear error', () => {
-    const quiet = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Probe />)).toThrow(/ThemeProvider/);
     quiet.mockRestore();
   });

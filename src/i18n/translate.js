@@ -15,9 +15,8 @@ import en from './locales/en.json';
 const warned = new Set();
 
 function warnOnce(key) {
-  if (process.env.NODE_ENV === 'production' || warned.has(key)) return;
+  if (import.meta.env.PROD || warned.has(key)) return;
   warned.add(key);
-  // eslint-disable-next-line no-console
   console.warn(`[i18n] no string for "${key}"`);
 }
 

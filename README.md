@@ -82,8 +82,7 @@ This portfolio showcases:
 
 ### Prerequisites
 ```bash
-Node.js >= 16.0.0
-npm >= 8.0.0
+Node.js >= 22.12.0 (24 also works)
 ```
 
 ### Quick Setup
@@ -114,7 +113,11 @@ npm start
 npm run build
 
 # Serve locally to test
-npm run serve
+npm run preview
+
+# Run the tests, and check the code
+npm test
+npm run lint
 ```
 
 ## 📁 Project Architecture
@@ -122,12 +125,12 @@ npm run serve
 ```
 src/
 ├── components/
-│   ├── Hero.js & Hero.css          # Landing section with animations
-│   ├── Projects.js & Projects.css  # Project showcase & filtering
-│   ├── Skills.js & Skills.css      # Skills grid & statistics
+│   ├── Hero.jsx & Hero.css         # Landing section with animations
+│   ├── Projects.jsx & Projects.css # Project showcase & filtering
+│   ├── Skills.jsx & Skills.css     # Skills grid & statistics
 │   └── [Other components...]
-├── App.js & App.css               # Main app & global styles
-├── index.js & index.css           # Entry point & base styles
+├── App.jsx & App.css              # Main app & global styles
+├── index.jsx & index.css          # Entry point & base styles
 └── assets/                        # Images & static files
 ```
 
@@ -172,11 +175,9 @@ src/
 ### Personal Information
 ```javascript
 // Update in respective component files:
-- Contact details: src/components/Contact.js
-- Social links: src/App.js header section  
-- Experience: src/components/Experience.js
-- Projects: src/components/Projects.js
-- Skills: src/components/Skills.js
+- Social links: src/App.jsx header section  
+- Projects: src/components/Projects.jsx
+- Skills: src/components/Skills.jsx
 ```
 
 ### Color Scheme

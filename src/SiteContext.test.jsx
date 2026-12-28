@@ -11,7 +11,7 @@ describe('scrollToSection', () => {
     document.body.innerHTML = '<div id="target"></div>';
     const target = document.getElementById('target');
     target.getBoundingClientRect = () => ({ top });
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
     return target;
   };
 
@@ -43,7 +43,7 @@ describe('scrollToSection', () => {
   });
 
   test('does nothing when the target does not exist', () => {
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
     scrollToSection('does-not-exist');
     expect(window.scrollTo).not.toHaveBeenCalled();
   });

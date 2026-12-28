@@ -21,6 +21,11 @@ const written = LANGUAGES
   .filter((code) => fs.existsSync(path.join(dir, `${code}.json`)))
   .map((code) => [code, JSON.parse(fs.readFileSync(path.join(dir, `${code}.json`), 'utf8'))]);
 
+// Work added from Xcellence PM (src/data/from-pm.json) comes in English and can
+// come and go with any update. Its French is optional, so an update never
+// breaks these tests. The hand-written records have no such excuse.
+const fromPm = (id) => id.startsWith('pm-');
+
 const ids = {
   projects: new Set(projects.map((p) => p.id)),
   workflows: new Set(workflows.map((w) => w.id)),
@@ -169,7 +174,7 @@ describe.each(written)('%s.json', (code, locale) => {
 
   test('every content key names a real record', () => {
     Object.entries(ids).forEach(([section, known]) => {
-      const unknown = Object.keys(locale[section] || {}).filter((id) => !known.has(id));
+      const unknown = Object.keys(locale[section] || {}).filter((id) => !known.has(id) && !fromPm(id));
       expect(`${section}: ${unknown.join(', ')}`).toBe(`${section}: `);
     });
   });
@@ -253,7 +258,7 @@ describe.each(written)('%s.json', (code, locale) => {
     }
 
     if (locale.designs !== undefined) {
-      designs.forEach((design) => {
+      designs.filter((design) => !fromPm(design.id)).forEach((design) => {
         const entry = locale.designs[design.id] || {};
         missing(`${code}: design ${design.id}.title`, entry.title);
         missing(`${code}: design ${design.id}.kind`, entry.kind);
@@ -265,7 +270,7 @@ describe.each(written)('%s.json', (code, locale) => {
     }
 
     if (locale.lab !== undefined) {
-      labApps.forEach((app) => {
+      labApps.filter((app) => !fromPm(app.id)).forEach((app) => {
         const entry = locale.lab[app.id] || {};
         missing(`${code}: lab ${app.id}.name`, entry.name);
         missing(`${code}: lab ${app.id}.summary`, entry.summary);
@@ -273,7 +278,7 @@ describe.each(written)('%s.json', (code, locale) => {
     }
 
     if (locale.workflows !== undefined) {
-      workflows.forEach((workflow) => {
+      workflows.filter((workflow) => !fromPm(workflow.id)).forEach((workflow) => {
         const entry = locale.workflows[workflow.id] || {};
         missing(`${code}: workflow ${workflow.id}.name`, entry.name);
         missing(`${code}: workflow ${workflow.id}.type`, entry.type);

@@ -1,13 +1,16 @@
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const { THEMES, THEME_IDS, DEFAULT_THEME } = require('./data/themes');
-const { STORAGE_KEY } = require('./ThemeContext');
-const { SHIPPED_LANGUAGE_CODES, DEFAULT_LANGUAGE, dirFor } = require('./i18n/languages');
-const { STORAGE_KEY: LANG_KEY } = require('./i18n');
-const { resolveLanguage } = require('./i18n/resolve');
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import { THEMES, THEME_IDS, DEFAULT_THEME } from './data/themes';
+import { STORAGE_KEY } from './ThemeContext';
+import { SHIPPED_LANGUAGE_CODES, DEFAULT_LANGUAGE, dirFor } from './i18n/languages';
+import { STORAGE_KEY as LANG_KEY } from './i18n';
+import { resolveLanguage } from './i18n/resolve';
+import { LANGUAGES } from './i18n/languages';
+import { LAYOUT_IDS, DEFAULT_LAYOUT } from './data/themes';
+import { LAYOUT_STORAGE_KEY, resolveLayout } from './ThemeContext';
 
-const html = fs.readFileSync(path.resolve(__dirname, '../public/index.html'), 'utf8');
+const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
 const head = html.slice(0, html.indexOf('</head>'));
 
 // The inline script body, lifted out of its <script> tag so it can be run
@@ -151,7 +154,6 @@ describe('pre-paint language script', () => {
     const rtlCodes = new Set(
       match[1].split(',').map((entry) => entry.split(':')[0].trim().replace(/['"]/g, '')).filter(Boolean)
     );
-    const { LANGUAGES } = require('./i18n/languages');
     const mismatched = LANGUAGES
       .filter((language) => rtlCodes.has(language.code) !== (language.dir === 'rtl'))
       .map((language) => `${language.code} (dir: ${language.dir}, in rtl map: ${rtlCodes.has(language.code)})`);
@@ -190,8 +192,6 @@ describe('pre-paint language script behaviour', () => {
 });
 
 describe('pre-paint layout script', () => {
-  const { LAYOUT_IDS, DEFAULT_LAYOUT } = require('./data/themes');
-  const { LAYOUT_STORAGE_KEY, resolveLayout } = require('./ThemeContext');
 
   const run = ({ search = '', stored = null } = {}) => {
     const attrs = {};
@@ -221,7 +221,7 @@ describe('pre-paint layout script', () => {
     ['?layout=zine', 'cinematic'],
     ['', 'console'],
     ['', null],
-  ])('agrees with resolveLayout() for search %p, stored %p', (search, stored) => {
+  ])('agrees with resolveLayout() for search %j, stored %j', (search, stored) => {
     expect(run({ search, stored })['data-layout']).toBe(resolveLayout({ search, stored }));
   });
 });

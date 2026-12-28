@@ -13,14 +13,14 @@ describe('guarded storage', () => {
   });
 
   test('returns null instead of throwing when reading is denied', () => {
-    const spy = jest.spyOn(Storage.prototype, 'getItem')
+    const spy = vi.spyOn(Storage.prototype, 'getItem')
       .mockImplementation(() => { throw new Error('denied'); });
     expect(readStored('k')).toBeNull();
     spy.mockRestore();
   });
 
   test('swallows a denied write', () => {
-    const spy = jest.spyOn(Storage.prototype, 'setItem')
+    const spy = vi.spyOn(Storage.prototype, 'setItem')
       .mockImplementation(() => { throw new Error('denied'); });
     expect(() => writeStored('k', 'v')).not.toThrow();
     spy.mockRestore();

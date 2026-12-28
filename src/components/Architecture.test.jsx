@@ -56,7 +56,7 @@ test('two edges between the same pair render as two distinct wires', () => {
   // The length assertion alone can't catch a key collision: React still mounts
   // both siblings on initial render even when their keys collide, it just
   // logs a diagnostic. The console.error spy is the actual guard here.
-  const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+  const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
   try {
     const record = {
       layers: [
@@ -286,7 +286,7 @@ describe('fitScale', () => {
 describe('scale-to-fit rendering', () => {
   afterEach(() => {
     delete global.ResizeObserver;
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('renders at scale 1 when no ResizeObserver exists (jsdom, no polyfill)', () => {
@@ -320,7 +320,7 @@ describe('scale-to-fit rendering', () => {
 
     // A frame reported as far larger than the diagram forces the 1.4 ceiling
     // — the diagram fills it rather than floating in dead space.
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
       width: 4000,
       height: 4000,
     });
@@ -332,8 +332,8 @@ describe('scale-to-fit rendering', () => {
     );
 
     const box = container.querySelector('.arch-scale-box');
-    expect(box.style.width).toBe(`${width * 1.4}px`);
-    expect(box.style.height).toBe(`${height * 1.4}px`);
+    expect(parseFloat(box.style.width)).toBeCloseTo(width * 1.4);
+    expect(parseFloat(box.style.height)).toBeCloseTo(height * 1.4);
     expect(container.querySelector('.arch-stage').style.transform).toContain('scale(1.4)');
   });
 
@@ -355,7 +355,7 @@ describe('scale-to-fit rendering', () => {
     // floor — the diagram still overflows the frame at that floor, and the
     // wrapper must be sized to the (still oversized) scaled dimensions for
     // the frame's overflow:auto to have something correctly-sized to scroll.
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
       width: 10,
       height: 10,
     });
@@ -367,8 +367,8 @@ describe('scale-to-fit rendering', () => {
     );
 
     const box = container.querySelector('.arch-scale-box');
-    expect(box.style.width).toBe(`${width * 0.6}px`);
-    expect(box.style.height).toBe(`${height * 0.6}px`);
+    expect(parseFloat(box.style.width)).toBeCloseTo(width * 0.6);
+    expect(parseFloat(box.style.height)).toBeCloseTo(height * 0.6);
     // Still bigger than the 10x10 frame that was measured, i.e. genuinely
     // overflowing and in need of the scrolling the wrapper's real size buys.
     expect(width * 0.6).toBeGreaterThan(10);

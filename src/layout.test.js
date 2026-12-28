@@ -1,4 +1,7 @@
-const { readCss, parseBlocks } = require('./testUtils/css');
+import { readCss, parseBlocks, colourLiterals } from './testUtils/css';
+import { LAYOUT_IDS, DEFAULT_LAYOUT } from './data/themes';
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
 
 const LAYOUT_TOKENS = [
   '--container-w',
@@ -38,8 +41,6 @@ describe('layout tokens', () => {
   });
 });
 
-const { colourLiterals } = require('./testUtils/css');
-const { LAYOUT_IDS, DEFAULT_LAYOUT } = require('./data/themes');
 
 // Every rule in layouts.css, with any @media wrapper stripped: the innermost
 // `selector { declarations }` pairs are what can actually restyle the page.
@@ -78,7 +79,7 @@ const parts = layoutRules.flatMap((rule) =>
 
 describe('layouts.css', () => {
   test('is loaded by the app, after the component sheets', () => {
-    const app = require('fs').readFileSync(require('path').resolve(__dirname, 'App.js'), 'utf8');
+    const app = readFileSync(resolve(__dirname, 'App.jsx'), 'utf8');
     const at = app.indexOf("import './layouts.css'");
     expect(at).toBeGreaterThan(-1);
     expect(at).toBeGreaterThan(app.lastIndexOf("from './components/"));
