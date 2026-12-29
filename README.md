@@ -4,7 +4,7 @@ A stunning, responsive portfolio website showcasing the work and expertise of **
 
 ## ✨ Live Demo
 
-🌐 **[View Live Portfolio](https://my-portofolio-5u1j.onrender.com)** 
+🌐 **[View Live Portfolio](https://herve.xcellencetech.africa)** 
 
 ## 🎯 Portfolio Highlights
 
@@ -218,7 +218,7 @@ src/
 - 📍 **Location**: Pretoria, South Africa
 - 💼 **LinkedIn**: [herve-tusse-8a2479177](https://www.linkedin.com/in/herve-tusse-8a2479177/)
 - 🔗 **GitHub**: [htusse](https://github.com/htusse)
-- 🏢 **Company**: [xcellencetech.co.za](https://xcellencetech.co.za/)
+- 🏢 **Company**: [xcellencetech.africa](https://xcellencetech.africa/)
 
 ## 📄 License
 
