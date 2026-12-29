@@ -70,7 +70,7 @@ test('the lab shows each app with its status', () => {
 test('the designs section lists each design', () => {
   render(<App />);
   const designs = within(document.getElementById('designs'));
-  expect(designs.getByRole('heading', { name: /african redesign/i })).toBeInTheDocument();
+  expect(designs.getByRole('heading', { name: /this portfolio/i })).toBeInTheDocument();
   expect(designs.getByRole('heading', { name: /eventapp/i })).toBeInTheDocument();
 });
 

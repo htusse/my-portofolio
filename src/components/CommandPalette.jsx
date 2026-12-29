@@ -149,7 +149,7 @@ const CommandPalette = ({ open, onClose }) => {
       .map((project) => ({
         id: `architecture-${project.id}`,
         group: "projects",
-        label: `${t("projects.architecture")} — ${project.title}`,
+        label: `${t("projects.architecture")}: ${project.title}`,
         hint: t("palette.hintDiagram"),
         icon: <FaArrowRight />,
         run: () => openProject(project, "arch"),

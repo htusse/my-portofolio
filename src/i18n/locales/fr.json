@@ -22,7 +22,7 @@
     "contact.phone": "Téléphone",
     "hero.role": "Ingénieur full stack",
     "hero.location": "Pretoria, Afrique du Sud",
-    "hero.lede": "Je construis des applications web et mobiles de bout en bout — interfaces React et React Native, services et API Node.js qui les alimentent, et déploiements Linux qui les font tourner.",
+    "hero.lede": "Je construis des applications web et mobiles du début à la fin : les écrans React et React Native, les services Node.js derrière, et les serveurs Linux qui les font tourner.",
     "hero.viewWork": "Voir le travail",
     "hero.downloadCv": "Télécharger le CV",
     "resume.file": "/Herve_Tusse_CV_FR.pdf",
@@ -42,9 +42,9 @@
     "projects.empty": "Rien ne correspond à tout cela.",
     "projects.highlights": "Points forts",
     "projects.builtWith": "Construit avec",
-    "projects.present": "Présent",
+    "projects.present": "aujourd’hui",
     "projects.count": "{count} projets",
-    "projects.lede": "Plateformes clients, applications mobiles et outils internes — conçus, développés, déployés et maintenus.",
+    "projects.lede": "Plateformes clients, applications mobiles et outils internes. Je les ai conçus, développés et déployés, et je les maintiens.",
     "projects.fullDetails": "Tous les détails",
     "projects.clearAll": "Tout effacer",
     "projects.clearAllFilters": "Effacer tous les filtres",
@@ -53,7 +53,7 @@
     "projects.viewDetails": "Voir les détails de {title}",
     "projects.resultCount_one": "{display} projet",
     "projects.resultCount_other": "{display} projets",
-    "projects.emptyHintTech": "Les projets doivent comporter chaque technologie sélectionnée — essayez d’en retirer une.",
+    "projects.emptyHintTech": "Un projet doit utiliser toutes les technologies choisies. Essayez d’en retirer une.",
     "projects.emptyHintSearch": "Essayez une recherche plus large, ou un autre type.",
     "projects.stackClose": "Fermer la liste",
     "projects.stackAddAnother": "Ajouter une autre",
@@ -62,7 +62,7 @@
     "projects.linkAppStore": "App Store",
     "projects.linkPlayStore": "Play Store",
     "projects.linkSource": "Source",
-    "a11y.featuredCarousel": "Projets en vedette — utilisez les flèches gauche et droite du clavier",
+    "a11y.featuredCarousel": "Projets en vedette. Utilisez les flèches gauche et droite du clavier",
     "a11y.prevFeatured": "Projet en vedette précédent",
     "a11y.nextFeatured": "Projet en vedette suivant",
     "a11y.searchProjects": "Rechercher des projets",
@@ -74,7 +74,7 @@
     "a11y.filterByTech": "Filtrer par {tech}",
     "a11y.stopFilteringByTech": "Arrêter de filtrer par {tech}",
     "a11y.showImage": "Afficher l’image {index}",
-    "a11y.imageAlt": "{title} — {index} sur {total}",
+    "a11y.imageAlt": "{title}, {index} sur {total}",
     "a11y.screenshotAlt": "Capture d’écran de {title}",
     "a11y.screenshotAltNumbered": "Capture d’écran {index} de {title}",
     "category.all": "Tous les projets",
@@ -84,7 +84,7 @@
     "category.strapi": "Extensions Strapi",
     "sort.recent": "Plus récents",
     "sort.oldest": "Plus anciens",
-    "sort.az": "A–Z",
+    "sort.az": "A à Z",
     "workflows.label": "Workflows · n8n, auto-hébergé",
     "workflows.title": "Des workflows qui tournent\npendant que je construis",
     "workflows.pipeline": "Pipeline",
@@ -92,16 +92,16 @@
     "workflows.atAGlance": "En un coup d’œil",
     "workflows.builtWith": "Construit avec",
     "workflows.count": "{count} flux de travail",
-    "workflows.lede": "Des pipelines n8n programmés, construits avec des outils gratuits — chacun prend une tâche répétitive que je remettais sans cesse à plus tard et la transforme en quelque chose qui arrive tout seul.",
+    "workflows.lede": "Des tâches que je remettais toujours à plus tard, faites maintenant à heure fixe par n8n et des outils gratuits.",
     "designs.label": "Designs · Figma",
-    "designs.title": "Mes designs Figma",
+    "designs.title": "Mes designs",
     "designs.count": "{count} designs",
-    "designs.lede": "Des interfaces que j’ai conçues, du premier écran au design system qui les porte.",
+    "designs.lede": "Des applications et des sites que j’ai conçus dans Figma. Ouvrez-en un pour voir les écrans.",
     "designs.open": "Ouvrir dans Figma",
-    "lab.label": "Labo · Construit au grand jour",
+    "lab.label": "Labo",
     "lab.title": "Applications en cours",
     "lab.count": "{count} applications",
-    "lab.lede": "Petites applications et expériences. Les nouvelles arrivent ici pendant qu’elles sont encore en construction.",
+    "lab.lede": "Des applications sur lesquelles je travaille encore. Certaines s’essaient déjà.",
     "lab.try": "Essayer",
     "lab.source": "Code",
     "lab.statusInProgress": "En cours",
@@ -111,7 +111,7 @@
     "skills.title": "Avec quoi je travaille",
     "skills.certified": "Certifié",
     "skills.count": "{count} technologies",
-    "skills.lede": "Les outils que j’utilise au quotidien, regroupés selon leur place dans la stack. Les années représentent le temps passé à les utiliser en production — choisissez-en un pour voir les projets sur lesquels il a servi.",
+    "skills.lede": "Ce que j’utilise au quotidien. Les années comptent le temps passé avec chaque outil en production. Choisissez-en un pour voir les projets où il a servi.",
     "a11y.showProjectsWith": "Afficher les projets construits avec {skill}",
     "arch.stat.layers": "Couches",
     "arch.stat.parts": "Éléments",
@@ -121,7 +121,7 @@
     "arch.to": "Envoie à",
     "arch.hint": "Survolez ou cliquez un élément pour suivre ses échanges.",
     "arch.hintTap": "Touchez un élément pour suivre ses échanges.",
-    "arch.legend": "Pointillés — service tiers",
+    "arch.legend": "Pointillés : service tiers",
     "arch.external": "{label} (tiers)",
     "arch.caption": "Diagramme d’architecture. {layers}. Connexions : {edges}.",
     "arch.layer": "{label} : {nodes}",
@@ -132,7 +132,7 @@
     "footer.contactTitle": "Construisons\nquelque chose ensemble.",
     "footer.direct": "Direct",
     "footer.location": "Pretoria, Afrique du Sud",
-    "footer.contactText": "Disponible pour des missions freelance — web, mobile et automatisation.",
+    "footer.contactText": "Je suis disponible pour des missions freelance en web, mobile et automatisation.",
     "footer.getInTouch": "Me contacter",
     "footer.backToTop": "Retour en haut",
     "footer.copyright": "© {year} Herve Tusse",
@@ -200,11 +200,11 @@
     "workflows.howItWorks": "Comment ça marche",
     "skills.note": "{count} technologies · Années en production",
     "designs.nextTitle": "Prochain design",
-    "designs.nextNote": "Image de couverture · titre · lien Figma",
+    "designs.nextNote": "Un autre arrive",
     "lab.nextTitle": "Prochaine application",
-    "lab.nextNote": "À ajouter dès le début du travail",
+    "lab.nextNote": "Une autre arrive",
     "workflows.nextTitle": "Prochain workflow",
-    "workflows.nextNote": "Déclencheur · étapes · faits — même carte que ci-dessus",
+    "workflows.nextNote": "J’en ajoute un quand une tâche revient sans cesse",
     "workflows.all": "Tous les workflows",
     "workflows.allTitle": "Tous les workflows",
     "detail.back": "Retour",
@@ -222,263 +222,264 @@
     "layout.cinematic.label": "Cinéma",
     "layout.cinematic.hint": "Chapitres plein écran, travaux en bobine",
     "layout.editorial.label": "Éditorial",
-    "layout.editorial.hint": "Pages de magazine, grands titres, numérotées"
+    "layout.editorial.hint": "Pages de magazine, grands titres, numérotées",
+    "projects.period": "{from} à {to}"
   },
   "projects": {
     "secret-sale": {
-      "title": "Secret Sale — Plateforme e-commerce",
-      "type": "Solution e-commerce full-stack",
-      "description": "Plateforme e-commerce multi-service de qualité professionnelle construite sur MedusaJS v2, avec une boutique client, un système de point de vente, une gestion des campagnes et un traitement complet des commandes avec plusieurs intégrations de paiement.",
+      "title": "Secret Sale",
+      "type": "Boutique en ligne et point de vente",
+      "description": "Une boutique en ligne construite sur MedusaJS v2, avec un écran de point de vente pour l’équipe, un gestionnaire de campagnes et le suivi des commandes, du paiement à la livraison.",
       "benefits": [
-        "Solution e-commerce complète avec un backend MedusaJS v2 et une boutique Next.js 15",
-        "Interface d’administration du point de vente avec gestion des commandes et impression d’étiquettes",
-        "Plusieurs intégrations de passerelles de paiement (Stripe, PayFast, paiements manuels)",
-        "Recherche produit avancée avec intégration Meilisearch",
-        "Gestion des produits en masse avec import/export CSV",
-        "Prise en charge des expéditions partielles avec suivi article par article"
+        "Boutique Next.js 15 sur un backend MedusaJS v2",
+        "Écran de caisse pour l’équipe, avec gestion des commandes et impression d’étiquettes",
+        "Paiements par Stripe, PayFast ou à la main",
+        "Recherche de produits avec Meilisearch",
+        "Import et export des produits en masse par CSV",
+        "Commandes expédiées en plusieurs fois, avec suivi de chaque article"
       ]
     },
     "jaride": {
-      "title": "Jaride — Plateforme multi-service",
-      "type": "Plateforme multiservices WordPress",
-      "description": "Plateforme multiservices complète proposant la réservation de taxi, la livraison de repas, la réservation d’hébergement et des services de fret, avec des systèmes de paiement intégrés et des applications mobiles disponibles.",
+      "title": "Jaride",
+      "type": "Plateforme de taxi, repas et réservation",
+      "description": "Une seule plateforme pour les taxis, la livraison de repas, l’hébergement et le fret, avec le paiement intégré et des applications iOS et Android.",
       "benefits": [
-        "Plateforme unifiée pour plusieurs services de transport et de style de vie",
-        "Système de paiement intégré avec fonction d’achat de crédits",
-        "Applications mobiles disponibles sur iOS et Android",
-        "Réservation et suivi en temps réel sur tous les services",
-        "Prise en charge multilingue et moyens de paiement localisés"
+        "Transport, repas, hébergement et fret au même endroit",
+        "Les clients achètent des crédits et paient avec",
+        "Applications sur l’App Store et Google Play",
+        "Réservation et suivi en direct pour chaque service",
+        "Plusieurs langues et moyens de paiement locaux"
       ]
     },
     "jacasa": {
-      "title": "JaCASA — Plateforme d’hébergement",
-      "type": "Plateforme immobilière WordPress",
-      "description": "Plateforme complète d’hébergement et d’immobilier proposant des annonces de biens, une gestion des agents et une fonction de réservation, avec une recherche et des filtres avancés.",
+      "title": "JaCASA",
+      "type": "Site d’immobilier et d’hébergement",
+      "description": "Un site immobilier où les agents publient des biens et où les visiteurs cherchent, filtrent et réservent.",
       "benefits": [
-        "Recherche de biens avancée avec plusieurs filtres et équipements",
-        "Système de réservation intégré pour la location et la vente",
-        "Gestion des agents et des agences avec mise en avant des annonces",
-        "Prise en charge de plusieurs types de biens : appartements, résidences, bureaux et commerces",
-        "Recherche géolocalisée sur plusieurs villes"
+        "Recherche par équipements et autres filtres",
+        "Réservation pour la location comme pour la vente",
+        "Agents et agences gèrent et mettent en avant leurs annonces",
+        "Appartements, résidences, bureaux et commerces",
+        "Recherche par lieu dans plusieurs villes"
       ]
     },
     "jaride-eat": {
-      "title": "Jaride Eat — Plateforme de livraison de repas",
-      "type": "Plateforme de livraison de repas WordPress",
-      "description": "Plateforme de livraison de repas et de restaurants proposant la commande en ligne, la vente à emporter et la livraison d’épicerie, avec un menu classé par catégories et des prix promotionnels.",
+      "title": "Jaride Eat",
+      "type": "Livraison de repas et de courses",
+      "description": "Le côté repas de Jaride : commander un plat en ligne, passer le prendre ou se faire livrer, et faire aussi ses courses.",
       "benefits": [
-        "Système de commande de repas complet avec options de retrait et de livraison",
-        "Intégration des restaurants et épiceries avec un inventaire en temps réel",
-        "Navigation par catégorie de plats (barbecue, burger, pizza, végétarien, etc.)",
-        "Système de prix promotionnels avec des articles du menu à prix réduit",
-        "Fonction de panier avec gestion des comptes utilisateurs"
+        "Commande à emporter ou en livraison",
+        "Stock des restaurants et épiceries tenu à jour",
+        "Navigation par type de plat, du barbecue et des burgers au végétarien",
+        "Promotions et plats à prix réduit",
+        "Panier et comptes clients"
       ]
     },
     "esorpa": {
-      "title": "Esorpa Inc — Site d’entreprise",
-      "type": "Site institutionnel React",
-      "description": "Site institutionnel moderne construit avec React, avec un design responsive et une présentation professionnelle des services et informations de l’entreprise.",
+      "title": "Esorpa Inc",
+      "type": "Site d’entreprise",
+      "description": "Un site d’entreprise en React qui explique l’activité de la société et fonctionne bien sur tous les écrans.",
       "benefits": [
-        "Design moderne et responsive optimisé pour tous les appareils",
-        "Chargement rapide grâce à l’optimisation React",
-        "Présentation et image de marque professionnelles",
-        "Structure optimisée pour le référencement (SEO)"
+        "Mises en page pour téléphone, tablette et ordinateur",
+        "Pages rapides à charger",
+        "Design fidèle à l’image de la société",
+        "Structure de page lisible par les moteurs de recherche"
       ]
     },
     "rectron-summit": {
       "title": "Rectron Summit App",
-      "type": "Application de gestion d’événement",
-      "description": "Application complète pour le Summit, développée en trois semaines, offrant l’engagement des participants, la mise en réseau et la navigation dans l’événement.",
+      "type": "Application d’événement",
+      "description": "L’application du Rectron Summit, développée en trois semaines. Les participants s’en servaient pour s’orienter, faire des rencontres et suivre le programme.",
       "benefits": [
-        "Expérience participant enrichie grâce à des objectifs et des récompenses",
-        "Mise en réseau facilitée avec le partage de cartes de visite numériques",
-        "Navigation dans l’événement améliorée grâce à un plan interactif",
-        "Communication simplifiée via les notifications et les mises à jour du programme"
+        "Des objectifs à remplir et des récompenses à gagner",
+        "Cartes de visite numériques pour échanger ses coordonnées",
+        "Plan interactif du lieu",
+        "Notifications quand le programme change"
       ]
     },
     "comic-con-africa": {
       "title": "Comic Con Africa",
-      "type": "Application événementielle et de gamification",
-      "description": "Application de gestion d’événement riche en fonctionnalités pour la plus grande convention pop culture d’Afrique, avec gamification (quêtes et chasses au trésor), programme en temps réel, découverte des exposants, scan de QR codes, classements et billetterie intégrée.",
+      "type": "Application d’événement avec quêtes",
+      "description": "L’application de la plus grande convention pop culture d’Afrique : le programme, les exposants, les billets et des quêtes qui font circuler les visiteurs.",
       "benefits": [
-        "Système de gamification avec quêtes, chasses au trésor et classements compétitifs",
-        "Programme en temps réel avec informations détaillées sur les événements et notifications",
-        "Annuaire des exposants interactif avec profils détaillés et navigation sur le plan",
-        "Scan de QR codes pour les check-ins, les chasses au trésor et le déblocage de contenus exclusifs",
-        "Billetterie intégrée via l’API Howler avec entrée sécurisée par scan",
-        "Prise en charge de zones spéciales, dont KidsCon, StreamerCon et le contenu Otaku"
+        "Quêtes, chasses au trésor et classement",
+        "Programme en direct avec détails et notifications",
+        "Liste des exposants avec fiches et plan",
+        "QR codes pour l’entrée, les chasses au trésor et les contenus cachés",
+        "Billets via l’API Howler, scannés à l’entrée",
+        "Espaces pour KidsCon, StreamerCon et Otaku"
       ]
     },
     "equity-bank-portal": {
-      "title": "Equity Bank — Portail de données",
-      "type": "Application financière",
-      "description": "Application web pour le traitement à distance des demandes de carte de crédit au Congo, permettant un accès mondial aux citoyens congolais.",
+      "title": "Portail diaspora d’Equity Bank",
+      "type": "Demandes de carte de crédit",
+      "description": "Un portail web qui permet aux citoyens congolais de demander une carte de crédit depuis n’importe où dans le monde.",
       "benefits": [
-        "Permet un accès mondial aux demandes de carte de crédit congolaises",
-        "Supprime les limites géographiques et renforce l’inclusion financière",
-        "Satisfaction utilisateur améliorée grâce à la prise en charge multilingue"
+        "Demandes faites et traitées en ligne",
+        "Pas besoin de passer en agence au Congo",
+        "Disponible en plusieurs langues"
       ]
     },
     "cricut-ambassador": {
-      "title": "Cricut — Application ambassadeurs",
-      "type": "Plateforme de gestion des ambassadeurs",
-      "description": "Plateforme complète de gestion des ambassadeurs multi-pays pour Cricut, avec gamification, modules de formation, planification de démonstrations, portefeuille numérique avec intégration bancaire, et classements en temps réel en Afrique du Sud, au Moyen-Orient, en Israël et en Turquie.",
+      "title": "Ambassadeurs Cricut",
+      "type": "Application pour ambassadeurs de marque",
+      "description": "L’application avec laquelle les ambassadeurs de Cricut se forment, réservent des démonstrations et se font payer, en Afrique du Sud, au Moyen-Orient, en Israël et en Turquie.",
       "benefits": [
-        "Prise en charge multi-pays avec des systèmes de portefeuille et de paiement propres à chaque région, pour 4 marchés",
-        "Système de gamification complet avec défis, classements et récompenses par paliers",
-        "Plateforme de formation intégrée avec modules vidéo, quiz et suivi des certifications",
-        "Planification des démonstrations avec vérification GPS et système de binômes pour coordonner les événements",
-        "Portefeuille numérique avec intégration bancaire pour le versement des commissions et l’achat de produits",
-        "Notifications push en temps réel et mises à jour OTA via Expo pour une expérience utilisateur fluide"
+        "Portefeuilles et versements réglés à part pour chacun des 4 marchés",
+        "Défis, classement et paliers de récompenses",
+        "Vidéos de formation, quiz et certificats",
+        "Démonstrations vérifiées par GPS, avec un système de binômes",
+        "Commissions versées sur un compte bancaire ou dépensées en produits",
+        "Notifications push et mises à jour à distance via Expo"
       ]
     },
     "cricut-wishlist": {
-      "title": "Cricut — Extension liste de souhaits",
+      "title": "Liste de souhaits Cricut",
       "type": "Extension WordPress",
-      "description": "Extension WordPress riche en fonctionnalités pour créer et partager des listes de souhaits personnalisées de produits Cricut, avec aperçu en direct, génération de QR codes, intégration aux réseaux sociaux et un tableau de bord d’analyse complet pour l’administration.",
+      "description": "Une extension WordPress pour composer une liste de souhaits de produits Cricut et la partager, avec un aperçu qui change pendant la saisie.",
       "benefits": [
-        "Créateur de liste de souhaits interactif avec aperçu en direct via HTML5 Canvas",
-        "Partage sur les réseaux sociaux avec des balises Open Graph optimisées pour Facebook et Twitter",
-        "Génération de QR codes pour faciliter le partage mobile et la découverte des produits",
-        "Tableau de bord d’administration complet avec suivi des partages et statistiques des listes",
-        "Plusieurs messages et images de fond personnalisables par campagne",
-        "Design responsive pensé mobile d’abord, avec une typographie personnalisée"
+        "Aperçu en direct dessiné sur un canvas HTML5",
+        "Les listes partagées s’affichent correctement sur Facebook et Twitter",
+        "Un QR code pour chaque liste",
+        "Page d’administration avec partages et chiffres des listes",
+        "Messages et fonds choisis pour chaque campagne",
+        "Pensée d’abord pour le téléphone, avec la typographie de la marque"
       ]
     },
     "joj": {
       "title": "JOJ Mobile App",
       "type": "Application de festival",
-      "description": "Application mobile pour les festivaliers, offrant la programmation et les horaires à jour, disponible sur le Play Store et l’App Store.",
+      "description": "L’application du festival Standard Bank Joy of Jazz, avec la programmation, les horaires et un plan.",
       "benefits": [
-        "Programmation et horaires détaillés avec mises à jour en temps réel",
-        "Fonctionnalités engageantes comme des plannings personnalisés et des cartes interactives",
-        "Expérience et satisfaction améliorées pour les festivaliers"
+        "Programmation et horaires mis à jour en direct",
+        "Un planning personnel et une carte interactive",
+        "Sur Google Play et l’App Store"
       ]
     },
     "vaya-x": {
       "title": "Vaya X",
-      "type": "Plateforme de transport multiservices",
-      "description": "Plateforme de transport multiservices de qualité professionnelle, construite en architecture monorepo avec Yarn workspaces, prenant en charge la réservation de taxi, la livraison de repas, l’hébergement et le fret dans plus de 20 pays africains, avec des systèmes de paiement intégrés et un suivi en temps réel.",
+      "type": "Plateforme de transport et livraison",
+      "description": "Taxis, livraison de repas, hébergement et fret dans plus de 20 pays africains, à partir d’un seul dépôt de code pour l’application mobile, le tableau de bord web et les fonctions cloud.",
       "benefits": [
-        "Prise en charge multi-pays et multidevise pour plus de 20 régions africaines, avec conformité à la billetterie électronique en Tanzanie",
-        "Intégration de paiement complète avec plus de 15 passerelles, dont Stripe, PayPal, PayStack et Flutterwave",
-        "Architecture monorepo avec une logique métier partagée entre l’application mobile, le tableau de bord web et les fonctions cloud",
-        "Système de réservation en temps réel avec mise en relation des chauffeurs, suivi des trajets et notifications automatiques",
-        "Tableau de bord de gestion de flotte pour les administrateurs et opérateurs, avec des statistiques détaillées",
-        "Système de portefeuille avec solde bloqué pour les primes de parrainage et les crédits promotionnels"
+        "Plus de 20 pays et leurs devises, y compris les règles de billetterie électronique en Tanzanie",
+        "Plus de 15 passerelles de paiement, dont Stripe, PayPal, PayStack et Flutterwave",
+        "Logique métier partagée entre l’application, le tableau de bord et les fonctions cloud",
+        "Réservations attribuées à un chauffeur, suivies en direct, avec notifications automatiques",
+        "Tableau de bord de flotte avec des chiffres pour administrateurs et opérateurs",
+        "Portefeuille qui garde à part les primes de parrainage et les crédits promotionnels"
       ]
     },
     "poster-builder": {
-      "title": "AmissihArt — Créateur d’affiches",
-      "type": "Plateforme de design SaaS",
-      "description": "Plateforme professionnelle de création d’affiches et de designs, avec génération de modèles par IA, des outils de design avancés et des fonctions de collaboration fluides pour créer des affiches, flyers et visuels pour réseaux sociaux.",
+      "title": "AmissihArt",
+      "type": "Créateur d’affiches",
+      "description": "Un éditeur en ligne pour les affiches, les flyers et les visuels de réseaux sociaux. On part d’un modèle, ou on décrit ce qu’on veut et l’outil en prépare un.",
       "benefits": [
-        "Génération intelligente de modèles par IA à partir de requêtes textuelles, via OpenAI",
-        "Éditeur professionnel par glisser-déposer avec un canevas Fabric.js",
-        "Visualisation de données avancée avec 5 types de graphiques (barres, lignes, secteurs, anneau, aires)",
-        "Plus de 500 modèles professionnels pour l’entreprise, le marketing, l’éducation et les événements",
-        "Export multi-format (PNG, JPG, PDF, SVG) avec des options de qualité jusqu’à une résolution 2x",
-        "Système d’abonnement par paliers avec les offres Gratuite, Pro et Business"
+        "Modèles préparés à partir d’un texte avec OpenAI",
+        "Éditeur par glisser-déposer sur un canevas Fabric.js",
+        "Cinq types de graphiques : barres, lignes, secteurs, anneau et aires",
+        "Plus de 500 modèles pour l’entreprise, le marketing, l’éducation et les événements",
+        "Export en PNG, JPG, PDF ou SVG, jusqu’à deux fois la taille",
+        "Offres Gratuite, Pro et Business"
       ]
     },
     "whatsapp-bot": {
       "title": "WhatsApp Business Bot",
-      "type": "Application bot Node.js",
-      "description": "Bot WhatsApp automatisé utilisant l’API Meta WhatsApp Business Platform pour la communication d’entreprise, avec intégration de webhooks, réponses automatiques et messagerie interactive.",
+      "type": "Réponses aux clients sur WhatsApp",
+      "description": "Un bot qui répond aux clients d’une entreprise sur WhatsApp, construit sur l’API officielle de Meta.",
       "benefits": [
-        "Système de réponse client automatisé avec des commandes personnalisables",
-        "Intégration de webhooks pour le traitement des messages en temps réel",
-        "Prise en charge des boutons interactifs et des messages multimédias",
-        "Déploiement simplifié avec ngrok pour le développement local",
-        "Architecture évolutive pour les besoins de communication d’entreprise",
-        "Système de commandes complet (salutation, aide, infos, contact)"
+        "Répond seul aux clients, avec des commandes modifiables",
+        "Messages traités dès leur arrivée, par webhooks",
+        "Boutons, images et autres médias",
+        "Tourne en local avec ngrok pendant le développement",
+        "Organisé pour ajouter facilement des commandes",
+        "Commandes pour l’accueil, l’aide, les infos et le contact"
       ]
     },
     "strapi-excel-exporter": {
-      "title": "Strapi — Extension d’export Excel",
-      "type": "Extension Strapi CMS",
-      "description": "Extension Strapi sur mesure permettant aux administrateurs d’exporter les données d’une collection vers des feuilles Excel, avec des colonnes, des filtres et des options de mise en forme configurables, pour simplifier l’analyse et les rapports.",
+      "title": "Export Excel pour Strapi",
+      "type": "Extension Strapi",
+      "description": "Une extension Strapi qui permet à un administrateur de télécharger n’importe quelle collection en fichier Excel, avec les colonnes et les filtres de son choix.",
       "benefits": [
-        "Export Excel en un clic depuis n’importe quelle collection Strapi, avec sélection personnalisée des colonnes",
-        "Prise en charge des exports filtrés selon les réglages de la vue en cours",
-        "Mise en forme des colonnes et transformation des données configurables",
-        "Intégration transparente à l’interface d’administration Strapi",
-        "Export de données en masse pour les flux de travail de reporting et d’analyse"
+        "Choix des colonnes et export en un clic",
+        "N’exporte que ce que montrent les filtres en cours",
+        "Format des colonnes modifiable",
+        "Intégrée aux écrans d’administration de Strapi",
+        "Gère les gros exports pour les rapports"
       ]
     },
     "strapi-ambassador-dashboard": {
-      "title": "Strapi — Tableau de bord ambassadeurs",
-      "type": "Extension Strapi CMS",
-      "description": "Extension d’administration Strapi sur mesure fournissant un tableau de bord complet pour la gestion du programme d’ambassadeurs, avec des statistiques en temps réel, des indicateurs de performance et un suivi d’activité sur plusieurs régions.",
+      "title": "Tableau de bord ambassadeurs",
+      "type": "Extension Strapi",
+      "description": "Une page dans l’administration Strapi qui montre où en est un programme d’ambassadeurs dans chaque région.",
       "benefits": [
-        "Indicateurs de performance des ambassadeurs en temps réel et visualisation des KPI",
-        "Vue d’ensemble multi-région avec filtrage par pays",
-        "Suivi d’activité des démonstrations, formations terminées et engagements",
-        "Intégration d’un classement basé sur un système de points",
-        "Accès rapide aux profils des ambassadeurs et aux actions de gestion"
+        "Chiffres en direct pour chaque ambassadeur",
+        "Toutes les régions ensemble, ou un pays à la fois",
+        "Démonstrations, formations terminées et autres activités",
+        "Classement par points",
+        "Raccourcis vers le profil de chaque ambassadeur"
       ]
     },
     "strapi-email-plugin": {
-      "title": "Strapi — Extension d’e-mails personnalisés",
-      "type": "Extension Strapi CMS",
-      "description": "Extension Strapi sur mesure qui étend les fonctionnalités e-mail avec la gestion de modèles, l’envoi en masse et l’intégration SendGrid, pour les communications avec les ambassadeurs et les notifications automatiques.",
+      "title": "Modèles d’e-mail pour Strapi",
+      "type": "Extension Strapi",
+      "description": "Une extension Strapi pour écrire des modèles d’e-mail et les envoyer à des groupes d’ambassadeurs via SendGrid.",
       "benefits": [
-        "Gestion de modèles d’e-mail personnalisés avec prise en charge de variables dynamiques",
-        "Envoi d’e-mails en masse à des groupes d’utilisateurs filtrés (ambassadeurs, stagiaires, formateurs)",
-        "Intégration SendGrid avec suivi de livraison et statistiques",
-        "Campagnes d’e-mail planifiées avec automatisation par cron",
-        "Ciblage des e-mails par rôle pour des communications ciblées"
+        "Modèles qui se remplissent avec les noms et autres détails",
+        "Envoi groupé aux ambassadeurs, stagiaires ou formateurs",
+        "Suivi de livraison via SendGrid",
+        "E-mails programmés à l’avance",
+        "Destinataires choisis par rôle"
       ]
     }
   },
   "workflows": {
     "job-board-aggregator": {
-      "name": "Agrégateur d’offres d’emploi → Résumé par e-mail",
-      "type": "Flux n8n · auto-hébergé",
+      "name": "Résumé des offres d’emploi",
+      "type": "Workflow n8n",
       "cadence": "Quotidien · 08:00",
-      "problem": "Consulter huit sites d’offres d’emploi chaque matin est lent et facile à oublier, et la plupart des annonces en télétravail sont géo-restreintes aux États-Unis, à l’UE ou à l’Amérique latine — inutilisables depuis l’Afrique du Sud. Ce flux scanne les huit sites, ne garde que les postes à la fois éligibles et pertinents, et envoie un résumé clair par e-mail.",
+      "problem": "Consulter huit sites d’emploi chaque matin prend du temps et s’oublie vite, et la plupart des postes à distance sont fermés aux candidats d’Afrique du Sud. Ce workflow lit les huit sites, garde les offres auxquelles je peux vraiment postuler et me les envoie dans un seul e-mail.",
       "stages": [
         {
           "label": "Déclencheur",
-          "detail": "Le cron se déclenche à 08 h 00 chaque jour."
+          "detail": "Se lance à 08 h 00 chaque jour."
         },
         {
           "label": "Collecte",
-          "detail": "Huit sources d’emplois à distance / freelance interrogées en parallèle — RemoteOK, trois flux WeWorkRemotely, Remotive, Himalayas, Jobicy et Hacker News (offres et commentaires « seeking freelancer »), un mélange de flux RSS et d’API JSON."
+          "detail": "Lit huit sources en même temps : RemoteOK, trois flux WeWorkRemotely, Remotive, Himalayas, Jobicy et Hacker News, y compris ses commentaires « seeking freelancer ». Certaines sont en RSS, d’autres en JSON."
         },
         {
           "label": "Normalisation",
-          "detail": "Chaque source est ramenée à la même structure — titre, url, localisation, source, type — pour que le reste du pipeline n’ait jamais à se soucier de la provenance d’une annonce."
+          "detail": "Met chaque offre au même format (titre, url, lieu, source et type), pour que la suite n’ait pas à savoir d’où elle vient."
         },
         {
           "label": "Filtrage",
-          "detail": "Deux axes indépendants. L’éligibilité lit le champ de localisation structuré quand une source en fournit un, et se rabat sur une liste d’exclusion géographique appliquée au texte de l’annonce sinon. La pertinence se base sur un ensemble de mots-clés full-stack."
+          "detail": "Pose deux questions. Puis-je postuler d’ici ? Il lit le champ du lieu, ou cherche les pays exclus dans le texte s’il n’y en a pas. Est-ce mon type de travail ? Il compare avec une liste de mots-clés full-stack."
         },
         {
           "label": "Déduplication",
-          "detail": "Une feuille Google Sheets des postes déjà envoyés sert de mémoire, pour qu’une même offre ne soit jamais envoyée deux fois."
+          "detail": "Une feuille Google Sheets retient ce qui a déjà été envoyé, pour qu’une offre n’arrive jamais deux fois."
         },
         {
           "label": "Envoi",
-          "detail": "Rien de nouveau, pas d’e-mail. Sinon, un résumé scindé en Emplois à distance et Missions freelance part par SMTP, et les nouvelles lignes sont ajoutées à la feuille Seen."
+          "detail": "S’il n’y a rien de nouveau, aucun e-mail ne part. Sinon je reçois un e-mail avec les emplois à distance et les missions freelance, et les nouvelles lignes sont ajoutées à la feuille."
         }
       ],
       "facts": [
         {
           "key": "Déclencheur",
-          "value": "Cron — quotidien 08:00"
+          "value": "Chaque jour à 08:00"
         },
         {
           "key": "Sources",
-          "value": "8 flux, RSS + JSON"
+          "value": "8 flux, RSS et JSON"
         },
         {
           "key": "État",
-          "value": "Google Sheets — Seen"
+          "value": "Google Sheets"
         },
         {
           "key": "Sortie",
-          "value": "E-mail résumé par SMTP"
+          "value": "Un e-mail par SMTP"
         },
         {
           "key": "Tests",
@@ -486,55 +487,55 @@
         },
         {
           "key": "Coût d’exécution",
-          "value": "R0 — paliers gratuits uniquement"
+          "value": "R0, avec des offres gratuites"
         }
       ],
       "notes": [
-        "L’éligibilité et la pertinence sont volontairement séparées : un poste peut être ouvert à tous et sans intérêt, ou parfait mais réservé aux citoyens américains. Les fusionner en un seul filtre ferait perdre cette distinction.",
-        "Les mots-clés bruts developer, engineer et software sont exclus — ils correspondent à presque toutes les annonces et videraient le filtrage de son sens.",
-        "Les règles de filtrage, de déduplication et de résumé vivent dans un seul module sans dépendance, couvert par des tests unitaires, plutôt que cachées uniquement dans des nodes Code n8n opaques.",
-        "Remplace environ 30 minutes de vérification manuelle des sites d’offres chaque jour."
+        "Pouvoir postuler et être intéressé sont vérifiés séparément. Une offre peut être ouverte à tous sans me convenir, ou être parfaite mais réservée aux citoyens américains.",
+        "Les mots developer, engineer et software ne servent pas de mots-clés, car ils correspondent à presque toutes les offres.",
+        "Les règles de filtrage, de doublons et d’e-mail sont dans un seul module avec des tests unitaires, donc vérifiables hors de n8n.",
+        "Il fait gagner environ 30 minutes de vérification par jour."
       ]
     },
     "eventapp-lead-outreach": {
-      "name": "Génération de prospects et prise de contact validée en amont",
-      "type": "Flux n8n · auto-hébergé",
+      "name": "Trouver des organisateurs d’événements",
+      "type": "Workflow n8n",
       "cadence": "Hebdomadaire · lun. 07:00",
-      "problem": "Trouver des organisateurs d’événements et des lieux sud-africains pour EventApp, puis rédiger à chacun un message d’introduction personnalisé, représente des heures de recherche que personne ne tient à jour. Ce flux tourne chaque semaine, collecte de nouveaux prospects à partir de sources publiques gratuites, et prépare des brouillons Gmail personnalisés — la prise de contact se résume alors à un clic d’approbation.",
+      "problem": "EventApp a besoin d’organisateurs et de lieux en Afrique du Sud, et les trouver puis écrire à chacun prend des heures. Une fois par semaine, ce workflow en repère de nouveaux dans des sources publiques gratuites et rédige un brouillon Gmail pour chacun. Je les relis et j’approuve ceux à envoyer.",
       "stages": [
         {
           "label": "Déclencheur",
-          "detail": "Le cron se déclenche le lundi à 07 h 00."
+          "detail": "Se lance le lundi à 07 h 00."
         },
         {
           "label": "Collecte",
-          "detail": "Trois sources publiques — les annonces d’événements sud-africains 10times et Quicket pour les organisateurs, et l’API Overpass d’OpenStreetMap pour les lieux de conférences et d’expositions qui publient un site web."
+          "detail": "Utilise trois sources publiques : les événements sud-africains de 10times et Quicket pour les organisateurs, et OpenStreetMap pour les lieux de conférence et d’exposition qui ont un site web."
         },
         {
           "label": "Enrichissement",
-          "detail": "La page d’accueil de chaque organisation est récupérée et analysée pour en extraire un e-mail de contact public ; les lignes sans résultat sont écartées."
+          "detail": "Ouvre chaque page d’accueil et cherche un e-mail de contact public. S’il n’y en a pas, le prospect est écarté."
         },
         {
           "label": "Déduplication",
-          "detail": "Tout ce dont l’e-mail existe déjà dans la feuille Google Sheets est écarté, et chaque exécution est plafonnée à 20 nouveaux prospects."
+          "detail": "Ignore ceux qui sont déjà dans la feuille Google Sheets et s’arrête à 20 nouveaux prospects par passage."
         },
         {
           "label": "Brouillon",
-          "detail": "Les survivants sont ajoutés à la feuille et un brouillon Gmail personnalisé est créé pour chacun. Rien n’est envoyé à ce stade."
+          "detail": "Ajoute les nouveaux prospects à la feuille et rédige un brouillon Gmail pour chacun. Rien n’est encore envoyé."
         },
         {
           "label": "Approbation",
-          "detail": "Une personne relit la feuille — marquer une ligne approved pour l’envoyer, skip pour l’écarter, ou modifier les champs entreprise et contexte pour améliorer le corps de l’e-mail."
+          "detail": "Je parcours la feuille et je marque chaque ligne approved ou skip. Je peux aussi modifier l’entreprise et le contexte pour améliorer l’e-mail."
         },
         {
           "label": "Envoi",
-          "detail": "Un sous-flux distinct, lancé à la demande, envoie un e-mail pour chaque ligne approuvée et la marque sent. Un flux d’erreur dédié signale les échecs plutôt que de laisser une exécution échouer en silence."
+          "detail": "Un second workflow, lancé à la main, envoie les lignes approuvées et les marque sent. En cas d’échec, un autre workflow me prévient."
         }
       ],
       "facts": [
         {
           "key": "Déclencheur",
-          "value": "Cron — hebdomadaire lun. 07:00"
+          "value": "Le lundi à 07:00"
         },
         {
           "key": "Sources",
@@ -542,26 +543,26 @@
         },
         {
           "key": "État",
-          "value": "Google Sheets — Leads"
+          "value": "Google Sheets"
         },
         {
           "key": "Sortie",
-          "value": "Brouillons Gmail, validation préalable"
+          "value": "Brouillons Gmail, relus d’abord"
         },
         {
           "key": "Plafond",
-          "value": "20 nouveaux prospects / exécution"
+          "value": "20 nouveaux prospects par passage"
         },
         {
           "key": "Conformité",
-          "value": "Prudence POPIA"
+          "value": "Attentif à la POPIA"
         }
       ],
       "notes": [
-        "L’humain dans la boucle est structurel, pas une option : le flux planifié ne peut que créer des brouillons, et l’envoi vit dans un second flux qui lit la colonne d’approbation.",
-        "Le cycle de statut suit ready → drafted → approved → sent, avec skip pour exclure. La feuille sert à la fois de piste d’audit et de mémoire de déduplication, indexée sur l’e-mail.",
-        "Pensé pour POPIA dès la conception — uniquement des contacts professionnels et organisationnels, une ligne de désinscription dans chaque e-mail, et un faible volume hebdomadaire derrière une vérification humaine.",
-        "Les parties fragiles, le scraping HTML et la composition des e-mails, sont extraites dans des modules testés unitairement plutôt que laissées en ligne."
+        "Le workflow hebdomadaire ne peut qu’écrire des brouillons. L’envoi est un workflow à part qui lit mes approbations, donc rien ne part par accident.",
+        "Chaque ligne passe de ready à drafted, approved puis sent, ou reçoit skip. La feuille garde aussi la trace des personnes déjà contactées.",
+        "Il respecte la POPIA : contacts professionnels seulement, une ligne de désinscription dans chaque e-mail, et peu d’e-mails par semaine, chacun relu par une personne.",
+        "Les parties les plus fragiles, lire les sites et rédiger les e-mails, sont des modules séparés avec des tests unitaires."
       ]
     },
     "pm-workflow-76836295-490f-48a8-9606-a14f67661701": {
@@ -625,9 +626,9 @@
   },
   "designs": {
     "portfolio-redesign": {
-      "title": "Portfolio — Refonte africaine",
-      "kind": "Portfolio · 2026",
-      "summary": "Une refonte complète de ce site : une palette de terres chaudes, une géométrie inspirée des textiles, et un système qui tient à travers les langues, les couleurs et les dispositions.",
+      "title": "Ce portfolio",
+      "kind": "Site personnel",
+      "summary": "Le site que vous consultez. Des couleurs de terre et des motifs empruntés aux textiles africains, dessinés pour fonctionner dans chaque couleur, disposition et langue.",
       "scope": [
         "Desktop",
         "Mobile",
@@ -636,32 +637,32 @@
       ],
       "surfaces": "Desktop · Mobile",
       "inside": [
-        "Pages d’accueil desktop et mobile",
-        "Quatre palettes de couleur pilotées par des variables",
-        "Cinq dispositions — Classique, Bento, Écran partagé, Cinéma, Éditorial",
+        "Pages d’accueil ordinateur et mobile",
+        "Quatre palettes : Savane, Baobab, Indigo et Braise",
+        "Cinq dispositions : Classique, Bento, Écran partagé, Cinéma et Éditorial",
         "Anglais et français",
-        "Kit UI : modales, formulaires, retours et graphiques"
+        "Fenêtres, formulaires, messages et graphiques"
       ]
     },
     "eventapp-redesign": {
-      "title": "EventApp — Refonte",
-      "kind": "Produit · Refonte d’application",
-      "summary": "Écrans et parcours d’une plateforme événementielle : découverte, billetterie, enregistrement et outils organisateur.",
+      "title": "EventApp",
+      "kind": "Plateforme d’événements",
+      "summary": "Les écrans pour trouver un événement, acheter un billet, passer l’entrée et tout gérer côté organisateur.",
       "scope": [
         "Application événementielle",
         "Écrans et parcours"
       ],
       "surfaces": "Application web",
       "inside": [
-        "Découverte d’événements et achat de billets",
+        "Trouver un événement et acheter un billet",
         "Enregistrement pour les sessions sur place et virtuelles",
         "Outils organisateur et écrans d’administration"
       ]
     },
     "xcelpay-redesign": {
-      "title": "PaidInRand — Refonte",
-      "kind": "Produit · Application de facturation",
-      "summary": "Une application de facturation pour les petites entreprises sud-africaines : un tableau de bord de ce qui est dû, un créateur de facture en quatre étapes, les clients et les paramètres de l’entreprise, en rands par défaut et TVA optionnelle.",
+      "title": "PaidInRand",
+      "kind": "Application de facturation",
+      "summary": "La facturation pour les petites entreprises sud-africaines. On voit ce qui est dû dès l’ouverture, et une nouvelle facture se fait en quatre étapes. Les montants sont en rands et la TVA est optionnelle.",
       "scope": [
         "Mobile",
         "Desktop",
@@ -670,17 +671,17 @@
       "surfaces": "Mobile · Desktop · PDF A4",
       "inside": [
         "Tableau de bord : impayés, en retard et payé ce mois-ci",
-        "Liste des factures, filtres et statuts — brouillon, envoyée, payée, en retard",
-        "Créateur de facture en quatre étapes — client, lignes, conditions, vérification",
+        "Liste des factures avec filtres : brouillon, envoyée, payée ou en retard",
+        "Nouvelle facture en quatre étapes : client, lignes, conditions, vérification",
         "Aperçu de la facture et le PDF A4 qui en sort",
         "Clients et paramètres de l’entreprise, avec ou sans TVA",
-        "États vides, d’erreur et de premier lancement"
+        "Écrans vides, d’erreur et de premier lancement"
       ]
     },
     "xcelcv-redesign": {
-      "title": "XcelCV — Refonte",
-      "kind": "Produit · Créateur de CV",
-      "summary": "Un créateur de CV et de lettres de motivation gratuit : dix modèles, un vérificateur ATS intégré et un aperçu en direct à côté du formulaire, en clair et en sombre.",
+      "title": "XcelCV",
+      "kind": "Créateur de CV",
+      "summary": "Un créateur gratuit de CV et de lettres de motivation. On écrit d’un côté, on voit la page de l’autre, on choisit parmi dix modèles et on teste le résultat avec un vérificateur ATS avant de postuler.",
       "scope": [
         "Mobile",
         "Desktop",
@@ -691,16 +692,16 @@
       "inside": [
         "Accueil, connexion, inscription et réinitialisation du mot de passe",
         "Tableau de bord pour reprendre là où l’on s’était arrêté",
-        "Créateur de CV — édition, aperçu en direct, design et ordre des sections",
+        "Créateur de CV avec aperçu en direct, design et ordre des sections",
         "Galerie de dix modèles",
         "Créateur et listes de lettres de motivation",
         "Vérificateur ATS, paramètres et page 404"
       ]
     },
     "xtech-website-redesign": {
-      "title": "Xcellence Tech — Refonte du site",
-      "kind": "Site web · Studio logiciel",
-      "summary": "Le site vitrine d’un studio logiciel de Pretoria : services et réalisations racontés à travers huit études de cas, plus un blog et une petite interface d’administration pour le publier.",
+      "title": "Xcellence Tech",
+      "kind": "Site d’entreprise",
+      "summary": "Le site de mon entreprise de logiciels à Pretoria. Huit études de cas montrent le travail, et un blog vient avec sa petite interface d’administration.",
       "scope": [
         "Desktop",
         "Mobile",
@@ -709,16 +710,16 @@
       "surfaces": "Desktop · Mobile",
       "inside": [
         "Accueil, services, à propos, réalisations et contact",
-        "Huit études de cas — le problème, ce qui a été construit, la stack et le résultat",
+        "Huit études de cas : le problème, ce qui a été construit, la stack et le résultat",
         "Blog et article",
-        "Administration — connexion, articles, modification et suppression",
-        "États du formulaire de contact — envoi, informations manquantes, échec, envoyé",
+        "Administration pour se connecter et écrire, modifier ou supprimer un article",
+        "Formulaire de contact : envoi, informations manquantes, échec et envoyé",
         "Confidentialité, conditions et 404"
       ]
     },
     "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473": {
       "title": "Système de gestion scolaire",
-      "kind": "Produit · 2026",
+      "kind": "Logiciel scolaire",
       "summary": "Les écrans d’un système qui aide les écoles sud-africaines à tenir les dossiers des élèves, faire l’appel, rédiger les bulletins et gérer les frais de scolarité au même endroit.",
       "scope": [
         "Dossiers des élèves",
@@ -736,7 +737,7 @@
     },
     "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01": {
       "title": "Influencer helper",
-      "kind": "Produit · 2026",
+      "kind": "Application pour créateurs",
       "summary": "Un back-office pour les créateurs sud-africains qui gèrent eux-mêmes leurs contrats avec les marques, de la première demande à la facture payée.",
       "scope": [
         "Calendrier de contenu",
@@ -754,7 +755,7 @@
     },
     "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228": {
       "title": "Site audit agent",
-      "kind": "Produit · 2026",
+      "kind": "Vérificateur de sites",
       "summary": "Un agent IA qui cherche les problèmes de sécurité, de SEO et d’accessibilité d’un site web, puis rédige un rapport clair pour le propriétaire, avec un devis pour les corrections.",
       "scope": [
         "Nouvel audit",
@@ -772,7 +773,7 @@
     },
     "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16": {
       "title": "Xcellence ERP",
-      "kind": "Produit · 2026",
+      "kind": "Caisse et back-office",
       "summary": "Un back-office et une caisse pour les commerces, restaurants et boîtes de nuit africains, en commençant par l’Afrique du Sud. La caisse continue de vendre quand internet est coupé.",
       "scope": [
         "Caisse hors ligne",
@@ -790,7 +791,7 @@
     },
     "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1": {
       "title": "Ndako",
-      "kind": "Produit · 2026",
+      "kind": "Location d’appartements",
       "summary": "Une plateforme de location de courte durée pour des appartements vérifiés à Kinshasa. Le design couvre les voyageurs, les hôtes, l’équipe d’administration et les visites sur place, sur le web et sur téléphone.",
       "scope": [
         "Recherche et réservation",
@@ -822,8 +823,8 @@
     },
     "vaya-x": {
       "name": "Vaya X",
-      "summary": "VTC pensé pour l’Afrique du Sud — paiements en espèces et mobiles, langues locales, faible consommation de données.",
-      "description": "VTC pensé pour l’Afrique du Sud — paiements en espèces et mobiles, langues locales, faible consommation de données.",
+      "summary": "Du VTC fait pour l’Afrique du Sud. On paie en espèces ou par téléphone, dans sa langue, avec peu de données.",
+      "description": "Du VTC fait pour l’Afrique du Sud. On paie en espèces ou par téléphone, dans sa langue, avec peu de données.",
       "features": [
         "Réservation de taxi avec attribution du chauffeur et suivi du trajet",
         "Paiements en espèces et mobiles",

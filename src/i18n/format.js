@@ -35,11 +35,11 @@ export function formatPeriod(project = {}, locale = 'en', t = (key) => key) {
 
   const from = one(locale, start);
 
-  if (end?.present) return `${from} – ${t('projects.present')}`;
+  if (end?.present) return t('projects.period', { from, to: t('projects.present') });
   if (!end) return from;
 
   const to = one(locale, end);
-  return from === to ? from : `${from} – ${to}`;
+  return from === to ? from : t('projects.period', { from, to });
 }
 
 /** Just the year the work wrapped up — the hero index shows nothing else. */

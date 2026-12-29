@@ -65,7 +65,7 @@ const Hero = () => {
         <div className="hero-grid">
           <div className="hero-lead">
             <p className="eyebrow hero-eyebrow">
-              {t('hero.role')} <span aria-hidden="true">—</span> {t('hero.location')}
+              {t('hero.role')} <span aria-hidden="true">·</span> {t('hero.location')}
               <span className="hero-clock" aria-label={t('a11y.localTime', { time })}>
                 <span className="hero-clock-dot" aria-hidden="true" />
                 {time}

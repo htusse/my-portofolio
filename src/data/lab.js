@@ -42,10 +42,10 @@ const ownApps = [
     status: "live",
     name: "Vaya X",
     summary:
-      "Ride-hailing built for South Africa — cash and mobile payments, local languages, low data use.",
+      "Ride-hailing made for South Africa. Pay by cash or phone, use it in your own language, and spend little data.",
     started: "2025",
     description:
-      "Ride-hailing built for South Africa — cash and mobile payments, local languages, low data use.",
+      "Ride-hailing made for South Africa. Pay by cash or phone, use it in your own language, and spend little data.",
     features: [
       "Taxi booking with driver matching and trip tracking",
       "Cash and mobile payments",

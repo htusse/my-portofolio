@@ -1967,13 +1967,12 @@
 }
 
 .modal-benefits li::before {
-  content: "—";
-  top: 0;
-  width: auto;
-  height: auto;
-  background: none;
-  font-size: 0.875rem;
-  color: var(--brand);
+  content: "";
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
 }
 
 .modal-block .chip-row {

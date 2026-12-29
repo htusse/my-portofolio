@@ -16,18 +16,17 @@ const ownDesigns = [
   {
     id: "portfolio-redesign",
     tone: "amber",
-    title: "Portfolio — African redesign",
-    kind: "Portfolio · 2026",
-    summary:
-      "A full redesign of this site: a warm earth palette, textile-inspired geometry, and a system that holds up across languages, colours and layouts.",
+    title: "This portfolio",
+    kind: "Personal site",
+    summary: "The site you are on. Warm earth colours and patterns borrowed from African textiles, drawn so that they work in every colour, layout and language.",
     scope: ["Desktop", "Mobile", "4 colours", "5 layouts"],
     surfaces: "Desktop · Mobile",
     inside: [
       "Desktop and mobile homepages",
-      "Four colour palettes driven by variables",
-      "Five layouts — Classic, Bento, Split screen, Cinematic, Editorial",
+      "Four colour palettes: Savanna, Baobab, Indigo and Ember",
+      "Five layouts: Classic, Bento, Split screen, Cinematic and Editorial",
       "English and French",
-      "UI kit: modals, forms, feedback and graphs",
+      "Pop-ups, forms, messages and graphs",
     ],
     frames: [
       { label: "Desktop", tile: "terracotta" },
@@ -42,14 +41,13 @@ const ownDesigns = [
   {
     id: "eventapp-redesign",
     tone: "blue",
-    title: "EventApp — Redesign",
-    kind: "Product · App redesign",
-    summary:
-      "Screens and flows for an event platform: discovery, ticketing, check-in and organiser tooling.",
+    title: "EventApp",
+    kind: "Event platform",
+    summary: "Screens for finding an event, buying a ticket, checking in at the door and running it all as an organiser.",
     scope: ["Event app", "Screens and flows"],
     surfaces: "Web app",
     inside: [
-      "Event discovery and ticket purchase",
+      "Finding an event and buying a ticket",
       "Check-in for in-person and virtual sessions",
       "Organiser tools and admin screens",
     ],
@@ -65,19 +63,18 @@ const ownDesigns = [
   {
     id: "xcelpay-redesign",
     tone: "green",
-    title: "PaidInRand — Redesign",
-    kind: "Product · Invoicing app",
-    summary:
-      "An invoicing app for small South African businesses: a dashboard of what is owed, a four-step invoice builder, clients and company settings, with rand by default and VAT optional.",
+    title: "PaidInRand",
+    kind: "Invoicing app",
+    summary: "Invoicing for small South African businesses. You see what you are owed as soon as you open it, and a new invoice takes four steps. Amounts are in rand and VAT is optional.",
     scope: ["Mobile", "Desktop", "Invoice PDF"],
     surfaces: "Mobile · Desktop · A4 PDF",
     inside: [
       "Dashboard with outstanding, overdue and paid this month",
-      "Invoice list, filters and status pills — draft, sent, paid, overdue",
-      "Four-step invoice builder — client, items, terms, review",
+      "Invoice list with filters, marked draft, sent, paid or overdue",
+      "New invoice in four steps: client, items, terms, review",
       "Invoice preview and the A4 PDF it prints to",
       "Clients and company settings, with VAT on or off",
-      "Empty, error and first-run states",
+      "Empty, error and first-run screens",
     ],
     frames: [
       { label: "Dashboard", tile: "forest" },
@@ -91,17 +88,16 @@ const ownDesigns = [
   {
     id: "xcelcv-redesign",
     tone: "blue",
-    title: "XcelCV — Redesign",
-    kind: "Product · Resume builder",
-    summary:
-      "A free resume and cover letter builder: ten templates, a built-in ATS checker and a live preview beside the form, in light and dark.",
+    title: "XcelCV",
+    kind: "CV builder",
+    summary: "A free CV and cover letter builder. You type on one side and see the page on the other, pick from ten templates, and check the result against an ATS before you apply.",
     scope: ["Mobile", "Desktop", "Light", "Dark"],
     surfaces: "Mobile · Desktop · Light and dark",
     inside: [
       "Home, sign-in, registration and password reset",
       "Dashboard to pick up where you left off",
-      "Resume builder — edit, live preview, design and section order",
-      "Template gallery with ten templates",
+      "CV builder with live preview, design and section order",
+      "Gallery of ten templates",
       "Cover letter builder and lists",
       "ATS checker, settings and a 404 page",
     ],
@@ -117,18 +113,17 @@ const ownDesigns = [
   {
     id: "xtech-website-redesign",
     tone: "amber",
-    title: "Xcellence Tech — Website redesign",
-    kind: "Website · Software studio",
-    summary:
-      "The marketing site for a Pretoria software studio: a services and work story told through eight case studies, plus a blog with a small admin to publish it.",
+    title: "Xcellence Tech",
+    kind: "Company website",
+    summary: "The website of my software company in Pretoria. Eight case studies show the work, and a blog comes with its own small admin.",
     scope: ["Desktop", "Mobile", "8 case studies"],
     surfaces: "Desktop · Mobile",
     inside: [
       "Home, services, about, work and contact",
-      "Eight case studies — problem, what was built, stack and result",
+      "Eight case studies: the problem, what was built, the stack and the result",
       "Blog and blog post",
-      "Admin — sign in, posts, edit and delete",
-      "Contact form states — sending, missing details, not sent, sent",
+      "Admin to sign in and write, edit or delete posts",
+      "Contact form while sending, with missing details, failed and sent",
       "Privacy, terms and 404",
     ],
     frames: [
@@ -142,7 +137,18 @@ const ownDesigns = [
   },
 ];
 
-export const designs = withPm(ownDesigns, pmFile.designs, toDesign, (design) => design.link);
+// What each design added from Xcellence PM is, in a word or two. The app only
+// sends "Product · year", which reads the same on every card.
+const PM_KINDS = {
+  "pm-design-3ac45fda-8fb4-4dc6-8fd1-6d5b8dea2473": "School software",
+  "pm-design-75af4422-edbb-48eb-a9c1-828fb5a6ae01": "App for creators",
+  "pm-design-987ce4ee-0359-46d3-a89c-4a755b652228": "Website checker",
+  "pm-design-b9dd185b-e0dc-4ee6-9b5a-2f69cba89d16": "Till and back office",
+  "pm-design-e9632567-7115-4efc-a7eb-b24ce23cb4f1": "Apartment rentals",
+};
+
+export const designs = withPm(ownDesigns, pmFile.designs, toDesign, (design) => design.link)
+  .map((design) => (PM_KINDS[design.id] ? { ...design, kind: PM_KINDS[design.id] } : design));
 
 // The palette and type the System tab shows. The hex values are the design
 // file's own swatches, printed as data — they are labels, not styling.

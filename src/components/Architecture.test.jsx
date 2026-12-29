@@ -231,7 +231,7 @@ test('a legend appears only when the record has an external node', () => {
   // too (see A7), so a loose match would ambiguously hit both that hidden
   // caption and the legend itself.
   renderArch(<Architecture architecture={NET} />);
-  expect(screen.getByText('Dashed — third-party service')).toBeInTheDocument();
+  expect(screen.getByText('Dashed line: third-party service')).toBeInTheDocument();
 
   const noExternal = {
     layers: [
@@ -241,7 +241,7 @@ test('a legend appears only when the record has an external node', () => {
     edges: [['x', 'y']],
   };
   renderArch(<Architecture architecture={noExternal} />);
-  expect(screen.queryAllByText('Dashed — third-party service')).toHaveLength(1);
+  expect(screen.queryAllByText('Dashed line: third-party service')).toHaveLength(1);
 });
 
 describe('clampScale', () => {
