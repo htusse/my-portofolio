@@ -219,7 +219,8 @@
   left: 0;
   top: 0.62em;
   width: 5px;
-  height: 1px;
+  height: 5px;
+  border-radius: 50%;
   background: var(--tone);
 }
 

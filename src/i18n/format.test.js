@@ -6,7 +6,7 @@ const t = (key, vars) => translate(null, key, vars);
 describe('formatPeriod', () => {
   test('renders a month range in English', () => {
     expect(formatPeriod({ start: '2025-08', end: '2025-09' }, 'en', t))
-      .toBe('August 2025 – September 2025');
+      .toBe('August 2025 to September 2025');
   });
 
   test('renders the same range in French', () => {
@@ -26,7 +26,7 @@ describe('formatPeriod', () => {
 
   test('uses the translated word for ongoing work', () => {
     expect(formatPeriod({ start: '2025-01', end: 'present' }, 'en', t))
-      .toBe('January 2025 – Present');
+      .toBe('January 2025 to now');
     const fr = (key, vars) => translate({ 'projects.present': "Aujourd’hui" }, key, vars);
     expect(formatPeriod({ start: '2025-01', end: 'present' }, 'fr', fr))
       .toContain('Aujourd’hui');

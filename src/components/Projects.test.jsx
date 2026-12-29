@@ -51,7 +51,7 @@ test('the toggle swaps the stage for the diagram', async () => {
 
 test('a project without an architecture shows no toggle at all', async () => {
   render(<App />);
-  const modal = await openModalFor('Esorpa Inc — Corporate website');
+  const modal = await openModalFor('Esorpa Inc');
   expect(modal.querySelector('.media-tabs')).not.toBeInTheDocument();
 });
 
@@ -83,13 +83,13 @@ test('arrow keys still advance images on the Screenshots tab', async () => {
   // The drawn cover leads; the first arrow press moves onto screenshot 1.
   await userEvent.keyboard('{ArrowRight}');
   expect(
-    within(modal).getByRole('img', { name: /comic con africa — 1 of 11/i })
+    within(modal).getByRole('img', { name: /comic con africa, 1 of 11/i })
   ).toBeInTheDocument();
 
   await userEvent.keyboard('{ArrowRight}');
 
   expect(
-    within(modal).getByRole('img', { name: /comic con africa — 2 of 11/i })
+    within(modal).getByRole('img', { name: /comic con africa, 2 of 11/i })
   ).toBeInTheDocument();
 });
 
@@ -197,7 +197,7 @@ test('the palette can open a project straight onto its diagram', async () => {
 
   // Addressed by name: the palette is also a dialog.
   const modal = await screen.findByRole('dialog', {
-    name: 'Secret Sale — E-commerce platform',
+    name: 'Secret Sale',
   });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
@@ -225,7 +225,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'Architecture'
   );
   await userEvent.keyboard('{Enter}');
-  let modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
+  let modal = await screen.findByRole('dialog', { name: 'Secret Sale' });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
     'true'
@@ -245,7 +245,7 @@ test('reselecting the palette Architecture entry for an already-open project sti
     'Architecture'
   );
   await userEvent.keyboard('{Enter}');
-  modal = await screen.findByRole('dialog', { name: 'Secret Sale — E-commerce platform' });
+  modal = await screen.findByRole('dialog', { name: 'Secret Sale' });
   expect(within(modal).getByRole('button', { name: /architecture/i })).toHaveAttribute(
     'aria-pressed',
     'true'

@@ -102,9 +102,9 @@ const Designs = () => {
                 </ul>
                 <p className="media-label">{t('designs.type')}</p>
                 <div className="type-samples">
-                  <p className="type-display">Bricolage Grotesque — {t('designs.typeHeadings')}</p>
-                  <p className="type-body">Geist — {t('designs.typeBody')}</p>
-                  <p className="type-mono">Geist Mono — {t('designs.typeLabels')}</p>
+                  <p className="type-display">Bricolage Grotesque: {t('designs.typeHeadings')}</p>
+                  <p className="type-body">Geist: {t('designs.typeBody')}</p>
+                  <p className="type-mono">Geist Mono: {t('designs.typeLabels')}</p>
                 </div>
               </div>
             ) : (
