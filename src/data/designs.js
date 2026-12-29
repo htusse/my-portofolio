@@ -65,7 +65,7 @@ const ownDesigns = [
   {
     id: "xcelpay-redesign",
     tone: "green",
-    title: "XcelPay — Redesign",
+    title: "PaidInRand — Redesign",
     kind: "Product · Invoicing app",
     summary:
       "An invoicing app for small South African businesses: a dashboard of what is owed, a four-step invoice builder, clients and company settings, with rand by default and VAT optional.",
