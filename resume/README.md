@@ -9,6 +9,10 @@ there — nothing in the components changes.
 | `en` | `public/Herve_Tusse_Resume.pdf` | none — exported from [FlowCV](https://flowcv.com) |
 | `fr` | `public/Herve_Tusse_CV_FR.pdf` | `cv-fr.html` in this folder |
 
+The portfolio address and the company link in the English PDF were changed in the
+PDF itself (December 2026). FlowCV still has the old ones, so change them there
+before exporting again.
+
 ## Regenerating the French PDF
 
 ```sh

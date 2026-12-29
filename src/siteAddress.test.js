@@ -24,3 +24,10 @@ test('the sitemap and robots file use it too', () => {
 test('nothing links to the lost company address', () => {
   ['README.md', 'index.html', 'resume/cv-fr.html'].forEach((f) => expect(read(f)).not.toContain('xcellencetech.co.za'));
 });
+
+test('the CVs point to the current addresses', () => {
+  ['public/Herve_Tusse_Resume.pdf', 'public/Herve_Tusse_CV_FR.pdf'].forEach((f) => {
+    const links = [...fs.readFileSync(path.join(process.cwd(), f), 'latin1').matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
+    expect(links.join(' ')).not.toMatch(/xcellencetech\.co\.za|onrender\.com/);
+  });
+});
