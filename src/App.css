@@ -1214,9 +1214,43 @@ p {
   display: none;
 }
 
-@media (min-width: 360px) and (max-width: 780px) {
+@media (min-width: 380px) and (max-width: 780px) {
   .wordmark-name {
     display: block;
+  }
+}
+
+/* Nothing in the phone header may shrink. Flexbox used to take the missing
+   space from the menu button, which left it 0px wide on a 375px phone. */
+@media (max-width: 780px) {
+  .mobile-menu-toggle,
+  .wordmark,
+  .wordmark-mark,
+  .contact-info,
+  .header-search,
+  .language-switcher,
+  .language-trigger svg,
+  .theme-switcher {
+    flex-shrink: 0;
+  }
+}
+
+/* Narrow phones: tighter gaps, no divider and no layout diagram in the theme
+   button, so the name still fits from 380px up. */
+@media (max-width: 479.98px) {
+  .header-content {
+    gap: 0.5rem;
+  }
+
+  .contact-info {
+    gap: 0.5rem;
+    padding-left: 0;
+    margin-left: 0;
+    border-left: 0;
+  }
+
+  .theme-trigger .theme-trigger-layout {
+    display: none;
   }
 }
 
