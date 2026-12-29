@@ -49,18 +49,21 @@
   top: calc(100% + 0.5rem);
   right: 0;
   z-index: var(--z-drawer);
-  width: 16rem;
-  padding: 0.4rem;
+  /* Wide enough for every hint to stay on one line, in English and French. */
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.35rem 0.4rem;
   border: var(--rule-w) solid var(--rule-strong);
   border-radius: var(--radius-lg);
   background: var(--card);
   box-shadow: var(--shadow-modal);
-  max-height: min(70vh, 40rem);
+  /* All nine rows fit on a 667px tall phone; only shorter windows scroll. */
+  max-height: calc(100vh - var(--header-h) - 1rem);
+  max-height: calc(100dvh - var(--header-h) - 1rem);
   overflow-y: auto;
 }
 
 .theme-menu-title {
-  padding: 0.4rem 0.5rem 0.5rem;
+  padding: 0.3rem 0.5rem 0.2rem;
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   font-weight: 600;
@@ -70,13 +73,13 @@
 }
 
 .theme-group + .theme-group {
-  margin-top: 0.35rem;
-  padding-top: 0.35rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
   border-top: var(--rule-w) solid var(--rule);
 }
 
 .theme-group-label {
-  padding: 0.3rem 0.5rem;
+  padding: 0.2rem 0.5rem;
   font-family: var(--font-mono);
   font-size: var(--t-2xs);
   letter-spacing: 0.14em;
@@ -89,7 +92,7 @@
   align-items: center;
   gap: 0.65rem;
   width: 100%;
-  padding: 0.5rem;
+  padding: 0.3rem 0.5rem;
   border-radius: var(--radius);
   text-align: left;
   color: var(--ink-2);
@@ -149,7 +152,6 @@
     top: calc(var(--header-h) + 0.5rem);
     right: 1rem;
     left: auto;
-    width: min(16rem, calc(100vw - 2rem));
   }
 }
 

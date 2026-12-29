@@ -222,7 +222,7 @@
     "layout.cinematic.label": "Cinéma",
     "layout.cinematic.hint": "Chapitres plein écran, travaux en bobine",
     "layout.editorial.label": "Éditorial",
-    "layout.editorial.hint": "Pages de magazine, grands titres, numérotées",
+    "layout.editorial.hint": "Style magazine, grands titres, numéroté",
     "projects.period": "{from} à {to}"
   },
   "projects": {
