@@ -2,19 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // The site's first address. Google still lists it, so it sends visitors and Google here.
+      if (location.hostname === 'my-portofolio-5u1j.onrender.com') {
+        location.replace('https://herve.xcellencetech.africa' + location.pathname + location.search + location.hash);
+      }
+    </script>
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#12140f" />
     <meta
       name="description"
-      content="Herve Tusse - Full Stack Software Engineer Portfolio. Experienced developer with 4+ years in React, React Native, Angular, and cloud services."
+      content="Herve Tusse is a full stack software engineer in Pretoria, South Africa. He builds web and mobile apps in React, React Native, Angular and Node.js."
     />
     <meta name="keywords" content="Full Stack Developer, React, React Native, Angular, JavaScript, TypeScript, AWS, Portfolio" />
     <meta name="author" content="Herve Tusse" />
-    <link rel="canonical" href="https://herve.xcellencetech.africa/" />
+    <script>
+      // The page's own address. English and French are served from this one file, so a fixed
+      // address here would tell Google that the French page is a copy of the English one.
+      (function () {
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = 'https://herve.xcellencetech.africa/' + (/[?&]lang=fr(&|$)/.test(location.search) ? '?lang=fr' : '');
+        document.head.appendChild(link);
+      })();
+    </script>
     <link rel="apple-touch-icon" href="/logo192.png" />
 
-    <!-- hreflang: same origin as the canonical above. Query-param
+    <!-- hreflang: same origin as the address above. Query-param
          alternates because the site is served from the root — there is no
          per-language path. Advertising a URL to crawlers for a language with
          no locale file is actively harmful SEO (the page just renders
@@ -54,6 +69,13 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Herve Tusse",
+        "alternateName": "Hervé Tusse",
+        "image": "https://herve.xcellencetech.africa/og-image.png",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Xcellence Tech",
+          "url": "https://xcellencetech.africa/"
+        },
         "url": "https://herve.xcellencetech.africa/",
         "jobTitle": "Full Stack Software Engineer",
         "email": "mailto:hervetusse@gmail.com",

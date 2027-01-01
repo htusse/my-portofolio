@@ -5,7 +5,7 @@ import path from 'path';
 // must all name it, and nothing may point to the company address that was lost.
 const read = (f) => fs.readFileSync(path.join(process.cwd(), f), 'utf8');
 const html = read('index.html');
-const home = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+const home = html.match(/property="og:url" content="([^"]+)"/)[1];
 
 test('the page links and share previews use the same address', () => {
   const tags = [...html.matchAll(/(?:hreflang="[^"]+" href|property="og:(?:url|image)" content|name="twitter:image" content)="([^"]+)"/g)].map((m) => m[1]);
@@ -30,4 +30,28 @@ test('the CVs point to the current addresses', () => {
     const links = [...fs.readFileSync(path.join(process.cwd(), f), 'latin1').matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
     expect(links.join(' ')).not.toMatch(/xcellencetech\.co\.za|onrender\.com/);
   });
+});
+
+test('the old Render address sends people to the same page here', () => {
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const visit = (hostname) => {
+    const sent = [];
+    new Function('location', script)({ hostname, pathname: '/', search: '?lang=fr', hash: '#work', replace: (u) => sent.push(u) });
+    return sent;
+  };
+  expect(visit('my-portofolio-5u1j.onrender.com')).toEqual([`${home}?lang=fr#work`]);
+  expect(visit('herve.xcellencetech.africa')).toEqual([]);
+  expect(visit('localhost')).toEqual([]);
+});
+
+test('the French page names its own address, not the English one', () => {
+  const script = html.match(/<script>\s*\/\/ The page's own address[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, '');
+  const address = (search) => {
+    const added = [];
+    new Function('location', 'document', script)({ search }, { createElement: () => ({}), head: { appendChild: (l) => added.push(l) } });
+    return added[0].href;
+  };
+  expect(address('')).toBe(home);
+  expect(address('?theme=indigo')).toBe(home);
+  expect(address('?theme=indigo&lang=fr')).toBe(`${home}?lang=fr`);
 });

@@ -385,6 +385,12 @@ a.footer-contact-item:hover svg {
   color: var(--ink-3);
 }
 
+.footer-place a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .footer-contact {
     padding: 4rem 0;
