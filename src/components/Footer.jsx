@@ -53,7 +53,9 @@ const Footer = () => {
       <div className="container">
         <div className="footer-bottom">
           <p className="footer-copyright">{t('footer.copyright', { year: currentYear })}</p>
-          <p className="footer-place">{t('footer.location')}</p>
+          <p className="footer-place">
+            <a href="https://xcellencetech.africa/">Xcellence Tech</a> · {t('footer.location')}
+          </p>
         </div>
       </div>
     </footer>
